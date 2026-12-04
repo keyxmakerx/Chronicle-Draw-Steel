@@ -1237,7 +1237,7 @@
           "label": "Titles Data",
           "type": "string",
           "json_list": true,
-          "format": "A JSON list as text, one entry per title: its name, or an object with `name` and `description`",
+          "format": "A JSON list as text, one entry per title: its name, or an object with `name`, `description`, `echelon` (1 to 4) and `story`. Each named title is added to the hero in Foundry",
           "foundry_collection": "items",
           "foundry_item_type": [
             "title"
