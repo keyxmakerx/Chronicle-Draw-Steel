@@ -5836,7 +5836,7 @@
     list.forEach(function (g) { g.sources.forEach(function (s) { kinds[s.kind] = true; }); });
     var what = kinds.career && kinds.ancestry ? 'the career or ancestry' : kinds.career ? 'the career' : 'the ancestry';
     var lead = list.length === 1 ? 'To lose ' + labelOf(list[0].id) : 'To lose a skill marked “from …”';
-    return '<p class="sh-sub sh-given-note">' + esc(lead + ', change ' + what + '.') + '</p>';
+    return '<p class="sh-sub sh-given-note">' + esc(lead + ', change ' + what + ', then untick it.') + '</p>';
   }
 
   function optBox(kind, id, value, label, checked, hint) {

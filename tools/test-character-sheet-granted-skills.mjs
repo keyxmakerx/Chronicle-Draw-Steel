@@ -91,7 +91,7 @@ test('the editor shows a free skill ticked with its source and no box; picked sk
   assert.ok(!/<input/.test(row) && !/tabindex/.test(row), 'nothing to focus on the free row');
   assert.match(html, /<input type="checkbox" id="cs-ed-sk-lie"[^>]*checked/);
   assert.match(html, /<input type="checkbox" id="cs-ed-sk-disguise"/);
-  assert.match(html, /To lose Sneak, change the career\./);
+  assert.match(html, /To lose Sneak, change the career, then untick it\./);
   assert.match(html, /Use the suggested picks/, 'the suggested picks stay');
 });
 
