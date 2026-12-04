@@ -1247,7 +1247,8 @@
             "description": "system.description.value",
             "story": "system.story",
             "dsid": "system._dsid"
-          }
+          },
+          "foundry_writable": true
         },
         {
           "key": "treasures_json",

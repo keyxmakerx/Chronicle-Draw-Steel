@@ -52,3 +52,12 @@ test('bought ancestry traits map both ways as the list of names Chronicle keeps'
   assert.equal(f.foundry_writable, true);
   assert.ok(!f.play && !f.creator, 'not a hero builder step of its own');
 });
+
+test('titles are written to Foundry as title items', () => {
+  const f = field('titles_json');
+  assert.equal(f.foundry_collection, 'items');
+  assert.deepEqual(f.foundry_item_type, ['title']);
+  assert.equal(f.foundry_writable, true);
+  assert.equal(f.foundry_item_fields.echelon, 'system.echelon');
+  assert.equal(f.foundry_item_fields.story, 'system.story');
+});
