@@ -61,3 +61,21 @@ test('titles are written to Foundry as title items', () => {
   assert.equal(f.foundry_item_fields.echelon, 'system.echelon');
   assert.equal(f.foundry_item_fields.story, 'system.story');
 });
+
+test('abilities are written to Foundry as ability items, and the creature preset\'s abilities are not', () => {
+  const f = field('abilities_json');
+  assert.equal(f.foundry_collection, 'items');
+  assert.deepEqual(f.foundry_item_type, ['ability']);
+  assert.equal(f.foundry_writable, true);
+  assert.notEqual(f.foundry_format, 'names', 'pushed as full objects, as before');
+  assert.notEqual(f.foundry_item_single, true);
+  assert.equal(f.foundry_item_fields.name, 'name');
+  // What the module reads when it makes an ability.
+  for (const key of ['type', 'category', 'cost', 'keywords', 'powerRollChars', 'trigger', 'effects', 'story', 'damageDisplay']) {
+    assert.ok(f.foundry_item_fields[key], `${key} is projected`);
+  }
+  assert.match(f.format, /added to the hero/);
+  const creature = manifest.entity_presets.find((p) => p.slug === 'drawsteel-creature').fields.find((x) => x.key === 'abilities_json');
+  assert.equal(creature.foundry_collection, undefined, 'a creature\'s abilities keep their own text format');
+  assert.equal(creature.foundry_writable, undefined);
+});
