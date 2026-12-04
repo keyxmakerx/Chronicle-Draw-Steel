@@ -27,6 +27,10 @@ the world or a compendium by name, and only an item sync added is taken away whe
 Chronicle drops the name. Fields marked
 `owner_only` or `gm_only` in the manifest are withheld from other viewers by Chronicle.
 
+**Update the module first.** Update the Chronicle Sync module in every Foundry world
+before installing a version of this package that maps skills, languages, perks or
+purchased traits both ways: an older module writes those fields wrongly.
+
 ---
 
 ## 2. Scalar paths
