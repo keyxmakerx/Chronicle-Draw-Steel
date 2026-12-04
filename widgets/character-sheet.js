@@ -222,6 +222,17 @@
     return null;
   }
 
+  // fixedSkill reads the one skill a rule text gives outright ("The Sneak
+  // skill from the intrigue skill group, plus …") as its id. A choice ("The
+  // Music or Perform skill", "the Blacksmithing skill …, the Handle Animals
+  // skill …, or …") gives none, so the player keeps that pick.
+  function fixedSkill(text, skills) {
+    if (typeof text !== 'string') return null;
+    var m = text.match(/^\s*(?:the\s+)?([A-Za-z' ]+?)(?:\s+skill)?\s+(?:\(from [^)]*\)|from the [a-z ]*?group)\s*(?:,\s*plus\b|\.?\s*$)/i);
+    if (!m || /\bor\b/i.test(m[1])) return null;
+    return skillSlug(m[1], skills);
+  }
+
   // The most entries and the longest entry the server takes in one list.
   var LIST_MAX = 40, ENTRY_MAX = 64;
 
@@ -5673,7 +5684,7 @@
   // identity band shows the bought traits on first paint.
   var EDIT_FILES = {
     traits: ['ancestries.json'],
-    skills: ['skills.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json'],
+    skills: ['skills.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
     perks: ['perks.json', 'careers.json', 'cultures.json', 'kits.json']
   };
 
@@ -5787,6 +5798,47 @@
     }).join('') + '</ul>';
   }
 
+  // The skills the hero's career and ancestry give outright, each with every
+  // source that gives it. Foundry keeps these on the career or ancestry item,
+  // so the editor shows them as held and offers no box to untick.
+  function grantedSkills(data) {
+    var cat = editRefs['skills.json'] || [];
+    var out = [], byId = {};
+    [['career', 'careers.json'], ['ancestry', 'ancestries.json']].forEach(function (o) {
+      var name = f(data, o[0], '');
+      var entry = name ? findEntry(editRefs[o[1]], name) : null;
+      var id = entry ? fixedSkill(grantsFor(entry).skills.text, cat) : null;
+      if (!id) return;
+      var k = id.toLowerCase();
+      if (!byId[k]) { byId[k] = { id: id, sources: [] }; out.push(byId[k]); }
+      byId[k].sources.push({ kind: o[0], name: entry.name || name });
+    });
+    return out;
+  }
+
+  function grantSourceText(sources) {
+    return 'from ' + sources.map(function (s) { return s.name + ' ' + s.kind; }).join(' and ');
+  }
+
+  // A free skill's row: ticked and greyed, its source under the name, and no
+  // control, so there is nothing to focus or untick.
+  function givenRow(g, label) {
+    return '<div class="sh-opt sh-opt-given" data-cs-given-skill="' + escAttr(g.id) + '">' +
+      '<span class="sh-given-tick" aria-hidden="true"></span>' +
+      '<span class="sh-given-l"><span class="sh-sr">Ticked, </span><span class="sh-opt-n">' + esc(label) + '</span>' +
+      '<span class="sh-sub sh-opt-d">' + esc(grantSourceText(g.sources)) + '</span></span></div>';
+  }
+
+  // How to lose a free skill: change what gives it.
+  function givenNote(list, labelOf) {
+    if (!list.length) return '';
+    var kinds = {};
+    list.forEach(function (g) { g.sources.forEach(function (s) { kinds[s.kind] = true; }); });
+    var what = kinds.career && kinds.ancestry ? 'the career or ancestry' : kinds.career ? 'the career' : 'the ancestry';
+    var lead = list.length === 1 ? 'To lose ' + labelOf(list[0].id) : 'To lose a skill marked “from …”';
+    return '<p class="sh-sub sh-given-note">' + esc(lead + ', change ' + what + '.') + '</p>';
+  }
+
   function optBox(kind, id, value, label, checked, hint) {
     return '<div class="sh-opt"><input type="checkbox" id="' + id + '" data-cs-opt="' + kind + '" value="' + escAttr(value) + '"' + (checked ? ' checked' : '') + '>' +
       '<label for="' + id + '"><span class="sh-opt-n">' + esc(label) + '</span>' + (hint ? '<span class="sh-sub sh-opt-d">' + esc(hint) + '</span>' : '') + '</label></div>';
@@ -5803,22 +5855,25 @@
     var cat = editRefs['skills.json'] || [];
     var have = {};
     listNames(data, 'skills_json').forEach(function (s) { have[s.toLowerCase()] = s; });
+    var given = grantedSkills(data), givenBy = {};
+    given.forEach(function (g) { givenBy[g.id.toLowerCase()] = g; });
+    function labelOf(id) { var e = findEntry(cat, id); return e ? e.name : humanizeId(id); }
     var used = {};
     var groups = SKILL_GROUPS.map(function (g) {
       var boxes = g.ids.map(function (id) {
-        var e = findEntry(cat, id);
         used[id.toLowerCase()] = true;
-        return optBox('skills', 'cs-ed-sk-' + id, id, e ? e.name : humanizeId(id), !!have[id.toLowerCase()], '');
+        var gv = givenBy[id.toLowerCase()];
+        return gv ? givenRow(gv, labelOf(id)) : optBox('skills', 'cs-ed-sk-' + id, id, labelOf(id), !!have[id.toLowerCase()], '');
       }).join('');
       return '<fieldset class="sh-edset"><legend class="sh-k">' + esc(g.label) + '</legend><div class="sh-edcols">' + boxes + '</div></fieldset>';
     }).join('');
-    var rest = Object.keys(have).filter(function (k) { return !used[k]; });
+    var rest = Object.keys(have).concat(Object.keys(givenBy)).filter(function (k, i, all) { return !used[k] && all.indexOf(k) === i; });
     if (rest.length) {
       groups += '<fieldset class="sh-edset"><legend class="sh-k">Other</legend><div class="sh-edcols">' + rest.map(function (k, i) {
-        return optBox('skills', 'cs-ed-skx-' + i, have[k], humanizeId(have[k]), true, '');
+        return givenBy[k] ? givenRow(givenBy[k], labelOf(givenBy[k].id)) : optBox('skills', 'cs-ed-skx-' + i, have[k], humanizeId(have[k]), true, '');
       }).join('') + '</div></fieldset>';
     }
-    return '<div class="sh-ed" data-cs-ed-form="skills">' + grantsHtml(data, 'skills') + groups +
+    return '<div class="sh-ed" data-cs-ed-form="skills">' + grantsHtml(data, 'skills') + groups + givenNote(given, labelOf) +
       '<label class="sh-k" for="cs-ed-lang">Languages, separated by commas</label>' + grantsHtml(data, 'languages') +
       '<input type="text" id="cs-ed-lang" class="sh-edin" data-cs-ed-lang value="' + escAttr(listNames(data, 'languages_json').join(', ')) + '" autocomplete="off">' +
       edBar('Save') + '</div>';
@@ -5871,7 +5926,12 @@
       return { patch: { ancestry_choices_json: JSON.stringify(names) } };
     }
     if (kind === 'skills') {
-      var skills = cleanList(checked('skills'));
+      // A free skill has no box but is still saved, in page order, so the
+      // stored list stays what the Foundry sync has always read.
+      var skills = cleanList([].map.call(root.querySelectorAll('input[data-cs-opt="skills"],[data-cs-given-skill]'), function (n) {
+        var given = n.getAttribute ? n.getAttribute('data-cs-given-skill') : null;
+        return given || (n.checked ? n.value : null);
+      }).filter(Boolean));
       var li = root.querySelector('[data-cs-ed-lang]');
       var langs = cleanList((li ? li.value : '').split(/[,;\n]/));
       var bad = listProblem(skills, 'skills') || listProblem(langs, 'languages');
@@ -8287,6 +8347,13 @@
       '[data-sheet] .sh-opt input { margin-top:4px;accent-color:var(--paper-accent,#7c3aed); }',
       '[data-sheet] .sh-opt label { cursor:pointer;padding:2px 0; }',
       '[data-sheet] .sh-opt-d { display:block; }',
+      // A free skill: the hint grey (readable, not faint) and a drawn tick the
+      // size of a checkbox, so the row lines up with its neighbours.
+      '[data-sheet] .sh-opt-given { color:var(--paper-mute); }',
+      '[data-sheet] .sh-opt-given .sh-given-l { padding:2px 0; }',
+      '[data-sheet] .sh-given-tick { flex:none;box-sizing:border-box;width:13px;height:13px;margin:4px 3px 0 4px;border:1px solid currentColor;border-radius:3px;position:relative; }',
+      '[data-sheet] .sh-given-tick::after { content:"";position:absolute;left:3.5px;top:0.5px;width:3px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg); }',
+      '[data-sheet] .sh-given-note { margin:0; }',
       '[data-sheet] .sh-ed-bar { display:flex;gap:16px;align-items:center; }',
       '[data-sheet] .sh-edsave { border:0;border-radius:6px;padding:8px 16px;font:600 calc(13px * var(--ts)) var(--paper-ui-font);background:var(--paper-accent,#7c3aed);color:var(--paper-on-accent,#fff);cursor:pointer; }',
       '[data-sheet] .sh-edsave:disabled { opacity:.45;cursor:not-allowed; }',
@@ -8363,7 +8430,7 @@
       '[data-sheet] .sh-pg-foot p { margin:0;display:flex;gap:7px;align-items:flex-start;font:400 calc(12.5px * var(--ts))/1.4 var(--paper-ui-font);color:var(--paper-mute); }',
       '[data-sheet] .sh-pg-foot i { margin-top:3px;font-size:.9em; }',
       '@media (pointer:coarse),(max-width:760px) { [data-sheet] :is(.sh-pg-val,.sh-pg-in,.sh-pg-add,.sh-edsave.sh-pg-go,.sh-pg-acts .sh-link) { min-height:44px; } }',
-      '@media (pointer:coarse) { [data-sheet] .sh-opt label,[data-sheet] .sh-edopen,[data-sheet] .sh-ed .sh-link { padding:10px 0; } [data-sheet] .sh-edsave { min-height:44px; } }',
+      '@media (pointer:coarse) { [data-sheet] .sh-opt label,[data-sheet] .sh-opt-given .sh-given-l,[data-sheet] .sh-edopen,[data-sheet] .sh-ed .sh-link { padding:10px 0; } [data-sheet] .sh-edsave { min-height:44px; } }',
       '[data-sheet] .sh-chip { display:inline-flex;align-items:center;gap:4px;border:1px solid var(--paper-edge);border-radius:999px;padding:1px 9px;font:600 calc(11px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink-soft);background:rgb(var(--paper-hl) / calc(.3 * var(--hlk))); }',
       '[data-sheet] .num { font-variant-numeric:tabular-nums; }',
       // A layer's struck old value, and the names of the layers on the hero.
@@ -9277,6 +9344,7 @@
       ownPreset: ownPreset, presetRecipe: presetRecipe, tfFromAddress: tfFromAddress, putOnFromRule: putOnFromRule,
       loadOwnPresets: loadOwnPresets, choiceNotesHtml: choiceNotesHtml, fetchChoiceRules: fetchChoiceRules,
       ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, skillSlug: skillSlug, cleanList: cleanList,
+      fixedSkill: fixedSkill, grantedSkills: grantedSkills, grantSourceText: grantSourceText,
       listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
       edSkillsHtml: edSkillsHtml, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists,
       wroteHere: wroteHere, fetchCarried: fetchCarried, syncDock: syncDock, dashTabs: dashTabs, dashEquipment: dashEquipment, cantPay: cantPay,
