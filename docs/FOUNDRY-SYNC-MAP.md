@@ -19,7 +19,12 @@ Those use `foundry_collection` + `foundry_item_fields` projections rather than a
 simple `foundry_path`.
 
 **Direction.** A field is two-way unless the manifest sets `foundry_writable: false`,
-which makes it pull-only (Chronicle never writes it back). Fields marked
+which makes it pull-only (Chronicle never writes it back). A field with
+`foundry_format: "set"` is written as a set of the system's keys, Chronicle's names
+converted through the `foundry_choices` list. A list of items is pull-only unless it
+sets `foundry_writable: true`: then each name Chronicle adds becomes an item, found in
+the world or a compendium by name, and only an item sync added is taken away when
+Chronicle drops the name. Fields marked
 `owner_only` or `gm_only` in the manifest are withheld from other viewers by Chronicle.
 
 ---
@@ -54,8 +59,8 @@ Direct `foundry_path` reads off the `hero` actor. The key is the Chronicle field
 | Damage immunities (`immunities`) | `system.damage.immunities` | pull-only |
 | Damage weaknesses (`weaknesses`) | `system.damage.weaknesses` | pull-only |
 | Status immunities (`status_immunities`) | `system.statuses.immunities` | pull-only |
-| Skills (`skills_json`) | `system.skills.value` (a Set of skill ids, serialized to an array) | pull-only |
-| Languages (`languages_json`) | `system.biography.languages` | pull-only |
+| Skills (`skills_json`) | `system.skills.value` (a Set of skill ids, serialized to an array) | two-way, as the keys of `DRAW_STEEL.skills.list`; a skill an item's advancement grants stays the item's |
+| Languages (`languages_json`) | `system.biography.languages` | two-way, names written as the keys of `DRAW_STEEL.languages` |
 | Conditions (`conditions_json`) | `statuses` (the actor's core status Set, serialized to an array) | pull-only |
 | Portrait (`portrait_url`) | `prototypeToken.texture.src` | two-way |
 | Biography / backstory (`backstory`) | `system.biography.value` | two-way, `owner_only` |
@@ -174,7 +179,8 @@ Other item collections are projected the same way:
 | Chronicle field (key) | Item type | Projected keys (path within the item) |
 |---|---|---|
 | Features (`features_json`) | `feature` | `name`, `description` (`system.description.value`), `level` (`system.prerequisites.level`), `dsid` (`system._dsid`), `sourceBook` (`system.source.book`) |
-| Perks (`perks_json`) | `perk` | `name`, `perkType` (`system.perkType`), `description`, `dsid` |
+| Perks (`perks_json`) | `perk` | `name`, `perkType` (`system.perkType`), `description`, `dsid`; two-way (`foundry_writable: true`) |
+| Purchased traits (`ancestry_choices_json`) | `ancestryTrait` | the names of the traits with `system.points` (a signature trait has none), as the list of names Chronicle keeps (`foundry_format: "names"`); two-way |
 | Titles (`titles_json`) | `title` | `name`, `echelon` (`system.echelon`), `description`, `story` (`system.story`), `dsid` |
 | Projects (`projects_json`) | `project` | `name`, `type`, `goal`, `points`, `rollCharacteristic`, `projectSource`, `prerequisites`, `description` |
 | Treasures (`treasures_json`) | `treasure` | `name`, `category` (`system.category`), `kind` (`system.kind`), `echelon`, `keywords`, `quantity` (`system.quantity`), `description` |
