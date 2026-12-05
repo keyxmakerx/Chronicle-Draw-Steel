@@ -6873,6 +6873,277 @@
     document.addEventListener('pointercancel', inst._onPgUp, true);
   }
 
+  // ── Marks: what a Homebrew rule (a played card) changed on a number ────────
+  // The Director and the hero's owner see "+5 Second wind" beside a number a
+  // rule moved, with the card, who played it and Undo behind it. The server
+  // decides what is listed and what may be undone; the sheet only asks, and
+  // only for a viewer who already edits these numbers. Chronicle's own
+  // helpers draw the mark when this page loaded them, so it looks like the
+  // Attributes block's; otherwise a plain copy of it is drawn here. Any
+  // failure is no mark.
+  var MARK_AT = {
+    stamina_current: { v: 'stamina', host: '.sh-v, .sh-dstam-n' },
+    recoveries: { v: 'rec', host: '.sh-v, .sh-drec' },
+    heroic_resource_current: { v: 'hr', host: '.sh-v, .sh-dres' },
+    surges: { v: 'surges', host: '.sh-v, .sh-dsurge' },
+    conditions_json: { row: '.sh-cond' }
+  };
+
+  function markSigned(n) {
+    n = Number(n) || 0;
+    return (n < 0 ? '−' : '+') + String(Math.round(Math.abs(n) * 100) / 100);
+  }
+  function markCard(source) { return String(source || '').replace(/^card:\s*/i, '').replace(/^Homebrew:\s*/i, ''); }
+
+  // One entry per field, newest change first. A change that moved two fields
+  // is under both; one with no marks is left out.
+  function markGroup(changes) {
+    var out = {};
+    (Array.isArray(changes) ? changes : []).forEach(function (c) {
+      if (!c || !c.id) return;
+      (Array.isArray(c.marks) ? c.marks : []).forEach(function (m) {
+        if (!m || !m.field) return;
+        var g = out[m.field] || (out[m.field] = { field: m.field, label: m.label || m.field, items: [], net: 0, condition: false });
+        if (m.condition) g.condition = true; else g.net += Number(m.by) || 0;
+        g.items.push({ id: c.id, card: markCard(c.source), isCard: /^card:/i.test(c.source || ''), by: Number(m.by) || 0,
+          condition: m.condition || '', who: c.by || '', at: c.at, lines: Array.isArray(c.lines) ? c.lines : [], canUndo: !!c.canUndo });
+      });
+    });
+    return out;
+  }
+
+  // "+5 Second wind": the net move (or the condition) and the newest card.
+  function markWords(g) {
+    if (!g || !g.items.length) return '';
+    var top = g.items[0];
+    var what = g.condition && !g.net ? (String(top.condition).charAt(0).toUpperCase() + String(top.condition).slice(1)) : markSigned(g.net);
+    return top.card ? what + ' ' + top.card : what;
+  }
+
+  function markAgo(at) {
+    var t = Date.parse(at);
+    if (!isFinite(t)) return '';
+    var s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : Math.round(s / 3600) + ' h ago';
+  }
+
+  function markCss() {
+    if (document.getElementById('ds-cs-marks-css')) return;
+    var s = document.createElement('style');
+    s.id = 'ds-cs-marks-css';
+    // Over a number the mark is taken out of flow in the box's corner (left of
+    // the right-aligned Recoveries), so the
+    // number never moves; in the conditions row it is one more item.
+    s.textContent = [
+      '.cs-mk { position:absolute; top:2px; right:2px; z-index:3; max-width:70%; display:flex; justify-content:flex-end; }',
+      '.cs-mk--n { top:28px; max-width:50%; }',
+      '.cs-mk--l { top:26px; right:auto; left:0; max-width:58%; justify-content:flex-start; }',
+      '.cs-mk:focus-within, .cs-mk:has(.sm-detail), .cs-mk:has(.cs-mk-d) { z-index:60; }',
+      '.cs-mk--row { position:relative; top:auto; right:auto; max-width:100%; display:inline-flex; }',
+      '.cs-mk .sm-detail { left:auto; right:0; width:min(20rem, 84vw); text-align:left; }',
+      '.cs-mk--row .sm-detail { left:0; right:auto; }',
+      '.cs-mk-b { display:inline-flex; align-items:center; gap:6px; max-width:100%; min-height:24px; padding:0 2px; border:0; background:none; font:inherit; font-size:12px; line-height:1; color:var(--paper-mute, var(--color-text-muted, #6b7280)); cursor:pointer; white-space:nowrap; }',
+      '.cs-mk-b:hover, .cs-mk-b[aria-expanded="true"] { color:var(--paper-ink, var(--color-text-primary, #111827)); }',
+      '.cs-mk-b:focus-visible, .cs-mk-u:focus-visible { outline:2px solid var(--paper-accent, var(--color-accent, #2563eb)); outline-offset:2px; border-radius:4px; }',
+      '.cs-mk-bar { flex:none; width:3px; height:10px; border-radius:1px; background:currentColor; }',
+      '.cs-mk-t { min-width:0; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }',
+      '.cs-mk-d { position:absolute; z-index:50; right:0; top:100%; margin-top:4px; width:min(20rem, 84vw); padding:12px; border:1px solid var(--paper-edge, var(--color-border, #d1d5db)); border-radius:10px; background:var(--paper-bg, var(--color-card-bg, #fff)); color:var(--paper-ink, var(--color-text-body, #111827)); box-shadow:0 6px 20px rgba(0,0,0,.18); font-size:14px; line-height:1.5; white-space:normal; text-align:left; }',
+      '.cs-mk--row .cs-mk-d, .cs-mk--l .cs-mk-d { left:0; right:auto; }',
+      '.cs-mk--l .sm-detail { left:0; right:auto; }',
+      '.cs-mk-d p { margin:0; overflow-wrap:anywhere; }',
+      '.cs-mk-q { margin-top:2px !important; font-size:12.5px; color:var(--paper-mute, var(--color-text-muted, #6b7280)); }',
+      '.cs-mk-u { margin-top:6px; min-height:28px; padding:0 2px; border:0; background:none; font:inherit; font-weight:500; color:var(--paper-accent, var(--color-accent, #2563eb)); cursor:pointer; }',
+      '.cs-mk-u:disabled { opacity:.45; cursor:default; }',
+      '.cs-mk-e { color:rgb(var(--color-bad-rgb, 185 28 28)); font-size:12.5px; }',
+      '@media (max-width: 639px), (pointer: coarse) { .cs-mk-b, .cs-mk-u { min-height:44px; } .cs-mk:not(.cs-mk--row) .cs-mk-b { margin-block:-10px; } }'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+
+  function markEl(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // The plain mark, used only when Chronicle's own is not on the page. Every
+  // word the server sent goes in through textContent.
+  function markPlain(g, opts) {
+    var frag = document.createDocumentFragment();
+    var said = markWords(g);
+    var b = markEl('button', 'cs-mk-b');
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', 'Changed by a card: ' + said + '. Show what happened');
+    b.appendChild(markEl('span', 'cs-mk-bar'));
+    var t = markEl('span', 'cs-mk-t', said);
+    t.title = said;
+    b.appendChild(t);
+    frag.appendChild(b);
+    var panel = null, err = null;
+    function onDoc(ev) { if (panel && !panel.contains(ev.target) && !b.contains(ev.target)) close(false); }
+    function onKey(ev) { if (ev.key === 'Escape' && panel) { ev.stopPropagation(); close(true); } }
+    function close(refocus) {
+      if (!panel) return;
+      panel.remove();
+      panel = null;
+      document.removeEventListener('mousedown', onDoc, true);
+      document.removeEventListener('keydown', onKey, true);
+      b.setAttribute('aria-expanded', 'false');
+      opts.onToggle(false);
+      if (refocus) b.focus({ preventScroll: true });
+    }
+    function open() {
+      if (panel) return;
+      panel = markEl('div', 'cs-mk-d');
+      panel.setAttribute('role', 'group');
+      panel.setAttribute('aria-label', 'What changed ' + g.label);
+      g.items.forEach(function (it, i) {
+        var box = markEl('div', '');
+        if (i) box.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid var(--paper-edge, var(--color-border, #d1d5db))';
+        var line = it.lines.filter(Boolean).join(' ') || (it.condition || markSigned(it.by));
+        box.appendChild(markEl('p', '', line));
+        var from = [it.card, it.who ? 'played by ' + it.who : '', markAgo(it.at)].filter(Boolean).join(' · ');
+        if (from) box.appendChild(markEl('p', 'cs-mk-q', from));
+        if (it.canUndo) {
+          var u = markEl('button', 'cs-mk-u', 'Undo');
+          u.type = 'button';
+          u.setAttribute('aria-label', 'Undo ' + line);
+          u.addEventListener('click', function () { opts.onUndo(it.id, u, out); });
+          box.appendChild(u);
+        }
+        panel.appendChild(box);
+      });
+      err = markEl('p', 'cs-mk-e');
+      err.setAttribute('role', 'alert');
+      err.hidden = true;
+      panel.appendChild(err);
+      b.parentNode.appendChild(panel);
+      b.setAttribute('aria-expanded', 'true');
+      document.addEventListener('mousedown', onDoc, true);
+      document.addEventListener('keydown', onKey, true);
+      opts.onToggle(true);
+    }
+    b.addEventListener('click', function () { if (panel) close(false); else open(); });
+    var out = { frag: frag, open: open, detach: function () { document.removeEventListener('mousedown', onDoc, true); document.removeEventListener('keydown', onKey, true); }, setError: function (m) { if (err) { err.textContent = m || ''; err.hidden = !m; } } };
+    if (opts.open) open();
+    return out;
+  }
+
+  var MARK_EVENT = 'chronicle:deck-effects-changed';
+
+  function markUndo(st, runId, btn, built) {
+    var C = Chronicle, SM = C.sheetMarks;
+    var item = null;
+    Object.keys(st.groups || {}).forEach(function (k) {
+      st.groups[k].items.forEach(function (i) { if (i.id === runId) item = i; });
+    });
+    btn.disabled = true;
+    built.setError('');
+    var told = function () { document.dispatchEvent(new CustomEvent(MARK_EVENT, { detail: { heroId: st.hero } })); };
+    var url = '/campaigns/' + encodeURIComponent(st.campaign) + '/homebrew/runs/' + encodeURIComponent(runId) + '/undo';
+    var run = SM && SM.undo ? SM.undo(st.campaign, runId, st.hero)
+      : C.apiFetch(url, { method: 'POST', body: {} }).then(function (r) { told(); if (!r.ok) throw new Error(''); });
+    run.then(function () {
+      st.open = '';
+      if (C.notify) C.notify(item && item.isCard ? 'Undone. The card stays where it is.' : 'Undone.', 'success');
+    }, function (e) {
+      btn.disabled = false;
+      built.setError(SM && SM.words ? SM.words(e) : 'That did not go through. Check your connection and try again.');
+    });
+  }
+
+  // Draws every mark again from the last list: one per field, on the box
+  // that holds that number (every copy of it, so the dashboard and the turn
+  // panel agree).
+  function paintMarks(el, st) {
+    [].forEach.call(el.querySelectorAll('[data-cs-mk]'), function (n) { n.remove(); });
+    (st.builds || []).forEach(function (b) { if (b.detach) b.detach(); });
+    st.builds = [];
+    st.groups = markGroup(st.changes);
+    var SM = Chronicle.sheetMarks;
+    Object.keys(MARK_AT).forEach(function (field) {
+      var g = st.groups[field], at = MARK_AT[field];
+      if (!g || !g.items.length) return;
+      var hosts = [];
+      if (at.row) hosts = [].slice.call(el.querySelectorAll(at.row));
+      else [].forEach.call(el.querySelectorAll('[data-v="' + at.v + '"]'), function (n) {
+        var h = n.closest(at.host);
+        if (h && hosts.indexOf(h) < 0) hosts.push(h);
+      });
+      hosts.forEach(function (host, i) {
+        var wrap = markEl('span', 'cs-mk' + (at.row ? ' cs-mk--row' : host.classList.contains('sh-drec') ? ' cs-mk--l' : field === 'stamina_current' ? '' : ' cs-mk--n'));
+        wrap.setAttribute('data-cs-mk', field);
+        if (!at.row && window.getComputedStyle(host).position === 'static') host.style.position = 'relative';
+        var o = {
+          open: i === 0 && st.open === field,
+          onToggle: function (on) { if (on) st.open = field; else if (st.open === field) st.open = ''; },
+          onUndo: function (id, btn, built) { markUndo(st, id, btn, built); }
+        };
+        var built = SM && SM.build ? SM.build(SM.group(st.changes)[field], o) : markPlain(g, o);
+        st.builds.push(built);
+        wrap.appendChild(built.frag);
+        host.appendChild(wrap);
+      });
+    });
+  }
+
+  function readMarks(el, st) {
+    return Chronicle.apiFetch('/campaigns/' + encodeURIComponent(st.campaign) + '/homebrew/sheet-changes?hero=' + encodeURIComponent(st.hero))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (el._csMk !== st) return;
+        var changes = d && Array.isArray(d.changes) ? d.changes : [];
+        var sig = changes.map(function (c) { return c && (c.id + (c.canUndo ? '!' : '')); }).join(',');
+        if (sig === st.sig) return;
+        st.sig = sig;
+        st.changes = changes;
+        paintMarks(el, st);
+      })
+      .catch(function () {
+        if (el._csMk !== st || !st.sig) return;
+        st.sig = '';
+        st.changes = [];
+        paintMarks(el, st);
+      });
+  }
+
+  // Called by every draw of the sheet. A redraw puts the last list's marks
+  // back at once, then asks again.
+  function attachMarks(inst, el, data) {
+    if (!progCanEdit(data) || !Chronicle || typeof Chronicle.apiFetch !== 'function' || typeof document === 'undefined') return;
+    var st = el._csMk;
+    if (!st || st.hero !== data.entityId || st.campaign !== data.campaignId) {
+      stopMarks(el);
+      st = el._csMk = { hero: data.entityId, campaign: data.campaignId, changes: [], sig: '', open: '', groups: {}, timer: 0, onChange: null };
+    }
+    markCss();
+    if (!st.onChange) {
+      st.onChange = function (e) {
+        var h = e && e.detail && e.detail.heroId;
+        if (!el.isConnected) { stopMarks(el); return; }
+        if (h && h !== st.hero) return;
+        readMarks(el, st);
+        // A rule runs a moment after the play that set it off.
+        clearTimeout(st.timer);
+        st.timer = setTimeout(function () { readMarks(el, st); }, 1000);
+      };
+      document.addEventListener(MARK_EVENT, st.onChange);
+    }
+    paintMarks(el, st);
+    readMarks(el, st);
+  }
+
+  function stopMarks(el) {
+    var st = el._csMk;
+    if (!st) return;
+    clearTimeout(st.timer);
+    (st.builds || []).forEach(function (b) { if (b.detach) b.detach(); });
+    if (st.onChange) document.removeEventListener(MARK_EVENT, st.onChange);
+    el._csMk = null;
+  }
+
   // The vitals controls (see VT). One set is open at a time, under the number
   // pressed; a press outside, Escape, or the number again puts it away. Each
   // change saves at once, as Progression's do; minus and plus wait for a
@@ -7380,6 +7651,7 @@
     if (root) attachPaperPanels(inst, el, root);
     if (root) attachProgression(inst, el, data);
     attachVitals(inst, el, data);
+    attachMarks(inst, el, data);
     attachTooltips(inst, el);
     attachChanges(inst, el, data);
     attachDashPin(inst, el);
@@ -9220,6 +9492,7 @@
 
     destroy: function (el) {
       keepDashView(el);
+      stopMarks(el);
       syncDock(el, false);
       el._csLive = null;
       el._csLoading = null;
@@ -9270,7 +9543,7 @@
       dashPaneHtml: dashPaneHtml, dashTodoTags: dashTodoTags, setDashTab: setDashTab, keepDashView: keepDashView, dashViewToKeep: dashViewToKeep, holdKeptHeight: holdKeptHeight, applyDashView: applyDashView, dashCss: dashCss,
       dashAbilities: dashAbilities, dashAbCard: dashAbCard, setDashFilter: setDashFilter, setDashAfford: setDashAfford,
       originRows: originRows, kitWords: kitWords, kitNames: kitNames, morePicks: morePicks, pIdentityTodo: pIdentityTodo, shortOf: shortOf, unfinishedTape: unfinishedTape, goToMissing: goToMissing, noKitNote: noKitNote, originPanelHtml: originPanelHtml, syncPageHooks: syncPageHooks,
-      staminaState: staminaState, vtLimits: vtLimits, vtClamp: vtClamp, vtParse: vtParse, vtPopHtml: vtPopHtml, mountSheet: mountSheet, shutCommonFolds: shutCommonFolds,
+      staminaState: staminaState, vtLimits: vtLimits, vtClamp: vtClamp, vtParse: vtParse, vtPopHtml: vtPopHtml, markGroup: markGroup, markWords: markWords, attachMarks: attachMarks, MARK_AT: MARK_AT, mountSheet: mountSheet, shutCommonFolds: shutCommonFolds,
       Layers: Layers, withLayers: withLayers, fetchLayers: fetchLayers,
       presetLayer: presetLayer, oldAncestryTraits: oldAncestryTraits, originEntry: originEntry, pChanges: pChanges, tfPreview: tfPreview,
       tfState: tfState, quickPicks: quickPicks, attachChanges: attachChanges, loadTransformData: loadTransformData,
