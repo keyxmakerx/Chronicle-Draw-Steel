@@ -2335,10 +2335,22 @@ var DrawSteelCreatureEditor = (function () {
       Chronicle.tokenMaker.open({
         campaignId: ctx.campaignId, entityId: ctx.entityId, name: st.name || '',
         art: p.art ? SB().mediaSrc(p.art) : '', from: from,
-        save: function (id) {
-          var mid = SB().mediaId(id);
-          if (!mid) throw new Error('The token came back without an id. Try again.');
-          p.token = mid; p.msg = 'Save to keep the new token.'; p.msgKind = '';
+        framing: st.base.token_framing && typeof st.base.token_framing === 'object' ? st.base.token_framing : undefined,
+        motion: st.base.token_motion || undefined,
+        // The maker hands back the same fields it would write to the page (the
+        // moving loop, Still or Moving, the framing, the framed picture), and
+        // they wait with the token for the stat block's save. A Picture save
+        // brings no token.
+        save: function (id, info) {
+          var patch = (info && info.patch) || {};
+          if (id) {
+            var mid = SB().mediaId(id);
+            if (!mid) throw new Error('The token came back without an id. Try again.');
+            p.token = mid;
+          } else if (!patch.framed_image) throw new Error('The picture came back without an id. Try again.');
+          p.extra = p.extra || {};
+          Object.keys(patch).forEach(function (k) { if (k !== SB().TOKEN_KEY) p.extra[k] = patch[k]; });
+          p.msg = id ? 'Save to keep the new token.' : 'Save to keep the framed picture.'; p.msgKind = '';
           dirty(); draw();
         },
         // The redraw replaced the button that opened the maker.
@@ -2390,6 +2402,8 @@ var DrawSteelCreatureEditor = (function () {
       if (problem) { ui.msg = problem; ui.msgKind = 'error'; draw('sbe-name'); return; }
       ui.saving = true; ui.msg = ''; draw();
       st.base[SB().TOKEN_KEY] = ui.pics.token || '';
+      var extra = ui.pics.extra || {};
+      Object.keys(extra).forEach(function (k) { st.base[k] = extra[k]; });
       if (ui.saveAs) { saveForm(); return; }
       saveArt(ctx.entityId, false).then(function () {
         return save(st, ctx);
