@@ -1,0 +1,54 @@
+// test-foundry-hero-lists.mjs — pins how the hero's skills, languages, perks
+// and bought ancestry traits map to Foundry, so Chronicle Sync writes them to
+// the hero as well as reading them. The shapes are the ones the module reads
+// (its `_set-fields.mjs` and `_list-items.mjs`) and Draw Steel 1.1 stores:
+// skills and languages as sets of keys of `CONFIG.DRAW_STEEL.skills.list` and
+// `CONFIG.DRAW_STEEL.languages`; perks and traits as embedded items, a bought
+// trait being an `ancestryTrait` with `system.points` (a signature trait has
+// none). `ancestry_choices_json` is the field Chronicle's sheet and hero
+// creator save bought traits in, a JSON list of names.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
+const hero = manifest.entity_presets.find((p) => p.slug === 'drawsteel-character');
+const field = (key) => hero.fields.find((f) => f.key === key);
+
+test('skills and languages are written to Foundry as sets of the system\'s keys', () => {
+  for (const [key, path, choices] of [
+    ['skills_json', 'system.skills.value', 'DRAW_STEEL.skills.list'],
+    ['languages_json', 'system.biography.languages', 'DRAW_STEEL.languages'],
+  ]) {
+    const f = field(key);
+    assert.equal(f.foundry_path, path, key);
+    assert.equal(f.foundry_format, 'set', `${key} converts as a set`);
+    assert.equal(f.foundry_choices, choices, `${key} names become these keys`);
+    assert.notEqual(f.foundry_writable, false, `${key} is written to Foundry`);
+  }
+});
+
+test('perks are written to Foundry as perk items', () => {
+  const f = field('perks_json');
+  assert.equal(f.foundry_collection, 'items');
+  assert.deepEqual(f.foundry_item_type, ['perk']);
+  assert.equal(f.foundry_writable, true);
+  assert.equal(f.foundry_item_fields.name, 'name');
+});
+
+test('bought ancestry traits map both ways as the list of names Chronicle keeps', () => {
+  const f = field('ancestry_choices_json');
+  assert.ok(f, 'the field is declared');
+  assert.equal(f.type, 'string');
+  assert.equal(f.json_list, true);
+  assert.equal(f.foundry_collection, 'items');
+  assert.deepEqual(f.foundry_item_type, ['ancestryTrait']);
+  assert.equal(f.foundry_format, 'names', 'sent as names, not objects');
+  assert.deepEqual(f.foundry_item_fields, { name: 'name', points: 'system.points' }, 'only traits with points were bought');
+  assert.equal(f.foundry_writable, true);
+  assert.ok(!f.play && !f.creator, 'not a hero builder step of its own');
+});
