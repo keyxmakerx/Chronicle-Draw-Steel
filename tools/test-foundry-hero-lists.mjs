@@ -67,8 +67,14 @@ test('features are written to Foundry as feature items, so one gained at level-u
   assert.match(f.format, /added to the hero/);
 });
 
-test('the class step says its entries may carry a level table, up to level 10', () => {
-  assert.deepEqual(field('class').creator.levels, { max: 10 });
+test('the class step says its entries may carry a level table, up to level 10, raising only the sheet\'s own numbers', () => {
+  const levels = field('class').creator.levels;
+  assert.equal(levels.max, 10);
+  assert.ok(levels.stats.includes('stamina_max'), 'Stamina is raised by its sheet key');
+  // Chronicle drops a name that is not a number field, and skips an increase
+  // of a stat the sheet lacks, so every name here must be a real number.
+  for (const key of levels.stats) assert.equal(field(key)?.type, 'number', key);
+  assert.ok(!levels.stats.includes('level'));
 });
 
 test('titles are written to Foundry as title items', () => {

@@ -486,7 +486,18 @@
           "creator": {
             "needed": true,
             "levels": {
-              "max": 10
+              "max": 10,
+              "stats": [
+                "stamina_max",
+                "recoveries_max",
+                "might",
+                "agility",
+                "reason",
+                "intuition",
+                "presence",
+                "speed",
+                "stability"
+              ]
             }
           }
         },
