@@ -10,7 +10,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -75,6 +75,9 @@ test('the class step says its entries may carry a level table, up to level 10, r
   // of a stat the sheet lacks, so every name here must be a real number.
   for (const key of levels.stats) assert.equal(field(key)?.type, 'number', key);
   assert.ok(!levels.stats.includes('level'));
+  // The words a level asks for are checked against the package's own files.
+  assert.deepEqual(levels.lists, { skill: 'skills', perk: 'perks' });
+  for (const base of Object.values(levels.lists)) assert.ok(existsSync(new URL(`../data/${base}.json`, import.meta.url)), base);
 });
 
 test('titles are written to Foundry as title items', () => {
