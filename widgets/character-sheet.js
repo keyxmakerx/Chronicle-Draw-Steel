@@ -2214,12 +2214,18 @@
         { label: 'See the full picture', note: 'Opens it in a new tab', act: function () { if (window.open) window.open(src, '_blank', 'noopener'); } },
         { label: 'Change picture', note: 'Choose another picture', act: function () { requestImageChange(node); } }
       ];
-      // Make token writes the page's token field, so only where the token maker
-      // is on the page and the hero is a page of its own.
+      // Make token writes the page's token field, so only where Chronicle's
+      // token tools are on the page and the hero is a page of its own. The
+      // Hero stage is the way in where Chronicle has it; the token maker
+      // where it does not yet.
       var C = window.Chronicle;
-      if (C && C.tokenMaker && typeof C.tokenMaker.open === 'function' && data.campaignId && data.entityId) {
+      var stage = C && C.heroStage && typeof C.heroStage.open === 'function';
+      if (C && (stage || (C.tokenMaker && typeof C.tokenMaker.open === 'function')) && data.campaignId && data.entityId) {
         rows.push({ label: 'Make token', note: 'What stands on the map', act: function () {
-          C.tokenMaker.open({ campaignId: data.campaignId, entityId: data.entityId, name: data.name || '', art: src, from: node, save: 'field' });
+          var o = { campaignId: data.campaignId, entityId: data.entityId, name: data.name || '', art: src, from: node, save: 'field' };
+          var cls = f(data, 'class', '');
+          o.subtitle = (cls ? cls + ' · ' : '') + 'Level ' + num(data, 'level', 1);
+          if (stage) C.heroStage.open(o); else C.tokenMaker.open(o);
         } });
       }
       var menu = document.createElement('div');
