@@ -2275,8 +2275,10 @@
         window.removeEventListener('scroll', onMove, true);
       } };
       // From the keyboard the first row takes focus; a pointer leaves it on
-      // the portrait, so a second click closes the menu again.
-      if (byKey) items[0].focus();
+      // the portrait, so a second click closes the menu again. After Space the
+      // focus waits for the key to come up, or Firefox would press the row.
+      if (byKey === 'space') document.addEventListener('keyup', function up() { document.removeEventListener('keyup', up, true); if (inst._pmenu && inst._pmenu.menu === menu) items[0].focus(); }, true);
+      else if (byKey) items[0].focus();
     }
 
     // closePortraitMenu returns the portrait that opened the open menu, if any.
@@ -2706,6 +2708,12 @@
     // only the card needs an explicit Enter/Space handler.
     inst._onAbilityKey = function (e) {
       var t = e.target;
+      // A menu opened by a pointer leaves focus on the portrait: Escape still
+      // closes it and the down arrow walks into it.
+      if (inst._pmenu && t && inst._pmenu.node === t) {
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closePortraitMenu(true); return; }
+        if (e.key === 'ArrowDown') { var first = inst._pmenu.menu.querySelector('.ds-pmenu-row'); if (first) { e.preventDefault(); first.focus(); } return; }
+      }
       // Escape on the big card → shrink back to the small card.
       if (e.key === 'Escape' || e.key === 'Esc') {
         var openBig = (t && t.closest) ? t.closest('[data-ds-collapse]') : null;
@@ -2717,7 +2725,7 @@
       // Enter (and Space, for the button) has to press it by hand.
       var port = (t && t.matches && (e.key === 'Enter' || e.key === ' ')) ? t : null;
       if (port && t.matches('[data-cs-change-image]:not(button)')) { e.preventDefault(); requestImageChange(t); return; }
-      if (port && t.matches('[data-cs-portrait-menu]')) { e.preventDefault(); portraitMenu(t, true); return; }
+      if (port && t.matches('[data-cs-portrait-menu]')) { e.preventDefault(); portraitMenu(t, e.key === ' ' ? 'space' : true); return; }
       if (port && e.key === 'Enter' && t.matches('[data-cs-portrait-view]')) { e.preventDefault(); openPortrait(t); return; }
       // The row's arrow keys walk every tab in it, the host's docked ones
       // too; a docked tab is pressed, so its host opens it.
