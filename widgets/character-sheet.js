@@ -7417,6 +7417,7 @@
     }
     // opts.undo offers to put the numbers back once saved: in the controls'
     // line when they are open, else in a toast (opts.toast is its text).
+    // done goes into that line as HTML, so callers pass it escaped.
     function save(patch, k, done, opts) {
       var was = {};
       Object.keys(patch).forEach(function (fk) { was[fk] = f(data, fk, null); });
@@ -7521,7 +7522,9 @@
       var patch = {};
       patch[VT[r.k].field] = r.to;
       var line = vtLabel(data, r.k) + ' ' + vtShown(r.k, r.from) + ' \u2192 ' + vtShown(r.k, r.to);
-      save(patch, r.k, line, { undo: true, toast: line });
+      // The controls' line is HTML and the toast is text; the label is the
+      // hero's own resource name, so it is escaped for the HTML one.
+      save(patch, r.k, esc(line), { undo: true, toast: line });
     }
     vt.flushRun = flushRun;
     function nudge(k, by) {
