@@ -24,6 +24,8 @@ const Ed = require('../widgets/monster-builder.js');
 
 const A = '0f8b6c1e-2d3a-4b5c-8d9e-0a1b2c3d4e5f';
 const T = 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d';
+const L = '11111111-2222-4333-8444-555555555555';
+const F = '99999999-8888-4777-8666-555555555555';
 const XSS = '"><img src=x onerror=alert(1)>';
 
 test('the token field is declared with no Foundry path', () => {
@@ -102,4 +104,69 @@ test('the token slot offers Chronicle’s token maker only where Chronicle has o
   } finally {
     delete globalThis.Chronicle.tokenMaker;
   }
+});
+
+test('the maker’s save: a null clears, a Picture save needs a framed picture, the still is not copied into extra', () => {
+  const p = Ed.newPics({ image_path: A, fields_data: { token_image: T } });
+  const msg = Ed.takeMakerSave(p, L, { patch: { token_image: 'x', token_loop: L, token_motion: 'moving', token_framing: { v: 1 } } }, false);
+  assert.equal(msg, 'Save to keep the new token.');
+  assert.equal(p.token, L);
+  assert.deepEqual(p.extra, { token_loop: L, token_motion: 'moving', token_framing: { v: 1 } }, 'token_image stays out of extra');
+  Ed.takeMakerSave(p, T, { patch: { token_loop: null, token_motion: 'still' } }, false);
+  assert.equal(p.extra.token_loop, null, 'a null clears what was waiting');
+  assert.equal(p.extra.token_motion, 'still');
+  assert.throws(() => Ed.takeMakerSave(p, null, { patch: {} }, false), /came back without an id/);
+  assert.throws(() => Ed.takeMakerSave(p, null, null, false), /came back without an id/);
+  assert.throws(() => Ed.takeMakerSave(p, 'not-an-id', {}, false), /token came back without an id/);
+  assert.match(Ed.takeMakerSave(p, null, { patch: { framed_image: F } }, false), /framed picture/);
+  assert.equal(p.extra.framed_image, F);
+});
+
+test('a form keeps its own still token: the maker’s other fields never reach it', () => {
+  const p = Ed.newPics({ image_path: A, fields_data: { token_image: T } });
+  const msg = Ed.takeMakerSave(p, T, { patch: { token_image: 'x', token_loop: L, token_motion: 'moving', token_framing: { v: 1 }, framed_image: F } }, true);
+  assert.equal(p.token, T);
+  assert.equal(p.extra, undefined, 'no patch key is kept');
+  assert.match(msg, /form.s token is saved as a still/);
+  assert.throws(() => Ed.takeMakerSave(p, null, { patch: { framed_image: F } }, true), /A form keeps its own still token\. Frame the picture from the creature’s own editor\./);
+  assert.equal(p.extra, undefined);
+  assert.throws(() => Ed.takeMakerSave(p, 'nope', {}, true), /without an id/);
+  Ed.tokenReplaced(p, true); Ed.artReplaced(p, true);
+  assert.equal(p.extra, undefined, 'a form never carries a loop or a framed picture');
+});
+
+test('removing or replacing the token clears its loop and motion; the art, the framed picture', () => {
+  const p = Ed.newPics({ image_path: A, fields_data: { token_image: T } });
+  Ed.tokenReplaced(p, false);
+  assert.deepEqual(p.extra, { token_loop: null, token_motion: null });
+  Ed.artReplaced(p, false);
+  assert.deepEqual(p.extra, { token_loop: null, token_motion: null, framed_image: null });
+  const q = Ed.newPics({ image_path: A, fields_data: {} });
+  Ed.artReplaced(q, false);
+  assert.deepEqual(q.extra, { framed_image: null }, 'extra is created when needed');
+  const keep = Ed.newPics({ image_path: A, fields_data: {} });
+  keep.extra = { token_framing: { v: 1 } };
+  Ed.tokenReplaced(keep, false);
+  assert.deepEqual(keep.extra, { token_framing: { v: 1 }, token_loop: null, token_motion: null });
+});
+
+test('the maker reopens on what is waiting, else on the page’s own', () => {
+  const base = { token_framing: { v: 1, frame: 'fire' }, token_motion: 'moving' };
+  const p = Ed.newPics({ image_path: A, fields_data: {} });
+  assert.deepEqual(Ed.makerStart(p, base), { framing: base.token_framing, motion: 'moving' });
+  p.extra = { token_framing: { v: 1, frame: 'ice' }, token_motion: 'still' };
+  assert.deepEqual(Ed.makerStart(p, base), { framing: { v: 1, frame: 'ice' }, motion: 'still' });
+  p.extra = { token_motion: null };
+  assert.equal(Ed.makerStart(p, base).motion, undefined, 'a cleared motion is not brought back from the page');
+  assert.deepEqual(Ed.makerStart(p, base).framing, base.token_framing);
+  assert.deepEqual(Ed.makerStart(newPicsEmpty(), undefined), { framing: undefined, motion: undefined });
+  function newPicsEmpty() { return Ed.newPics({ fields_data: {} }); }
+});
+
+test('the editor wires the helpers into the maker, clear and upload', () => {
+  const src = readFileSync(new URL('../widgets/monster-builder.js', import.meta.url), 'utf8');
+  assert.match(src, /p\.msg = takeMakerSave\(p, id, info, !!ui\.saveAs\)/);
+  assert.match(src, /\(pk === 'art' \? artReplaced : tokenReplaced\)\(ui\.pics, !!ui\.saveAs\)/);
+  assert.match(src, /\(k === 'art' \? artReplaced : tokenReplaced\)\(p, !!ui\.saveAs\)/);
+  assert.match(src, /var start = makerStart\(p, st\.base\)/);
 });
