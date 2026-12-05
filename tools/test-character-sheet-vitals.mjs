@@ -255,6 +255,58 @@ test('in a browser: typing while plus waits saves the plus, replaces the box, an
   } finally { await browser.close(); }
 });
 
+test('each number the owner may change carries a minus and a plus for the pointer; a reader gets none', () => {
+  const mine = cs.pTurn(owner), theirs = cs.pTurn(reader);
+  for (const k of ['stamina', 'hr', 'surges', 'rec']) {
+    assert.match(mine, new RegExp('data-cs-vt-nudge="-1" data-k="' + k + '"[^]*data-cs-vt="' + k + '"[^]*data-cs-vt-nudge="1" data-k="' + k + '"'), k + ': minus, the number, plus');
+  }
+  assert.ok(!/data-cs-vt-nudge/.test(theirs), 'a reader gets no minus or plus');
+  assert.match(mine, /tabindex="-1" data-cs-vt-nudge/, 'kept out of the tab order: the keyboard uses the controls');
+});
+
+test('in a browser: minus and plus on the number show on hover, save a run as one change, and Undo puts it back', { skip }, async () => {
+  const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
+  try {
+    const { p, errors } = await mountAt(browser, 400, true);
+    await p.evaluate(() => { window.TOASTS = []; Chronicle.notify = function (m, t, o) { window.TOASTS.push({ m: m, t: t, undo: o && o.undo }); }; });
+    const num = vis(p, '[data-cs-vt="rec"]');
+    const minus = p.locator('[data-cs-vt-nudge="-1"][data-k="rec"]').filter({ visible: true }).first();
+    assert.equal(await minus.evaluate((b) => getComputedStyle(b).opacity), '0', 'hidden until the pointer rests on the number');
+    await num.hover();
+    await p.waitForTimeout(200);
+    assert.equal(await minus.evaluate((b) => getComputedStyle(b).opacity), '1', 'shown on hover');
+    for (let i = 0; i < 3; i++) await minus.click();
+    assert.ok((await shownText(p, 'rec')).every((t) => t === '3'), 'the number changes at once');
+    assert.equal(await p.locator('[data-cs-vt-pop]').count(), 0, 'nothing opens');
+    await p.waitForTimeout(700);
+    assert.deepEqual(await puts(p), [{ recoveries: 3 }], 'three presses, one save');
+    const toast = await p.evaluate(() => window.TOASTS.map((x) => x.m));
+    assert.deepEqual(toast, ['Recoveries 6 \u2192 3']);
+    await p.evaluate(() => window.TOASTS[0].undo());
+    await p.waitForFunction(() => window.PUTS.length === 2);
+    assert.deepEqual((await puts(p))[1], { recoveries: 6 }, 'Undo puts back the number from before the run');
+    assert.ok((await shownText(p, 'rec')).every((t) => t === '6'));
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('in a browser: an accidental Spend can be undone from the controls, both numbers at once', { skip }, async () => {
+  const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
+  try {
+    const { p, errors } = await mountAt(browser, 400, true);
+    await vis(p, '[data-cs-vt="rec"]').click();
+    await p.click('[data-cs-vt-spend]');
+    await p.waitForFunction(() => window.PUTS.length === 1);
+    await p.waitForSelector('[data-cs-vt-undo]');
+    await p.click('[data-cs-vt-undo]');
+    await p.waitForFunction(() => window.PUTS.length === 2);
+    assert.deepEqual(await puts(p), [{ recoveries: 5, stamina_current: 27 }, { recoveries: 6, stamina_current: 19 }]);
+    assert.match(await p.textContent('.sh-vt-msg'), /Put back\./);
+    assert.ok((await shownText(p, 'rec')).every((t) => t === '6'));
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
 test('in a browser: a reader sees no controls', { skip }, async () => {
   const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
   try {

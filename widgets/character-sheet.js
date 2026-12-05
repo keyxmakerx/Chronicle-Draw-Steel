@@ -3214,12 +3214,20 @@
     return /^[+-]?\d+$/.test(t) ? Number(t) : null;
   }
   // The number as the sheet shows it; for an editor, a button that opens
-  // the controls. inner holds the data-v span.
+  // the controls. inner holds the data-v span. Resting the pointer on it
+  // also shows a minus and a plus either side, as Progression's numbers
+  // have, that change it by one without opening anything; a touch screen
+  // and the keyboard use the controls, which hold the same minus and plus.
   function vtNum(data, k, inner) {
     if (!progCanEdit(data)) return inner;
-    var v = num(data, VT[k].field, 0);
-    return '<button type="button" class="sh-vt num" data-cs-vt="' + k + '" aria-expanded="false" aria-label="' +
-      escAttr(vtLabel(data, k) + ', ' + vtShown(k, v) + '. Press to change it') + '">' + inner + '</button>';
+    var v = num(data, VT[k].field, 0), label = vtLabel(data, k);
+    return '<span class="sh-vt-cell">' + vtNudge(k, -1, label) +
+      '<button type="button" class="sh-vt num" data-cs-vt="' + k + '" aria-expanded="false" aria-label="' +
+      escAttr(label + ', ' + vtShown(k, v) + '. Press to change it') + '">' + inner + '</button>' + vtNudge(k, 1, label) + '</span>';
+  }
+  function vtNudge(k, by, label) {
+    return '<button type="button" class="sh-vt-nudge" tabindex="-1" data-cs-vt-nudge="' + by + '" data-k="' + k + '" aria-label="' +
+      escAttr((by > 0 ? 'One more ' : 'One less ') + label) + '">' + (by > 0 ? '+' : '\u2212') + '</button>';
   }
   function vtPopHtml(data, k) {
     var v = num(data, VT[k].field, 0), label = vtLabel(data, k);
@@ -7303,7 +7311,9 @@
         [].forEach.call(n.children, function (d, j) { d.className = j < rec ? '' : 'off'; });
       });
     }
-    function save(patch, k, done) {
+    // opts.undo offers to put the numbers back once saved: in the controls'
+    // line when they are open, else in a toast (opts.toast is its text).
+    function save(patch, k, done, opts) {
       var was = {};
       Object.keys(patch).forEach(function (fk) { was[fk] = f(data, fk, null); });
       vt.busy = true;
@@ -7320,7 +7330,17 @@
         wroteHere(inst, el);
         paint();
         if (vt.open) sync(vt.open, cur(vt.open));
-        say(done || 'Saved');
+        if (opts && opts.undo) {
+          var back = function () { vt.undo = null; save(was, k, 'Put back.'); };
+          if (pop()) {
+            vt.undo = back;
+            say((done || 'Saved') + ' <button type="button" class="sh-link" data-cs-vt-undo>Undo</button>');
+          } else if (Chronicle.notify) {
+            Chronicle.notify(opts.toast || done || 'Saved', 'success', { undo: back });
+          }
+        } else {
+          say(done || 'Saved');
+        }
       }, function (err) {
         clearTimeout(slow);
         vt.busy = false;
@@ -7372,17 +7392,50 @@
       var before = fold('stamina'), to = vtClamp(before + sign * n, vtLimits(data, 'stamina'));
       if (amt) amt.value = '';
       if (to === aim('stamina') && to === before) { say(sign < 0 ? 'Stamina can\u2019t go lower.' : 'Stamina is already full.'); return; }
-      save({ stamina_current: to }, 'stamina', (sign < 0 ? 'Took ' + n + ' damage. ' : 'Healed ' + n + '. ') + 'Stamina is ' + vtShown('stamina', to) + '.');
+      save({ stamina_current: to }, 'stamina', (sign < 0 ? 'Took ' + n + ' damage. ' : 'Healed ' + n + '. ') + 'Stamina is ' + vtShown('stamina', to) + '.', { undo: true });
     }
     function spend() {
       var rec = fold('rec'), max = num(data, 'stamina_max', 0);
       if (rec <= 0 || !(max > 0)) return;
       var to = vtClamp(aim('stamina') + Math.floor(max / 3), vtLimits(data, 'stamina'));
-      save({ recoveries: rec - 1, stamina_current: to }, 'rec', 'Spent a Recovery. Stamina is ' + to + ', ' + (rec - 1) + ' Recoveries left.');
+      save({ recoveries: rec - 1, stamina_current: to }, 'rec', 'Spent a Recovery. Stamina is ' + to + ', ' + (rec - 1) + ' Recoveries left.', { undo: true });
+    }
+    // A run of minus or plus presses on the number itself shows at once and
+    // saves as one change after a short pause, with Undo in a toast that puts
+    // back the number from before the run.
+    function showRun(r) {
+      [].forEach.call(el.querySelectorAll('[data-v="' + r.k + '"]'), function (n) {
+        n.textContent = r.k === 'surges' || r.k === 'rec' ? String(r.to) : signed(r.to);
+      });
+    }
+    function flushRun() {
+      clearTimeout(vt.runTimer);
+      vt.runTimer = null;
+      var r = vt.run;
+      vt.run = null;
+      if (!r || r.to === r.from) return;
+      var patch = {};
+      patch[VT[r.k].field] = r.to;
+      var line = vtLabel(data, r.k) + ' ' + vtShown(r.k, r.from) + ' \u2192 ' + vtShown(r.k, r.to);
+      save(patch, r.k, line, { undo: true, toast: line });
+    }
+    vt.flushRun = flushRun;
+    function nudge(k, by) {
+      if (vt.open) close(false);
+      if (vt.run && vt.run.k !== k) flushRun();
+      if (!vt.run) vt.run = { k: k, from: aim(k), to: aim(k) };
+      vt.run.to = vtClamp(vt.run.to + by, vtLimits(data, k));
+      showRun(vt.run);
+      clearTimeout(vt.runTimer);
+      vt.runTimer = setTimeout(flushRun, 450);
     }
     inst._onVtClick = function (e) {
       var t = e.target && e.target.closest ? e.target.closest('button') : null;
       if (!t || !el.contains(t) || t.disabled) return;
+      if (t.hasAttribute('data-cs-vt-nudge')) {
+        nudge(t.getAttribute('data-k'), Number(t.getAttribute('data-cs-vt-nudge')));
+        return;
+      }
       if (t.hasAttribute('data-cs-vt')) {
         if (vt.btn === t) close(true); else open(t);
         return;
@@ -7395,6 +7448,7 @@
       else if (t.hasAttribute('data-cs-vt-hit')) hit(Number(t.getAttribute('data-cs-vt-hit')));
       else if (t.hasAttribute('data-cs-vt-spend')) spend();
       else if (t.hasAttribute('data-cs-vt-retry') && vt.retry) vt.retry();
+      else if (t.hasAttribute('data-cs-vt-undo') && vt.undo) vt.undo();
     };
     // Capture, so Escape puts the controls away before the sheet engine takes
     // it as "close the panel".
@@ -7489,6 +7543,8 @@
     if (inst._onVtFocus) el.removeEventListener('focusin', inst._onVtFocus);
     if (inst._onVtUp) el.removeEventListener('mouseup', inst._onVtUp);
     if (inst._onVtOutside && typeof document !== 'undefined') document.removeEventListener('pointerdown', inst._onVtOutside, true);
+    // A run of minus and plus presses still waiting saves now rather than being lost.
+    if (inst._vt && inst._vt.flushRun) inst._vt.flushRun();
     if (inst._vt) clearTimeout(inst._vt.timer);
     if (inst._onPgDown) el.removeEventListener('pointerdown', inst._onPgDown, true);
     if (inst._onPgStepDown) el.removeEventListener('mousedown', inst._onPgStepDown);
@@ -8804,6 +8860,17 @@
       '[data-sheet] .sh-vt { font:inherit;color:inherit;background:none;border:0;padding:0;margin:0 0 3px;cursor:pointer;text-decoration:underline dotted var(--paper-accent);text-decoration-thickness:2px;text-underline-offset:2px;border-radius:3px; }',
       '[data-sheet] .sh-vt:hover,[data-sheet] .sh-vt[aria-expanded="true"] { color:var(--paper-accent); }',
       '[data-sheet] .sh-vt { position:relative; }',
+      // The minus and plus that rest either side of a vital number on hover.
+      // Opaque, since they float over whatever is beside the number, as
+      // Progression's do, so the row never moves.
+      '[data-sheet] .sh-vt-cell { position:relative;display:inline-block; }',
+      '[data-sheet] .sh-vt-nudge { position:absolute;top:50%;z-index:3;width:32px;height:32px;margin-top:-16px;padding:0;border:1px solid transparent;border-radius:8px;cursor:pointer;opacity:0;pointer-events:none;' +
+        'background:color-mix(in srgb,var(--paper-accent) 12%,var(--paper, var(--bg-primary,#fff)));color:var(--paper-accent);font:600 18px/1 var(--paper-ui-font);' +
+        'transition:opacity var(--dur-micro,120ms) var(--ease-out,ease-out),border-color var(--dur-micro,120ms) var(--ease-out,ease-out); }',
+      '[data-sheet] .sh-vt-nudge[data-cs-vt-nudge="-1"] { right:100%; }',
+      '[data-sheet] .sh-vt-nudge[data-cs-vt-nudge="1"] { left:100%; }',
+      '@media (hover:hover) { [data-sheet] .sh-vt-cell:hover .sh-vt-nudge { opacity:1;pointer-events:auto; } [data-sheet] .sh-vt-nudge:hover { border-color:var(--paper-accent); } }',
+      '[data-sheet] .is-vt-open .sh-vt-nudge { display:none; }',
       '[data-sheet] .sh-vt::after { content:"";position:absolute;left:0;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translateY(-50%); }',
       '[data-sheet] .sh-vt:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
       '[data-sheet] .is-vt-open { position:relative; }',
