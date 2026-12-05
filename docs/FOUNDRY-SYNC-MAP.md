@@ -113,6 +113,15 @@ the same paths as above:
 | `melee_damage_bonus` / `ranged_damage_bonus` (`"+2/+2/+4"`) | `system.bonuses.melee.damage.tier1`–`tier3` / `system.bonuses.ranged.damage.tier1`–`tier3` |
 | `melee_distance_bonus` / `ranged_distance_bonus` | `system.bonuses.melee.distance` / `system.bonuses.ranged.distance` |
 
+A campaign's own class becomes a class item in the world's Items (folder "Chronicle:
+Classes"), so "Finish your hero" can hand it to the sheet: its Starting Stamina, Stamina
+per level, Recoveries and heroic resource are written on it, and its level table becomes
+the class's level-up steps. A feature or ability a level gives is an item beside it; a
+choice of skills, languages, perks, features or abilities is a choice step; +1 to a
+characteristic is a characteristic step. Draw Steel has no step for raising any other
+number, so such a raise is left out and the GM is told. A class the world or a compendium
+already has under that name is left as it is.
+
 A campaign's own career is made the same way, its numbers written on the item:
 
 | Entry property | Path within the made career item |
@@ -182,7 +191,7 @@ Other item collections are projected the same way:
 
 | Chronicle field (key) | Item type | Projected keys (path within the item) |
 |---|---|---|
-| Features (`features_json`) | `feature` | `name`, `description` (`system.description.value`), `level` (`system.prerequisites.level`), `dsid` (`system._dsid`), `sourceBook` (`system.source.book`) |
+| Features (`features_json`) | `feature` | `name`, `description` (`system.description.value`), `level` (`system.prerequisites.level`), `dsid` (`system._dsid`), `sourceBook` (`system.source.book`); two-way (`foundry_writable: true`), so a feature gained in Chronicle (at level-up, say) is added to the hero |
 | Perks (`perks_json`) | `perk` | `name`, `perkType` (`system.perkType`), `description`, `dsid`; two-way (`foundry_writable: true`) |
 | Purchased traits (`ancestry_choices_json`) | `ancestryTrait` | the names of the traits with `system.points` (a signature trait has none), as the list of names Chronicle keeps (`foundry_format: "names"`); two-way |
 | Titles (`titles_json`) | `title` | `name`, `echelon` (`system.echelon`), `description`, `story` (`system.story`), `dsid` |
