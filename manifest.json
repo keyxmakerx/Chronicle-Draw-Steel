@@ -483,6 +483,24 @@
             "class"
           ],
           "foundry_item_single": true,
+          "foundry_entry_fields": {
+            "starting_stamina": {
+              "path": "system.stamina.starting",
+              "format": "number"
+            },
+            "stamina_per_level": {
+              "path": "system.stamina.level",
+              "format": "number"
+            },
+            "recoveries": {
+              "path": "system.recoveries",
+              "format": "number"
+            },
+            "heroic_resource": {
+              "path": "system.primary",
+              "format": "text"
+            }
+          },
           "creator": {
             "needed": true,
             "levels": {

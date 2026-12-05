@@ -103,3 +103,20 @@ test('abilities are written to Foundry as ability items, and the creature preset
   assert.equal(creature.foundry_collection, undefined, 'a creature\'s abilities keep their own text format');
   assert.equal(creature.foundry_writable, undefined);
 });
+
+test('a campaign\'s own class is written onto a Foundry class item: its Stamina, Recoveries and resource', () => {
+  // The paths are Draw Steel 1.3's class model: `stamina.starting`,
+  // `stamina.level`, `recoveries` and `primary`. Mapping the entry at all is
+  // what tells Chronicle Sync to make the class, with its level table as the
+  // class's level-up steps.
+  assert.deepEqual(field('class').foundry_entry_fields, {
+    starting_stamina: { path: 'system.stamina.starting', format: 'number' },
+    stamina_per_level: { path: 'system.stamina.level', format: 'number' },
+    recoveries: { path: 'system.recoveries', format: 'number' },
+    heroic_resource: { path: 'system.primary', format: 'text' },
+  });
+  const classes = JSON.parse(readFileSync(join(root, 'data', 'classes.json'), 'utf8'));
+  for (const key of Object.keys(field('class').foundry_entry_fields)) {
+    assert.ok(classes.every((c) => c.properties[key] != null), `every printed class has ${key}, so a homemade one is asked for it`);
+  }
+});
