@@ -961,7 +961,8 @@
           "json_list": true,
           "format": "A JSON list as text of skill ids, e.g. [\"alchemy\", \"handleAnimals\", \"pickLock\"]: camelCase, as the sheet's skill groups spell them. Plain text is refused, because the sheet would show nothing",
           "foundry_path": "system.skills.value",
-          "foundry_writable": false
+          "foundry_format": "set",
+          "foundry_choices": "DRAW_STEEL.skills.list"
         },
         {
           "key": "languages_json",
@@ -970,7 +971,8 @@
           "json_list": true,
           "format": "A JSON list as text of language names, e.g. [\"Caelian\", \"Variac\"]",
           "foundry_path": "system.biography.languages",
-          "foundry_writable": false
+          "foundry_format": "set",
+          "foundry_choices": "DRAW_STEEL.languages"
         },
         {
           "key": "movement_types",
@@ -1064,7 +1066,7 @@
           "label": "Abilities Data",
           "type": "string",
           "json_list": true,
-          "format": "A JSON list as text, one object per ability, as Foundry reports it: `name`; `type` (main, maneuver, freeManeuver, move, triggered or freeTriggered); `category`; `cost`; `keywords` (a list of words); `powerRollChars` (a list of characteristic keys); `trigger`; `effects`, the rules text, one entry per block with `description`, `before` (true above the power roll) and `type` (`spend` adds `resource`), which older Foundry versions send as `effectBefore` and `effectAfter`. Leave `tiers` out: it is Foundry's own nested effect list",
+          "format": "A JSON list as text, one object per ability, as Foundry reports it: `name`; `type` (main, maneuver, freeManeuver, move, triggered or freeTriggered); `category`; `cost`; `keywords` (a list of words); `powerRollChars` (a list of characteristic keys); `trigger`; `effects`, the rules text, one entry per block with `description`, `before` (true above the power roll) and `type` (`spend` adds `resource`), which older Foundry versions send as `effectBefore` and `effectAfter`. Leave `tiers` out: it is Foundry's own nested effect list. An ability named here that the Foundry hero lacks is added to the hero as an ability item (`cost` only as a whole number of 1 or more, `keywords` as the system's own keyword words); one the hero already has under that name is left alone",
           "foundry_collection": "items",
           "foundry_item_type": [
             "ability"
@@ -1090,7 +1092,8 @@
             "effects": "system.effects",
             "story": "system.story",
             "damageDisplay": "system.damageDisplay"
-          }
+          },
+          "foundry_writable": true
         },
         {
           "key": "pronouns",
@@ -1209,14 +1212,32 @@
             "perkType": "system.perkType",
             "description": "system.description.value",
             "dsid": "system._dsid"
-          }
+          },
+          "foundry_writable": true
+        },
+        {
+          "key": "ancestry_choices_json",
+          "label": "Purchased Traits Data",
+          "type": "string",
+          "json_list": true,
+          "format": "A JSON list as text of the names of the traits bought with the ancestry's points, e.g. [\"Wings\"], each on the ancestry's list and within its points",
+          "foundry_collection": "items",
+          "foundry_item_type": [
+            "ancestryTrait"
+          ],
+          "foundry_item_fields": {
+            "name": "name",
+            "points": "system.points"
+          },
+          "foundry_format": "names",
+          "foundry_writable": true
         },
         {
           "key": "titles_json",
           "label": "Titles Data",
           "type": "string",
           "json_list": true,
-          "format": "A JSON list as text, one entry per title: its name, or an object with `name` and `description`",
+          "format": "A JSON list as text, one entry per title: its name, or an object with `name`, `description`, `echelon` (1 to 4) and `story`. Each named title is added to the hero in Foundry",
           "foundry_collection": "items",
           "foundry_item_type": [
             "title"
@@ -1227,7 +1248,8 @@
             "description": "system.description.value",
             "story": "system.story",
             "dsid": "system._dsid"
-          }
+          },
+          "foundry_writable": true
         },
         {
           "key": "treasures_json",

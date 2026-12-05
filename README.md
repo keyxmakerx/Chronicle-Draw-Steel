@@ -38,6 +38,8 @@ Without the package manager, download the release ZIP from GitHub Releases and u
 
 To update, install the newer release from **Admin > Packages**. Chronicle adds any new sheet fields to campaigns already using Draw Steel. It never brings back a field a GM deleted.
 
+If your campaign syncs with Foundry, update the [Chronicle Sync module](https://github.com/keyxmakerx/Chronicle-Foundry-Module) in every world first: an older module writes this package's skills, languages, perks and purchased traits to Foundry wrongly.
+
 Stat blocks and the negotiation tracker show on pages of the types added under NPCs on the **Characters** page. The type's layout needs the **Game System Panels** block, under the title.
 
 ## Contributing
