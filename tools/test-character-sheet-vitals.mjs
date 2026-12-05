@@ -90,7 +90,7 @@ const skip = B ? false : 'playwright-core or Chromium not found';
 
 // Saves are recorded on window.PUTS; window.FAIL makes the next ones fail,
 // and window.DELAY holds each reply back that many milliseconds.
-async function mountAt(browser, width, isOwner) {
+async function mountAt(browser, width, isOwner, fields = FIELDS) {
   const p = await browser.newPage({ viewport: { width: width + 20, height: 900 } });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
@@ -106,7 +106,7 @@ async function mountAt(browser, width, isOwner) {
     if (own) { el.dataset.isOwner = 'true'; el.dataset.sheetHistory = 'true'; }
     el.dataset.campaignId = 'c1'; el.dataset.entityId = 'h1';
     window.W.init.call(window.W, el, {});
-  }, [FIELDS, isOwner]);
+  }, [fields, isOwner]);
   await p.waitForSelector('[data-sheet]', { state: 'attached' });
   return { p, errors };
 }
@@ -289,6 +289,26 @@ test('in a browser: minus and plus on the number show on hover, save a run as on
     await p.waitForFunction(() => window.PUTS.length === 2);
     assert.deepEqual((await puts(p))[1], { recoveries: 6 }, 'Undo puts back the number from before the run');
     assert.ok((await shownText(p, 'rec')).every((t) => t === '6'));
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('in a browser: a resource name holding HTML shows as text in the controls after a run of presses', { skip }, async () => {
+  const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
+  try {
+    const name = '<img src=x onerror="window.PWNED=1">Insight';
+    const { p, errors } = await mountAt(browser, 400, true, Object.assign({}, FIELDS, { heroic_resource_name: name }));
+    await vis(p, '[data-cs-vt="hr"]').hover();
+    await p.waitForTimeout(200);
+    await p.locator('[data-cs-vt-nudge="1"][data-k="hr"]').filter({ visible: true }).first().click();
+    // Opening a number within the pause saves the run while the controls are open.
+    await vis(p, '[data-cs-vt="rec"]').click();
+    await p.waitForFunction(() => window.PUTS.length === 1);
+    await p.waitForSelector('[data-cs-vt-undo]');
+    assert.equal(await p.locator('.sh-vt-msg img').count(), 0, 'no element made from the name');
+    assert.ok((await p.textContent('.sh-vt-msg')).includes(name + ' 3 \u2192 4'), 'the name reads as typed');
+    await p.waitForTimeout(100);
+    assert.equal(await p.evaluate(() => window.PWNED), undefined);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
