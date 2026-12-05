@@ -11,7 +11,7 @@
  *   Chronicle.register('character-sheet', { init, destroy })
  *   init reads el.dataset.{fieldsData,entityId,campaignId,csrfToken,children,
  *   isGm,isOwner,visibility,canEditIdentity,canChangeImage,foundryLinked,
- *   armoryItems}
+ *   armoryItems,sheetHistory}
  *
  * When Chronicle.sheetMotion exists the sheet is laid out as paper (see the
  * "Paper sheet" section): a data-sheet root, one .paper of parts, each part
@@ -3218,12 +3218,14 @@
   // also shows a minus and a plus either side, as Progression's numbers
   // have, that change it by one without opening anything; a touch screen
   // and the keyboard use the controls, which hold the same minus and plus.
+  // Those quick buttons follow the Director's sheet history access, because
+  // each press lands in that history and the campaign log.
   function vtNum(data, k, inner) {
     if (!progCanEdit(data)) return inner;
-    var v = num(data, VT[k].field, 0), label = vtLabel(data, k);
-    return '<span class="sh-vt-cell">' + vtNudge(k, -1, label) +
+    var v = num(data, VT[k].field, 0), label = vtLabel(data, k), quick = !!data.sheetHistory;
+    return '<span class="sh-vt-cell">' + (quick ? vtNudge(k, -1, label) : '') +
       '<button type="button" class="sh-vt num" data-cs-vt="' + k + '" aria-expanded="false" aria-label="' +
-      escAttr(label + ', ' + vtShown(k, v) + '. Press to change it') + '">' + inner + '</button>' + vtNudge(k, 1, label) + '</span>';
+      escAttr(label + ', ' + vtShown(k, v) + '. Press to change it') + '">' + inner + '</button>' + (quick ? vtNudge(k, 1, label) : '') + '</span>';
   }
   function vtNudge(k, by, label) {
     return '<button type="button" class="sh-vt-nudge" tabindex="-1" data-cs-vt-nudge="' + by + '" data-k="' + k + '" aria-label="' +
@@ -9550,7 +9552,8 @@
           // may not read them sees no box. canEditIdentity makes the origin
           // values pickable; canChangeImage shows the picture's Change chip;
           // armoryItems drops the in-sheet Inventory because
-          // the host shows one item list itself.
+          // the host shows one item list itself. sheetHistory turns on the
+          // quick minus and plus beside the vitals.
           isGm: flag(ds.isGm),
           isOwner: flag(ds.isOwner),
           visibility: (entity && entity.visibility) || ds.visibility || '',
@@ -9559,7 +9562,8 @@
           // Only an explicit "false" frees the class pick and drops the
           // Foundry wording; a host that omits it keeps the old behaviour.
           foundryLinked: ds.foundryLinked !== 'false' && ds.foundryLinked !== '0',
-          armoryItems: flag(ds.armoryItems)
+          armoryItems: flag(ds.armoryItems),
+          sheetHistory: flag(ds.sheetHistory)
         };
         var loadRef = refRenderer ? refRenderer.load() : Promise.resolve();
         // The drawer's presets load only for a Director Chronicle lets

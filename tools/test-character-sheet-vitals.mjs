@@ -103,7 +103,7 @@ async function mountAt(browser, width, isOwner) {
   await p.evaluate(([fields, own]) => {
     const el = document.getElementById('mount');
     el.dataset.fieldsData = JSON.stringify({ name: 'Brannoc', fields_data: fields });
-    if (own) el.dataset.isOwner = 'true';
+    if (own) { el.dataset.isOwner = 'true'; el.dataset.sheetHistory = 'true'; }
     el.dataset.campaignId = 'c1'; el.dataset.entityId = 'h1';
     window.W.init.call(window.W, el, {});
   }, [FIELDS, isOwner]);
@@ -255,13 +255,16 @@ test('in a browser: typing while plus waits saves the plus, replaces the box, an
   } finally { await browser.close(); }
 });
 
-test('each number the owner may change carries a minus and a plus for the pointer; a reader gets none', () => {
-  const mine = cs.pTurn(owner), theirs = cs.pTurn(reader);
+test('each number the owner may change carries a minus and a plus while the Director allows sheet history; a reader gets none', () => {
+  const mine = cs.pTurn(Object.assign({ sheetHistory: true }, owner)), theirs = cs.pTurn(Object.assign({ sheetHistory: true }, reader));
   for (const k of ['stamina', 'hr', 'surges', 'rec']) {
     assert.match(mine, new RegExp('data-cs-vt-nudge="-1" data-k="' + k + '"[^]*data-cs-vt="' + k + '"[^]*data-cs-vt-nudge="1" data-k="' + k + '"'), k + ': minus, the number, plus');
   }
   assert.ok(!/data-cs-vt-nudge/.test(theirs), 'a reader gets no minus or plus');
   assert.match(mine, /tabindex="-1" data-cs-vt-nudge/, 'kept out of the tab order: the keyboard uses the controls');
+  const closed = cs.pTurn(owner);
+  assert.ok(!/data-cs-vt-nudge/.test(closed), 'without sheet history access there is no minus or plus');
+  assert.ok(closed.includes('data-cs-vt="rec"'), 'the number still opens its controls');
 });
 
 test('in a browser: minus and plus on the number show on hover, save a run as one change, and Undo puts it back', { skip }, async () => {
