@@ -21,13 +21,15 @@ on:
         required: true
         type: string
 
-# Least privilege: creating the tag + Release is all this workflow does.
+# Read-only by default; only the job that creates the tag + Release writes.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       # Reject a malformed version before it becomes a bad tag. Value is read
       # from an env var (not interpolated into the script) to avoid injection.
@@ -42,7 +44,7 @@ jobs:
       # GitHub's auto-generated notes. No files uploaded — Chronicle fetches the
       # tag's source zipball.
       - name: Create tag + GitHub release from main
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ inputs.version }}
           name: ${{ inputs.version }}
