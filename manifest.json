@@ -1066,7 +1066,7 @@
           "label": "Abilities Data",
           "type": "string",
           "json_list": true,
-          "format": "A JSON list as text, one object per ability, as Foundry reports it: `name`; `type` (main, maneuver, freeManeuver, move, triggered or freeTriggered); `category`; `cost`; `keywords` (a list of words); `powerRollChars` (a list of characteristic keys); `trigger`; `effects`, the rules text, one entry per block with `description`, `before` (true above the power roll) and `type` (`spend` adds `resource`), which older Foundry versions send as `effectBefore` and `effectAfter`. Leave `tiers` out: it is Foundry's own nested effect list",
+          "format": "A JSON list as text, one object per ability, as Foundry reports it: `name`; `type` (main, maneuver, freeManeuver, move, triggered or freeTriggered); `category`; `cost`; `keywords` (a list of words); `powerRollChars` (a list of characteristic keys); `trigger`; `effects`, the rules text, one entry per block with `description`, `before` (true above the power roll) and `type` (`spend` adds `resource`), which older Foundry versions send as `effectBefore` and `effectAfter`. Leave `tiers` out: it is Foundry's own nested effect list. An ability named here that the Foundry hero lacks is added to the hero as an ability item (`cost` only as a whole number of 1 or more, `keywords` as the system's own keyword words); one the hero already has under that name is left alone",
           "foundry_collection": "items",
           "foundry_item_type": [
             "ability"
@@ -1092,7 +1092,8 @@
             "effects": "system.effects",
             "story": "system.story",
             "damageDisplay": "system.damageDisplay"
-          }
+          },
+          "foundry_writable": true
         },
         {
           "key": "pronouns",
@@ -1236,7 +1237,7 @@
           "label": "Titles Data",
           "type": "string",
           "json_list": true,
-          "format": "A JSON list as text, one entry per title: its name, or an object with `name` and `description`",
+          "format": "A JSON list as text, one entry per title: its name, or an object with `name`, `description`, `echelon` (1 to 4) and `story`. Each named title is added to the hero in Foundry",
           "foundry_collection": "items",
           "foundry_item_type": [
             "title"
@@ -1247,7 +1248,8 @@
             "description": "system.description.value",
             "story": "system.story",
             "dsid": "system._dsid"
-          }
+          },
+          "foundry_writable": true
         },
         {
           "key": "treasures_json",
