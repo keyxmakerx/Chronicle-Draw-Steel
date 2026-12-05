@@ -1541,6 +1541,51 @@ var DrawSteelCreatureEditor = (function () {
     return { art: p.art, token: p.token, art0: p.art, busy: '', msg: '', msgKind: '' };
   }
 
+  // What the token maker handed back waits in p.extra until the save. A form
+  // keeps its own still token, so nothing but the still ever reaches one.
+  function takeMakerSave(p, id, info, isForm) {
+    var patch = (info && info.patch) || {};
+    if (isForm) {
+      if (!id) throw new Error('A form keeps its own still token. Frame the picture from the creature\u2019s own editor.');
+      var fid = SB().mediaId(id);
+      if (!fid) throw new Error('The token came back without an id. Try again.');
+      p.token = fid;
+      return 'Save to keep the new token. A form\u2019s token is saved as a still.';
+    }
+    if (id) {
+      var mid = SB().mediaId(id);
+      if (!mid) throw new Error('The token came back without an id. Try again.');
+      p.token = mid;
+    } else if (!patch.framed_image) throw new Error('The picture came back without an id. Try again.');
+    p.extra = p.extra || {};
+    Object.keys(patch).forEach(function (k) { if (k !== SB().TOKEN_KEY) p.extra[k] = patch[k]; });
+    return id ? 'Save to keep the new token.' : 'Save to keep the framed picture.';
+  }
+
+  // A token or art changed outside the maker no longer matches the moving loop
+  // or framed picture made from the old one, so those are cleared with it.
+  function tokenReplaced(p, isForm) {
+    if (isForm) return;
+    p.extra = p.extra || {};
+    p.extra.token_loop = null; p.extra.token_motion = null;
+  }
+  function artReplaced(p, isForm) {
+    if (isForm) return;
+    p.extra = p.extra || {};
+    p.extra.framed_image = null;
+  }
+
+  // The maker reopens on what is waiting to be saved, else on the page's own.
+  function makerStart(p, base) {
+    var extra = p.extra || {}, b = base || {};
+    var framing = 'token_framing' in extra ? extra.token_framing : b.token_framing;
+    var motion = 'token_motion' in extra ? extra.token_motion : b.token_motion;
+    return {
+      framing: framing && typeof framing === 'object' ? framing : undefined,
+      motion: motion || undefined
+    };
+  }
+
   // Chronicle's token maker frames a picture into a token; older Chronicle
   // versions have none, and the token slot then offers only an upload.
   function canMakeToken() {
@@ -1959,7 +2004,7 @@ var DrawSteelCreatureEditor = (function () {
       else if (act === 'pic-make') makeToken(el);
       else if (act === 'pic-clear') {
         var pk = el.getAttribute('data-sbe-pic-k');
-        if (pk === 'art' || pk === 'token') { ui.pics[pk] = ''; ui.pics.msg = 'Save to remove the ' + (pk === 'art' ? 'art' : 'token') + '.'; ui.pics.msgKind = ''; dirty(); draw(); }
+        if (pk === 'art' || pk === 'token') { ui.pics[pk] = ''; (pk === 'art' ? artReplaced : tokenReplaced)(ui.pics, !!ui.saveAs); ui.pics.msg = 'Save to remove the ' + (pk === 'art' ? 'art' : 'token') + '.'; ui.pics.msgKind = ''; dirty(); draw(); }
       }
       else if (act === 'cancel') askDiscard();
       else if (act && wayOf(act, 3)) toggleFold(wayOf(act, 3)[0], e.detail === 0);
@@ -2332,13 +2377,18 @@ var DrawSteelCreatureEditor = (function () {
     function makeToken(from) {
       var p = ui.pics;
       if (!canMakeToken() || p.busy) return;
+      var start = makerStart(p, st.base);
       Chronicle.tokenMaker.open({
         campaignId: ctx.campaignId, entityId: ctx.entityId, name: st.name || '',
         art: p.art ? SB().mediaSrc(p.art) : '', from: from,
-        save: function (id) {
-          var mid = SB().mediaId(id);
-          if (!mid) throw new Error('The token came back without an id. Try again.');
-          p.token = mid; p.msg = 'Save to keep the new token.'; p.msgKind = '';
+        framing: start.framing,
+        motion: start.motion,
+        // The maker hands back the same fields it would write to the page (the
+        // moving loop, Still or Moving, the framing, the framed picture), and
+        // they wait with the token for the stat block's save. A Picture save
+        // brings no token. A form takes only the still (takeMakerSave).
+        save: function (id, info) {
+          p.msg = takeMakerSave(p, id, info, !!ui.saveAs); p.msgKind = '';
           dirty(); draw();
         },
         // The redraw replaced the button that opened the maker.
@@ -2360,7 +2410,7 @@ var DrawSteelCreatureEditor = (function () {
       }).then(function (d) {
         var id = SB().mediaId(d && d.id);
         if (!id) throw new Error('upload returned no id');
-        p[k] = id; p.busy = ''; p.msg = 'Save to keep the new ' + (k === 'art' ? 'art' : 'token') + '.'; p.msgKind = '';
+        p[k] = id; (k === 'art' ? artReplaced : tokenReplaced)(p, !!ui.saveAs); p.busy = ''; p.msg = 'Save to keep the new ' + (k === 'art' ? 'art' : 'token') + '.'; p.msgKind = '';
         dirty(); draw();
       }).catch(function (err) {
         if (typeof console !== 'undefined') console.warn('Monster builder: picture upload failed', err);
@@ -2390,6 +2440,8 @@ var DrawSteelCreatureEditor = (function () {
       if (problem) { ui.msg = problem; ui.msgKind = 'error'; draw('sbe-name'); return; }
       ui.saving = true; ui.msg = ''; draw();
       st.base[SB().TOKEN_KEY] = ui.pics.token || '';
+      var extra = ui.pics.extra || {};
+      Object.keys(extra).forEach(function (k) { st.base[k] = extra[k]; });
       if (ui.saveAs) { saveForm(); return; }
       saveArt(ctx.entityId, false).then(function () {
         return save(st, ctx);
@@ -3108,7 +3160,8 @@ var DrawSteelCreatureEditor = (function () {
     setCharacteristics: setCharacteristics, partyLine: partyLine, aiHtml: aiHtml, aiNotesHtml: aiNotesHtml, tabTarget: tabTarget, AI_EXAMPLE: AI_EXAMPLE,
     BOOK_LIMITS: BOOK_LIMITS, newBookFilter: newBookFilter, bookGroup: bookGroup, inflicts: inflicts, shortlist: shortlist, shortCounts: shortCounts, bookLine: bookLine,
     bookPicks: bookPicks, bookFiltersHtml: bookFiltersHtml, bookListHtml: bookListHtml, bookCountText: bookCountText,
-    picProblem: picProblem, newPics: newPics, picsHtml: picsHtml
+    picProblem: picProblem, newPics: newPics, picsHtml: picsHtml,
+    takeMakerSave: takeMakerSave, tokenReplaced: tokenReplaced, artReplaced: artReplaced, makerStart: makerStart
   };
   return api;
 })();

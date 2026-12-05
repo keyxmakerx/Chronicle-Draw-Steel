@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * The hero's portrait: it draws the page picture (image_path), falling back
- * to the Foundry token art, and clicking it opens the picture picker only for
- * a viewer the host lets change the picture. Anyone else gets the art full
+ * to the Foundry token art. For a viewer the host lets change the picture,
+ * clicking a set picture opens a menu (see it full size, change it, make its
+ * token) and an empty one opens the picker. Anyone else gets the art full
  * size, and an empty portrait does nothing for them.
  *
  * Run: `node --test tools/test-character-sheet-portrait.mjs`
@@ -50,7 +51,11 @@ for (const draw of [
       const portrait = set.match(/<img[^>]*data-cs-portrait[^>]*>/);
       assert.ok(portrait, 'the page picture is drawn');
       assert.ok(portrait[0].includes('src="/media/' + MEDIA + '"'));
-      assert.equal(/data-cs-change-image/.test(portrait[0]), r.canChangeImage, 'opens the picker only when allowed');
+      // Someone who may change a picture that is there gets the menu (full
+      // picture, change, token), so they can see it full size too.
+      assert.equal(/data-cs-portrait-menu="\/media\//.test(portrait[0]), r.canChangeImage, 'the menu only when allowed');
+      assert.ok(/aria-haspopup="menu"/.test(portrait[0]) === r.canChangeImage, 'the menu says it is one');
+      assert.ok(!/data-cs-change-image/.test(portrait[0]), 'a set picture never opens the picker straight away');
       assert.equal(/data-cs-portrait-view=/.test(portrait[0]), !r.canChangeImage, 'otherwise opens the art full size');
 
       const empty = draw.html(base);

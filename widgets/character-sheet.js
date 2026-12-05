@@ -312,11 +312,14 @@
     return mediaSrc(data && data.imagePath) || safeImgUrl(f(data, 'portrait_url', ''));
   }
 
-  // portraitAttrs makes the portrait itself the way in: whoever may change
-  // the picture opens the picker, as the Change chip does; anyone else opens
-  // the art full size in a new tab, and an empty portrait does nothing. The
-  // server still refuses an upload from a viewer who may not change it.
+  // portraitAttrs makes the portrait itself the way in. Whoever may change a
+  // picture that is there gets a small menu, so they can see it full size as
+  // well as change it or make its token; with no picture yet the click opens
+  // the picker straight away. Anyone else opens the art full size in a new
+  // tab, and an empty portrait does nothing. The server still refuses an
+  // upload from a viewer who may not change it.
   function portraitAttrs(data, src) {
+    if (data.canChangeImage && src) return ' data-cs-portrait-menu="' + escAttr(src) + '" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-label="Picture: see it full size or change it"';
     if (data.canChangeImage) return ' data-cs-change-image role="button" tabindex="0" aria-label="Change picture"';
     if (src) return ' data-cs-portrait-view="' + escAttr(src) + '" role="link" tabindex="0" aria-label="Open the picture full size"';
     return '';
@@ -2202,6 +2205,96 @@
       if (src && typeof window !== 'undefined' && window.open) window.open(src, '_blank', 'noopener');
     }
 
+    // The portrait menu: the full picture, the picker and the token maker,
+    // the same three ways in as the Foundry hero sheet's portrait menu.
+    function portraitMenu(node, byKey) {
+      if (closePortraitMenu(true) === node) return;
+      var src = node.getAttribute('data-cs-portrait-menu');
+      var rows = [
+        { label: 'See the full picture', note: 'Opens it in a new tab', act: function () { if (window.open) window.open(src, '_blank', 'noopener'); } },
+        { label: 'Change picture', note: 'Choose another picture', act: function () { requestImageChange(node); } }
+      ];
+      // Make token writes the page's token field, so only where the token maker
+      // is on the page and the hero is a page of its own.
+      var C = window.Chronicle;
+      if (C && C.tokenMaker && typeof C.tokenMaker.open === 'function' && data.campaignId && data.entityId) {
+        rows.push({ label: 'Make token', note: 'What stands on the map', act: function () {
+          C.tokenMaker.open({ campaignId: data.campaignId, entityId: data.entityId, name: data.name || '', art: src, from: node, save: 'field' });
+        } });
+      }
+      var menu = document.createElement('div');
+      menu.className = 'ds-pmenu';
+      menu.setAttribute('role', 'menu');
+      menu.setAttribute('aria-label', 'Picture');
+      menu.innerHTML = rows.map(function (r, i) {
+        return '<button type="button" role="menuitem" tabindex="-1" class="ds-pmenu-row" data-i="' + i + '">' +
+          '<span><span class="ds-pmenu-label">' + esc(r.label) + '</span><small>' + esc(r.note) + '</small></span></button>';
+      }).join('');
+      // On the body, so a sheet that clips its picture (overflow) or moves
+      // (transform) can't cut the menu off or misplace it.
+      document.body.appendChild(menu);
+      var box = node.getBoundingClientRect();
+      var w = menu.offsetWidth, h = menu.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      var top = box.bottom + 6;
+      if (top + h > vh - 8 && box.top - h - 6 > 8) top = box.top - h - 6;
+      menu.style.left = Math.max(8, Math.min(box.left, vw - w - 8)) + 'px';
+      menu.style.top = Math.max(8, top) + 'px';
+      node.setAttribute('aria-expanded', 'true');
+      var items = [].slice.call(menu.querySelectorAll('.ds-pmenu-row'));
+      function onClick(e) {
+        var b = e.target.closest && e.target.closest('.ds-pmenu-row');
+        if (!b) return;
+        e.preventDefault();
+        var row = rows[+b.getAttribute('data-i')];
+        closePortraitMenu(true);
+        row.act();
+      }
+      function onKey(e) {
+        var at = items.indexOf(document.activeElement), go = -1;
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closePortraitMenu(true); return; }
+        if (e.key === 'Tab') { closePortraitMenu(true); return; }
+        if (e.key === 'ArrowDown') go = (at + 1) % items.length;
+        else if (e.key === 'ArrowUp') go = (at + items.length - 1) % items.length;
+        else if (e.key === 'Home') go = 0;
+        else if (e.key === 'End') go = items.length - 1;
+        if (go >= 0) { e.preventDefault(); items[go].focus(); }
+      }
+      function onOutside(e) {
+        if (menu.contains(e.target) || node.contains(e.target)) return;
+        closePortraitMenu(false);
+      }
+      function onMove() { closePortraitMenu(false); }
+      menu.addEventListener('click', onClick);
+      menu.addEventListener('keydown', onKey);
+      document.addEventListener('pointerdown', onOutside, true);
+      window.addEventListener('resize', onMove);
+      window.addEventListener('scroll', onMove, true);
+      inst._pmenu = { node: node, menu: menu, off: function () {
+        document.removeEventListener('pointerdown', onOutside, true);
+        window.removeEventListener('resize', onMove);
+        window.removeEventListener('scroll', onMove, true);
+      } };
+      // From the keyboard the first row takes focus; a pointer leaves it on
+      // the portrait, so a second click closes the menu again. After Space the
+      // focus waits for the key to come up, or Firefox would press the row.
+      if (byKey === 'space') document.addEventListener('keyup', function up() { document.removeEventListener('keyup', up, true); if (inst._pmenu && inst._pmenu.menu === menu) items[0].focus(); }, true);
+      else if (byKey) items[0].focus();
+    }
+
+    // closePortraitMenu returns the portrait that opened the open menu, if any.
+    function closePortraitMenu(refocus) {
+      var m = inst._pmenu;
+      if (!m) return null;
+      inst._pmenu = null;
+      m.off();
+      var had = m.menu.contains(document.activeElement);
+      if (m.menu.parentNode) m.menu.parentNode.removeChild(m.menu);
+      m.node.setAttribute('aria-expanded', 'false');
+      if ((refocus || had) && m.node.isConnected && m.node.focus) m.node.focus();
+      return m.node;
+    }
+    inst._closePortraitMenu = closePortraitMenu;
+
     function requestImageChange(btn) {
       var ev;
       try {
@@ -2542,6 +2635,8 @@
       if (unfin) { e.preventDefault(); goToMissing(unfin); return; }
       var chip = t.closest('[data-cs-change-image]');
       if (chip) { e.preventDefault(); requestImageChange(chip); return; }
+      var pmenu = t.closest('[data-cs-portrait-menu]');
+      if (pmenu) { e.preventDefault(); portraitMenu(pmenu, e.detail === 0); return; }
       var view = t.closest('[data-cs-portrait-view]');
       if (view) { e.preventDefault(); openPortrait(view); return; }
       var pick = t.closest('[data-cs-pick]');
@@ -2613,6 +2708,12 @@
     // only the card needs an explicit Enter/Space handler.
     inst._onAbilityKey = function (e) {
       var t = e.target;
+      // A menu opened by a pointer leaves focus on the portrait: Escape still
+      // closes it and the down arrow walks into it.
+      if (inst._pmenu && t && inst._pmenu.node === t) {
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closePortraitMenu(true); return; }
+        if (e.key === 'ArrowDown') { var first = inst._pmenu.menu.querySelector('.ds-pmenu-row'); if (first) { e.preventDefault(); first.focus(); } return; }
+      }
       // Escape on the big card → shrink back to the small card.
       if (e.key === 'Escape' || e.key === 'Esc') {
         var openBig = (t && t.closest) ? t.closest('[data-ds-collapse]') : null;
@@ -2624,6 +2725,7 @@
       // Enter (and Space, for the button) has to press it by hand.
       var port = (t && t.matches && (e.key === 'Enter' || e.key === ' ')) ? t : null;
       if (port && t.matches('[data-cs-change-image]:not(button)')) { e.preventDefault(); requestImageChange(t); return; }
+      if (port && t.matches('[data-cs-portrait-menu]')) { e.preventDefault(); portraitMenu(t, e.key === ' ' ? 'space' : true); return; }
       if (port && e.key === 'Enter' && t.matches('[data-cs-portrait-view]')) { e.preventDefault(); openPortrait(t); return; }
       // The row's arrow keys walk every tab in it, the host's docked ones
       // too; a docked tab is pressed, so its host opens it.
@@ -7497,6 +7599,8 @@
       document.removeEventListener('pointercancel', inst._onPgUp, true);
     }
     detachStatCards(inst, el);
+    // The portrait menu sits on the body, so a redraw would leave it behind.
+    if (inst._closePortraitMenu) inst._closePortraitMenu(false);
     if (inst._dashIo) inst._dashIo.disconnect();
     if (inst._dashRo) inst._dashRo.disconnect();
     if (inst._dashMo) inst._dashMo.disconnect();
@@ -7508,7 +7612,7 @@
     ['_onAbilityClick', '_onAbilityKey', '_onAbilityInput', '_onTipShow', '_onTipHide', '_onTipTap', '_tipReset', '_onTipScroll', '_onTipOutside', '_onTfClick', '_onTfChange', '_onEdChange', '_onTfInput',
       '_onTfLeave', '_onTfKey', '_onTfDown', '_onTfUp', '_onDockOpen',
       '_onPaperKey', '_onPanelReady', '_onPanelClose', '_panelBody', '_panelId', '_closeEditor', '_dashIo', '_dashRo', '_dashMo',
-      '_onPgClick', '_onPgKey', '_onPgInput', '_onPgLeave', '_onPgDown', '_onPgStepDown', '_onPgUp', '_onVtClick', '_onVtKey', '_onVtInput', '_onVtFocus', '_onVtUp', '_onVtOutside', '_vt'].forEach(function (k) { inst[k] = null; });
+      '_onPgClick', '_onPgKey', '_onPgInput', '_onPgLeave', '_onPgDown', '_onPgStepDown', '_onPgUp', '_onVtClick', '_onVtKey', '_onVtInput', '_onVtFocus', '_onVtUp', '_onVtOutside', '_vt', '_pmenu', '_closePortraitMenu'].forEach(function (k) { inst[k] = null; });
   }
 
   // The quiet look has a heading on the common-abilities fold, so it starts
@@ -7769,6 +7873,22 @@
   }
 
   // ── styles ─────────────────────────────────────────────────────────
+
+  // The portrait menu sits on the page body, outside either sheet's scope, so
+  // both style sets carry it. Rows have words, so no icons; it grows out of
+  // the portrait and keeps still under reduced motion.
+  var PORTRAIT_MENU_CSS = [
+    '.ds-pmenu { position:fixed; z-index:60; min-width:220px; max-width:min(300px, calc(100vw - 16px)); padding:4px; box-sizing:border-box; border:1px solid var(--color-border,#e5e7eb); border-radius:var(--shape-r-ctl,8px); background:var(--color-card-bg,#fff); color:var(--color-text-primary,#111827); box-shadow:var(--elev-hover,0 6px 16px -4px rgba(0,0,0,.12)); font-size:14px; line-height:1.35; text-align:left; transform-origin:top left; animation:ds-pmenu-in var(--dur-everyday,120ms) var(--ease-out,ease-out) both; }',
+    '@keyframes ds-pmenu-in { from { opacity:0; transform:scale(.96); } }',
+    '@media (prefers-reduced-motion: reduce) { .ds-pmenu { animation:none; } }',
+    '.ds-pmenu-row { display:block; width:100%; margin:0; padding:7px 10px; border:0; border-radius:var(--shape-r-small,6px); background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }',
+    '.ds-pmenu-row:hover, .ds-pmenu-row:focus-visible { background:var(--color-bg-tertiary,#f3f4f6); outline:none; }',
+    '.ds-pmenu-row:focus-visible { box-shadow:inset 2px 0 0 var(--color-accent,#6366f1); }',
+    '.ds-pmenu-row > span { display:grid; gap:1px; }',
+    '.ds-pmenu-label { font-weight:600; }',
+    '.ds-pmenu-row small { font-size:12.5px; color:var(--color-text-muted,#646b78); }',
+    '[data-cs-portrait-menu] { cursor:pointer; } [data-cs-portrait-menu]:focus-visible { outline:2px solid var(--color-accent,#6366f1); outline-offset:2px; }'
+  ];
 
   function injectStyles() {
     if (document.getElementById('ds-character-sheet-styles')) return;
@@ -8140,7 +8260,7 @@
       '  .cs-level-badge::after { display:none; }',
       '  .cs-stat:hover { transform:none; box-shadow:none; }',
       '}'
-    ].join('\n');
+    ].concat(PORTRAIT_MENU_CSS).join('\n');
     var style = document.createElement('style');
     style.id = 'ds-character-sheet-styles';
     style.textContent = css;
@@ -9316,7 +9436,7 @@
       '.ds-tipbox { box-sizing: border-box; position: fixed; z-index: 9999; width: max-content; max-width: 280px; white-space: normal; padding: 8px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 500; line-height: 1.45; color: #f1f5f9; background: #1e293b; border: 1px solid rgba(168, 85, 247, 0.45); box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55); pointer-events: none; opacity: 0; visibility: hidden; }',
       '.ds-tipbox--measuring { left: -9999px; top: -9999px; }',
       '.ds-tipbox--visible { visibility: visible; opacity: 1; }'
-    ].concat(quietLookCss(), dashCss(), headingCss()).join('\n');
+    ].concat(quietLookCss(), dashCss(), headingCss(), PORTRAIT_MENU_CSS).join('\n');
     var style = document.createElement('style');
     style.id = 'ds-character-sheet-paper-styles';
     style.textContent = css;
