@@ -854,7 +854,7 @@
   function rVitals(def, data) {
     var current = num(data, 'stamina_current', 0);
     var max = num(data, 'stamina_max', 0);
-    var winded = num(data, 'winded', max ? Math.floor(max / 2) : 0);
+    var winded = windedOf(data);
     var recoveries = num(data, 'recoveries', 0);
     var recoveriesMax = num(data, 'recoveries_max', 0);
 
@@ -3031,6 +3031,15 @@
       '<summary>' + head + '</summary><div class="fold-body"><div class="fold-in" data-move="fold">' + body + '</div></div></details>';
   }
 
+  // Winded is half the Stamina maximum, rounded down, by the rules, so it is
+  // worked out from the maximum rather than read from the stored field: a
+  // level-up or a hand edit raises the maximum and leaves that field behind.
+  // The stored value is used only when there is no maximum.
+  function windedOf(data) {
+    var max = num(data, 'stamina_max', 0);
+    return max > 0 ? Math.floor(max / 2) : num(data, 'winded', 0);
+  }
+
   // Dying at 0 and dead at minus the winded value are the Draw Steel rules the
   // Winded/Dying glossary entries state; nothing here is hero-specific.
   function staminaState(current, winded, max) {
@@ -3298,7 +3307,7 @@
   // Recoveries at theirs. Some classes take their heroic resource below 0,
   // so it has no floor.
   function vtLimits(data, k) {
-    var max = num(data, 'stamina_max', 0), winded = num(data, 'winded', max ? Math.floor(max / 2) : 0);
+    var max = num(data, 'stamina_max', 0), winded = windedOf(data);
     if (k === 'stamina') return { min: winded > 0 ? -winded : null, max: max > 0 ? max : null };
     if (k === 'rec') { var rm = num(data, 'recoveries_max', 0); return { min: 0, max: rm > 0 ? rm : null }; }
     if (k === 'surges') return { min: 0, max: null };
@@ -3405,7 +3414,7 @@
 
   function pTurn(data) {
     var cur = num(data, 'stamina_current', 0), max = num(data, 'stamina_max', 0);
-    var winded = num(data, 'winded', max ? Math.floor(max / 2) : 0);
+    var winded = windedOf(data);
     var rec = num(data, 'recoveries', 0), recMax = num(data, 'recoveries_max', 0);
     var hrName = f(data, 'heroic_resource_name', '') || 'Heroic Resource';
     var pips = '';
@@ -4056,7 +4065,7 @@
 
   function dashStamina(data) {
     var cur = num(data, 'stamina_current', 0), max = num(data, 'stamina_max', 0);
-    var winded = num(data, 'winded', max ? Math.floor(max / 2) : 0);
+    var winded = windedOf(data);
     var rec = num(data, 'recoveries', 0), recMax = num(data, 'recoveries_max', 0);
     var st = staminaState(cur, winded, max);
     var pct = max > 0 ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0;
@@ -4683,7 +4692,7 @@
   // assistive technology and holds nothing to press.
   function dashPin(data) {
     var cur = num(data, 'stamina_current', 0), max = num(data, 'stamina_max', 0);
-    var winded = num(data, 'winded', max ? Math.floor(max / 2) : 0);
+    var winded = windedOf(data);
     var pct = max > 0 ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0;
     var hrName = f(data, 'heroic_resource_name', '') || 'Heroic Resource';
     var src = portraitSrc(data);
@@ -7386,7 +7395,7 @@
     // Every copy of a number on the sheet follows a save: the turn panel, the
     // dashboard boxes, the Stamina bar and state, the recovery dots.
     function paint() {
-      var c = cur('stamina'), max = num(data, 'stamina_max', 0), winded = num(data, 'winded', max ? Math.floor(max / 2) : 0);
+      var c = cur('stamina'), max = num(data, 'stamina_max', 0), winded = windedOf(data);
       var rec = cur('rec'), recMax = num(data, 'recoveries_max', 0), st = staminaState(c, winded, max);
       var txt = { stamina: signed(c), hr: signed(cur('hr')), surges: String(cur('surges')), rec: String(rec) };
       Object.keys(txt).forEach(function (k) {
@@ -7419,22 +7428,34 @@
     // line when they are open, else in a toast (opts.toast is its text).
     // done goes into that line as HTML, so callers pass it escaped.
     function save(patch, k, done, opts) {
+      // Undo goes back to the number this change started from, which is a
+      // change still on its way when presses come quickly, not the saved one.
       var was = {};
-      Object.keys(patch).forEach(function (fk) { was[fk] = f(data, fk, null); });
+      Object.keys(patch).forEach(function (fk) { was[fk] = vt.want[fk] != null ? vt.want[fk] : f(data, fk, null); });
+      // Saves still on their way, so one that fails can hand its own starting
+      // number to a later change that started from it.
+      vt.flying = vt.flying || [];
+      var me = { patch: patch, was: was };
+      vt.flying.push(me);
+      function land() { var i = vt.flying.indexOf(me); if (i >= 0) vt.flying.splice(i, 1); }
       vt.busy = true;
       Object.keys(patch).forEach(function (fk) { vt.want[fk] = patch[fk]; });
+      // The open controls show the number on its way, so minus and plus
+      // pressed before a slow save lands step from it, not from the old one.
+      if (vt.open) sync(vt.open, aim(vt.open));
       var slow = setTimeout(function () { if (vt.busy) say('Saving\u2026'); }, 300);
       // One save at a time, in the order made, so a later change always lands last.
       vt.chain = (vt.chain || Promise.resolve()).then(function () { return saveFields(data, patch); });
       var mine = vt.chain;
       vt.chain = vt.chain.then(null, function () {});
       mine.then(function () {
+        land();
         clearTimeout(slow);
         vt.busy = false;
         Object.keys(patch).forEach(function (fk) { data.fields[fk] = patch[fk]; if (vt.want[fk] === patch[fk]) delete vt.want[fk]; });
         wroteHere(inst, el);
         paint();
-        if (vt.open) sync(vt.open, cur(vt.open));
+        if (vt.open) sync(vt.open, aim(vt.open));
         if (opts && opts.undo) {
           var back = function () { vt.undo = null; save(was, k, 'Put back.'); };
           if (pop()) {
@@ -7447,11 +7468,15 @@
           say(done || 'Saved');
         }
       }, function (err) {
+        land();
         clearTimeout(slow);
         vt.busy = false;
         Object.keys(patch).forEach(function (fk) { if (vt.want[fk] === patch[fk]) delete vt.want[fk]; });
+        vt.flying.forEach(function (o) {
+          Object.keys(patch).forEach(function (fk) { if (fk in o.was && o.was[fk] === patch[fk]) o.was[fk] = was[fk]; });
+        });
         var w = progWhy(progFailKind(err));
-        if (vt.open) sync(vt.open, cur(vt.open));
+        if (vt.open) sync(vt.open, aim(vt.open));
         say('<b>Not saved.</b> ' + w.why + ', so ' + esc(vtLabel(data, k)) + ' is still ' + esc(vtShown(k, cur(k))) + '. ' + w.fix +
           ' <button type="button" class="sh-link" data-cs-vt-retry>Try again</button>', true);
         vt.retry = function () { save(patch, k, done); };
@@ -7468,7 +7493,7 @@
       var go = function () {
         vt.timer = null;
         vt.pending = null;
-        if (n === cur(k)) return;
+        if (n === aim(k)) return;
         var patch = {};
         patch[VT[k].field] = n;
         save(patch, k);

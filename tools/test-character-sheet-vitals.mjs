@@ -48,6 +48,13 @@ test('the limits follow the rules: Stamina from minus Winded to its maximum, Rec
   assert.equal(cs.vtClamp(-20, cs.vtLimits(owner, 'stamina')), -13);
 });
 
+test('Winded follows the Stamina maximum, not a stored value a level-up left behind', () => {
+  const levelled = { ...owner, fields: { ...FIELDS, stamina_max: 36, winded: 13 } };
+  assert.deepEqual(cs.vtLimits(levelled, 'stamina'), { min: -18, max: 36 }, 'dead at minus half the new maximum');
+  assert.match(cs.pTurn(levelled), /Winded 18 · Dying at 0 · Dead at −18/);
+  assert.deepEqual(cs.vtLimits({ ...owner, fields: { winded: 7 } }, 'stamina'), { min: -7, max: null }, 'no maximum: the stored value stands');
+});
+
 test('a typed number reads minus signs and dashes, and nothing else', () => {
   assert.equal(cs.vtParse('12'), 12);
   assert.equal(cs.vtParse(' −4 '), -4);
@@ -336,6 +343,64 @@ test('in a browser: a reader sees no controls', { skip }, async () => {
     const { p, errors } = await mountAt(browser, 400, false);
     assert.equal(await p.locator('[data-cs-vt]').count(), 0);
     assert.equal(await p.locator('.sh-dk-open').count(), 0);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('in a browser: Undo after two quick Damage presses puts back only the second', { skip }, async () => {
+  const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
+  try {
+    const { p, errors } = await mountAt(browser, 400, true);
+    await p.evaluate(() => { window.DELAY = 300; });
+    await vis(p, '[data-cs-vt="stamina"]').click();
+    await p.fill('[data-cs-vt-amt]', '5');
+    await p.click('[data-cs-vt-hit="-1"]');
+    await p.fill('[data-cs-vt-amt]', '3');
+    await p.click('[data-cs-vt-hit="-1"]');
+    await p.waitForFunction(() => window.PUTS.length === 2);
+    await p.waitForSelector('[data-cs-vt-undo]');
+    await p.waitForFunction(() => /Took 3 damage/.test(document.querySelector('.sh-vt-msg').textContent));
+    await p.click('[data-cs-vt-undo]');
+    await p.waitForFunction(() => window.PUTS.length === 3);
+    assert.deepEqual(await puts(p), [{ stamina_current: 14 }, { stamina_current: 11 }, { stamina_current: 14 }],
+      'Undo returns to 14, where the second hit started, not 19');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('in a browser: plus pressed while a slow Damage save is on its way steps from the damaged number', { skip }, async () => {
+  const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
+  try {
+    const { p, errors } = await mountAt(browser, 400, true);
+    await p.evaluate(() => { window.DELAY = 1200; });
+    await vis(p, '[data-cs-vt="stamina"]').click();
+    await p.fill('[data-cs-vt-amt]', '5');
+    await p.click('[data-cs-vt-hit="-1"]');
+    await p.click('[data-cs-vt-step="1"]');
+    await p.waitForFunction(() => window.PUTS.length === 2, null, { timeout: 5000 });
+    await p.waitForTimeout(1500);
+    assert.deepEqual(await puts(p), [{ stamina_current: 14 }, { stamina_current: 15 }], '19 - 5 + 1: the damage is kept');
+    assert.deepEqual([...new Set(await shownText(p, 'stamina'))], ['15']);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('in a browser: when the first of two quick hits fails, Undo of the second goes back to the saved number', { skip }, async () => {
+  const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
+  try {
+    const { p, errors } = await mountAt(browser, 400, true);
+    await p.evaluate(() => { window.DELAY = 300; window.FAIL = true; });
+    await vis(p, '[data-cs-vt="stamina"]').click();
+    await p.fill('[data-cs-vt-amt]', '5');
+    await p.click('[data-cs-vt-hit="-1"]');
+    await p.evaluate(() => { window.FAIL = false; });
+    await p.fill('[data-cs-vt-amt]', '3');
+    await p.click('[data-cs-vt-hit="-1"]');
+    await p.waitForFunction(() => window.PUTS.length === 2);
+    await p.waitForSelector('[data-cs-vt-undo]');
+    await p.click('[data-cs-vt-undo]');
+    await p.waitForFunction(() => window.PUTS.length === 3);
+    assert.deepEqual((await puts(p))[2], { stamina_current: 19 }, 'the failed 5 damage is not put back as if it had been saved');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
