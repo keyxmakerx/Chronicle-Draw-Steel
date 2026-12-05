@@ -315,13 +315,13 @@
   // portraitAttrs makes the portrait itself the way in. Whoever may change a
   // picture that is there gets a small menu, so they can see it full size as
   // well as change it or make its token; with no picture yet the click opens
-  // the picker straight away. Anyone else opens the art full size in a new
-  // tab, and an empty portrait does nothing. The server still refuses an
+  // the picker straight away. Anyone else opens the art full size over the
+  // sheet, and an empty portrait does nothing. The server still refuses an
   // upload from a viewer who may not change it.
   function portraitAttrs(data, src) {
     if (data.canChangeImage && src) return ' data-cs-portrait-menu="' + escAttr(src) + '" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-label="Picture: see it full size or change it"';
     if (data.canChangeImage) return ' data-cs-change-image role="button" tabindex="0" aria-label="Change picture"';
-    if (src) return ' data-cs-portrait-view="' + escAttr(src) + '" role="link" tabindex="0" aria-label="Open the picture full size"';
+    if (src) return ' data-cs-portrait-view="' + escAttr(src) + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="See the picture full size"';
     return '';
   }
 
@@ -2199,10 +2199,10 @@
       else { var p = pane(); if (p) p.innerHTML = paneEmptyHtml(); }
     }
 
-    // The picture upload lives in Chronicle; the widget only asks for it.
+    // The full picture opens over the sheet; the page never changes.
     function openPortrait(node) {
       var src = node.getAttribute('data-cs-portrait-view');
-      if (src && typeof window !== 'undefined' && window.open) window.open(src, '_blank', 'noopener');
+      if (src) showPicture(src, data.name || '', node);
     }
 
     // The portrait menu: the full picture, the picker and the token maker,
@@ -2211,7 +2211,7 @@
       if (closePortraitMenu(true) === node) return;
       var src = node.getAttribute('data-cs-portrait-menu');
       var rows = [
-        { label: 'See the full picture', note: 'Opens it in a new tab', act: function () { if (window.open) window.open(src, '_blank', 'noopener'); } },
+        { label: 'See the full picture', note: 'Opens it over the sheet', act: function () { showPicture(src, data.name || '', node); } },
         { label: 'Change picture', note: 'Choose another picture', act: function () { requestImageChange(node); } }
       ];
       // Make token writes the page's token field, so only where Chronicle's
@@ -7968,6 +7968,43 @@
 
   // ── styles ─────────────────────────────────────────────────────────
 
+  // showPicture opens a picture full size over the page and never leaves it:
+  // the picture on a dim, closed by its button, Escape or a click outside,
+  // with focus back where it was. It fades in; Off and reduced motion show it
+  // at once.
+  var _picView = null;
+  function showPicture(src, name, from) {
+    if (_picView || !src || typeof document === 'undefined') return;
+    var box = document.createElement('div');
+    box.className = 'ds-picview';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', name ? name + ', full picture' : 'Full picture');
+    var root = document.documentElement, still = root.getAttribute('data-motion') === 'off' ||
+      !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (still) box.className += ' is-still';
+    box.innerHTML = '<img class="ds-picview-img" alt="' + escAttr(name || '') + '" src="' + escAttr(src) + '">' +
+      '<button type="button" class="ds-picview-x" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>';
+    var close = function () {
+      if (!_picView) return;
+      _picView = null;
+      document.removeEventListener('keydown', onKey, true);
+      if (box.parentNode) box.parentNode.removeChild(box);
+      if (from && from.isConnected && from.focus) from.focus();
+    };
+    var onKey = function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Tab') { e.preventDefault(); box.querySelector('.ds-picview-x').focus(); }
+    };
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target.closest('.ds-picview-x')) close();
+    });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(box);
+    _picView = { close: close };
+    box.querySelector('.ds-picview-x').focus();
+  }
+
   // The portrait menu sits on the page body, outside either sheet's scope, so
   // both style sets carry it. Rows have words, so no icons; it grows out of
   // the portrait and keeps still under reduced motion.
@@ -7975,6 +8012,14 @@
     '.ds-pmenu { position:fixed; z-index:60; min-width:220px; max-width:min(300px, calc(100vw - 16px)); padding:4px; box-sizing:border-box; border:1px solid var(--color-border,#e5e7eb); border-radius:var(--shape-r-ctl,8px); background:var(--color-card-bg,#fff); color:var(--color-text-primary,#111827); box-shadow:var(--elev-hover,0 6px 16px -4px rgba(0,0,0,.12)); font-size:14px; line-height:1.35; text-align:left; transform-origin:top left; animation:ds-pmenu-in var(--dur-everyday,120ms) var(--ease-out,ease-out) both; }',
     '@keyframes ds-pmenu-in { from { opacity:0; transform:scale(.96); } }',
     '@media (prefers-reduced-motion: reduce) { .ds-pmenu { animation:none; } }',
+    '.ds-picview { position:fixed; inset:0; z-index:var(--z-modal,9999); display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; background:rgb(10 10 20 / .78); animation:ds-picview-in var(--dur-standard,200ms) var(--ease-out,ease-out) both; cursor:zoom-out; }',
+    '.ds-picview.is-still { animation:none; }',
+    '@keyframes ds-picview-in { from { opacity:0; } }',
+    '@media (prefers-reduced-motion: reduce) { .ds-picview { animation:none; } }',
+    '.ds-picview-img { display:block; max-width:100%; max-height:100%; object-fit:contain; border-radius:var(--shape-r-panel,12px); box-shadow:0 24px 60px -20px rgb(0 0 0 / .6); cursor:default; }',
+    '.ds-picview-x { position:absolute; top:12px; right:12px; width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:rgb(255 255 255 / .14); color:#fff; font-size:18px; cursor:pointer; }',
+    '.ds-picview-x:hover { background:rgb(255 255 255 / .24); }',
+    '.ds-picview-x:focus-visible { outline:2px solid #fff; outline-offset:2px; }',
     '.ds-pmenu-row { display:block; width:100%; margin:0; padding:7px 10px; border:0; border-radius:var(--shape-r-small,6px); background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }',
     '.ds-pmenu-row:hover, .ds-pmenu-row:focus-visible { background:var(--color-bg-tertiary,#f3f4f6); outline:none; }',
     '.ds-pmenu-row:focus-visible { box-shadow:inset 2px 0 0 var(--color-accent,#6366f1); }',
@@ -9815,7 +9860,7 @@
   // (no CommonJS `module`), so the widget's runtime behavior is unchanged.
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-      setRefRenderer: function (r) { refRenderer = r; }, abilityRulesHtml: abilityRulesHtml,
+      setRefRenderer: function (r) { refRenderer = r; }, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
       statCardHtml: statCardHtml, statSources: statSources, saveSources: saveSources, saveText: saveText, saveRollText: saveRollText, formulaText: formulaText, canRollStats: canRollStats,
       loadAbilityDefs: loadAbilityDefs, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
       jumpTop: jumpTop, groupOf: groupOf, charLabel: charLabel, firstName: firstName, slugify: slugify,
