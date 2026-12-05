@@ -2897,7 +2897,9 @@
       var trigger = (t && t.closest) ? t.closest(TIP_SELECTOR) : null;
       var related = e.relatedTarget;
       if (trigger && related && trigger.contains(related)) return; // stayed within the same trigger
-      if (trigger && trigger === tapped) return; // a tapped tip stays until the next tap
+      // A tapped tip stays until the next tap, even when a fold opening moves
+      // the page under a resting pointer and the browser fires a stray mouseout.
+      if (tapped && current === tapped) return;
       current = null;
       cancel();
       hideTipbox();

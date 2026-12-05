@@ -146,6 +146,10 @@ test('in a browser: on a phone the name gets the line and the boxes sit under it
   const tipUp = () => p.evaluate(() => !!document.querySelector('.ds-tipbox--visible'));
   await p.evaluate(() => document.querySelector('.sx-tbx').click());
   assert.equal(await tipUp(), true);
+  // A fold opening moves the page under a resting pointer, and the browser
+  // fires a mouseout from whatever was under it; a tapped tip stays up.
+  await p.evaluate(() => { const a = document.querySelector('.sh-band') || document.querySelector('.sx-name'); a.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.body })); });
+  assert.equal(await tipUp(), true, 'a stray mouseout leaves a tapped tip up');
   await p.evaluate(() => document.dispatchEvent(new Event('scroll')));
   assert.equal(await tipUp(), false, 'a scroll puts the tip away');
   await p.evaluate(() => document.querySelector('.sx-tbx').click());
