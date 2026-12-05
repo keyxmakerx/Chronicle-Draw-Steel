@@ -182,7 +182,7 @@ Other item collections are projected the same way:
 
 | Chronicle field (key) | Item type | Projected keys (path within the item) |
 |---|---|---|
-| Features (`features_json`) | `feature` | `name`, `description` (`system.description.value`), `level` (`system.prerequisites.level`), `dsid` (`system._dsid`), `sourceBook` (`system.source.book`) |
+| Features (`features_json`) | `feature` | `name`, `description` (`system.description.value`), `level` (`system.prerequisites.level`), `dsid` (`system._dsid`), `sourceBook` (`system.source.book`); two-way (`foundry_writable: true`), so a feature gained in Chronicle (at level-up, say) is added to the hero |
 | Perks (`perks_json`) | `perk` | `name`, `perkType` (`system.perkType`), `description`, `dsid`; two-way (`foundry_writable: true`) |
 | Purchased traits (`ancestry_choices_json`) | `ancestryTrait` | the names of the traits with `system.points` (a signature trait has none), as the list of names Chronicle keeps (`foundry_format: "names"`); two-way |
 | Titles (`titles_json`) | `title` | `name`, `echelon` (`system.echelon`), `description`, `story` (`system.story`), `dsid` |

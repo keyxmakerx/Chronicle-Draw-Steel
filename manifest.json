@@ -484,7 +484,10 @@
           ],
           "foundry_item_single": true,
           "creator": {
-            "needed": true
+            "needed": true,
+            "levels": {
+              "max": 10
+            }
           }
         },
         {
@@ -1184,7 +1187,7 @@
           "label": "Features Data",
           "type": "string",
           "json_list": true,
-          "format": "A JSON list as text, one entry per feature: its name, or an object with `name`, `description` and `level`",
+          "format": "A JSON list as text, one entry per feature: its name, or an object with `name`, `description` and `level`. A feature named here that the Foundry hero lacks is added to the hero",
           "foundry_collection": "items",
           "foundry_item_type": [
             "feature"
@@ -1195,7 +1198,8 @@
             "level": "system.prerequisites.level",
             "dsid": "system._dsid",
             "sourceBook": "system.source.book"
-          }
+          },
+          "foundry_writable": true
         },
         {
           "key": "perks_json",

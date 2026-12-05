@@ -1,4 +1,4 @@
-// test-foundry-hero-lists.mjs — pins how the hero's skills, languages, perks
+// test-foundry-hero-lists.mjs — pins how the hero's skills, languages, perks, features
 // and bought ancestry traits map to Foundry, so Chronicle Sync writes them to
 // the hero as well as reading them. The shapes are the ones the module reads
 // (its `_set-fields.mjs` and `_list-items.mjs`) and Draw Steel 1.1 stores:
@@ -51,6 +51,24 @@ test('bought ancestry traits map both ways as the list of names Chronicle keeps'
   assert.deepEqual(f.foundry_item_fields, { name: 'name', points: 'system.points' }, 'only traits with points were bought');
   assert.equal(f.foundry_writable, true);
   assert.ok(!f.play && !f.creator, 'not a hero builder step of its own');
+});
+
+test('features are written to Foundry as feature items, so one gained at level-up reaches the hero', () => {
+  const f = field('features_json');
+  assert.equal(f.foundry_collection, 'items');
+  assert.deepEqual(f.foundry_item_type, ['feature']);
+  // Without this the module only reads the list, and its next push sends
+  // Foundry's copy over the feature Chronicle added.
+  assert.equal(f.foundry_writable, true);
+  assert.notEqual(f.foundry_item_single, true);
+  assert.notEqual(f.foundry_format, 'names', 'pushed as full objects, as before');
+  assert.equal(f.foundry_item_fields.name, 'name');
+  assert.equal(f.foundry_item_fields.description, 'system.description.value');
+  assert.match(f.format, /added to the hero/);
+});
+
+test('the class step says its entries may carry a level table, up to level 10', () => {
+  assert.deepEqual(field('class').creator.levels, { max: 10 });
 });
 
 test('titles are written to Foundry as title items', () => {
