@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * The hero's portrait: it draws the page picture (image_path), falling back
- * to the Foundry token art. For a viewer the host lets change the picture,
+ * to the Foundry token art, then to the tag stand-in. For a viewer the host lets change the picture,
  * clicking a set picture opens a menu (see it full size, change it, make its
  * token) and an empty one opens the picker. Anyone else gets the art full
  * size, and an empty portrait does nothing for them.
@@ -25,6 +25,9 @@ test('portraitSrc: the page picture wins, then the token art', () => {
     { name: 'dated path', data: { imagePath: '2026/03/' + MEDIA.toUpperCase() + '.jpg', fields: {} }, want: '/media/' + MEDIA },
     { name: 'no picture: token art', data: { imagePath: '', fields: { portrait_url: '/art/bren.png' } }, want: '/art/bren.png' },
     { name: 'neither', data: { fields: {} }, want: '' },
+    { name: 'no art: the tag stand-in', data: { imagePath: '', standInPath: MEDIA, fields: {} }, want: '/media/' + MEDIA },
+    { name: 'token art beats the stand-in', data: { standInPath: MEDIA, fields: { portrait_url: '/art/bren.png' } }, want: '/art/bren.png' },
+    { name: 'a stand-in that is not a media id is dropped', data: { standInPath: 'javascript:alert(1)', fields: {} }, want: '' },
     { name: 'a picture that is not a media id falls back', data: { imagePath: 'javascript:alert(1)', fields: {} }, want: '' },
   ];
   for (const c of cases) assert.equal(cs.portraitSrc(c.data), c.want, c.name);
