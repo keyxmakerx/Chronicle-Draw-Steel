@@ -301,10 +301,13 @@ test('GM card offers the language count, and the repeat and natural rules for an
   const html = r.el.innerHTML;
   assert.match(html, /Heroes who speak their language/);
   assert.match(html, /<option value="3" selected>Three or more<\/option>/);
-  // The default pick is "No motivation", so both rules show.
-  assert.match(html, /Same argument again \(automatic tier 1\)/);
-  assert.match(html, /Natural 19 or 20 \(patience stays\)/);
+  // Nothing is picked until the GM answers, so neither rule shows yet.
+  assert.ok(!/Same argument again/.test(html));
   const t = r.el.__negotiationTracker;
+  t.ui.sel = 'none';
+  t._render();
+  assert.match(r.el.innerHTML, /Same argument again \(automatic tier 1\)/);
+  assert.match(r.el.innerHTML, /Natural 19 or 20 \(patience stays\)/);
   t.ui.repeat = true;
   t._render();
   assert.ok(!/data-act="tier"/.test(r.el.innerHTML), 'a repeated argument takes no roll');
@@ -313,4 +316,107 @@ test('GM card offers the language count, and the repeat and natural rules for an
   t.ui.sel = 'appeal:greed';
   t._render();
   assert.ok(!/data-act="repeat"/.test(r.el.innerHTML) && !/data-act="natural"/.test(r.el.innerHTML), 'only for no motivation');
+});
+
+const fakeTarget = (attrs) => {
+  const el = { getAttribute: (k) => (k in attrs ? attrs[k] : null), value: attrs.value, parentNode: attrs.parentNode };
+  return { closest: () => el };
+};
+const gmMount = (gm) => mount({ isGm: true, state: { isGm: true, public: {}, gm } });
+const live = { attitude: 'neutral', interest: 3, patience: 2, motivations: ['greed', 'justice'], pitfalls: ['power'] };
+
+test('the Next line says what to do: set up first, then argue, with patience left', async () => {
+  let r = await gmMount({ attitude: 'neutral' });
+  assert.match(r.el.innerHTML, /class="dsn-next"/);
+  assert.match(r.el.innerHTML, /Set up first: pick their attitude, then add their motivations \(at least two\) and pitfalls \(at least one\)/);
+  r = await gmMount(live);
+  assert.match(r.el.innerHTML, /Record each argument below\. Patience is 2: most arguments use 1/);
+  assert.match(r.el.innerHTML, /How this works/, 'the overview drawer is there');
+  assert.ok(r.el.innerHTML.includes(DATA.find((e) => e.slug === 'negotiation-stats').description.split('\n')[0].slice(0, 60)));
+});
+
+test('an ended negotiation says why, in the right tone, with Start over beside it and no Next line or argument controls', async () => {
+  const cases = [
+    [{ interest: 0, patience: 1 }, 'bad', /No deal\.<\/strong> Interest hit 0/],
+    [{ interest: 5, patience: 2 }, 'good', /Deal\.<\/strong> Interest reached 5, so they make their final offer: Yes, and\.\.\./],
+    [{ interest: 3, patience: 0 }, 'mid', /Out of patience\.<\/strong> Patience hit 0, so they make their final offer now: Yes, but\.\.\./],
+  ];
+  for (const [m, tone, words] of cases) {
+    const r = await gmMount(Object.assign({}, live, m, { over: true }));
+    const html = r.el.innerHTML;
+    assert.match(html, new RegExp('class="dsn-end ' + tone + '"'));
+    assert.match(html, words);
+    assert.match(html, /data-act="reset" data-k="reset-end"/);
+    assert.ok(!/class="dsn-next"/.test(html), 'the Next line goes away');
+    assert.ok(!/Make the argument/.test(html));
+  }
+});
+
+test('rule hints come from negotiation.json, pin on click and close on Escape', async () => {
+  const r = await gmMount(live);
+  const t = r.el.__negotiationTracker;
+  const patience = DATA.find((e) => e.slug === 'patience').description.split('\n')[0];
+  assert.ok(r.el.innerHTML.includes(patience.slice(0, 80)), 'the patience hint is the book text');
+  assert.match(r.el.innerHTML, /data-act="term" data-term="patience"[^>]*aria-expanded="false"/);
+  t._handle({ target: fakeTarget({ 'data-act': 'term', 'data-term': 'patience' }) }, 'click');
+  assert.equal(t.ui.tip, 'patience');
+  assert.match(r.el.innerHTML, /class="dsn-term pinned" data-act="term" data-term="patience"[^>]*aria-expanded="true"/);
+  t._key({ key: 'Escape' });
+  assert.equal(t.ui.tip, '');
+  // The argument's hint follows the pick.
+  t.ui.sel = 'pitfall:power';
+  t._render();
+  assert.ok(r.el.innerHTML.includes('it automatically fails'));
+  // No rule text, no hint: never an empty bubble.
+  assert.ok(!/data-term="impression"/.test(r.el.innerHTML));
+});
+
+test('the preview uses the recording rules, waits for both answers, and shows each roll until the roll is known', async () => {
+  const r = await gmMount(live);
+  const t = r.el.__negotiationTracker;
+  assert.ok(!/class="dsn-preview"/.test(r.el.innerHTML), 'nothing picked, no preview');
+  assert.match(r.el.innerHTML, /data-act="argue" data-k="argue" disabled/);
+  t.ui.sel = 'appeal:greed';
+  t._render();
+  let html = r.el.innerHTML;
+  assert.match(html, /<strong>If they roll<\/strong>/);
+  for (const [tier, words] of [[1, '11 or less'], [2, '12 to 16'], [3, '17 or more']]) {
+    const next = L.applyArgument(rules, L.normalizeGm(rules, live), { type: 'appeal', slug: 'greed', tier }, NOW);
+    assert.ok(html.includes(words + ":</span> Interest 3 → " + next.interest + ", Patience 2 → " + next.patience), words + " in " + html.slice(html.indexOf("If they roll"), html.indexOf("If they roll") + 700));
+  }
+  assert.match(html, /data-act="argue" data-k="argue" disabled/, 'no roll, no recording');
+  t.ui.tier = 3;
+  t._render();
+  html = r.el.innerHTML;
+  assert.match(html, /<strong>This will:<\/strong> Interest 3 → 4, Patience 2 → 2\. They would answer: Yes\./);
+  assert.match(html, /aria-live="polite"><p class="dsn-preview">/);
+  assert.ok(!/data-act="argue" data-k="argue" disabled/.test(html));
+  // A pitfall needs no roll, and the preview says when it would end things.
+  t.ui.sel = 'pitfall:power';
+  t.ui.tier = 0;
+  t._render();
+  assert.match(r.el.innerHTML, /This will:<\/strong> Interest 3 → 2, Patience 2 → 1\./);
+  t.gm = L.normalizeGm(rules, Object.assign({}, live, { interest: 1 }));
+  t._render();
+  assert.match(r.el.innerHTML, /That ends it: No deal\./);
+});
+
+test('recording an argument clears the questions for the next one', async () => {
+  const r = await gmMount(live);
+  const t = r.el.__negotiationTracker;
+  t._save = () => {};
+  t.ui.sel = 'appeal:greed';
+  t.ui.tier = 2;
+  t._render();
+  t._handle({ target: fakeTarget({ 'data-act': 'argue' }) }, 'click');
+  assert.equal(t.gm.interest, 4);
+  assert.equal(t.ui.sel, '');
+  assert.equal(t.ui.tier, 0);
+  if (t.timer) clearTimeout(t.timer);
+});
+
+test('narrow columns stack the panel with a container query', () => {
+  const src = readFileSync(new URL('../widgets/negotiation-tracker.js', import.meta.url), 'utf8');
+  assert.match(src, /\.dsn \{ container-type:inline-size; \}/);
+  assert.match(src, /@container \(max-width: 420px\)/);
 });

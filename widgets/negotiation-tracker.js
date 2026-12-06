@@ -38,16 +38,46 @@
     return list.filter(function (s) { return s !== slug; });
   }
 
+  // The rules whose text explains a part of the panel when the GM hovers or
+  // focuses its name: the help is the book's own words, never ours.
+  var HELP_SLUGS = ['language-and-patience', 'interest',
+    'patience', 'motivations', 'pitfalls', 'argument-appeal-to-motivation', 'argument-motivation-reused',
+    'argument-no-motivation', 'argument-pitfall-used', 'argument-caught-in-lie'];
+
+  // helpText is a rule's opening sentences, as many as fit a short hint, and
+  // never a lead-in such as "The test has the following outcomes:" that
+  // points at a table the hint doesn't show.
+  var HELP_MAX = 340;
+  function helpText(description) {
+    var para = String(description || '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
+    var sentences = para.match(/[^.!?]+[.!?]+(\s|$)/g) || (para ? [para] : []);
+    var out = '';
+    for (var i = 0; i < sentences.length; i++) {
+      var next = sentences[i].trim();
+      if (/:$/.test(next)) break;
+      if (out && (out + ' ' + next).length > HELP_MAX) break;
+      out = out ? out + ' ' + next : next;
+    }
+    return out;
+  }
+
   // buildRules turns data/negotiation.json entries into the lookup tables the
   // logic needs. Returns null when a required entry is missing so callers can
   // say so instead of guessing numbers.
   function buildRules(entries) {
-    var rules = { attitudes: [], motivations: [], offers: {}, args: {} };
+    var rules = { attitudes: [], motivations: [], offers: {}, args: {}, help: {} };
     (Array.isArray(entries) ? entries : []).forEach(function (e) {
       var p = (e && e.properties) || {};
+      if (e && e.slug === 'negotiation-stats') {
+        rules.overview = String(e.description || '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
+      }
+      if (e && HELP_SLUGS.indexOf(e.slug) >= 0) {
+        var h = helpText(e.description);
+        if (h) rules.help[e.slug] = h;
+      }
       if (p.kind === 'attitude') {
         rules.attitudes.push({ slug: String(e.slug).replace(/^attitude-/, ''), name: e.name,
-          interest: p.interest, patience: p.patience });
+          interest: p.interest, patience: p.patience, help: helpText(e.description || e.summary) });
       } else if (p.kind === 'motivation') {
         rules.motivations.push({ slug: String(e.slug).replace(/^motivation-/, ''), name: e.name });
       } else if (p.kind === 'offer') {
@@ -337,7 +367,46 @@
     '.dsn-btn.primary { background:var(--color-accent,#6366f1); border-color:var(--color-accent,#6366f1); color:#fff; }',
     '.dsn-log { list-style:none; margin:0 0 12px; padding:0; font-size:13px; max-height:160px; overflow:auto; }',
     '.dsn-log li { padding:2px 0; border-top:1px solid var(--color-border,#f3f4f6); }',
-    '.dsn-over { font-weight:600; margin:0 0 12px; }',
+    '.dsn-over { margin:0; flex:1; min-width:0; line-height:1.45; }',
+    '.dsn { container-type:inline-size; }',
+    '.dsn-next { display:flex; align-items:baseline; gap:10px; margin:0 0 6px; min-width:0; }',
+    '.dsn-next-k { font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-accent,#6366f1); flex:none; }',
+    '.dsn-next-t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.45; }',
+    '.dsn-next-t:hover, .dsn-next-t:focus { white-space:normal; outline:none; }',
+    '.dsn-how { margin:0 0 12px; padding-bottom:10px; border-bottom:1px solid var(--color-border,#e5e7eb); font-size:13px; }',
+    '.dsn-how summary { list-style:none; display:inline; cursor:pointer; color:var(--color-accent,#6366f1); }',
+    '.dsn-how summary::-webkit-details-marker { display:none; }',
+    '.dsn-how summary:focus-visible { outline:2px solid var(--color-accent,#6366f1); outline-offset:2px; border-radius:2px; }',
+    '.dsn-how p { margin:6px 0 0; color:var(--color-text-secondary,#6b7280); line-height:1.5; }',
+    '.dsn-end { display:flex; align-items:center; gap:12px; padding:10px 12px; margin:0 0 12px; border-radius:8px; border-left:3px solid; }',
+    '.dsn-end.bad { background:var(--color-danger-light,#fef2f2); border-color:var(--color-danger,#dc2626); }',
+    '.dsn-end.good { background:var(--color-success-light,#ecfdf5); border-color:var(--color-success,#059669); }',
+    '.dsn-end.mid { background:var(--color-warning-light,#fffbeb); border-color:var(--color-warning,#d97706); }',
+    '.dsn-end .dsn-btn { flex:none; }',
+    '.dsn-row, .dsn-sec, .dsn-q { position:relative; }',
+    '.dsn-term { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:help; text-decoration:underline dotted; text-decoration-color:var(--color-text-secondary,#9ca3af); text-underline-offset:3px; }',
+    '.dsn-tip { display:none; position:absolute; z-index:20; left:0; top:100%; margin-top:4px; width:max-content; max-width:min(340px, 100%); padding:8px 10px; border-radius:8px; background:var(--color-text-primary,#111827); color:var(--color-card-bg,#fff); font-size:13px; font-weight:400; line-height:1.45; text-transform:none; letter-spacing:0; box-shadow:0 6px 20px rgba(0,0,0,0.25); white-space:normal; pointer-events:none; }',
+    '.dsn-q .dsn-tip { top:auto; bottom:100%; margin:0 0 4px; }',
+    '.dsn-term:hover + .dsn-tip, .dsn-term:focus-visible + .dsn-tip, .dsn-term.pinned + .dsn-tip { display:block; }',
+    '.dsn-argue { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 16px; padding-top:12px; margin-bottom:12px; border-top:1px solid var(--color-border,#e5e7eb); }',
+    '.dsn-q { display:flex; flex-direction:column; gap:4px; }',
+    '.dsn-checks { display:flex; flex-wrap:wrap; gap:6px 16px; flex-basis:100%; }',
+    '.dsn-live { flex-basis:100%; }',
+    '.dsn-live:empty { display:none; }',
+    '.dsn-preview { margin:0; padding:8px 12px; border-radius:8px; background:var(--color-bg-secondary,#f9fafb); line-height:1.5; }',
+    '.dsn-preview ul { margin:4px 0 0; padding:0; list-style:none; }',
+    '.dsn-preview li span { color:var(--color-text-secondary,#6b7280); }',
+    '@container (max-width: 420px) {',
+    '  .dsn { padding:12px; }',
+    '  .dsn-row { flex-direction:column; align-items:stretch; gap:10px; }',
+    '  .dsn-field { flex-direction:column; align-items:flex-start; gap:4px; }',
+    '  .dsn-field select, .dsn-q select, .dsn-q { width:100%; }',
+    '  .dsn-field:has(input[type=checkbox]) { flex-direction:row; align-items:center; }',
+    '  .dsn-argue { flex-direction:column; align-items:stretch; }',
+    '  .dsn-argue .dsn-btn.primary { width:100%; }',
+    '  .dsn-end { flex-direction:column; align-items:flex-start; }',
+    '  .dsn-row .dsn-btn { width:100%; }',
+    '}',
     '.dsn-status { font-size:12px; color:var(--color-text-secondary,#6b7280); min-height:16px; }',
     '.dsn-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; width:100%; border:0; background:transparent; color:inherit; padding:0; text-align:left; }',
     '.dsn-head h3 { margin:0; }',
@@ -435,7 +504,7 @@
   }
 
   function argSelectHtml(rules, gm, sel, disabled) {
-    var o = '';
+    var o = '<option value=""' + (sel ? '' : ' selected') + '>Pick one…</option>';
     var opt = function (v, t) {
       o += '<option value="' + escA(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(t) + '</option>';
     };
@@ -448,7 +517,7 @@
     opt('none', 'No motivation');
     gm.pitfalls.forEach(function (s) { opt('pitfall:' + s, 'Touches ' + motivationName(rules, s)); });
     opt('lie', 'Caught in a lie');
-    return '<select data-act="argsel" data-k="argsel" aria-label="Argument"' + (disabled ? ' disabled' : '') + '>' + o + '</select>';
+    return '<select id="dsn-arg" data-act="argsel" data-k="argsel" aria-label="Argument"' + (disabled ? ' disabled' : '') + '>' + o + '</select>';
   }
 
   function parseSel(sel) {
@@ -458,9 +527,97 @@
   }
 
   function needsTier(gm, a) {
+    if (!a.type) return false;
     if (a.type === 'pitfall' || a.type === 'lie') return false;
     if (a.type === 'appeal' && gm.used.indexOf(a.slug) >= 0) return false;
     return true;
+  }
+
+  var TIERS = [[1, '11 or less'], [2, '12 to 16'], [3, '17 or more']];
+
+  // termHtml is a rule's name with its hint: hover or focus shows it, a tap
+  // or click pins it open, Escape closes it. Without rule text it is a plain
+  // name, so a missing entry never shows an empty hint.
+  function termHtml(label, key, text, ui) {
+    if (!text) return esc(label);
+    var open = ui.tip === key;
+    return '<button type="button" class="dsn-term' + (open ? ' pinned' : '') + '" data-act="term" data-term="' + escA(key) +
+      '" data-k="term-' + escA(key) + '" aria-expanded="' + open + '" aria-describedby="dsn-tip-' + escA(key) + '">' + esc(label) +
+      '</button><span class="dsn-tip" role="tooltip" id="dsn-tip-' + escA(key) + '">' + esc(text) + '</span>';
+  }
+
+  // argHelpKey names the rule that decides what the picked argument does.
+  function argHelpKey(gm, a) {
+    if (a.type === 'appeal') return gm.used.indexOf(a.slug) >= 0 ? 'argument-motivation-reused' : 'argument-appeal-to-motivation';
+    if (a.type === 'pitfall') return 'argument-pitfall-used';
+    if (a.type === 'lie') return 'argument-caught-in-lie';
+    if (a.type === 'none') return 'argument-no-motivation';
+    return '';
+  }
+
+  // endInfo says how a finished negotiation ended and in what tone: no deal
+  // is a failure, interest 5 a success, and running out of patience is the
+  // offer that interest earned, so it is neither.
+  function endInfo(rules, gm) {
+    var offer = (rules.offers[gm.interest] || {}).response || '';
+    if (gm.interest <= 0) {
+      return { tone: 'bad', title: 'No deal.', text: 'Interest hit 0, so they end the negotiation without offering the heroes any deal.' };
+    }
+    if (gm.interest >= METER_MAX) {
+      return { tone: 'good', title: 'Deal.', text: 'Interest reached 5, so they make their final offer: ' + offer };
+    }
+    return { tone: 'mid', title: 'Out of patience.', text: 'Patience hit 0, so they make their final offer now: ' + offer };
+  }
+
+  // nextText is the one line that says what to do now.
+  function nextText(gm) {
+    if (!gm.motivations.length && !gm.pitfalls.length) {
+      return 'Set up first: pick their attitude, then add their motivations (at least two) and pitfalls (at least one). Players see only the ones they find.';
+    }
+    return 'Record each argument below. Patience is ' + gm.patience + ': most arguments use 1, and at 0 they make their final offer.';
+  }
+
+  function coachHtml(rules, gm, ui, busy) {
+    if (gm.over) {
+      var end = endInfo(rules, gm);
+      return '<div class="dsn-end ' + end.tone + '" role="status"><p class="dsn-over"><strong>' + esc(end.title) + '</strong> ' +
+        esc(end.text) + '</p><button type="button" class="dsn-btn" data-act="reset" data-k="reset-end"' + (busy ? ' disabled' : '') +
+        '>Start over</button></div>';
+    }
+    var how = rules.overview ? '<details class="dsn-how"' + (ui.how ? ' open' : '') + '><summary data-act="how" data-k="how">How this works</summary><p>' +
+      esc(rules.overview) + '</p></details>' : '';
+    return '<div class="dsn-next"><span class="dsn-next-k">Next</span><span class="dsn-next-t" tabindex="0">' + esc(nextText(gm)) +
+      '</span></div>' + how;
+  }
+
+  function deltaWords(before, after) {
+    return 'Interest ' + before.interest + ' → ' + after.interest + ', Patience ' + before.patience + ' → ' + after.patience;
+  }
+
+  // previewHtml works out what the picked argument would do with the same
+  // rules code that records it. Until the roll is known it shows each roll's
+  // result rather than guessing one.
+  function previewHtml(rules, gm, a, ui) {
+    if (!a.type || gm.over) return '';
+    var arg = function (tier) {
+      var x = { type: a.type, slug: a.slug, tier: tier };
+      if (a.type === 'none') { x.repeat = ui.repeat === true; x.natural = ui.natural === true; }
+      return x;
+    };
+    var none = rules.args['argument-no-motivation'];
+    var fixed = !needsTier(gm, a) || (a.type === 'none' && ui.repeat && none.repeat_tier);
+    var one = function (tier) {
+      var next = applyArgument(rules, gm, arg(tier), 'preview');
+      var tail = next.over ? ' That ends it: ' + endInfo(rules, next).title.replace(/\.$/, '') + '.' :
+        ' They would answer: ' + ((rules.offers[next.interest] || {}).response || '');
+      return deltaWords(gm, next) + '.' + tail;
+    };
+    if (fixed || ui.tier) {
+      return '<p class="dsn-preview"><strong>This will:</strong> ' + esc(one(ui.tier || 2)) + '</p>';
+    }
+    return '<div class="dsn-preview"><strong>If they roll</strong><ul>' + TIERS.map(function (t) {
+      return '<li><span>' + esc(t[1]) + ':</span> ' + esc(one(t[0])) + '</li>';
+    }).join('') + '</ul></div>';
   }
 
   function gmHtml(rules, gm, ui, busy) {
@@ -468,16 +625,21 @@
     var attOpts = rules.attitudes.map(function (a) {
       return '<option value="' + escA(a.slug) + '"' + (a.slug === gm.attitude ? ' selected' : '') + '>' + esc(a.name) + '</option>';
     }).join('');
+    var att = attitudeFor(rules, gm.attitude) || {};
+    var help = rules.help || {};
     var offer = rules.offers[gm.interest] || {};
     var sel = ui.sel;
     var parsed = parseSel(sel);
-    var valid = sel === 'none' || sel === 'lie' || (parsed.slug && (gm.motivations.indexOf(parsed.slug) >= 0 || gm.pitfalls.indexOf(parsed.slug) >= 0));
-    if (!valid) { sel = 'none'; parsed = { type: 'none', slug: '' }; }
+    var valid = sel === '' || sel === 'none' || sel === 'lie' || (parsed.slug && (gm.motivations.indexOf(parsed.slug) >= 0 || gm.pitfalls.indexOf(parsed.slug) >= 0));
+    if (!valid) { sel = ''; parsed = { type: '', slug: '' }; }
     var out = '<div class="dsn' + (ui.open ? ' open' : '') + '" role="region" aria-label="Negotiation">' +
       headHtml(gm, ui.open) + '<div class="dsn-body" id="dsn-body"><div' + (ui.open ? '' : ' inert') + '><div class="dsn-inner">';
-    out += '<div class="dsn-row"><span class="dsn-field"><label for="dsn-att">Starting attitude</label>' +
-      '<select id="dsn-att" data-act="attitude" data-k="attitude"' + d + '>' + attOpts + '</select></span>' +
-      (rules.language && rules.language.length ? '<span class="dsn-field"><label for="dsn-lang">Heroes who speak their language</label>' +
+    out += coachHtml(rules, gm, ui, busy);
+    out += '<div class="dsn-row"><span class="dsn-field"><label for="dsn-att">' +
+      termHtml('Starting attitude', 'attitude', att.help ? att.name + ': ' + att.help + ' They start at Interest ' + att.interest + ', Patience ' + att.patience + '.' : '', ui) +
+      '</label><select id="dsn-att" data-act="attitude" data-k="attitude"' + d + '>' + attOpts + '</select></span>' +
+      (rules.language && rules.language.length ? '<span class="dsn-field"><label for="dsn-lang">' +
+        termHtml('Heroes who speak their language', 'language-and-patience', help['language-and-patience'], ui) + '</label>' +
         '<select id="dsn-lang" data-act="speakers" data-k="speakers"' + d + '>' +
         [[0, 'None'], [1, 'One or two'], [SPEAKERS_MAX, 'Three or more']].map(function (o) {
           return '<option value="' + o[0] + '"' + (o[0] === gm.speakers || (o[0] === 1 && gm.speakers === 2) ? ' selected' : '') + '>' + o[1] + '</option>';
@@ -485,35 +647,47 @@
       '<span class="dsn-field"><label for="dsn-imp">Impression</label>' +
       '<input id="dsn-imp" type="number" min="1" max="12" step="1" data-act="impression" data-k="impression" value="' +
       (gm.impression === null ? '' : gm.impression) + '"' + d + '></span></div>';
-    out += '<div class="dsn-row"><span class="dsn-meter"><span class="dsn-label">Interest</span>' +
+    out += '<div class="dsn-row"><span class="dsn-meter"><span class="dsn-label">' + termHtml('Interest', 'interest', help.interest, ui) + '</span>' +
       pipsHtml(gm.interest, 'interest', 'Interest', true, busy) + '<span>' + gm.interest + '</span></span>' +
-      '<span class="dsn-meter"><span class="dsn-label">Patience</span>' +
+      '<span class="dsn-meter"><span class="dsn-label">' + termHtml('Patience', 'patience', help.patience, ui) + '</span>' +
       pipsHtml(gm.patience, 'patience', 'Patience', true, busy) + '<span>' + gm.patience + '</span></span></div>';
-    out += '<div class="dsn-label">Motivations</div>' + chipListHtml(rules, gm, 'motivations', busy);
-    out += '<div class="dsn-label">Pitfalls</div>' + chipListHtml(rules, gm, 'pitfalls', busy);
+    out += '<div class="dsn-sec"><div class="dsn-label">' + termHtml('Motivations', 'motivations', help.motivations, ui) + '</div>' + chipListHtml(rules, gm, 'motivations', busy) + '</div>';
+    out += '<div class="dsn-sec"><div class="dsn-label">' + termHtml('Pitfalls', 'pitfalls', help.pitfalls, ui) + '</div>' + chipListHtml(rules, gm, 'pitfalls', busy) + '</div>';
     out += '<div class="dsn-offer">If they answered now: <strong>' + esc(offer.response || '') + '</strong>' +
       (offer.description ? ' <span class="dsn-note">' + esc(offer.description) + '</span>' : '') + '</div>';
-    if (gm.over) out += '<p class="dsn-over">' + esc(Logic.endReason(gm)) + '</p>';
-    var dd = (busy || gm.over) ? ' disabled' : '';
-    out += '<div class="dsn-row">' + argSelectHtml(rules, gm, sel, busy || gm.over);
-    var none = rules.args['argument-no-motivation'];
-    var canRepeat = parsed.type === 'none' && !!none.repeat_tier;
-    var repeat = canRepeat && ui.repeat;
-    if (needsTier(gm, parsed) && !repeat) {
-      out += '<select data-act="tier" data-k="tier" aria-label="Test result"' + dd + '>' +
-        [[1, '11 or less'], [2, '12 to 16'], [3, '17 or more']].map(function (t) {
-          return '<option value="' + t[0] + '"' + (t[0] === ui.tier ? ' selected' : '') + '>' + t[1] + '</option>';
-        }).join('') + '</select>';
+    if (!gm.over) {
+      var none = rules.args['argument-no-motivation'];
+      var canRepeat = parsed.type === 'none' && !!none.repeat_tier;
+      var repeat = canRepeat && ui.repeat;
+      var tierNeeded = needsTier(gm, parsed) && !repeat;
+      var ready = !!parsed.type && (!tierNeeded || !!ui.tier);
+      out += '<div class="dsn-argue"><div class="dsn-q"><label for="dsn-arg">' +
+        termHtml('1. What did the argument lean on?', 'arg', help[argHelpKey(gm, parsed)], ui) + '</label>' +
+        argSelectHtml(rules, gm, sel, busy) + '</div>';
+      if (tierNeeded) {
+        out += '<div class="dsn-q"><label for="dsn-tier">2. What did they roll?</label>' +
+          '<select id="dsn-tier" data-act="tier" data-k="tier" aria-label="Test result"' + d + '>' +
+          '<option value=""' + (ui.tier ? '' : ' selected') + '>Pick the roll…</option>' +
+          TIERS.map(function (t) {
+            return '<option value="' + t[0] + '"' + (t[0] === ui.tier ? ' selected' : '') + '>' + t[1] + '</option>';
+          }).join('') + '</select></div>';
+      }
+      if (canRepeat || (parsed.type === 'none' && none.natural && !repeat)) {
+        out += '<div class="dsn-checks">';
+        if (canRepeat) {
+          out += '<label class="dsn-field"><input type="checkbox" data-act="repeat" data-k="repeat"' + (repeat ? ' checked' : '') + d +
+            '> Same argument again (automatic tier ' + esc(String(none.repeat_tier)) + ')</label>';
+        }
+        if (parsed.type === 'none' && none.natural && !repeat) {
+          out += '<label class="dsn-field"><input type="checkbox" data-act="natural" data-k="natural"' + (ui.natural ? ' checked' : '') + d +
+            '> Natural ' + esc(none.natural.rolls.join(' or ')) + ' (patience stays)</label>';
+        }
+        out += '</div>';
+      }
+      out += '<div class="dsn-live" aria-live="polite">' + previewHtml(rules, gm, parsed, ui) + '</div>' +
+        '<button type="button" class="dsn-btn primary" data-act="argue" data-k="argue"' + ((busy || !ready) ? ' disabled' : '') +
+        '>Make the argument</button></div>';
     }
-    if (canRepeat) {
-      out += '<label class="dsn-field"><input type="checkbox" data-act="repeat" data-k="repeat"' + (repeat ? ' checked' : '') + dd +
-        '> Same argument again (automatic tier ' + esc(String(none.repeat_tier)) + ')</label>';
-    }
-    if (parsed.type === 'none' && none.natural && !repeat) {
-      out += '<label class="dsn-field"><input type="checkbox" data-act="natural" data-k="natural"' + (ui.natural ? ' checked' : '') + dd +
-        '> Natural ' + esc(none.natural.rolls.join(' or ')) + ' (patience stays)</label>';
-    }
-    out += '<button type="button" class="dsn-btn primary" data-act="argue" data-k="argue"' + dd + '>Make the argument</button></div>';
     if (gm.log.length) {
       out += '<ul class="dsn-log" aria-label="Negotiation log">';
       gm.log.slice().reverse().forEach(function (l) { out += '<li>' + esc(l.text) + '</li>'; });
@@ -559,7 +733,7 @@
       this.entityId = config.entity_id || config.entityId || ds.entityId || '';
       this.rules = null;
       this.gm = null;
-      this.ui = { sel: 'none', tier: 2, repeat: false, natural: false, status: '', open: false };
+      this.ui = { sel: '', tier: 0, repeat: false, natural: false, status: '', open: false, tip: '', how: false };
       this.busy = false;
       this.dirty = false;
       this.timer = null;
@@ -567,8 +741,10 @@
       this.dead = false;
       this._onClick = function (e) { self._handle(e, 'click'); };
       this._onChange = function (e) { self._handle(e, 'change'); };
+      this._onKey = function (e) { self._key(e); };
       el.addEventListener('click', this._onClick);
       el.addEventListener('change', this._onChange);
+      el.addEventListener('keydown', this._onKey);
 
       if (!this.campaignId || !this.entityId) {
         // Without ids there is nothing to load; only the GM gets a hint.
@@ -584,6 +760,7 @@
       if (this.timer) clearTimeout(this.timer);
       if (this._onClick) el.removeEventListener('click', this._onClick);
       if (this._onChange) el.removeEventListener('change', this._onChange);
+      if (this._onKey) el.removeEventListener('keydown', this._onKey);
       el.innerHTML = '';
     },
 
@@ -680,14 +857,38 @@
       if (inner) { if (open) inner.removeAttribute('inert'); else inner.setAttribute('inert', ''); }
     },
 
+    // _key closes a pinned rule hint on Escape; nothing else listens for keys.
+    _key: function (e) {
+      if (e.key !== 'Escape' || !this.ui.tip) return;
+      this.ui.tip = '';
+      this._render();
+    },
+
     // _handle routes delegated clicks and changes by data-act.
     _handle: function (e, type) {
       if (!this.isGm || !this.gm) return;
       var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      var act = t ? t.getAttribute('data-act') : '';
+      // A pinned hint closes on any other click, so only one is ever open.
+      if (type === 'click' && act !== 'term' && this.ui.tip) {
+        this.ui.tip = '';
+        if (!t) { this._render(); return; }
+      }
       if (!t) return;
-      var act = t.getAttribute('data-act');
-      // Opening and closing works mid-save; it changes nothing on the server.
+      // Opening and closing, hints and the rules drawer work mid-save; they
+      // change nothing on the server.
       if (act === 'toggle' && type === 'click') { this._toggle(); return; }
+      if (act === 'term' && type === 'click') {
+        var key = t.getAttribute('data-term');
+        this.ui.tip = this.ui.tip === key ? '' : key;
+        this._render();
+        return;
+      }
+      if (act === 'how' && type === 'click') {
+        var det = t.parentNode;
+        this.ui.how = !(det && det.open);
+        return;
+      }
       if (this.busy) return;
       var rules = this.rules;
       var self = this;
@@ -720,11 +921,17 @@
           });
         } else if (act === 'argue') {
           var a = parseSel(this.ui.sel);
+          if (!a.type) return;
           a.tier = this.ui.tier;
           if (a.type === 'none') {
             a.repeat = this.ui.repeat === true;
             a.natural = this.ui.natural === true;
           }
+          if (needsTier(this.gm, a) && !a.repeat && !this.ui.tier) return;
+          // Each argument starts from blank questions, so the last answers
+          // are never recorded twice by accident.
+          this.ui.sel = '';
+          this.ui.tier = 0;
           this.ui.repeat = false;
           this.ui.natural = false;
           this._apply(function (gm) { return applyArgument(rules, gm, a); });
@@ -763,7 +970,8 @@
         this.ui.natural = false;
         this._render();
       } else if (act === 'tier') {
-        this.ui.tier = clamp(value, 1, 3);
+        this.ui.tier = value === '' ? 0 : clamp(value, 1, 3);
+        this._render();
       } else if (act === 'speakers') {
         this._apply(function (gm) { return Logic.setSpeakers(rules, gm, value); });
       } else if (act === 'repeat') {
@@ -771,6 +979,7 @@
         this._render();
       } else if (act === 'natural') {
         this.ui.natural = !!t.checked;
+        this._render();
       }
     },
 
