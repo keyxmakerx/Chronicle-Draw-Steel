@@ -1885,7 +1885,7 @@ function StatblockPanel(el, config) {
   // of its state, director only), the creature page it borrows, once read,
   // and the last Stop, which Undo puts back.
   this.creaturePage = false;
-  this.fa = { choice: null, creature: null, creatureFor: '', loading: false, error: false, saving: false, undo: null, undoName: '', msg: '', msgKind: '', picker: null };
+  this.fa = { choice: null, unread: false, creature: null, creatureFor: '', loading: false, error: false, saving: false, undo: null, undoName: '', msg: '', msgKind: '', picker: null };
 }
 
 StatblockPanel.prototype.start = function () {
@@ -1959,7 +1959,7 @@ StatblockPanel.prototype.render = function () {
     // a monster instead; a creature page always has its own.
     var fa = this.fa;
     this.el.innerHTML = '<p class="sbx-quiet"><b>' + esc(name) + '</b> has no stat block yet. ' +
-      (this.creaturePage ? '' : '<button type="button" class="sbx-word" data-sbx-act="fa-open" aria-haspopup="dialog">Fights as…</button>') +
+      (this.creaturePage || fa.unread ? '' : '<button type="button" class="sbx-word" data-sbx-act="fa-open" aria-haspopup="dialog">Fights as…</button>') +
       '<button type="button" class="btn-ghost btn-sm" data-sbx-act="edit">Build its stat block</button>' +
       (fa.undo !== null ? '<span class="sbx-fa-undo" role="status">No longer fights as ' + esc(fa.undoName) + '. <button type="button" class="sbx-word" data-sbx-act="fa-undo">Undo</button></span>' : '') +
       (fa.msg ? '<span class="sbx-msg' + (fa.msgKind ? ' is-' + fa.msgKind : '') + '" role="status">' + esc(fa.msg) + '</span>' : '') + '</p>';
@@ -2188,7 +2188,7 @@ StatblockPanel.prototype.loadFightsAs = function () {
   return DrawSteelStatblock.getJSON(this.formUrl(DrawSteelStatblock.FIGHTS_AS_KEY)).then(function (d) {
     st.choice = d && d.gm && typeof d.gm === 'object' ? d.gm : {};
   }, function () {
-    st.choice = null;
+    st.choice = null; st.unread = true;
     st.msg = 'Could not read which monster this NPC fights as. Reload to try again.'; st.msgKind = 'error';
   });
 };
@@ -2267,7 +2267,7 @@ StatblockPanel.prototype.copyFightsAs = function () {
   st.saving = true; st.msg = ''; st.msgKind = '';
   this.saveFields(own).then(function () {
     st.saving = false;
-    return self.saveFightsAs({}).then(function () { return true; });
+    return self.saveFightsAs({}).then(function (cleared) { return cleared ? true : 'kept'; });
   }, function (err) {
     st.saving = false;
     if (typeof console !== 'undefined') console.warn('Stat block: could not copy the stat block', err);
@@ -2275,9 +2275,11 @@ StatblockPanel.prototype.copyFightsAs = function () {
     return false;
   }).then(function (ok) {
     st.undo = null;
-    if (ok) st.msg = '';
     self.render();
-    if (ok) { self.say('A copy of ' + fa.name + '’s stat block. Changes you make stay on this page.', 'ok'); self.focus('[data-sbx-act="edit"]'); }
+    // The copy is the page's own and wins either way; a choice that could not
+    // be cleared comes back only if these numbers are emptied, so say so.
+    if (ok === 'kept') { st.msg = ''; self.say('A copy of ' + fa.name + '’s stat block. The page still names ' + fa.name + ' to fight as, and goes back to it if you clear these numbers.', ''); self.focus('[data-sbx-act="edit"]'); }
+    else if (ok) { self.say('A copy of ' + fa.name + '’s stat block. Changes you make stay on this page.', 'ok'); self.focus('[data-sbx-act="edit"]'); }
     else self.focus('[data-sbx-act="fa-own"]');
   });
 };
@@ -2289,7 +2291,8 @@ var FA_TABS = [['book', 'The book'], ['campaign', 'This campaign'], ['foundry', 
 // a search, then The book, This campaign and Foundry. Picking a row saves it.
 StatblockPanel.prototype.openFightsAs = function () {
   var self = this, S = DrawSteelStatblock, esc = S.esc, doc = this.el.ownerDocument;
-  if (this.fa.picker || !doc) return;
+  // Never offer a choice over one that could not be read.
+  if (this.fa.picker || this.fa.unread || !doc) return;
   var name = (this.entity && this.entity.name) || '';
   // The fold-out pads its first child for the editor; the picker sits inside.
   var host = doc.createElement('div');

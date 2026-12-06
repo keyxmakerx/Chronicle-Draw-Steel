@@ -121,6 +121,9 @@ test('the choice is read from the page state when the panel starts, for the dire
   assert.equal(failed.p.fa.choice, null);
   failed.p.render();
   assert.ok(failed.el.innerHTML.includes('Could not read which monster this NPC fights as'));
+  assert.ok(!failed.el.innerHTML.includes('data-sbx-act="fa-open"'), 'no choice is offered over one that could not be read');
+  failed.p.openFightsAs();
+  assert.equal(failed.p.fa.picker, null);
 });
 
 test('a player sees nothing of a borrowed stat block', async () => {
@@ -222,4 +225,16 @@ test('the picker lists the book, this campaign\'s creatures with a stat block, a
     { from: 'page', id: '2', name: 'Gob' },
   ], 'a creature page\'s own actor is that page, and the NPC itself is not offered');
   assert.equal(fvtt[0].sub, 'Level 3 Elite Brute · EV 12 · in the Monsters compendium');
+});
+
+test('a copy whose old choice cannot be cleared says the page still names it', async () => {
+  const { p, el, saves } = panel({ choice: bookChoice, failState: true });
+  const said = [];
+  p.say = (m) => said.push(m);
+  p.render();
+  p.copyFightsAs();
+  await settled();
+  assert.equal(saves.length, 1, 'the numbers were saved');
+  assert.match(said[0], /still names Human Brawler/);
+  assert.ok(!el.innerHTML.includes('Could not save that'));
 });
