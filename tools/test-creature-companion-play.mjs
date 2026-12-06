@@ -95,3 +95,89 @@ test('a press past a bound does nothing', () => {
   assert.equal(p.play.cur, null);
   assert.equal(p.play.timer, null);
 });
+
+const OPTS = ['dazed', 'prone', 'bleeding'];
+
+test('Change shows only when the server lists conditions for the player', () => {
+  const without = panel({ isOwner: true }, { stamina: 9 }, 'u1');
+  assert.ok(!without.playHtml().includes('data-sbx-cond-open'), 'no play block, no control');
+  const p = panel({ isOwner: true }, { stamina: 9, conditions_json: '["prone"]' }, 'u1');
+  p.condOptions = OPTS;
+  assert.match(p.playHtml(), /data-sbx-cond-open aria-expanded="false"/);
+  p.play.condOpen = true;
+  const open = p.playHtml();
+  assert.match(open, /data-sbx-cond="prone" aria-pressed="true"/);
+  assert.match(open, /data-sbx-cond="dazed" aria-pressed="false"/);
+});
+
+test('the type’s play block gives the options; a block for someone else gives none', () => {
+  const play = { edit: 'owner', kind: 'conditions', options: OPTS };
+  assert.deepEqual(S.condOptions({ fields: [{ key: 'conditions_json', play }] }), OPTS);
+  assert.deepEqual(S.condOptions({ fields: [{ key: 'conditions_json', play: { ...play, edit: 'gm' } }] }), []);
+  assert.deepEqual(S.condOptions({ fields: [{ key: 'conditions_json' }] }), []);
+  assert.deepEqual(S.condOptions(null), []);
+});
+
+test('a condition press saves the whole list once, dropping entries the server would refuse', async () => {
+  const calls = [];
+  globalThis.Chronicle.apiFetch = (url, opts) => { calls.push({ url, opts }); return Promise.resolve({ ok: true }); };
+  const p = panel({ isOwner: true }, { stamina: 9, conditions_json: '["prone","winded"]' }, 'u1');
+  p.condOptions = OPTS;
+  p.toggleCondition('dazed');
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, '/campaigns/c1/entities/e1/fields');
+  assert.deepEqual(calls[0].opts.body, { fields_patch: { conditions_json: '["prone","dazed"]' } });
+  p.toggleCondition('prone');
+  await new Promise((r) => setTimeout(r, 0));
+  assert.deepEqual(calls[1].opts.body, { fields_patch: { conditions_json: '["dazed"]' } });
+  p.toggleCondition('dead');
+  assert.equal(calls.length, 2, 'a condition the server does not list is never sent');
+});
+
+test('a refused condition save puts the list back and says so', async () => {
+  globalThis.Chronicle.apiFetch = () => Promise.resolve({ ok: false, status: 400 });
+  const p = panel({ isOwner: true }, { stamina: 9, conditions_json: '["prone"]' }, 'u1');
+  p.condOptions = OPTS;
+  p.toggleCondition('dazed');
+  await new Promise((r) => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(p.fields().conditions_json, '["prone"]');
+  assert.equal(p.said.at(-1)[1], 'error');
+});
+
+const WOLF = {
+  stamina: 20, level: 1, organization: 'retainer', role: 'harrier', might: 2,
+  abilities_json: JSON.stringify([{ name: 'Bite', type: 'signature', power_roll: '+2', tier1: '3 damage', tier2: '5 damage', tier3: '7 damage' }]),
+};
+
+test('the page’s player gets roll buttons; another viewer does not', () => {
+  const mine = S.html('Ash', WOLF, { roll: true });
+  assert.match(mine, /data-sbx-roll="a0"/);
+  assert.ok(!/data-sbx-ab=/.test(mine), 'roll buttons alone, no bestiary hover hooks');
+  assert.ok(!/data-sbx-roll/.test(S.html('Ash', WOLF, {})));
+});
+
+test('a roll goes to the Table as the creature, as a plain power roll, and the panel names the ability and tier', async () => {
+  const calls = [];
+  globalThis.Chronicle.apiFetch = (url, opts) => {
+    calls.push({ url, opts });
+    return Promise.resolve({ ok: true, json: () => Promise.resolve({ total: 15, dice: [{ value: 6, sides: 10 }, { value: 7, sides: 10 }] }) });
+  };
+  const p = panel({ isOwner: true }, WOLF, 'u1');
+  p.rollAbility('a0');
+  await new Promise((r) => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls[0].url, '/campaigns/c1/rolls');
+  assert.deepEqual(calls[0].opts.body, { formula: '2d10+2', label: 'Power roll', mode: 'public', characterId: 'e1' });
+  assert.deepEqual(p.said.at(-1), ['Bite: Tier 2 · 15. In the Table’s log.', 'ok']);
+});
+
+test('a refused roll says the server’s reason', async () => {
+  globalThis.Chronicle.apiFetch = () => Promise.resolve({ ok: false, json: () => Promise.resolve({ message: 'You don’t play this creature.' }) });
+  const p = panel({ isOwner: true }, WOLF, 'u1');
+  p.rollAbility('a0');
+  await new Promise((r) => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 0));
+  assert.deepEqual(p.said.at(-1), ['You don’t play this creature.', 'error']);
+});

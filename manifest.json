@@ -1559,7 +1559,28 @@
           "key": "conditions_json",
           "label": "Conditions Data",
           "type": "string",
-          "foundry_path": "statuses"
+          "json_list": true,
+          "format": "A JSON list as text of condition ids, e.g. [\"bleeding\", \"prone\"]",
+          "foundry_path": "statuses",
+          "play": {
+            "edit": "owner",
+            "kind": "conditions",
+            "options": [
+              "frightened",
+              "dazed",
+              "slowed",
+              "restrained",
+              "weakened",
+              "bleeding",
+              "burning",
+              "taunted",
+              "prone",
+              "charmed",
+              "grabbed",
+              "hidden",
+              "surprised"
+            ]
+          }
         },
         {
           "key": "ev_note",
