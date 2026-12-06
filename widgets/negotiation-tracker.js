@@ -110,6 +110,7 @@
       found: { motivations: uniq(found.motivations).filter(known), pitfalls: uniq(found.pitfalls).filter(known) },
       used: uniq(r.used).filter(known),
       speakers: clamp(r.speakers, 0, SPEAKERS_MAX),
+      languageApplied: clamp(r.languageApplied, 0, METER_MAX),
       shown: r.shown === true,
       over: r.over === true,
       log: (Array.isArray(r.log) ? r.log : []).filter(function (l) {
@@ -141,6 +142,8 @@
     next.attitude = att.slug;
     next.interest = clamp(att.interest, 0, METER_MAX);
     next.patience = clamp(att.patience + bonus, 0, METER_MAX);
+    // What the cap let through, so a later change of speakers takes back only that.
+    next.languageApplied = next.patience - clamp(att.patience, 0, METER_MAX);
     next.over = false;
     next.used = [];
     pushLog(next, 'Starting attitude ' + att.name + ': interest ' + next.interest +
@@ -150,12 +153,16 @@
 
   // setSpeakers records how many heroes speak the NPC's language and moves
   // patience by the change in the start bonus, so it can be set after the
-  // attitude without starting over.
+  // attitude without starting over. It takes back only the bonus the cap of 5
+  // let through before, so the order of clicks doesn't change the result.
   function setSpeakers(rules, gm, speakers, now) {
     var next = normalizeGm(rules, gm);
     var n = clamp(speakers, 0, SPEAKERS_MAX);
-    var delta = languageBonus(rules, n) - languageBonus(rules, next.speakers);
+    var base = next.patience - next.languageApplied;
+    var after = clamp(base + languageBonus(rules, n), 0, METER_MAX);
+    var delta = after - next.patience;
     next.speakers = n;
+    next.languageApplied = after - base;
     if (delta) {
       next.patience = clamp(next.patience + delta, 0, METER_MAX);
       pushLog(next, 'Heroes who speak their language: ' + (n >= SPEAKERS_MAX ? 'three or more' : n ? 'one or two' : 'none') +
@@ -752,6 +759,8 @@
         });
       } else if (act === 'argsel') {
         this.ui.sel = value;
+        this.ui.repeat = false;
+        this.ui.natural = false;
         this._render();
       } else if (act === 'tier') {
         this.ui.tier = clamp(value, 1, 3);

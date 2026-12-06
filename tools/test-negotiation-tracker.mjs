@@ -134,6 +134,18 @@ test('language: patience +1 for one or two speakers, +2 for three or more, at mo
   g = L.setSpeakers(rules, g, 0, NOW);
   assert.equal(g.patience, 2);
   assert.equal(L.setSpeakers(rules, base({ patience: 5 }), 3, NOW).patience, 5);
+  // At the cap: only the bonus that got through is taken back, whatever the order.
+  const trusting = rules.attitudes.find((x) => x.patience === 5);
+  let capped = L.startFromAttitude(rules, base(), trusting.slug, NOW);
+  capped = L.setSpeakers(rules, capped, 3, NOW);
+  assert.equal(capped.patience, 5);
+  assert.equal(L.setSpeakers(rules, capped, 0, NOW).patience, 5);
+  const four = rules.attitudes.find((x) => x.patience === 4);
+  if (four) {
+    const f = L.setSpeakers(rules, L.startFromAttitude(rules, base({ speakers: 3 }), four.slug, NOW), 1, NOW);
+    assert.equal(f.patience, 5);
+    assert.equal(L.setSpeakers(rules, f, 0, NOW).patience, 4);
+  }
   // Start over keeps who speaks the language.
   assert.equal(L.startOver(rules, base({ speakers: 1 }), NOW).speakers, 1);
 });
