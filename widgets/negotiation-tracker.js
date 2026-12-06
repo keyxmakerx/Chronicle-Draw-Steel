@@ -15,6 +15,8 @@
   var STATE_KEY = 'negotiation';
   var LOG_CAP = 30;
   var METER_MAX = 5;
+  // "Three or more" is the largest group the language rule counts.
+  var SPEAKERS_MAX = 3;
 
   // ── Pure logic (no DOM) ─────────────────────────────────────
 
@@ -56,6 +58,10 @@
         rules.interest = p;
       } else if (e && e.slug === 'patience' && p.kind === 'rule') {
         rules.patience = p;
+      } else if (e && e.slug === 'language-and-patience' && Array.isArray(p.patience_bonus)) {
+        rules.language = p.patience_bonus.filter(function (b) {
+          return b && Number(b.speakers) > 0;
+        }).sort(function (x, y) { return Number(y.speakers) - Number(x.speakers); });
       }
     });
     var a = rules.args;
@@ -103,6 +109,8 @@
       pitfalls: uniq(r.pitfalls).filter(known),
       found: { motivations: uniq(found.motivations).filter(known), pitfalls: uniq(found.pitfalls).filter(known) },
       used: uniq(r.used).filter(known),
+      speakers: clamp(r.speakers, 0, SPEAKERS_MAX),
+      languageApplied: clamp(r.languageApplied, 0, METER_MAX),
       shown: r.shown === true,
       over: r.over === true,
       log: (Array.isArray(r.log) ? r.log : []).filter(function (l) {
@@ -111,19 +119,56 @@
     };
   }
 
-  // startFromAttitude resets the meters to an attitude's starting values and
-  // clears the play state, keeping the NPC's motivations, pitfalls and impression.
+  // languageBonus is the patience the NPC gains at the start when this many
+  // heroes speak their native language ("Language and Patience"); 0 when the
+  // rule isn't in the data.
+  function languageBonus(rules, speakers) {
+    var n = Number(speakers) || 0;
+    var list = rules.language || [];
+    for (var i = 0; i < list.length; i++) {
+      if (n >= Number(list[i].speakers)) return Number(list[i].patience) || 0;
+    }
+    return 0;
+  }
+
+  // startFromAttitude resets the meters to an attitude's starting values plus
+  // the language bonus and clears the play state, keeping the NPC's
+  // motivations, pitfalls, impression and who speaks their language.
   function startFromAttitude(rules, gm, slug, now) {
     var att = attitudeFor(rules, slug);
     if (!att) return gm;
     var next = normalizeGm(rules, gm);
+    var bonus = languageBonus(rules, next.speakers);
     next.attitude = att.slug;
     next.interest = clamp(att.interest, 0, METER_MAX);
-    next.patience = clamp(att.patience, 0, METER_MAX);
+    next.patience = clamp(att.patience + bonus, 0, METER_MAX);
+    // What the cap let through, so a later change of speakers takes back only that.
+    next.languageApplied = next.patience - clamp(att.patience, 0, METER_MAX);
     next.over = false;
     next.used = [];
     pushLog(next, 'Starting attitude ' + att.name + ': interest ' + next.interest +
-      ', patience ' + next.patience + '.', now);
+      ', patience ' + next.patience + (bonus ? ' (+' + bonus + ' for their language)' : '') + '.', now);
+    return next;
+  }
+
+  // setSpeakers records how many heroes speak the NPC's language and moves
+  // patience by the change in the start bonus, so it can be set after the
+  // attitude without starting over. It takes back only the bonus the cap of 5
+  // let through before, so the order of clicks doesn't change the result.
+  function setSpeakers(rules, gm, speakers, now) {
+    var next = normalizeGm(rules, gm);
+    var n = clamp(speakers, 0, SPEAKERS_MAX);
+    var base = next.patience - next.languageApplied;
+    var after = clamp(base + languageBonus(rules, n), 0, METER_MAX);
+    var delta = after - next.patience;
+    next.speakers = n;
+    next.languageApplied = after - base;
+    if (delta) {
+      next.patience = clamp(next.patience + delta, 0, METER_MAX);
+      pushLog(next, 'Heroes who speak their language: ' + (n >= SPEAKERS_MAX ? 'three or more' : n ? 'one or two' : 'none') +
+        '. Patience ' + (delta > 0 ? '+' : '') + delta + ' (now ' + next.patience + ').', now);
+      return settle(next, now);
+    }
     return next;
   }
 
@@ -155,7 +200,10 @@
   function tierKey(tier) { return tier === 1 ? 't1' : tier === 3 ? 't3' : 't2'; }
 
   // applyArgument applies one argument using the deltas in negotiation.json.
-  // arg = { type: 'appeal'|'none'|'pitfall'|'lie', slug, tier: 1|2|3 }.
+  // arg = { type: 'appeal'|'none'|'pitfall'|'lie', slug, tier: 1|2|3,
+  //         natural?: the dice's own total, or true for "a natural 19 or 20",
+  //         repeat?: true }.
+  // `natural` and `repeat` matter only to an argument with no motivation.
   function applyArgument(rules, gm, arg, now) {
     var next = normalizeGm(rules, gm);
     if (next.over) return next;
@@ -178,16 +226,31 @@
       d = a['argument-caught-in-lie'];
       label = 'Caught in a lie';
     } else {
-      d = a['argument-no-motivation'].tiers[tierKey(tier)];
-      label = 'Argument with no motivation' + tierText;
+      var none = a['argument-no-motivation'];
+      // The same argument twice with no motivation is an automatic tier 1.
+      if (arg.repeat === true && none.repeat_tier) {
+        tier = clamp(none.repeat_tier, 1, 3);
+        label = 'Same argument again, no motivation (automatic tier ' + tier + ')';
+      } else {
+        label = 'Argument with no motivation' + tierText;
+      }
+      d = none.tiers[tierKey(tier)];
+      var nat = none.natural;
+      var natHit = arg.natural === true || (nat && Array.isArray(nat.rolls) && nat.rolls.indexOf(Number(arg.natural)) >= 0);
+      if (arg.repeat !== true && nat && natHit) {
+        d = { interest: d.interest, patience: nat.patience };
+        label += ', natural ' + (arg.natural === true ? nat.rolls.join(' or ') : Number(arg.natural));
+      }
     }
     var di = Number(d.interest) || 0;
     var dp = Number(d.patience) || 0;
     next.interest = clamp(next.interest + di, 0, METER_MAX);
     next.patience = clamp(next.patience + dp, 0, METER_MAX);
-    // A motivation counts as appealed to (and becomes known) only when the
-    // argument actually raised interest; a pitfall is learned by touching it.
-    if (arg.type === 'appeal' && di > 0 && next.used.indexOf(arg.slug) < 0) {
+    // "Each motivation can be successfully appealed to only once", and a
+    // successful appeal is one with no pitfall and no lie, whatever the roll:
+    // so any appeal uses the motivation up and makes it known. A pitfall is
+    // learned by touching it.
+    if (arg.type === 'appeal' && next.used.indexOf(arg.slug) < 0) {
       next.used = next.used.concat([arg.slug]);
       if (next.found.motivations.indexOf(arg.slug) < 0) next.found.motivations.push(arg.slug);
     }
@@ -236,6 +299,7 @@
     startOver: startOver,
     LOG_CAP: LOG_CAP, buildRules: buildRules, normalizeGm: normalizeGm, startFromAttitude: startFromAttitude,
     applyArgument: applyArgument, derivePublic: derivePublic, setMeter: setMeter, settle: settle,
+    languageBonus: languageBonus, setSpeakers: setSpeakers, SPEAKERS_MAX: SPEAKERS_MAX,
     endReason: endReason, motivationName: motivationName, clamp: clamp, pushLog: pushLog
   };
   if (typeof window !== 'undefined') window.ChronicleDrawSteelNegotiation = Logic;
@@ -413,6 +477,11 @@
       headHtml(gm, ui.open) + '<div class="dsn-body" id="dsn-body"><div' + (ui.open ? '' : ' inert') + '><div class="dsn-inner">';
     out += '<div class="dsn-row"><span class="dsn-field"><label for="dsn-att">Starting attitude</label>' +
       '<select id="dsn-att" data-act="attitude" data-k="attitude"' + d + '>' + attOpts + '</select></span>' +
+      (rules.language && rules.language.length ? '<span class="dsn-field"><label for="dsn-lang">Heroes who speak their language</label>' +
+        '<select id="dsn-lang" data-act="speakers" data-k="speakers"' + d + '>' +
+        [[0, 'None'], [1, 'One or two'], [SPEAKERS_MAX, 'Three or more']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (o[0] === gm.speakers || (o[0] === 1 && gm.speakers === 2) ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select></span>' : '') +
       '<span class="dsn-field"><label for="dsn-imp">Impression</label>' +
       '<input id="dsn-imp" type="number" min="1" max="12" step="1" data-act="impression" data-k="impression" value="' +
       (gm.impression === null ? '' : gm.impression) + '"' + d + '></span></div>';
@@ -427,11 +496,22 @@
     if (gm.over) out += '<p class="dsn-over">' + esc(Logic.endReason(gm)) + '</p>';
     var dd = (busy || gm.over) ? ' disabled' : '';
     out += '<div class="dsn-row">' + argSelectHtml(rules, gm, sel, busy || gm.over);
-    if (needsTier(gm, parsed)) {
+    var none = rules.args['argument-no-motivation'];
+    var canRepeat = parsed.type === 'none' && !!none.repeat_tier;
+    var repeat = canRepeat && ui.repeat;
+    if (needsTier(gm, parsed) && !repeat) {
       out += '<select data-act="tier" data-k="tier" aria-label="Test result"' + dd + '>' +
         [[1, '11 or less'], [2, '12 to 16'], [3, '17 or more']].map(function (t) {
           return '<option value="' + t[0] + '"' + (t[0] === ui.tier ? ' selected' : '') + '>' + t[1] + '</option>';
         }).join('') + '</select>';
+    }
+    if (canRepeat) {
+      out += '<label class="dsn-field"><input type="checkbox" data-act="repeat" data-k="repeat"' + (repeat ? ' checked' : '') + dd +
+        '> Same argument again (automatic tier ' + esc(String(none.repeat_tier)) + ')</label>';
+    }
+    if (parsed.type === 'none' && none.natural && !repeat) {
+      out += '<label class="dsn-field"><input type="checkbox" data-act="natural" data-k="natural"' + (ui.natural ? ' checked' : '') + dd +
+        '> Natural ' + esc(none.natural.rolls.join(' or ')) + ' (patience stays)</label>';
     }
     out += '<button type="button" class="dsn-btn primary" data-act="argue" data-k="argue"' + dd + '>Make the argument</button></div>';
     if (gm.log.length) {
@@ -479,7 +559,7 @@
       this.entityId = config.entity_id || config.entityId || ds.entityId || '';
       this.rules = null;
       this.gm = null;
-      this.ui = { sel: 'none', tier: 2, status: '', open: false };
+      this.ui = { sel: 'none', tier: 2, repeat: false, natural: false, status: '', open: false };
       this.busy = false;
       this.dirty = false;
       this.timer = null;
@@ -641,6 +721,12 @@
         } else if (act === 'argue') {
           var a = parseSel(this.ui.sel);
           a.tier = this.ui.tier;
+          if (a.type === 'none') {
+            a.repeat = this.ui.repeat === true;
+            a.natural = this.ui.natural === true;
+          }
+          this.ui.repeat = false;
+          this.ui.natural = false;
           this._apply(function (gm) { return applyArgument(rules, gm, a); });
         } else if (act === 'show') {
           this._apply(function (gm) {
@@ -673,9 +759,18 @@
         });
       } else if (act === 'argsel') {
         this.ui.sel = value;
+        this.ui.repeat = false;
+        this.ui.natural = false;
         this._render();
       } else if (act === 'tier') {
         this.ui.tier = clamp(value, 1, 3);
+      } else if (act === 'speakers') {
+        this._apply(function (gm) { return Logic.setSpeakers(rules, gm, value); });
+      } else if (act === 'repeat') {
+        this.ui.repeat = !!t.checked;
+        this._render();
+      } else if (act === 'natural') {
+        this.ui.natural = !!t.checked;
       }
     },
 

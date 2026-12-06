@@ -531,9 +531,9 @@ with `properties.kind`:
 |--------|---------|--------|
 | `attitude` | The six starting attitudes (Hostile, Suspicious, Neutral, Open, Friendly, Trusting) | `interest`, `patience`: the NPC's starting values |
 | `motivation` | The twelve motivations/pitfalls | none beyond `kind`; `description` holds the motivation, pitfall and appeal text |
-| `argument-outcome` | Appeal to motivation, motivation already appealed to, no motivation or pitfall, pitfall used, caught in a lie | `tiers` = `{t1, t2, t3}` each `{interest, patience}` deltas for the power-roll cases (`test`, `roll` name the test); `interest`/`patience` deltas for the cases with no roll |
+| `argument-outcome` | Appeal to motivation, motivation already appealed to, no motivation or pitfall, pitfall used, caught in a lie | `tiers` = `{t1, t2, t3}` each `{interest, patience}` deltas for the power-roll cases (`test`, `roll` name the test); `interest`/`patience` deltas for the cases with no roll; no motivation also carries `natural` (`{rolls: [19, 20], patience}`: the patience change on those natural rolls) and `repeat_tier` (the automatic tier for the same argument twice) |
 | `offer` | One per Interest level 0-5 | `interest` (the level), `response` (the published "Yes, and..." label) |
-| `rule` | The procedural rules | text in `description`; `interest`/`patience` carry `minimum`/`maximum`, `uncovering-motivations` carries `roll` and `tiers` (patience only), `renown-and-negotiation` carries `impression_table` |
+| `rule` | The procedural rules | text in `description`; `interest`/`patience` carry `minimum`/`maximum`, `uncovering-motivations` carries `roll` and `tiers` (patience only), `renown-and-negotiation` carries `impression_table`, `language-and-patience` carries `patience_bonus` (`[{speakers, patience}]`, the bonus at the start for at least that many heroes who speak the NPC's language) and `maximum` |
 
 Deltas are signed numbers, `0` meaning no change. The chapter's worked "Sample
 Negotiation" is not reproduced (see `data/NOTICE.md`).
