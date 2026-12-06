@@ -8684,7 +8684,8 @@
       '  Q .sh-dkit dd { margin:0;font-weight:700;color:var(--paper-ink);text-align:right; }',
       '  Q .sh-dpane .sh-dkit { display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px;padding:0 8px; }',
       // Tabs: the open one is underlined in the accent. They stay in view under the pinned strip.
-      '  Q .sh-dtabs { position:sticky;top:calc(var(--sh-stick,0px) + var(--sh-pin-h,52px));z-index:3;display:flex;flex-wrap:wrap;gap:0 28px;margin-top:20px;background:var(--color-bg-primary,var(--paper));border-bottom:var(--shape-rule,1px) solid var(--paper-edge); }',
+      '  Q .sh-dtabs { position:sticky;top:calc(var(--sh-stick,0px) + var(--sh-pin-h,52px));z-index:3;display:flex;flex-wrap:wrap;gap:0 28px;margin-top:20px;padding:0 8px;background:var(--color-bg-primary,var(--paper));border-bottom:var(--shape-rule,1px) solid var(--paper-edge); }',
+      // The tabs, the filter row and the section text share one 8px inset, so the bar's tint never meets its first word.
       '  Q .sh-dtab { display:inline-flex;align-items:baseline;min-height:44px;margin-bottom:-1px;padding:12px 0 10px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font:600 calc(12px * var(--ts)) var(--paper-ui-font);letter-spacing:.09em;text-transform:uppercase;color:var(--paper-mute);transition:color var(--dur-micro) var(--ease-out); }',
       '  Q .sh-dtab:hover { color:var(--paper-ink); }',
       '  Q .sh-dtab[aria-selected="true"] { color:var(--paper-accent);border-bottom-color:var(--paper-accent); }',
@@ -8716,7 +8717,8 @@
       '  Q .sh-dpane .sh-dmore { margin:10px 8px 0; }',
       // Abilities: a filter row, then one grid per action with its own columns, one line per ability.
       '  Q .sh-dabs [hidden] { display:none !important; }',
-      '  Q .sh-dfilt { display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0 0 4px; }',
+      '  Q .sh-dfilt { display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0 0 4px;padding:0 8px; }',
+      '  Q .sh-dmain :is(.sh-dabs, .sh-dpane) > .sh-empty { padding:0 8px; }',
       '  Q .sh-dfilt button { min-height:40px;padding:8px 0;border:0;background:none;cursor:pointer;font:400 calc(13.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink-soft);text-underline-offset:6px; }',
       '  Q .sh-dfilt button:hover { color:var(--paper-ink);text-decoration:underline; }',
       '  Q .sh-dfilt button[aria-pressed="true"] { font-weight:600;color:var(--paper-accent);text-decoration:underline;text-decoration-thickness:2px; }',
