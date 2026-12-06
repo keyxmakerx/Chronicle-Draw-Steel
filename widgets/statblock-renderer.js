@@ -466,14 +466,158 @@ var DrawSteelStatblock = (function () {
 
   function figure(v) { return v === null || v === undefined || v === '' ? '—' : esc(v); }
 
-  // keywordHtml shows an ability keyword with its glossary definition on hover,
-  // as the character sheet does, when the glossary knows the word.
+  // keywordHtml shows an ability keyword with its rule card when the glossary
+  // (or the ability keyword list it loads) knows the word.
   function keywordHtml(k, ref) {
-    var en = (ref && ref.getEntry) ? ref.getEntry(k) : null;
-    if (en && en.description) {
-      return '<span class="ds-ref ds-ref--combat" tabindex="0" data-ref-tip="' + esc(en.description) + '">' + esc(k) + '</span>';
+    return term(ref, k, k);
+  }
+
+  // ── Rule words on the stat block ──────────────────────────────────────────
+
+  // term is a word with the glossary's rule card when the glossary knows the
+  // rule, else the plain word. say replaces the card's one line for this use.
+  function term(ref, slug, label, say) {
+    var en = (ref && ref.getEntry) ? ref.getEntry(slug) : null;
+    if (!en) return esc(label);
+    return '<span class="ds-ref ds-ref--combat" tabindex="0" role="button" data-ref-id="' + esc(String(en.slug || slug).toLowerCase()) + '"' +
+      (say ? ' data-ref-say="' + esc(say) + '"' : '') + ' data-ref-tip="' + esc(en.description || en.summary || '') + '">' + esc(label) + '</span>';
+  }
+
+  var CHAR_NAME = { M: 'Might', A: 'Agility', R: 'Reason', I: 'Intuition', P: 'Presence' };
+  // The kind of action an ability is, as the glossary names the rule.
+  var KIND_RULE = { signature: 'signature-ability', action: 'main-action', maneuver: 'maneuver', triggered: 'triggered-action', free: 'free-triggered-action' };
+  var MOVE_RULE = { fly: 'fly', burrow: 'burrow', climb: 'climb-or-swim', swim: 'climb-or-swim', hover: 'hover', teleport: 'teleport' };
+  var SHAPE_RE = /\b(aura|burst|cube|line|wall)\b/i;
+  var TAG_SPLIT = /(<[^>"]*(?:"[^"]*"[^>"]*)*>)/;
+
+  // marks lights the rule words a stat block writes in its own shorthand: a
+  // potency ("M &lt; 2") and a Malice cost ("1 Malice"). It works on rendered
+  // HTML, on the text between tags only and never inside another rule word.
+  // Rules a stat block names in plain prose that the condition scan misses.
+  var PROSE_RULES = [
+    [/\b(Escape Grab)\b/i, 'escape-grab'], [/\b(Knockback)\b/i, 'knockback'], [/\b(line of effect)\b/i, 'line-of-effect'],
+    [/\b(high ground)\b/i, 'high-ground'], [/\b(unconscious)\b/i, 'unconscious'], [/\b(concealment)\b/i, 'concealment'],
+    [/\b(opportunity attacks?)\b/i, 'opportunity-attack'], [/\b(push(?:es|ed)?)\b/i, 'push'], [/\b(pull(?:s|ed)?)\b/i, 'pull'],
+    [/\b(slides?)\b/i, 'slide'], [/\b(shifts?)\b/i, 'shift'], [/\b(teleports?)\b/i, 'teleport'], [/\b(save ends)\b/i, 'save-ends']
+  ];
+
+  function marks(html, ref) {
+    if (!ref || !ref.getEntry || !html) return html;
+    var parts = String(html).split(TAG_SPLIT), depth = 0, done = {};
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (i % 2 === 1) {
+        if (depth > 0 && /^<span\b/i.test(p)) depth++;
+        else if (/^<span\b[^>]*\bds-ref\b/i.test(p)) depth = 1;
+        else if (depth > 0 && /^<\/span/i.test(p)) depth--;
+        continue;
+      }
+      if (depth > 0) continue;
+      parts[i] = p.replace(/\b([MARIP]) ?&lt; ?(\d+)\b/g, function (m, c, v) {
+        return term(ref, 'potency', c + ' < ' + v, 'Lands only if the target’s ' + CHAR_NAME[c] + ' is below ' + v + '.');
+      }).replace(/\b(\d+) Malice\b/g, function (m, n) {
+        return term(ref, 'malice', n + ' Malice', 'Costs the Director ' + n + ' Malice.');
+      });
+      // Each prose rule once per passage, and only in text no rule word holds:
+      // the split is redone per rule so a word just lit is never lit again.
+      PROSE_RULES.forEach(function (r) {
+        if (done[r[1]] || !ref.getEntry(r[1])) return;
+        var bits = parts[i].split(TAG_SPLIT), d = 0;
+        for (var j = 0; j < bits.length; j += 1) {
+          if (j % 2 === 1) { if (/^<span\b/i.test(bits[j])) d++; else if (/^<\/span/i.test(bits[j])) d--; continue; }
+          if (d === 0 && r[0].test(bits[j])) {
+            bits[j] = bits[j].replace(r[0], function (m, w) { return term(ref, r[1], w); });
+            done[r[1]] = true;
+            break;
+          }
+        }
+        parts[i] = bits.join('');
+      });
     }
-    return esc(k);
+    return parts.join('');
+  }
+
+  // distanceHtml lights a distance's reach (Melee, Ranged) and area shape.
+  function distanceHtml(d, ref) {
+    var s = String(d == null ? '' : d);
+    if (!ref) return esc(s);
+    var m = /^(Melee|Ranged)\b/i.exec(s);
+    var head = m ? term(ref, m[1].toLowerCase(), m[1]) : '';
+    var rest = m ? s.slice(m[1].length) : s;
+    var shape = SHAPE_RE.exec(rest);
+    if (!shape) return head + esc(rest);
+    return head + esc(rest.slice(0, shape.index)) + term(ref, shape[1].toLowerCase(), shape[1]) + esc(rest.slice(shape.index + shape[1].length));
+  }
+
+  // movementHtml lights each movement type a creature lists.
+  function movementHtml(list, ref) {
+    return list.map(function (w) {
+      var k = String(w).trim().toLowerCase().split(/\s+/)[0];
+      return MOVE_RULE[k] ? term(ref, MOVE_RULE[k], w) : esc(w);
+    }).join(', ');
+  }
+
+  // rulesAtHand lists the rules a drawn stat block uses, in the order it uses
+  // them, once each (a potency or a cost once per value). Reads the HTML so it
+  // can never list a rule the block does not show.
+  function rulesAtHand(html, ref) {
+    var out = [], seen = {};
+    if (!ref || !ref.getEntry) return out;
+    var re = /<span\b((?:[^>"]|"[^"]*")*)>([^<]*)<\/span>/g, m;
+    while ((m = re.exec(String(html || '')))) {
+      var attrs = m[1];
+      if (!/\bds-ref\b/.test(attrs)) continue;
+      var id = (/\bdata-ref-id="([^"]+)"/.exec(attrs) || [])[1];
+      if (!id) continue;
+      var say = (/\bdata-ref-say="([^"]*)"/.exec(attrs) || [])[1] || '';
+      var key = id + (say ? '|' + say : '');
+      if (seen[key] || RAH_SKIP[id]) continue;
+      var en = ref.getEntry(id);
+      if (!en) continue;
+      seen[key] = true;
+      var cat = (en.properties && en.properties.category) || en.category || '';
+      out.push({
+        id: id,
+        // A potency or a cost is named as the block writes it ("M < 2").
+        name: say ? unesc(m[2]) : (en.name || id),
+        kind: id === 'malice' ? 'Director’s resource' : (KIND_WORD[cat] || cat),
+        line: say ? unesc(say) : (ref.shortOf ? ref.shortOf(en) : String(en.summary || '')),
+        full: ref.fullOf ? ref.fullOf(en) : String(en.description || '')
+      });
+    }
+    return out;
+  }
+  var KIND_WORD = { combat: 'rule', resource: 'resource', action: 'action', keyword: 'keyword', condition: 'condition', movement: 'movement', duration: 'duration' };
+  // Rules every creature has (its figures, how far it reaches, the everyday
+  // keywords) keep their cards on the block but stay out of the drawer, which
+  // is for what this creature does differently.
+  var RAH_SKIP = { size: 1, speed: 1, stability: 1, 'free-strike': 1, distance: 1, melee: 1, ranged: 1, strike: 1, weapon: 1, winded: 1 };
+
+  function unesc(s) {
+    return String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  }
+
+  // rahHtml is the Rules at hand tab and its drawer. open: the drawer shows;
+  // unfolded: ids whose whole rule is shown.
+  function rahHtml(items, who, open, unfolded, uid) {
+    if (!items.length) return '';
+    var id = 'sbx-rah-' + esc(uid || 'x');
+    var u = unfolded || {};
+    var rows = items.map(function (it, i) {
+      var isOpen = !!u[it.id + '|' + it.name];
+      var full = isOpen && it.full && it.full !== it.line
+        ? it.full.split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p.trim()) + '</p>'; }).join('') : '';
+      return '<li class="sbx-rah-row' + (isOpen ? ' is-open' : '') + '">' +
+        '<button type="button" class="sbx-rah-b" data-sbx-rah-row="' + esc(it.id + '|' + it.name) + '" aria-expanded="' + isOpen + '"' + (it.full && it.full !== it.line ? '' : ' disabled') + '>' +
+        '<span class="sbx-rah-t"><b>' + esc(it.name) + '</b><small>' + esc(it.kind) + '</small></span>' +
+        '<span class="sbx-rah-l">' + esc(it.line) + '</span></button>' +
+        (full ? '<div class="sbx-rah-full">' + full + '</div>' : '') + '</li>';
+    }).join('');
+    return '<div class="sbx-rah-side' + (open ? ' is-open' : '') + '">' +
+      '<button type="button" class="sbx-rah-tab" data-sbx-act="rah" aria-expanded="' + !!open + '" aria-controls="' + id + '">Rules at hand</button>' +
+      '<aside class="sbx-rah" id="' + id + '" aria-label="Rules at hand"' + (open ? '' : ' hidden') + '>' +
+      '<p class="sbx-rah-cap">Rules at hand · ' + esc(who) + '’s turn</p><ul class="sbx-rah-list">' + rows + '</ul>' +
+      '<p class="sbx-rah-hint">Only the rules this creature uses, one line each. Press a line for the whole rule.</p></aside></div>';
   }
 
   // oddsHtml is the director's at-a-glance chance of each tier for this roll.
@@ -501,30 +645,30 @@ var DrawSteelStatblock = (function () {
     var live = !!(o.live && key);
     var type = slug(a.type);
     var kind = a.label || KIND[type] || cap(type);
-    var name = esc(a.name || 'Untitled');
+    var name = marks(esc(a.name || 'Untitled'), ref);
     if (live) name = '<span class="sbx-term" tabindex="0" data-sbx-ab="' + esc(key) + '">' + name + '</span>';
     var tag = (o.tag && key) ? o.tag('item', key) : '';
-    var h = '<section class="sbx-ab"' + (live ? ' data-sbx-key="' + esc(key) + '"' : '') + '><div class="sbx-ab-top"><h4 class="sbx-ab-name">' + name + '</h4>' + tag + (kind ? '<span class="sbx-kind">' + esc(kind) + '</span>' : '') + '</div>';
+    var h = '<section class="sbx-ab"' + (live ? ' data-sbx-key="' + esc(key) + '"' : '') + '><div class="sbx-ab-top"><h4 class="sbx-ab-name">' + name + '</h4>' + tag + (kind ? '<span class="sbx-kind">' + (KIND_RULE[type] && !a.label ? term(ref, KIND_RULE[type], kind) : esc(kind)) + '</span>' : '') + '</div>';
     var kws = parseList(a.keywords).filter(function (k) { return k !== 'Attack'; });
     if (kws.length || a.distance || a.target) {
       h += '<dl class="sbx-meta">' +
         (kws.length ? '<div><dt>Keywords</dt><dd>' + kws.map(function (k) { return keywordHtml(k, ref); }).join(', ') + '</dd></div>' : '') +
-        (a.distance ? '<div><dt>Distance</dt><dd>' + esc(a.distance) + '</dd></div>' : '') +
+        (a.distance ? '<div><dt>' + term(ref, 'distance', 'Distance') + '</dt><dd>' + distanceHtml(a.distance, ref) + '</dd></div>' : '') +
         (a.target ? '<div><dt>Target</dt><dd>' + esc(a.target) + '</dd></div>' : '') + '</dl>';
     }
-    if (a.trigger) h += '<p class="sbx-eff"><b>Trigger</b> ' + text(a.trigger, ref) + '</p>';
+    if (a.trigger) h += '<p class="sbx-eff"><b>Trigger</b> ' + marks(text(a.trigger, ref), ref) + '</p>';
     if (a.tier1 || a.tier2 || a.tier3) {
       var bonus = rollBonus(a.power_roll);
       var roll = bonus !== null ? 'Power roll ' + signed(bonus) : (a.power_roll ? 'Power roll ' + String(a.power_roll) : 'Power roll');
       h += '<p class="sbx-roll"><span>' + esc(roll) + '</span>' + (live && bonus !== null ? rollButtonHtml(key, bonus, a.name) : '') + oddsHtml(bonus) + '</p><ul class="sbx-tiers">' +
         TIERS.map(function (t) {
-          return a[t[0]] ? '<li><span class="sbx-t">' + t[1] + '</span><span>' + text(a[t[0]], ref) + '</span></li>' : '';
+          return a[t[0]] ? '<li><span class="sbx-t">' + t[1] + '</span><span>' + marks(text(a[t[0]], ref), ref) + '</span></li>' : '';
         }).join('') + '</ul>';
     }
     var eff = a.effect || a.description;
-    if (eff) h += '<p class="sbx-eff">' + (type === 'trait' ? '' : '<b>Effect</b> ') + text(eff, ref) + '</p>';
+    if (eff) h += '<p class="sbx-eff">' + (type === 'trait' ? '' : '<b>Effect</b> ') + marks(text(eff, ref), ref) + '</p>';
     var vp = num(a.spend_vp);
-    if (vp !== null && vp > 0) h += '<p class="sbx-eff"><b>Spend ' + vp + ' Malice</b> ' + text(a.spend_effect || 'Enhanced effect', ref) + '</p>';
+    if (vp !== null && vp > 0) h += '<p class="sbx-eff"><b>Spend ' + term(ref, 'malice', vp + ' Malice', 'Costs the Director ' + vp + ' Malice.') + '</b> ' + marks(text(a.spend_effect || 'Enhanced effect', ref), ref) + '</p>';
     return h + '</section>';
   }
 
@@ -591,9 +735,11 @@ var DrawSteelStatblock = (function () {
       mk(pr.ev, 'Encounter value') + '</span></div></header>';
     // A form's view captions each figure with where it comes from.
     function tg(k) { return o.tag ? o.tag('fig', k) : ''; }
-    h += '<div class="sbx-strip">' + cell('Size', esc(c.size), tg('size')) + cell('Speed', figure(c.speed), tg('speed')) +
-      cell('Stamina', figure(c.stamina) + mk(pr.stamina, 'Stamina'), tg('stamina')) + cell('Stability', figure(c.stability), tg('stability')) +
-      cell('Free strike', figure(freeStrikeNumber(c.free_strike) !== null ? freeStrikeNumber(c.free_strike) : c.free_strike) + mk(pr.free_strike, 'Free strike'), tg('free_strike')) + '</div>';
+    // The full block's figure names open their rules; a hover card's do not.
+    var lab = function (slug, l) { return o.compact ? l : term(o.ref, slug, l); };
+    h += '<div class="sbx-strip">' + cell(lab('size', 'Size'), esc(c.size), tg('size')) + cell(lab('speed', 'Speed'), figure(c.speed), tg('speed')) +
+      cell('Stamina', figure(c.stamina) + mk(pr.stamina, 'Stamina'), tg('stamina')) + cell(lab('stability', 'Stability'), figure(c.stability), tg('stability')) +
+      cell(lab('free-strike', 'Free strike'), figure(freeStrikeNumber(c.free_strike) !== null ? freeStrikeNumber(c.free_strike) : c.free_strike) + mk(pr.free_strike, 'Free strike'), tg('free_strike')) + '</div>';
     h += '<div class="sbx-strip sbx-chars">' + CHARS.map(function (k) { return cell(cap(k), signed(c[k]), tg(k)); }).join('') + '</div>';
     if (o.compact) {
       // A hover card names the creature's signature ability; the shared card's
@@ -602,12 +748,12 @@ var DrawSteelStatblock = (function () {
       if (sig && sig.name) h += '<p class="sbx-sig"><span class="sbx-sig-k">Signature</span> ' + esc(sig.name) + '</p>';
       return h + '</article>';
     }
-    var lines = [];
-    if (c.immunities.length) lines.push('<b>Immunities</b> ' + text(c.immunities.join(', '), o.ref));
-    if (c.weaknesses.length) lines.push('<b>Weaknesses</b> ' + text(c.weaknesses.join(', '), o.ref));
-    if (c.winded !== null) lines.push('<b>Winded</b> at ' + esc(c.winded) + ' Stamina');
-    if (c.movement.length) lines.push('<b>Movement</b> ' + esc(c.movement.join(', ')));
-    if (c.with_captain) lines.push('<b>With a captain</b> ' + text(c.with_captain, o.ref));
+    var lines = [], R = o.ref;
+    if (c.immunities.length) lines.push('<b>' + term(R, 'damage-immunity', 'Immunities') + '</b> ' + text(c.immunities.join(', '), R));
+    if (c.weaknesses.length) lines.push('<b>' + term(R, 'damage-weakness', 'Weaknesses') + '</b> ' + text(c.weaknesses.join(', '), R));
+    if (c.winded !== null) lines.push('<b>' + term(R, 'winded', 'Winded') + '</b> at ' + esc(c.winded) + ' Stamina');
+    if (c.movement.length) lines.push('<b>Movement</b> ' + movementHtml(c.movement, R));
+    if (c.with_captain) lines.push('<b>' + term(R, 'captain', 'With a captain') + '</b> ' + marks(text(c.with_captain, R), R));
     if (lines.length) h += '<p class="sbx-line">' + lines.join(' <span class="sbx-dot">·</span> ') + '</p>';
     c.traits.forEach(function (t, i) {
       h += abilityHtml({ name: t.name, type: 'trait', label: 'Trait', description: t.description }, o, 't' + i);
@@ -1084,7 +1230,48 @@ var DrawSteelStatblock = (function () {
     '.sbx-gone li{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:var(--color-text-secondary,#4b5563)}',
     '.sbx-gone li>span{text-decoration:line-through;text-decoration-color:rgba(107,114,128,.5)}',
     '@media (max-width:640px){.sbx-head.has-pic{flex-wrap:wrap}.sbx-pic{flex-basis:56px;width:56px;height:56px}}',
-    '@media (max-width:640px){.sbx-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.sbx-rank{flex-basis:100%;align-items:flex-start;text-align:left}.sbx-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}'
+    '@media (max-width:640px){.sbx-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.sbx-rank{flex-basis:100%;align-items:flex-start;text-align:left}.sbx-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+    // Rules at hand: a tab (small capitals, a hairline under it and up one
+    // side) with the drawer hanging from it. Narrow, the tab sits above the
+    // block and the drawer drops under it; with room, the tab stands on the
+    // block's edge and the drawer opens beside it.
+    // A figure's name, a kind of action and a label are rule words too, but
+    // quiet ones: their own colour, with only the dotted line to say so.
+    '.sbx-l .ds-ref,.sbx-meta dt .ds-ref,.sbx-kind .ds-ref,.sbx-line b .ds-ref{color:inherit;font-weight:inherit}',
+    '.sbx-withrah{container-type:inline-size;container-name:sbxrah;display:flex;flex-wrap:wrap;align-items:flex-start}',
+    '.sbx-withrah-main{flex:1 1 100%;min-width:0}',
+    '.sbx-rah-side{order:-1;flex:1 1 100%;display:flex;flex-direction:column;align-items:flex-end;margin:0 0 10px}',
+    '.sbx-rah-tab{background:none;border:0;border-bottom:var(--shape-edge,1px) solid currentColor;border-left:var(--shape-edge,1px) solid currentColor;padding:6px 10px;font:inherit;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--color-text-primary,#111827);cursor:pointer}',
+    '.sbx-rah-tab:hover{color:var(--color-accent-link,var(--color-accent,#6366f1))}',
+    '.sbx-rah-tab:focus-visible,.sbx-rah-b:focus-visible{outline:2px solid var(--color-accent,#6366f1);outline-offset:2px}',
+    '.sbx-rah{align-self:stretch;margin-top:-1px;padding:12px 14px;border:var(--shape-edge,1px) solid var(--color-border,#e5e7eb);border-radius:var(--shape-r-panel,8px);background:var(--color-card-bg,#fff);display:flex;flex-direction:column;gap:2px}',
+    '.sbx-rah[hidden]{display:none}',
+    '.sbx-rah-side.is-open .sbx-rah{animation:sbx-rah-in var(--dur-standard,200ms) var(--ease-out,cubic-bezier(.16,1,.3,1)) both}',
+    '@keyframes sbx-rah-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}',
+    'html[data-motion="off"] .sbx-rah-side .sbx-rah,html[data-motion="calm"] .sbx-rah-side .sbx-rah,html[data-cz-reduce] .sbx-rah-side .sbx-rah{animation:none}',
+    '@media (prefers-reduced-motion:reduce){.sbx-rah-side .sbx-rah{animation:none}}',
+    '.sbx-rah-cap{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--color-text-secondary,#4b5563)}',
+    '.sbx-rah-list{list-style:none;margin:0;padding:0}',
+    '.sbx-rah-row{border-bottom:1px solid var(--color-border,#e5e7eb)}',
+    '.sbx-rah-row:last-child{border-bottom:0}',
+    '.sbx-rah-b{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 0;font:inherit;color:inherit;cursor:pointer}',
+    '.sbx-rah-b:disabled{cursor:default;opacity:1}',
+    '.sbx-rah-row.is-open .sbx-rah-b,.sbx-rah-b:hover:not(:disabled){color:var(--color-text-primary,#111827)}',
+    '.sbx-rah-t{display:flex;gap:8px;align-items:baseline}',
+    '.sbx-rah-t b{color:var(--color-text-primary,#111827);font-weight:600}',
+    '.sbx-rah-t small{margin-left:auto;font-size:12px;color:var(--color-text-secondary,#4b5563);white-space:nowrap}',
+    '.sbx-rah-l{display:block;margin-top:2px;font-size:13px}',
+    '.sbx-rah-full{padding:0 0 8px;font-size:13px}',
+    '.sbx-rah-full p{margin:0 0 6px}',
+    '.sbx-rah-hint{margin:8px 0 0;font-size:12px;color:var(--color-text-secondary,#4b5563)}',
+    '@media (pointer:coarse){.sbx-rah-tab,.sbx-rah-b{min-height:44px}}',
+    '@container sbxrah (min-width:760px){' +
+      '.sbx-withrah-main{flex:1 1 0}' +
+      '.sbx-rah-side{order:0;flex:0 0 auto;flex-direction:row;align-items:flex-start;margin:0 0 0 14px}' +
+      // Turned to read upward; the hairline then shows under it and up the side facing the drawer.
+      '.sbx-rah-tab{writing-mode:vertical-rl;transform:rotate(180deg);border-bottom:0;border-left:0;border-top:var(--shape-edge,1px) solid currentColor;border-right:0;border-left:var(--shape-edge,1px) solid currentColor;padding:10px 7px;min-height:0}' +
+      '.sbx-rah{width:300px;margin:0;border-radius:0;border-width:0 0 0 var(--shape-edge,1px)}' +
+    '}'
   ].join('\n');
 
   // injectStyles puts the CSS in <head> once. It must never go inside a mount
@@ -1226,6 +1413,10 @@ var DrawSteelStatblock = (function () {
     rollBonus: rollBonus,
     signed: signed,
     text: text,
+    term: term,
+    marks: marks,
+    rulesAtHand: rulesAtHand,
+    rahHtml: rahHtml,
     cap: cap,
     KIND: KIND,
     VA_ORDER: VA_ORDER,
@@ -1828,7 +2019,13 @@ function StatblockPanel(el, config) {
   this.forms = { list: [], shown: [], current: '', loaded: false, error: false, saving: false, tab: '', msg: '', msgKind: '' };
   // vr is what this page is to variants: a recipe, a variant, an original.
   this.vr = { loaded: false, doc: null, kids: [], recipes: null, open: '', pick: '', msg: '', msgHtml: '', msgKind: '', saving: false };
+  var rahOpen = false;
+  try { rahOpen = window.localStorage.getItem(RAH_KEY) === '1'; } catch (e) { rahOpen = false; }
+  this.rah = { open: rahOpen, items: [], who: '', unfolded: {} };
 }
+
+// Whether the Rules at hand drawer is open, kept per browser.
+var RAH_KEY = 'ds-statblock-rules-at-hand';
 
 StatblockPanel.prototype.start = function () {
   var self = this, S = DrawSteelStatblock;
@@ -1909,16 +2106,57 @@ StatblockPanel.prototype.render = function () {
   var body;
   if (form) {
     var v = DrawSteelForms.view(f, S.pictures(this.entity), form);
-    body = this.formNoteHtml(form, v) + S.html(name, v.fields, { ref: this.ref, refs: this.refs, picture: { art: v.art, token: v.token, page: v.art || v.token }, tag: this.tagFor(v), key: this.isGM }) +
+    body = this.formNoteHtml(form, v) + this.withRules(name, S.html(name, v.fields, { ref: this.ref, refs: this.refs, picture: { art: v.art, token: v.token, page: v.art || v.token }, tag: this.tagFor(v), key: this.isGM })) +
       this.goneHtml(v);
   } else {
-    body = this.sourceHtml() + S.html(name, f, { ref: this.ref, refs: this.refs, book: this.bookProps(), picture: S.pictures(this.entity), key: this.isGM });
+    body = this.sourceHtml() + this.withRules(name, S.html(name, f, { ref: this.ref, refs: this.refs, book: this.bookProps(), picture: S.pictures(this.entity), key: this.isGM }));
   }
   this.el.innerHTML = '<div class="sbx-wrap">' + bar + pub + this.tabsHtml() + '<div class="sbx-msg" role="status" aria-live="polite"></div>' + this.playHtml() + body +
     (this.isGM && !form ? '<div data-sbx-fvtt-box>' + S.foundryHtml(f, this.fvtt) + '</div>' + this.variantsHtml() : '') + '</div>';
   this.arrive();
   this.bind();
+  if (this.ref && this.ref.bindCards && !this._unbindCards) this._unbindCards = this.ref.bindCards(this.el);
   if (!form) this.loadBook();
+};
+
+// withRules sets the Rules at hand tab and drawer beside a drawn stat block.
+// The drawer lists only the rules that block uses; whether it is open is
+// remembered for this browser.
+StatblockPanel.prototype.withRules = function (name, sbHtml) {
+  var S = DrawSteelStatblock;
+  var items = S.rulesAtHand(sbHtml, this.ref);
+  this.rah.items = items;
+  this.rah.who = name;
+  if (!items.length) return sbHtml;
+  return '<div class="sbx-withrah' + (this.rah.open ? ' is-open' : '') + '"><div class="sbx-withrah-main">' + sbHtml + '</div>' +
+    S.rahHtml(items, name, this.rah.open, this.rah.unfolded, this.eid) + '</div>';
+};
+
+StatblockPanel.prototype.toggleRules = function () {
+  var r = this.rah;
+  r.open = !r.open;
+  try { window.localStorage.setItem(RAH_KEY, r.open ? '1' : '0'); } catch (e) { /* not remembered, still works */ }
+  var wrap = this.el.querySelector('.sbx-withrah');
+  if (!wrap) return;
+  wrap.classList.toggle('is-open', r.open);
+  var side = wrap.querySelector('.sbx-rah-side'), tab = wrap.querySelector('.sbx-rah-tab'), box = wrap.querySelector('.sbx-rah');
+  if (side) side.classList.toggle('is-open', r.open);
+  if (tab) tab.setAttribute('aria-expanded', String(r.open));
+  if (box) box.hidden = !r.open;
+};
+
+// unfoldRule shows or folds one rule's whole text in the drawer, redrawing the
+// drawer alone so the page keeps its place and the row keeps focus.
+StatblockPanel.prototype.unfoldRule = function (key) {
+  var S = DrawSteelStatblock, r = this.rah;
+  r.unfolded[key] = !r.unfolded[key];
+  var side = this.el.querySelector('.sbx-rah-side');
+  if (!side) return;
+  var tmp = this.el.ownerDocument.createElement('div');
+  tmp.innerHTML = S.rahHtml(r.items, r.who, r.open, r.unfolded, this.eid);
+  if (tmp.firstChild) side.parentNode.replaceChild(tmp.firstChild, side);
+  var rows = this.el.querySelectorAll('[data-sbx-rah-row]');
+  for (var i = 0; i < rows.length; i++) if (rows[i].getAttribute('data-sbx-rah-row') === key) { rows[i].focus(); break; }
 };
 
 // arrive fades the panel in the first time it shows a stat block. The class
@@ -2624,9 +2862,12 @@ StatblockPanel.prototype.bind = function () {
       else if (which === 'form-edit') { if (self.form()) self.editForm(self.form()); }
       else if (which === 'form-show') self.toggleShown();
       else if (which === 'form-remove') self.removeForm();
+      else if (which === 'rah') self.toggleRules();
       else { self.publishOpen = !self.publishOpen; self.render(); }
       return;
     }
+    var rr = e.target.closest && e.target.closest('[data-sbx-rah-row]');
+    if (rr && self.el.contains(rr)) { self.unfoldRule(rr.getAttribute('data-sbx-rah-row')); return; }
     var va = e.target.closest && e.target.closest('[data-sbx-var], [data-sbx-var-fix], [data-sbx-var-free], [data-sbx-var-drop]');
     if (va && self.el.contains(va)) {
       if (va.hasAttribute('data-sbx-var-fix')) { self.editStep('fix', va.getAttribute('data-sbx-var-fix')); return; }
@@ -3221,6 +3462,7 @@ StatblockPanel.prototype.destroy = function () {
   if (this.editor && this.editor.destroy) this.editor.destroy();
   this.editor = null;
   if (this.fold) { this.fold.close(); this.fold = null; }
+  if (this._unbindCards) { this._unbindCards(); this._unbindCards = null; }
 };
 
 DrawSteelStatblock.Panel = StatblockPanel;
