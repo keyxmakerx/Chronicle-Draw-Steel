@@ -5106,32 +5106,40 @@
         '<span class="sh-sr"> about ' + esc(name) + '</span></button>' : '') +
     '</div>';
   }
+  // Another player reading this hero sees where they come from by name only,
+  // the Director's call: the hero's own player, a Scribe and the Director
+  // also get each origin's words and its panel.
+  function originsBrief(data) {
+    return !data.isGm && !data.isOwner && !data.canEditIdentity;
+  }
+
   // Inside a panel the rows open nothing: a panel opened from a panel closes
   // its own way back.
   function originRows(data, inPanel) {
+    var brief = originsBrief(data);
     var rows = ['ancestry', 'culture', 'career', 'class'].map(function (kind) {
       var name = originName(data, kind);
       var e = originDef(data, kind);
       var t = originText(e);
       if (kind === 'class') t = t.split('\n')[0].trim();
-      var body = !name ? pEmpty('Not chosen yet.') : t ? '<p class="sh-orig-p">' + refText(t) + '</p>' : pEmpty(NO_DESC);
-      return originRow(ORIGIN_LABELS[kind], name, body, e && !inPanel ? kind : '');
+      var body = !name ? pEmpty('Not chosen yet.') : brief ? '' : t ? '<p class="sh-orig-p">' + refText(t) + '</p>' : pEmpty(NO_DESC);
+      return originRow(ORIGIN_LABELS[kind], name, body, e && !inPanel && !brief ? kind : '');
     });
     var cls = originDef(data, 'class');
     var subType = cls && cls.properties && cls.properties.subclass_type ? String(cls.properties.subclass_type) : '';
     var sub = String(f(data, 'subclass', '') || '').trim();
     if (sub || subType) {
-      var subBody = !sub ? pEmpty('Not chosen yet.') : subclassPicks(data).map(function (p) {
+      var subBody = !sub ? pEmpty('Not chosen yet.') : brief ? '' : subclassPicks(data).map(function (p) {
         var t = p.def ? String(p.def.summary || p.def.description || '').trim() : '';
         return t ? '<p class="sh-orig-p">' + (subclassPicks(data).length > 1 ? '<b>' + esc(p.name) + ':</b> ' : '') + refText(t) + '</p>' : '';
       }).join('') || pEmpty(NO_DESC);
-      rows.push(originRow(subclassLabel(subType), sub, subBody, subclassDescribed(data) && !inPanel ? 'subclass' : ''));
+      rows.push(originRow(subclassLabel(subType), sub, subBody, subclassDescribed(data) && !inPanel && !brief ? 'subclass' : ''));
     }
     // The complication is optional, so it has a row only once there is one.
     var comp = originName(data, 'complication');
     if (comp) {
       var ce = originDef(data, 'complication');
-      rows.push(originRow(ORIGIN_LABELS.complication, comp, ce ? complicationBody(ce) : pEmpty(NO_DESC), ce && !inPanel ? 'complication' : ''));
+      rows.push(originRow(ORIGIN_LABELS.complication, comp, brief ? '' : ce ? complicationBody(ce) : pEmpty(NO_DESC), ce && !inPanel && !brief ? 'complication' : ''));
     }
     return '<div class="sh-whence">' + rows.join('') + '</div>';
   }
