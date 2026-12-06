@@ -77,13 +77,65 @@ test('flat outcomes (pitfall, lie, reused) equal the data', () => {
   assert.equal(g.patience, 3 + bySlug('argument-motivation-reused').patience);
 });
 
-test('a successful appeal marks the motivation used and found; a failed one does not', () => {
-  let g = L.applyArgument(rules, base(), { type: 'appeal', slug: 'greed', tier: 2 }, NOW);
-  assert.deepEqual(g.used, ['greed']);
-  assert.deepEqual(g.found.motivations, ['greed']);
-  g = L.applyArgument(rules, base(), { type: 'appeal', slug: 'greed', tier: 1 }, NOW);
-  assert.deepEqual(g.used, []);
-  assert.deepEqual(g.found.motivations, []);
+test('any appeal uses the motivation up and makes it known, whatever the roll', () => {
+  // Heroes book: a successful appeal is one with no pitfall and no lie; the roll doesn't decide it.
+  for (const tier of [1, 2, 3]) {
+    const g = L.applyArgument(rules, base(), { type: 'appeal', slug: 'greed', tier }, NOW);
+    assert.deepEqual(g.used, ['greed'], `tier ${tier}`);
+    assert.deepEqual(g.found.motivations, ['greed'], `tier ${tier}`);
+  }
+  const again = L.applyArgument(rules, L.applyArgument(rules, base(), { type: 'appeal', slug: 'greed', tier: 1 }, NOW),
+    { type: 'appeal', slug: 'greed', tier: 3 }, NOW);
+  assert.equal(again.interest, 3 + bySlug('argument-appeal-to-motivation').tiers.t1.interest + bySlug('argument-motivation-reused').interest);
+  assert.match(again.log[again.log.length - 1].text, /again/);
+});
+
+test('no motivation: a natural 19 or 20 keeps patience, as the data says', () => {
+  const nat = bySlug('argument-no-motivation').natural;
+  assert.deepEqual(nat.rolls, [19, 20]);
+  for (const natural of [19, 20, true]) {
+    const g = L.applyArgument(rules, base(), { type: 'none', tier: 3, natural }, NOW);
+    assert.equal(g.patience, 3 + nat.patience, `natural ${natural}`);
+    assert.equal(g.interest, 3 + bySlug('argument-no-motivation').tiers.t3.interest);
+    assert.match(g.log[g.log.length - 1].text, /natural/);
+  }
+  const plain = L.applyArgument(rules, base(), { type: 'none', tier: 3, natural: 18 }, NOW);
+  assert.equal(plain.patience, 3 + bySlug('argument-no-motivation').tiers.t3.patience);
+  const appeal = L.applyArgument(rules, base(), { type: 'appeal', slug: 'greed', tier: 2, natural: 20 }, NOW);
+  assert.equal(appeal.patience, 3 + bySlug('argument-appeal-to-motivation').tiers.t2.patience, 'only arguments with no motivation');
+});
+
+test('no motivation: the same argument again is an automatic tier 1, with no natural rule', () => {
+  const p = bySlug('argument-no-motivation');
+  assert.equal(p.repeat_tier, 1);
+  const g = L.applyArgument(rules, base(), { type: 'none', tier: 3, natural: 20, repeat: true }, NOW);
+  assert.equal(g.interest, 3 + p.tiers.t1.interest);
+  assert.equal(g.patience, 3 + p.tiers.t1.patience);
+  assert.match(g.log[g.log.length - 1].text, /Same argument again/);
+});
+
+test('language: patience +1 for one or two speakers, +2 for three or more, at most 5', () => {
+  const bonus = bySlug('language-and-patience').patience_bonus;
+  assert.deepEqual(bonus, [{ speakers: 1, patience: 1 }, { speakers: 3, patience: 2 }]);
+  assert.equal(L.languageBonus(rules, 0), 0);
+  assert.equal(L.languageBonus(rules, 1), 1);
+  assert.equal(L.languageBonus(rules, 2), 1);
+  assert.equal(L.languageBonus(rules, 3), 2);
+  const neutral = rules.attitudes.find((a) => a.slug === 'neutral');
+  let g = L.startFromAttitude(rules, base({ speakers: 3 }), 'neutral', NOW);
+  assert.equal(g.patience, Math.min(5, neutral.patience + 2));
+  assert.match(g.log[g.log.length - 1].text, /language/);
+  // Set after the start: patience moves by the change in the bonus, and back.
+  g = L.setSpeakers(rules, base({ patience: 2 }), 1, NOW);
+  assert.equal(g.patience, 3);
+  assert.equal(g.speakers, 1);
+  g = L.setSpeakers(rules, g, 3, NOW);
+  assert.equal(g.patience, 4);
+  g = L.setSpeakers(rules, g, 0, NOW);
+  assert.equal(g.patience, 2);
+  assert.equal(L.setSpeakers(rules, base({ patience: 5 }), 3, NOW).patience, 5);
+  // Start over keeps who speaks the language.
+  assert.equal(L.startOver(rules, base({ speakers: 1 }), NOW).speakers, 1);
 });
 
 test('interest and patience clamp to 0..5', () => {
@@ -230,4 +282,23 @@ test('GM card starts as a closed bar showing the meters, and opening is remember
   } finally {
     delete globalThis.window;
   }
+});
+
+test('GM card offers the language count, and the repeat and natural rules for an argument with no motivation', async () => {
+  const r = await mount({ isGm: true, state: { isGm: true, public: {}, gm: { attitude: 'open', motivations: ['greed'], speakers: 3 } } });
+  const html = r.el.innerHTML;
+  assert.match(html, /Heroes who speak their language/);
+  assert.match(html, /<option value="3" selected>Three or more<\/option>/);
+  // The default pick is "No motivation", so both rules show.
+  assert.match(html, /Same argument again \(automatic tier 1\)/);
+  assert.match(html, /Natural 19 or 20 \(patience stays\)/);
+  const t = r.el.__negotiationTracker;
+  t.ui.repeat = true;
+  t._render();
+  assert.ok(!/data-act="tier"/.test(r.el.innerHTML), 'a repeated argument takes no roll');
+  assert.ok(!/data-act="natural"/.test(r.el.innerHTML));
+  t.ui.repeat = false;
+  t.ui.sel = 'appeal:greed';
+  t._render();
+  assert.ok(!/data-act="repeat"/.test(r.el.innerHTML) && !/data-act="natural"/.test(r.el.innerHTML), 'only for no motivation');
 });
