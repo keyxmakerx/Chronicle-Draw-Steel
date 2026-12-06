@@ -537,13 +537,15 @@
 
   // termHtml is a rule's name with its hint: hover or focus shows it, a tap
   // or click pins it open, Escape closes it. Without rule text it is a plain
-  // name, so a missing entry never shows an empty hint.
+  // name, so a missing entry never shows an empty hint. The hint is hidden
+  // from the accessible name of the field it sits in the label of, and read
+  // as the term's description instead.
   function termHtml(label, key, text, ui) {
     if (!text) return esc(label);
     var open = ui.tip === key;
     return '<button type="button" class="dsn-term' + (open ? ' pinned' : '') + '" data-act="term" data-term="' + escA(key) +
       '" data-k="term-' + escA(key) + '" aria-expanded="' + open + '" aria-describedby="dsn-tip-' + escA(key) + '">' + esc(label) +
-      '</button><span class="dsn-tip" role="tooltip" id="dsn-tip-' + escA(key) + '">' + esc(text) + '</span>';
+      '</button><span class="dsn-tip" aria-hidden="true" id="dsn-tip-' + escA(key) + '">' + esc(text) + '</span>';
   }
 
   // argHelpKey names the rule that decides what the picked argument does.
@@ -556,7 +558,7 @@
   }
 
   // endInfo says how a finished negotiation ended and in what tone: no deal
-  // is a failure, interest 5 a success, and running out of patience is the
+  // is a failure, interest 5 the best offer, and running out of patience is the
   // offer that interest earned, so it is neither.
   function endInfo(rules, gm) {
     var offer = (rules.offers[gm.interest] || {}).response || '';
@@ -564,7 +566,7 @@
       return { tone: 'bad', title: 'No deal.', text: 'Interest hit 0, so they end the negotiation without offering the heroes any deal.' };
     }
     if (gm.interest >= METER_MAX) {
-      return { tone: 'good', title: 'Deal.', text: 'Interest reached 5, so they make their final offer: ' + offer };
+      return { tone: 'good', title: 'Final offer.', text: 'Interest reached 5, so they make their best offer: ' + offer };
     }
     return { tone: 'mid', title: 'Out of patience.', text: 'Patience hit 0, so they make their final offer now: ' + offer };
   }
@@ -873,6 +875,12 @@
       if (type === 'click' && act !== 'term' && this.ui.tip) {
         this.ui.tip = '';
         if (!t) { this._render(); return; }
+        // Opening the panel or the rules drawer doesn't redraw, so unpin here.
+        var pinned = this.el.querySelector ? this.el.querySelector('.dsn-term.pinned') : null;
+        if (pinned && pinned.classList) {
+          pinned.classList.remove('pinned');
+          pinned.setAttribute('aria-expanded', 'false');
+        }
       }
       if (!t) return;
       // Opening and closing, hints and the rules drawer work mid-save; they

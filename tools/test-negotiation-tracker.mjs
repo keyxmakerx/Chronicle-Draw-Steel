@@ -338,7 +338,7 @@ test('the Next line says what to do: set up first, then argue, with patience lef
 test('an ended negotiation says why, in the right tone, with Start over beside it and no Next line or argument controls', async () => {
   const cases = [
     [{ interest: 0, patience: 1 }, 'bad', /No deal\.<\/strong> Interest hit 0/],
-    [{ interest: 5, patience: 2 }, 'good', /Deal\.<\/strong> Interest reached 5, so they make their final offer: Yes, and\.\.\./],
+    [{ interest: 5, patience: 2 }, "good", /Final offer\.<\/strong> Interest reached 5, so they make their best offer: Yes, and\.\.\./],
     [{ interest: 3, patience: 0 }, 'mid', /Out of patience\.<\/strong> Patience hit 0, so they make their final offer now: Yes, but\.\.\./],
   ];
   for (const [m, tone, words] of cases) {
