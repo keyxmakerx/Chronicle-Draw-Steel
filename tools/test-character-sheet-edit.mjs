@@ -181,10 +181,25 @@ test('a perk stored as a bare name shows its rules from the perk list', () => {
   assert.deepEqual(cs.featureOf({ name: 'Obj' }), { name: 'Obj' }, 'Foundry objects pass through');
 });
 
+test('GM lore: an Edit beside it for the GM only, plain text saved as `gm_notes`', () => {
+  const gm = HERO({}, { isGm: true });
+  assert.match(cs.pNotesPanel(gm), /data-cs-ed-open="gmlore"[^>]*>Write GM lore</);
+  assert.match(cs.pNotesPanel(HERO({ gm_notes: 'Secretly a prince.' }, { isGm: true })), /data-cs-ed-open="gmlore"[^>]*>Edit</);
+  // A player, even the hero's owner and editor, never sees the lore or its control.
+  const player = cs.pNotesPanel(HERO({ gm_notes: 'Secretly a prince.' }));
+  assert.ok(!/gmlore|Secretly/.test(player));
+  const ed = cs.edGmLoreHtml(HERO({ gm_notes: '<p>Owes <b>the guild</b> &amp; more</p>' }, { isGm: true }));
+  assert.ok(/<textarea[^>]*maxlength="20000"/.test(ed));
+  assert.ok(!/<b>the guild/.test(ed), 'prefill never injects markup');
+  assert.deepEqual(cs.collectEditor('gmlore', form({ text: 'New lore' }), gm).patch, { gm_notes: 'New lore' });
+  assert.ok(cs.collectEditor('gmlore', form({ text: 'x'.repeat(20001) }), gm).problem);
+  assert.ok(cs.collectEditor('gmlore', form({ text: 'x' }), HERO({})).problem, 'a non-GM save is refused');
+});
+
 test('the editors escape everything they print', () => {
   const X = '"><img src=x onerror=alert(1)>';
-  const hero = HERO({ ancestry: 'Human', career: X, perks_json: JSON.stringify([X]), skills_json: JSON.stringify([X]), languages_json: JSON.stringify([X]), backstory: X });
-  const html = cs.edSkillsHtml(hero) + cs.edPerksHtml(hero) + cs.edBackstoryHtml(hero) + cs.pTraits(hero) + cs.pNotesPanel(hero);
+  const hero = HERO({ ancestry: 'Human', career: X, perks_json: JSON.stringify([X]), skills_json: JSON.stringify([X]), languages_json: JSON.stringify([X]), backstory: X, gm_notes: X });
+  const html = cs.edSkillsHtml(hero) + cs.edPerksHtml(hero) + cs.edBackstoryHtml(hero) + cs.edGmLoreHtml(hero) + cs.pTraits(hero) + cs.pNotesPanel(hero);
   assert.ok(!/<img src=x/.test(html));
 });
 

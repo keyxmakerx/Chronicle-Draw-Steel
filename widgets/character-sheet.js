@@ -2412,7 +2412,7 @@
       var kind = btn.getAttribute('data-cs-ed-open');
       var scope = edScope(btn);
       var host = scope ? scope.querySelector('[data-cs-ed-host]') : null;
-      var build = { backstory: edBackstoryHtml, about: edAboutHtml, traits: edTraitsHtml, skills: edSkillsHtml, perks: edPerksHtml }[kind];
+      var build = { backstory: edBackstoryHtml, gmlore: edGmLoreHtml, about: edAboutHtml, traits: edTraitsHtml, skills: edSkillsHtml, perks: edPerksHtml }[kind];
       if (!host || !build) return;
       if (host.firstChild) { inst._closeEditor(scope, true); return; }
       btn.setAttribute('aria-expanded', 'true');
@@ -2427,7 +2427,7 @@
 
     // After a save the part of the sheet that shows the field is drawn
     // again, in the panel on screen and in the template it opens from.
-    var EDIT_PANEL = { backstory: ['notes', pNotesPanel], about: ['notes', pNotesPanel], skills: ['skills', pSkillsPanel], perks: ['features', pFeaturesPanel] };
+    var EDIT_PANEL = { backstory: ['notes', pNotesPanel], gmlore: ['notes', pNotesPanel], about: ['notes', pNotesPanel], skills: ['skills', pSkillsPanel], perks: ['features', pFeaturesPanel] };
     // The dashboard shows the same lists in its tabs and left column.
     // A panel's open button is the node the sheet engine hands focus back to
     // when the panel shuts, so a redraw keeps the old buttons in place.
@@ -2475,7 +2475,7 @@
       }
     }
     function refreshDash(kind, from) {
-      var ids = { skills: ['skills'], perks: ['features'], backstory: ['story'], about: ['story'] }[kind] || [];
+      var ids = { skills: ['skills'], perks: ['features'], backstory: ['story'], gmlore: ['story'], about: ['story'] }[kind] || [];
       var home = from && from.closest ? from.closest('[data-cs-dpane-body]') : null;
       ids.forEach(function (id) {
         var pane = el.querySelector('[data-cs-dpane-body="' + id + '"]');
@@ -5467,7 +5467,8 @@
       // GM notes arrive as Foundry/editor HTML, so they get the same cleaning
       // as the backstory; the line breaks survive through pre-line.
       var gm = cleanFoundryProse(f(data, 'gm_notes', ''));
-      out += '<div class="lf-grp" data-cs-anchor="story-gm"><span class="sh-k">GM lore <span class="sh-seal">GM only</span></span>' +
+      var gmEdit = data.campaignId ? ' ' + edOpen('gmlore', gm ? 'Edit' : 'Write GM lore') : '';
+      out += '<div class="lf-grp" data-cs-anchor="story-gm"><span class="sh-k">GM lore <span class="sh-seal">GM only</span></span>' + gmEdit +
         (gm ? '<p class="lore">' + refText(gm) + '</p>' : pEmpty('No GM notes.')) + '</div>';
     }
     return out;
@@ -5861,6 +5862,17 @@
       edBar('Save') + '</div>';
   }
 
+  // GM lore is the gm_notes field, which only a GM is ever handed; Foundry's
+  // director notes arrive as HTML, so the box opens on their readable text.
+  var GMLORE_MAX = 20000;
+  function edGmLoreHtml(data) {
+    var raw = String(f(data, 'gm_notes', ''));
+    var draft = /<\/?[a-z][^>]*>/i.test(raw) ? cleanFoundryProse(raw) : raw;
+    return '<div class="sh-ed" data-cs-ed-form="gmlore"><label class="sh-k" for="cs-ed-gmlore">GM lore</label>' +
+      '<textarea id="cs-ed-gmlore" class="sh-edta" data-cs-ed-ta rows="8" maxlength="' + GMLORE_MAX + '">' + esc(draft) + '</textarea>' +
+      edBar('Save') + '</div>';
+  }
+
   // The traits a hero bought, and the quiet word to change them. Nothing
   // shows for a viewer who may not edit, or an ancestry with nothing to buy.
   function pTraits(data) {
@@ -6053,6 +6065,13 @@
       var text = ta ? ta.value : '';
       if (text.length > BACKSTORY_MAX) return { problem: 'The backstory can be at most ' + BACKSTORY_MAX + ' characters.' };
       return { patch: { backstory: text } };
+    }
+    if (kind === 'gmlore') {
+      if (!data.isGm) return { problem: 'Only the GM can change the GM lore.' };
+      var gta = root.querySelector('[data-cs-ed-ta]');
+      var lore = gta ? gta.value : '';
+      if (lore.length > GMLORE_MAX) return { problem: 'The GM lore can be at most ' + GMLORE_MAX + ' characters.' };
+      return { patch: { gm_notes: lore } };
     }
     if (kind === 'traits') {
       var buy = ancestryPurchase(ancestryOf(data));
@@ -9900,7 +9919,7 @@
       loadOwnPresets: loadOwnPresets, choiceNotesHtml: choiceNotesHtml, fetchChoiceRules: fetchChoiceRules,
       ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, skillSlug: skillSlug, cleanList: cleanList,
       fixedSkill: fixedSkill, grantedSkills: grantedSkills, grantSourceText: grantSourceText,
-      listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
+      listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
       edSkillsHtml: edSkillsHtml, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists,
       wroteHere: wroteHere, fetchCarried: fetchCarried, syncDock: syncDock, dashTabs: dashTabs, dashEquipment: dashEquipment, cantPay: cantPay,
       loadOwnEntries: loadOwnEntries,
