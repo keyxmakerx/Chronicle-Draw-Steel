@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * An NPC page can fight as a monster: the page names it, the stat block panel
- * shows the borrowed stat block (to players under the NPC's own name), and
- * the director can change it, copy it to edit, or stop with Undo. The Foundry
- * module reads the same field, so its shape is pinned here.
+ * An NPC page can fight as a monster: the choice is the gm half of the page's
+ * system state, the stat block panel shows the director the borrowed stat
+ * block (players see none), and the director can change it, copy it to edit,
+ * or stop with Undo. The Foundry module reads the same state, so its shape is
+ * pinned here.
  *
  * Run: `node --test tools/test-fights-as.mjs`
  */
@@ -32,14 +33,15 @@ const bookChoice = { from: 'book', id: 'human-brawler', name: 'Human Brawler', s
 
 test('fightsAs reads the shape the Foundry module reads', () => {
   assert.equal(S.FIGHTS_AS_KEY, 'fights_as');
-  const got = S.fightsAs({ fights_as: JSON.stringify(bookChoice) });
+  const got = S.fightsAs(JSON.stringify(bookChoice));
+  assert.equal(S.fightsAs(bookChoice).id, 'human-brawler');
   assert.equal(got.from, 'book');
   assert.equal(got.id, 'human-brawler');
   assert.equal(got.stats.stamina, 40);
-  assert.deepEqual(S.fightsAs({ fights_as: { from: 'foundry', name: ' Ogre ', level: '3' } }), { from: 'foundry', name: 'Ogre', id: '', pack: '', level: 3 });
-  assert.equal(S.fightsAs({ fights_as: { from: 'page', id: 'e2', name: 'Goblin Boss', stats: { level: 9 } } }).stats, undefined, 'only a book choice carries numbers');
-  for (const bad of [undefined, '', '{', '[]', { from: 'web', name: 'x' }, { from: 'book', name: 'x' }, { from: 'page', name: 'x' }, { from: 'foundry', name: '' }]) {
-    assert.equal(S.fightsAs({ fights_as: bad }), null, JSON.stringify(bad));
+  assert.deepEqual(S.fightsAs({ from: 'foundry', name: ' Ogre ', level: '3' }), { from: 'foundry', name: 'Ogre', id: '', pack: '', level: 3 });
+  assert.equal(S.fightsAs({ from: 'page', id: 'e2', name: 'Goblin Boss', stats: { level: 9 } }).stats, undefined, 'only a book choice carries numbers');
+  for (const bad of [undefined, '', '{', '[]', {}, { from: 'web', name: 'x' }, { from: 'book', name: 'x' }, { from: 'page', name: 'x' }, { from: 'foundry', name: '' }]) {
+    assert.equal(S.fightsAs(bad), null, JSON.stringify(bad));
   }
   assert.equal(S.fightsAs(null), null);
 });
@@ -51,20 +53,35 @@ test('the summary line reads like the picker in the mockup', () => {
   assert.equal(S.fightsAsSummary({}), '');
 });
 
-// A panel on a stand-in mount; `pages` answers the reads, and saves land in `pages.e1`.
-function panel({ fields = {}, isGm = true, pages = {}, name = 'Gannet Holl' } = {}) {
+// A panel on a stand-in mount; `pages` answers the reads, `choice` is the
+// page's state (gm half), field saves land in `saves` and state saves in
+// `states`.
+const STATE = '/campaigns/c1/entities/e1/system-state/drawsteel/fights_as';
+function panel({ fields = {}, choice = {}, isGm = true, pages = {}, name = 'Gannet Holl', failState = false } = {}) {
   const saves = [];
+  const states = [];
   pages.e1 = { id: 'e1', name, fields_data: fields };
+  let stored = choice;
   globalThis.Chronicle.apiFetch = (url, opts = {}) => {
+    const ok = (body) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+    if (url === STATE) {
+      if (opts.method === 'PUT') {
+        if (failState) return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({}) });
+        stored = JSON.parse(opts.body).gm;
+        states.push(JSON.parse(opts.body));
+        return ok({ gm: stored, public: {} });
+      }
+      return isGm ? ok({ gm: stored, public: {}, isGm: true }) : ok({ public: {}, isGm: false });
+    }
     if (opts.method === 'PUT') {
       const body = JSON.parse(opts.body);
       saves.push(body.fields_data);
       pages.e1 = { ...pages.e1, fields_data: body.fields_data };
-      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({}) });
+      return ok({});
     }
     const m = /entities\/([^/?]+)$/.exec(url);
     const hit = m && pages[m[1]];
-    return Promise.resolve(hit ? { ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(hit))) } : { ok: false, status: 404, json: () => Promise.resolve({}) });
+    return hit ? ok(JSON.parse(JSON.stringify(hit))) : Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({}) });
   };
   const el = makeEl();
   el.ownerDocument = { head: makeEl(), querySelector: () => null, getElementById: () => null, createElement: () => makeEl() };
@@ -72,37 +89,51 @@ function panel({ fields = {}, isGm = true, pages = {}, name = 'Gannet Holl' } = 
   const p = new S.Panel(el, { campaignId: 'c1', entityId: 'e1', isGm });
   p.entity = JSON.parse(JSON.stringify(pages.e1));
   p.vr.loaded = true;
-  return { p, el, saves, pages };
+  if (isGm) p.fa.choice = choice;
+  return { p, el, saves, states, pages };
 }
 
 const settle = () => new Promise((r) => setTimeout(r, 0));
+const settled = async () => { for (let i = 0; i < 6; i++) await settle(); };
 
 test('the director sees whose stat block it is, where it comes from, and the three quiet words', () => {
-  const { p, el } = panel({ fields: { fights_as: JSON.stringify(bookChoice) } });
+  const { p, el } = panel({ choice: bookChoice });
   p.render();
   const h = el.innerHTML;
   assert.ok(h.includes('Fights as <b>Human Brawler</b>'), h);
   assert.ok(h.includes('· from the Draw Steel book'));
   for (const act of ['fa-change', 'fa-own', 'fa-stop']) assert.ok(h.includes(`data-sbx-act="${act}"`), act);
   assert.ok(h.includes('Borrowed, not copied. <b>Gannet Holl</b> keeps its own name, picture and page.'));
+  assert.ok(h.includes('Only you see this'));
   assert.ok(h.includes('Haymaker') && h.includes('Human Brawler'), 'the borrowed stat block is drawn');
   assert.ok(!h.includes('btn-secondary'), 'no bordered button opens anything here');
 });
 
-test('a player sees the borrowed stat block under the NPC\'s own name, and nothing of the choice', () => {
-  const { p, el } = panel({ fields: { fights_as: JSON.stringify(bookChoice) }, isGm: false });
-  p.render();
-  const h = el.innerHTML;
-  assert.ok(!h.includes('Fights as') && !h.includes('Human Brawler') && !h.includes('data-sbx-act'), h);
-  assert.ok(h.includes('Gannet Holl') && h.includes('Haymaker'));
-  const foundry = panel({ fields: { fights_as: JSON.stringify({ from: 'foundry', name: 'Ogre' }) }, isGm: false });
-  foundry.p.render();
-  assert.equal(foundry.el.hidden, true, 'a Foundry monster has no stat block here to show');
+test('the choice is read from the page state when the panel starts, for the director only', async () => {
+  const { p } = panel({ choice: bookChoice });
+  p.fa.choice = null;
+  await p.loadFightsAs();
+  assert.equal(S.fightsAs(p.fa.choice).name, 'Human Brawler');
+
+  const failed = panel();
+  globalThis.Chronicle.apiFetch = () => Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({}) });
+  await failed.p.loadFightsAs();
+  assert.equal(failed.p.fa.choice, null);
+  failed.p.render();
+  assert.ok(failed.el.innerHTML.includes('Could not read which monster this NPC fights as'));
 });
 
-test('a borrowed creature page is read as it is now; one that is gone says so to the director only', async () => {
+test('a player sees nothing of a borrowed stat block', async () => {
+  const { p, el } = panel({ choice: bookChoice, isGm: false });
+  p.fa.choice = bookChoice; // even if it were somehow known
+  p.render();
+  assert.equal(el.hidden, true);
+  assert.ok(!el.innerHTML.includes('Human Brawler') && !el.innerHTML.includes('Haymaker'));
+});
+
+test('a borrowed creature page is read as it is now; one that is gone says so', async () => {
   const goblin = { id: 'e2', name: 'Goblin Boss', fields_data: { level: 2, organization: 'leader', stamina: 80, abilities_json: '[]' } };
-  let { p, el } = panel({ fields: { fights_as: JSON.stringify({ from: 'page', id: 'e2', name: 'Goblin Boss' }) }, pages: { e2: goblin } });
+  let { p, el } = panel({ choice: { from: 'page', id: 'e2', name: 'Goblin Boss' }, pages: { e2: goblin } });
   p.render();
   assert.ok(el.innerHTML.includes('Loading the stat block'));
   assert.ok(!el.innerHTML.includes('data-sbx-act="fa-own"'), 'nothing to copy until it is read');
@@ -110,43 +141,49 @@ test('a borrowed creature page is read as it is now; one that is gone says so to
   assert.ok(el.innerHTML.includes('· a creature in this campaign') && el.innerHTML.includes('80'), el.innerHTML);
   assert.ok(el.innerHTML.includes('data-sbx-act="fa-own"'));
 
-  ({ p, el } = panel({ fields: { fights_as: JSON.stringify({ from: 'page', id: 'gone', name: XSS }) } }));
+  ({ p, el } = panel({ choice: { from: 'page', id: 'gone', name: XSS } }));
   p.render(); await settle(); await settle();
   assert.ok(el.innerHTML.includes('Could not open'));
   assertNoInjection(assert, el.innerHTML, 'a gone page\'s name');
-
-  ({ p, el } = panel({ fields: { fights_as: JSON.stringify({ from: 'page', id: 'gone', name: 'x' }) }, isGm: false }));
-  p.render(); await settle(); await settle();
-  assert.equal(el.hidden, true);
 });
 
-test('Stop takes the choice off the page, and Undo puts it back', async () => {
-  const raw = JSON.stringify(bookChoice);
-  const { p, el, saves } = panel({ fields: { fights_as: raw, faction: 'Guild' } });
+test('Stop clears the page state without touching the page, and Undo puts the choice back', async () => {
+  const { p, el, saves, states } = panel({ choice: bookChoice, fields: { faction: 'Guild' } });
   p.render();
   p.stopFightsAs();
-  await settle(); await settle(); await settle();
-  assert.equal('fights_as' in saves[0], false);
-  assert.equal(saves[0].faction, 'Guild', 'the rest of the page is kept');
+  await settled();
+  assert.deepEqual(states[0], { gm: {} });
+  assert.deepEqual(saves, [], 'the page\'s fields are not written');
   assert.ok(el.innerHTML.includes('has no stat block yet') && el.innerHTML.includes('No longer fights as Human Brawler'), el.innerHTML);
   assert.ok(el.innerHTML.includes('data-sbx-act="fa-undo"') && el.innerHTML.includes('data-sbx-act="fa-open"'));
   p.undoStop();
-  await settle(); await settle(); await settle();
-  assert.equal(saves[1].fights_as, raw);
+  await settled();
+  assert.deepEqual(states[1], { gm: bookChoice });
   assert.ok(el.innerHTML.includes('Fights as <b>Human Brawler</b>'));
 });
 
-test('Copy to edit makes the book monster the page\'s own, remembering the entry', async () => {
-  const { p, saves } = panel({ fields: { fights_as: JSON.stringify(bookChoice) } });
+test('a Stop that cannot be saved leaves the choice as it was and says so', async () => {
+  const { p, el } = panel({ choice: bookChoice, failState: true });
+  p.render();
+  p.stopFightsAs();
+  await settled();
+  assert.ok(el.innerHTML.includes('Fights as <b>Human Brawler</b>') && el.innerHTML.includes('Could not save that'));
+});
+
+test('Copy to edit makes the book monster the page\'s own, remembering the entry, then clears the choice', async () => {
+  const { p, saves, states } = panel({ choice: bookChoice, fields: { faction: 'Iron Guild', notes: 'kept' } });
   p.render();
   p.copyFightsAs();
-  await settle(); await settle(); await settle();
+  await settled();
   const own = saves[0];
-  assert.equal('fights_as' in own, false);
   assert.equal(own.book_source, 'human-brawler');
   assert.equal(own.stamina, 40);
   assert.equal(own.organization, 'platoon');
+  assert.equal(own.faction, 'Iron Guild', 'the NPC keeps its own faction');
+  assert.equal(own.notes, 'kept');
+  assert.equal(own.with_captain, undefined, 'blank stat lines are not written');
   assert.ok(S.hasStatblock(own), 'the page now has its own stat block');
+  assert.deepEqual(states, [{ gm: {} }]);
 });
 
 test('a creature page offers no Fights as; an NPC page with none offers it beside Build', () => {

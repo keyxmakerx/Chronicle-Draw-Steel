@@ -792,17 +792,18 @@ var DrawSteelStatblock = (function () {
 
   // ── Fights as ─────────────────────────────────────────────────────────────
 
-  // An NPC's page may name the monster the NPC fights as, a JSON object: a
-  // book monster {from:'book', id, name, stats} with its fields as saved, a
+  // An NPC's page may name the monster the NPC fights as, kept in the page's
+  // system state under FIGHTS_AS_KEY, gm half only, so players never learn it:
+  // a book monster {from:'book', id, name, stats} with its fields as saved, a
   // creature page {from:'page', id, name}, or a monster in Foundry {from:
   // 'foundry', name, pack} (pack is a compendium label, '' for a world actor).
   // level, organization, role and ev may ride along for the summary line. The
-  // Foundry module reads the same field and gives the NPC that stat block.
+  // Foundry module reads the same state and gives the NPC that stat block.
   var FIGHTS_AS_KEY = 'fights_as';
   var FIGHTS_AS_FROM = { book: 'from the Draw Steel book', page: 'a creature in this campaign', foundry: 'a monster in Foundry' };
 
-  function fightsAs(fields) {
-    var v = fields && fields[FIGHTS_AS_KEY];
+  function fightsAs(raw) {
+    var v = raw;
     if (typeof v === 'string') {
       try { v = JSON.parse(v); } catch (e) { return null; }
     }
@@ -1880,10 +1881,11 @@ function StatblockPanel(el, config) {
   this.forms = { list: [], shown: [], current: '', loaded: false, error: false, saving: false, tab: '', msg: '', msgKind: '' };
   // vr is what this page is to variants: a recipe, a variant, an original.
   this.vr = { loaded: false, doc: null, kids: [], recipes: null, open: '', pick: '', msg: '', msgHtml: '', msgKind: '', saving: false };
-  // fa is the monster an NPC page fights as: the creature page it borrows,
-  // once read, and the last Stop, which Undo puts back.
+  // fa is the monster an NPC page fights as: the choice as saved (the gm half
+  // of its state, director only), the creature page it borrows, once read,
+  // and the last Stop, which Undo puts back.
   this.creaturePage = false;
-  this.fa = { creature: null, creatureFor: '', loading: false, error: false, saving: false, undo: null, undoName: '', msg: '', msgKind: '', picker: null };
+  this.fa = { choice: null, creature: null, creatureFor: '', loading: false, error: false, saving: false, undo: null, undoName: '', msg: '', msgKind: '', picker: null };
 }
 
 StatblockPanel.prototype.start = function () {
@@ -1903,16 +1905,15 @@ StatblockPanel.prototype.start = function () {
     var entity = r[0], type = r[1];
     var fields = (entity && (entity.fields_data || entity.custom_fields)) || {};
     var creaturePage = !!(type && entity && entity.entity_type_id === type.id);
-    // A player sees a borrowed stat block as they would one of the page's own;
-    // a Foundry monster's numbers live in Foundry, so there is none to show.
-    var borrowed = !creaturePage && S.fightsAs(fields);
-    var isCreature = creaturePage || S.hasStatblock(fields) || !!(borrowed && borrowed.from !== 'foundry');
-    // On an NPC page with no stat block the director still gets the quiet way
-    // to build one; a player sees the panel only once there is a stat block.
+    // What an NPC fights as is the director's: a player sees the panel only
+    // once the page has a stat block of its own. The director still gets the
+    // quiet way to build one, or to borrow one.
+    var isCreature = creaturePage || S.hasStatblock(fields);
     if (!entity || (!isCreature && !self.isGM)) { self.el.hidden = true; return null; }
     self.entity = entity;
     self.creaturePage = creaturePage;
-    return Promise.all([S.loadRefs(self.cid, self.isGM), self.ref ? self.ref.load() : null]).then(function (x) {
+    return Promise.all([S.loadRefs(self.cid, self.isGM), self.ref ? self.ref.load() : null,
+      self.isGM && !creaturePage ? self.loadFightsAs() : null]).then(function (x) {
       self.refs = x[0];
       if (self.ref && self.ref.injectStyles) self.ref.injectStyles();
       self.render();
@@ -1942,7 +1943,7 @@ StatblockPanel.prototype.render = function () {
     return;
   }
   // A page fighting as a monster is not a recipe, and shows that monster's stat block.
-  var borrowed = !this.creaturePage && !S.hasStatblock(f) ? S.fightsAs(f) : null;
+  var borrowed = this.isGM && !this.creaturePage && !S.hasStatblock(f) ? S.fightsAs(this.fa.choice) : null;
   if (borrowed) { this.renderBorrowed(borrowed); return; }
   // A recipe page has no stat block; wait to learn it is one before offering to build one.
   if (!S.hasStatblock(f) && this.isGM && !this.vr.loaded) { this.el.hidden = true; return; }
@@ -2126,40 +2127,37 @@ StatblockPanel.prototype.take = function (what) {
 
 // ── Fights as ───────────────────────────────────────────────────────────────
 
-// renderBorrowed shows the stat block an NPC page borrows: whose it is and
-// where it comes from, then that monster's stat block, with Change, Copy to
-// edit and Stop for the director. A player sees the stat block under the
-// NPC's own name, as they would one of the page's own; a monster that lives
-// only in Foundry has none to show them.
+// renderBorrowed shows the director the stat block an NPC page borrows: whose
+// it is and where it comes from, then that monster's stat block, with Change,
+// Copy to edit and Stop. Players never see it.
 StatblockPanel.prototype.renderBorrowed = function (fa) {
-  var S = DrawSteelStatblock, esc = S.esc, st = this.fa, gm = this.isGM;
+  var S = DrawSteelStatblock, esc = S.esc, st = this.fa;
   var name = (this.entity && this.entity.name) || '';
-  var opts = { ref: this.ref, refs: this.refs, picture: S.pictures(this.entity), key: gm };
+  var opts = { ref: this.ref, refs: this.refs, picture: S.pictures(this.entity), key: true };
   var body = '', ready = false;
   if (fa.from === 'book') {
     ready = !!(fa.stats && S.hasStatblock(fa.stats));
-    body = ready ? S.html(gm ? fa.name : name, fa.stats, opts)
-      : (gm ? '<p class="sbx-line">The book’s numbers weren’t saved with this choice. Choose <b>' + esc(fa.name) + '</b> again with Change.</p>' : '');
+    body = ready ? S.html(fa.name, fa.stats, opts)
+      : '<p class="sbx-line">The book’s numbers weren’t saved with this choice. Choose <b>' + esc(fa.name) + '</b> again with Change.</p>';
   } else if (fa.from === 'page') {
     var cr = st.creatureFor === fa.id ? st.creature : null;
     if (st.creatureFor !== fa.id) this.loadBorrowed(fa);
     if (st.creatureFor !== fa.id || st.loading) body = '<p class="sbx-line sbx-soon">Loading the stat block…</p>';
-    else if (st.error || !cr) body = gm ? '<p class="sbx-line">Could not open <b>' + esc(fa.name) + '</b>. The page may have been removed: choose another with Change, or Stop.</p>' : '';
-    else if (!S.hasStatblock(cr.fields_data || {})) body = gm ? '<p class="sbx-line"><b>' + esc(cr.name || fa.name) + '</b> has no stat block yet, so there are no numbers to borrow.</p>' : '';
-    else { ready = true; body = S.html(gm ? (cr.name || fa.name) : name, cr.fields_data, opts); }
-  } else if (gm) {
+    else if (st.error || !cr) body = '<p class="sbx-line">Could not open <b>' + esc(fa.name) + '</b>. The page may have been removed: choose another with Change, or Stop.</p>';
+    else if (!S.hasStatblock(cr.fields_data || {})) body = '<p class="sbx-line"><b>' + esc(cr.name || fa.name) + '</b> has no stat block yet, so there are no numbers to borrow.</p>';
+    else { ready = true; body = S.html(cr.name || fa.name, cr.fields_data, opts); }
+  } else {
     var sum = S.fightsAsSummary(fa);
     body = '<p class="sbx-line">' + (sum ? esc(sum) + '. ' : '') + 'Its numbers and abilities are in Foundry' +
       (fa.pack ? ', in the ' + esc(fa.pack) + ' compendium' : '') + ', and this NPC’s sheet there shows them after the next sync.</p>';
   }
-  if (!gm && !body) { this.el.hidden = true; return; }
   this.el.hidden = false;
   var dis = st.saving ? ' disabled' : '';
-  var line = gm ? '<p class="sbx-fa">Fights as <b>' + esc(fa.name) + '</b><span class="sbx-fa-src">· ' + esc(S.FIGHTS_AS_FROM[fa.from]) + '</span>' +
+  var line = '<p class="sbx-fa">Fights as <b>' + esc(fa.name) + '</b><span class="sbx-fa-src">· ' + esc(S.FIGHTS_AS_FROM[fa.from]) + '</span>' +
     '<span class="sbx-fa-acts"><button type="button" class="sbx-word" data-sbx-act="fa-change" aria-haspopup="dialog"' + dis + '>Change</button>' +
     (fa.from !== 'foundry' && ready ? '<button type="button" class="sbx-word" data-sbx-act="fa-own"' + dis + '>Copy to edit</button>' : '') +
-    '<button type="button" class="sbx-word" data-sbx-act="fa-stop"' + dis + '>Stop</button></span></p>' : '';
-  var note = gm ? '<p class="sbx-fa-note">Borrowed, not copied. <b>' + esc(name) + '</b> keeps its own name, picture and page.</p>' : '';
+    '<button type="button" class="sbx-word" data-sbx-act="fa-stop"' + dis + '>Stop</button></span></p>';
+  var note = '<p class="sbx-fa-note">Borrowed, not copied. <b>' + esc(name) + '</b> keeps its own name, picture and page. Only you see this; players see no stat block until the page has its own.</p>';
   this.el.innerHTML = '<div class="sbx-wrap"><div class="sbx-bar"><span class="sbx-bar-l">Stat block</span></div>' + line +
     '<div class="sbx-msg' + (st.msgKind ? ' is-' + st.msgKind : '') + '" role="status" aria-live="polite">' + esc(st.msg) + '</div>' + body + note + '</div>';
   this.arrive();
@@ -2183,18 +2181,32 @@ StatblockPanel.prototype.loadBorrowed = function (fa) {
   });
 };
 
-// saveFightsAs saves the choice (a JSON string, or undefined to remove it)
-// and redraws. Resolves true once saved.
-StatblockPanel.prototype.saveFightsAs = function (value, extra) {
-  var self = this, S = DrawSteelStatblock, st = this.fa, patch = {}, k;
+// loadFightsAs reads the choice. One that can't be read leaves the page as
+// having none, and says so, rather than offering a choice over it.
+StatblockPanel.prototype.loadFightsAs = function () {
+  var st = this.fa;
+  return DrawSteelStatblock.getJSON(this.formUrl(DrawSteelStatblock.FIGHTS_AS_KEY)).then(function (d) {
+    st.choice = d && d.gm && typeof d.gm === 'object' ? d.gm : {};
+  }, function () {
+    st.choice = null;
+    st.msg = 'Could not read which monster this NPC fights as. Reload to try again.'; st.msgKind = 'error';
+  });
+};
+
+// saveFightsAs saves the choice (an object, or {} for none) as the gm half of
+// the page's state, and redraws. Resolves true once saved.
+StatblockPanel.prototype.saveFightsAs = function (choice) {
+  var S = DrawSteelStatblock, st = this.fa;
   if (st.saving) return Promise.resolve(false);
-  patch[S.FIGHTS_AS_KEY] = value;
-  if (extra) for (k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) patch[k] = extra[k];
   st.saving = true; st.msg = ''; st.msgKind = '';
-  return this.saveFields(patch).then(function () {
+  return S.apiFetch(this.formUrl(S.FIGHTS_AS_KEY), {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ gm: choice })
+  }).then(function (res) {
+    if (!res.ok) throw new Error('save ' + res.status);
+    st.choice = choice;
     st.creatureFor = ''; st.creature = null;
     return true;
-  }, function (err) {
+  }).catch(function (err) {
     if (typeof console !== 'undefined') console.warn('Stat block: could not save what this NPC fights as', err);
     st.msg = 'Could not save that. Try again.'; st.msgKind = 'error';
     return false;
@@ -2205,11 +2217,11 @@ StatblockPanel.prototype.saveFightsAs = function (value, extra) {
 };
 
 // stopFightsAs takes the choice off the page; Undo puts it back. Foundry
-// follows on the next sync and the NPC there has no stat block again.
+// follows and the NPC there has no stat block again.
 StatblockPanel.prototype.stopFightsAs = function () {
-  var self = this, S = DrawSteelStatblock, f = this.fields(), st = this.fa;
-  var prev = f[S.FIGHTS_AS_KEY], fa = S.fightsAs(f);
-  this.saveFightsAs(undefined).then(function (ok) {
+  var self = this, S = DrawSteelStatblock, st = this.fa;
+  var prev = st.choice, fa = S.fightsAs(prev);
+  this.saveFightsAs({}).then(function (ok) {
     if (ok) { st.undo = prev; st.undoName = fa ? fa.name : ''; }
     self.render();
     self.focus(ok ? '[data-sbx-act="fa-undo"]' : '[data-sbx-act="fa-stop"]');
@@ -2226,18 +2238,44 @@ StatblockPanel.prototype.undoStop = function () {
   });
 };
 
+// ownCopy is what Copy to edit writes on the NPC's page: the stat block's
+// numbers and abilities that have a value, never the monster's faction, so
+// nothing the NPC already says about itself is overwritten.
+function ownCopy(src) {
+  var S = DrawSteelStatblock, all = S.toFields(S.normalize(src)), out = {}, k, v;
+  for (k in all) {
+    if (!Object.prototype.hasOwnProperty.call(all, k) || k === 'faction') continue;
+    v = all[k];
+    if (v === undefined || v === null || v === '' || v === '[]') continue;
+    out[k] = v;
+  }
+  return out;
+}
+
 // copyFightsAs turns the borrowed stat block into the page's own, to edit
 // freely: a later change to the monster no longer reaches it. A book
 // monster's copy remembers the entry, so Compare with the book still works.
+// The numbers are saved first: a page with its own stat block wins over a
+// choice, so a failed clear after them still leaves the copy in charge.
 StatblockPanel.prototype.copyFightsAs = function () {
-  var self = this, S = DrawSteelStatblock, st = this.fa, fa = S.fightsAs(this.fields());
-  if (!fa) return;
+  var self = this, S = DrawSteelStatblock, st = this.fa, fa = S.fightsAs(st.choice);
+  if (!fa || st.saving) return;
   var src = fa.from === 'book' ? fa.stats : (st.creatureFor === fa.id && st.creature ? st.creature.fields_data : null);
   if (!src || !S.hasStatblock(src)) return;
-  var own = S.toFields(S.normalize(src));
+  var own = ownCopy(src);
   if (fa.from === 'book') own[S.SOURCE_KEY] = fa.id;
-  this.saveFightsAs(undefined, own).then(function (ok) {
+  st.saving = true; st.msg = ''; st.msgKind = '';
+  this.saveFields(own).then(function () {
+    st.saving = false;
+    return self.saveFightsAs({}).then(function () { return true; });
+  }, function (err) {
+    st.saving = false;
+    if (typeof console !== 'undefined') console.warn('Stat block: could not copy the stat block', err);
+    st.msg = 'Could not save that. Try again.'; st.msgKind = 'error';
+    return false;
+  }).then(function (ok) {
     st.undo = null;
+    if (ok) st.msg = '';
     self.render();
     if (ok) { self.say('A copy of ' + fa.name + '’s stat block. Changes you make stay on this page.', 'ok'); self.focus('[data-sbx-act="edit"]'); }
     else self.focus('[data-sbx-act="fa-own"]');
@@ -2389,7 +2427,7 @@ StatblockPanel.prototype.paintPicker = function () {
   if (!pk) return;
   var list = pk.host.querySelector('[data-fa-list]'), q = pk.host.querySelector('[data-fa-q]');
   var tab = pk.tab, term = String(q.value || '').trim(), seq = ++pk.seq;
-  var cur = S.fightsAs(this.fields());
+  var cur = S.fightsAs(this.fa.choice);
   if (!list.children.length || list.getAttribute('data-for') !== tab) list.innerHTML = '<li class="sbx-pick-li-note">Loading…</li>';
   list.setAttribute('data-for', tab);
   this.pickerRows(tab, term).then(function (rows) {
@@ -2417,7 +2455,7 @@ StatblockPanel.prototype.pickFightsAs = function (row) {
   var self = this, pk = this.fa.picker;
   if (!row || !pk) return;
   var choice = typeof row.choice === 'function' ? row.choice() : row.choice;
-  this.saveFightsAs(JSON.stringify(choice)).then(function (ok) {
+  this.saveFightsAs(choice).then(function (ok) {
     if (!ok) {
       var m = pk.host && pk.host.querySelector('.sbx-pick-msg');
       if (m) m.textContent = 'Could not save that. Try again.';
