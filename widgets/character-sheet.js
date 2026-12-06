@@ -309,7 +309,10 @@
     return MEDIA_ID.test(id) ? '/media/' + id.toLowerCase() : '';
   }
   function portraitSrc(data) {
-    return mediaSrc(data && data.imagePath) || safeImgUrl(f(data, 'portrait_url', ''));
+    // Last comes the page's first tag's picture (data-standin-image), the
+    // stand-in for a page with no art of its own.
+    return mediaSrc(data && data.imagePath) || safeImgUrl(f(data, 'portrait_url', '')) ||
+      mediaSrc(data && data.standInPath);
   }
 
   // portraitAttrs makes the portrait itself the way in. Whoever may change a
@@ -9744,6 +9747,7 @@
           fields: (entity && (entity.fields_data || entity.custom_fields)) || {},
           name: (entity && entity.name) || 'Unnamed Hero',
           imagePath: (entity && entity.image_path) || '',
+          standInPath: ds.standinImage || '',
           campaignId: campaignId,
           entityId: entityId,
           children: Array.isArray(children) ? children : [],
