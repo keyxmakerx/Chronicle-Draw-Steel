@@ -936,6 +936,46 @@ var DrawSteelStatblock = (function () {
     return typeof s === 'string' ? s.trim() : '';
   }
 
+  // ── Fights as ─────────────────────────────────────────────────────────────
+
+  // An NPC's page may name the monster the NPC fights as, kept in the page's
+  // system state under FIGHTS_AS_KEY, gm half only, so players never learn it:
+  // a book monster {from:'book', id, name, stats} with its fields as saved, a
+  // creature page {from:'page', id, name}, or a monster in Foundry {from:
+  // 'foundry', name, pack} (pack is a compendium label, '' for a world actor).
+  // level, organization, role and ev may ride along for the summary line. The
+  // Foundry module reads the same state and gives the NPC that stat block.
+  var FIGHTS_AS_KEY = 'fights_as';
+  var FIGHTS_AS_FROM = { book: 'from the Draw Steel book', page: 'a creature in this campaign', foundry: 'a monster in Foundry' };
+
+  function fightsAs(raw) {
+    var v = raw;
+    if (typeof v === 'string') {
+      try { v = JSON.parse(v); } catch (e) { return null; }
+    }
+    if (!v || typeof v !== 'object' || Array.isArray(v) || !Object.prototype.hasOwnProperty.call(FIGHTS_AS_FROM, v.from)) return null;
+    var name = typeof v.name === 'string' ? v.name.trim().slice(0, 200) : '';
+    var id = typeof v.id === 'string' ? v.id.trim() : '';
+    if (!name || (v.from !== 'foundry' && !id)) return null;
+    var out = { from: v.from, name: name, id: id, pack: typeof v.pack === 'string' ? v.pack.trim() : '' };
+    if (v.from === 'book' && v.stats && typeof v.stats === 'object' && !Array.isArray(v.stats)) out.stats = v.stats;
+    ['level', 'ev'].forEach(function (k) { if (num(v[k]) !== null) out[k] = num(v[k]); });
+    ['organization', 'role'].forEach(function (k) { if (typeof v[k] === 'string' && v[k].trim()) out[k] = v[k].trim(); });
+    return out;
+  }
+
+  // fightsAsSummary is the short line a picker row and a Foundry choice show:
+  // "Level 1 Platoon Brute · EV 6". Leaders and solos have no role.
+  function fightsAsSummary(x) {
+    var o = x || {}, org = slug(o.organization);
+    var parts = [];
+    if (num(o.level) !== null) parts.push('Level ' + num(o.level));
+    if (org) parts.push(cap(org));
+    if (o.role && !/^(leader|solo)$/.test(org)) parts.push(cap(slug(o.role)));
+    var s = parts.join(' ');
+    return num(o.ev) !== null ? (s ? s + ' · ' : '') + 'EV ' + num(o.ev) : s;
+  }
+
   function shown(v) {
     if (Array.isArray(v)) return v.join(', ');
     return v === null || v === undefined ? '' : String(v);
@@ -1141,8 +1181,31 @@ var DrawSteelStatblock = (function () {
     '.sbx-msg.is-ok{color:#15803d}.sbx-msg.is-error{color:#b91c1c}',
     '.dark .sbx-msg.is-ok{color:#4ade80}.dark .sbx-msg.is-error{color:#f87171}',
     '.sbx-start{gap:8px}',
-    'p.sbx-quiet{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary,#4b5563)}',
+    'p.sbx-quiet{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary,#4b5563);text-decoration:none;cursor:auto}',
     'p.sbx-quiet b{color:var(--color-text-body,#374151);font-weight:600}',
+    '.sbx-fa-undo{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}',
+    '.sbx-fa{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px;color:var(--color-text-body,#374151)}',
+    '.sbx-fa b{font-weight:600;color:var(--color-text-primary,#111827)}',
+    '.sbx-fa-src{color:var(--color-text-secondary,#4b5563)}',
+    '.sbx-fa-acts{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-left:8px}',
+    '.sbx-fa-note{margin:0;font-size:13px;color:var(--color-text-secondary,#4b5563)}',
+    '.sbx-fa-note b{font-weight:600;color:var(--color-text-body,#374151)}',
+    '.sbx-pick{display:flex;flex-direction:column;gap:12px;padding:20px 4px 4px}',
+    '.sbx-pick-top{display:flex;align-items:center;justify-content:space-between;gap:12px}',
+    '.sbx-pick-h{margin:0;font-size:18px;font-weight:600;color:var(--color-text-primary,#111827)}',
+    '.sbx-pick-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--color-border,#e5e7eb)}',
+    '.sbx-pick-tab{font-size:12px;letter-spacing:.08em;text-transform:uppercase}',
+    '.sbx-pick-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}',
+    '.sbx-pick-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:10px 12px;border:0;border-bottom:1px solid var(--color-border,#e5e7eb);border-left:3px solid transparent;background:none;text-align:left;font:inherit;font-size:15px;color:var(--color-text-primary,#111827);cursor:pointer;transition:background-color var(--dur-micro,120ms)}',
+    '.sbx-pick-row b{font-weight:500}',
+    '.sbx-pick-row span{font-size:13px;color:var(--color-text-secondary,#4b5563)}',
+    '.sbx-pick-row:hover{background:var(--color-bg-tertiary,#f3f4f6)}',
+    '.sbx-pick-row.is-on{border-left-color:var(--color-accent,#6366f1);background:color-mix(in srgb,var(--color-accent,#6366f1) 10%,transparent)}',
+    '.sbx-pick-row:focus-visible{outline:2px solid var(--color-accent,#6366f1);outline-offset:-2px}',
+    '.sbx-pick-li-note{padding:10px 12px;font-size:13px;color:var(--color-text-secondary,#4b5563)}',
+    '.sbx-pick-note{margin:0;font-size:13px;color:var(--color-text-secondary,#4b5563)}',
+    '.sbx-pick-msg{margin:0;font-size:13px;color:#b91c1c}.sbx-pick-msg:empty{display:none}.dark .sbx-pick-msg{color:#f87171}',
+    'p.sbx-quiet .sbx-word{font-size:13px}',
     '.sbx-sig{margin:0;font-size:13px;font-weight:600}',
     '.sbx-sig-k{font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:11px;opacity:.75;margin-right:4px}',
     '.sbx-fvtt{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--color-border,#e5e7eb);border-radius:var(--shape-r-ctl,8px);background:var(--color-card-bg,#fff);font-size:14px;color:var(--color-text-body,#374151)}',
@@ -1387,6 +1450,10 @@ var DrawSteelStatblock = (function () {
     pictures: pictures,
     picHtml: picHtml,
     bookSource: bookSource,
+    FIGHTS_AS_KEY: FIGHTS_AS_KEY,
+    FIGHTS_AS_FROM: FIGHTS_AS_FROM,
+    fightsAs: fightsAs,
+    fightsAsSummary: fightsAsSummary,
     bookDiffs: bookDiffs,
     takeBook: takeBook,
     compareHtml: compareHtml,
@@ -2019,6 +2086,11 @@ function StatblockPanel(el, config) {
   this.forms = { list: [], shown: [], current: '', loaded: false, error: false, saving: false, tab: '', msg: '', msgKind: '' };
   // vr is what this page is to variants: a recipe, a variant, an original.
   this.vr = { loaded: false, doc: null, kids: [], recipes: null, open: '', pick: '', msg: '', msgHtml: '', msgKind: '', saving: false };
+  // fa is the monster an NPC page fights as: the choice as saved (the gm half
+  // of its state, director only), the creature page it borrows, once read,
+  // and the last Stop, which Undo puts back.
+  this.creaturePage = false;
+  this.fa = { choice: null, unread: false, creature: null, creatureFor: '', loading: false, error: false, saving: false, undo: null, undoName: '', msg: '', msgKind: '', picker: null };
   var rahOpen = false;
   try { rahOpen = window.localStorage.getItem(RAH_KEY) === '1'; } catch (e) { rahOpen = false; }
   this.rah = { open: rahOpen, items: [], who: '', unfolded: {} };
@@ -2043,12 +2115,16 @@ StatblockPanel.prototype.start = function () {
   ]).then(function (r) {
     var entity = r[0], type = r[1];
     var fields = (entity && (entity.fields_data || entity.custom_fields)) || {};
-    var isCreature = !!(type && entity && entity.entity_type_id === type.id) || S.hasStatblock(fields);
-    // On an NPC page with no stat block the director still gets the quiet way
-    // to build one; a player sees the panel only once there is a stat block.
+    var creaturePage = !!(type && entity && entity.entity_type_id === type.id);
+    // What an NPC fights as is the director's: a player sees the panel only
+    // once the page has a stat block of its own. The director still gets the
+    // quiet way to build one, or to borrow one.
+    var isCreature = creaturePage || S.hasStatblock(fields);
     if (!entity || (!isCreature && !self.isGM)) { self.el.hidden = true; return null; }
     self.entity = entity;
-    return Promise.all([S.loadRefs(self.cid, self.isGM), self.ref ? self.ref.load() : null]).then(function (x) {
+    self.creaturePage = creaturePage;
+    return Promise.all([S.loadRefs(self.cid, self.isGM), self.ref ? self.ref.load() : null,
+      self.isGM && !creaturePage ? self.loadFightsAs() : null]).then(function (x) {
       self.refs = x[0];
       if (self.ref && self.ref.injectStyles) self.ref.injectStyles();
       self.render();
@@ -2077,6 +2153,9 @@ StatblockPanel.prototype.render = function () {
     this.bind();
     return;
   }
+  // A page fighting as a monster is not a recipe, and shows that monster's stat block.
+  var borrowed = this.isGM && !this.creaturePage && !S.hasStatblock(f) ? S.fightsAs(this.fa.choice) : null;
+  if (borrowed) { this.renderBorrowed(borrowed); return; }
   // A recipe page has no stat block; wait to learn it is one before offering to build one.
   if (!S.hasStatblock(f) && this.isGM && !this.vr.loaded) { this.el.hidden = true; return; }
   if (!S.hasStatblock(f) && this.isGM && this.vr.error) {
@@ -2087,9 +2166,14 @@ StatblockPanel.prototype.render = function () {
     // A page with no stat block yet: the director gets a way to start one; a
     // player sees nothing rather than an empty card.
     if (!this.isGM) { this.el.hidden = true; return; }
-    // One quiet line, not a card: most NPCs never fight.
+    // One quiet line, not a card: most NPCs never fight. An NPC can fight as
+    // a monster instead; a creature page always has its own.
+    var fa = this.fa;
     this.el.innerHTML = '<p class="sbx-quiet"><b>' + esc(name) + '</b> has no stat block yet. ' +
-      '<button type="button" class="btn-ghost btn-sm" data-sbx-act="edit">Build its stat block</button></p>';
+      (this.creaturePage || fa.unread ? '' : '<button type="button" class="sbx-word" data-sbx-act="fa-open" aria-haspopup="dialog">Fights as…</button>') +
+      '<button type="button" class="btn-ghost btn-sm" data-sbx-act="edit">Build its stat block</button>' +
+      (fa.undo !== null ? '<span class="sbx-fa-undo" role="status">No longer fights as ' + esc(fa.undoName) + '. <button type="button" class="sbx-word" data-sbx-act="fa-undo">Undo</button></span>' : '') +
+      (fa.msg ? '<span class="sbx-msg' + (fa.msgKind ? ' is-' + fa.msgKind : '') + '" role="status">' + esc(fa.msg) + '</span>' : '') + '</p>';
     this.bind();
     return;
   }
@@ -2290,6 +2374,352 @@ StatblockPanel.prototype.take = function (what) {
     c.saving = false;
     self.render();
     self.focus('.sbx-cmp-h h4');
+  });
+};
+
+// ── Fights as ───────────────────────────────────────────────────────────────
+
+// renderBorrowed shows the director the stat block an NPC page borrows: whose
+// it is and where it comes from, then that monster's stat block, with Change,
+// Copy to edit and Stop. Players never see it.
+StatblockPanel.prototype.renderBorrowed = function (fa) {
+  var S = DrawSteelStatblock, esc = S.esc, st = this.fa;
+  var name = (this.entity && this.entity.name) || '';
+  var opts = { ref: this.ref, refs: this.refs, picture: S.pictures(this.entity), key: true };
+  var body = '', ready = false;
+  if (fa.from === 'book') {
+    ready = !!(fa.stats && S.hasStatblock(fa.stats));
+    body = ready ? S.html(fa.name, fa.stats, opts)
+      : '<p class="sbx-line">The book’s numbers weren’t saved with this choice. Choose <b>' + esc(fa.name) + '</b> again with Change.</p>';
+  } else if (fa.from === 'page') {
+    var cr = st.creatureFor === fa.id ? st.creature : null;
+    if (st.creatureFor !== fa.id) this.loadBorrowed(fa);
+    if (st.creatureFor !== fa.id || st.loading) body = '<p class="sbx-line sbx-soon">Loading the stat block…</p>';
+    else if (st.error || !cr) body = '<p class="sbx-line">Could not open <b>' + esc(fa.name) + '</b>. The page may have been removed: choose another with Change, or Stop.</p>';
+    else if (!S.hasStatblock(cr.fields_data || {})) body = '<p class="sbx-line"><b>' + esc(cr.name || fa.name) + '</b> has no stat block yet, so there are no numbers to borrow.</p>';
+    else { ready = true; body = S.html(cr.name || fa.name, cr.fields_data, opts); }
+  } else {
+    var sum = S.fightsAsSummary(fa);
+    body = '<p class="sbx-line">' + (sum ? esc(sum) + '. ' : '') + 'Its numbers and abilities are in Foundry' +
+      (fa.pack ? ', in the ' + esc(fa.pack) + ' compendium' : '') + ', and this NPC’s sheet there shows them after the next sync.</p>';
+  }
+  this.el.hidden = false;
+  var dis = st.saving ? ' disabled' : '';
+  var line = '<p class="sbx-fa">Fights as <b>' + esc(fa.name) + '</b><span class="sbx-fa-src">· ' + esc(S.FIGHTS_AS_FROM[fa.from]) + '</span>' +
+    '<span class="sbx-fa-acts"><button type="button" class="sbx-word" data-sbx-act="fa-change" aria-haspopup="dialog"' + dis + '>Change</button>' +
+    (fa.from !== 'foundry' && ready ? '<button type="button" class="sbx-word" data-sbx-act="fa-own"' + dis + '>Copy to edit</button>' : '') +
+    '<button type="button" class="sbx-word" data-sbx-act="fa-stop"' + dis + '>Stop</button></span></p>';
+  var note = '<p class="sbx-fa-note">Borrowed, not copied. <b>' + esc(name) + '</b> keeps its own name, picture and page. Only you see this; players see no stat block until the page has its own.</p>';
+  this.el.innerHTML = '<div class="sbx-wrap"><div class="sbx-bar"><span class="sbx-bar-l">Stat block</span></div>' + line +
+    '<div class="sbx-msg' + (st.msgKind ? ' is-' + st.msgKind : '') + '" role="status" aria-live="polite">' + esc(st.msg) + '</div>' + body + note + '</div>';
+  this.arrive();
+  this.bind();
+};
+
+// loadBorrowed reads the creature page an NPC borrows, as it is now.
+StatblockPanel.prototype.loadBorrowed = function (fa) {
+  var self = this, st = this.fa;
+  st.creatureFor = fa.id; st.creature = null; st.error = false; st.loading = true;
+  DrawSteelStatblock.getJSON('/api/v1/campaigns/' + encodeURIComponent(this.cid) + '/entities/' + encodeURIComponent(fa.id)).then(function (e) {
+    if (st.creatureFor !== fa.id) return;
+    st.creature = e || null;
+    st.error = !e;
+  }).catch(function () {
+    if (st.creatureFor === fa.id) st.error = true;
+  }).then(function () {
+    if (st.creatureFor !== fa.id) return;
+    st.loading = false;
+    if (!self.editor) self.render();
+  });
+};
+
+// loadFightsAs reads the choice. One that can't be read leaves the page as
+// having none, and says so, rather than offering a choice over it.
+StatblockPanel.prototype.loadFightsAs = function () {
+  var st = this.fa;
+  return DrawSteelStatblock.getJSON(this.formUrl(DrawSteelStatblock.FIGHTS_AS_KEY)).then(function (d) {
+    st.choice = d && d.gm && typeof d.gm === 'object' ? d.gm : {};
+  }, function () {
+    st.choice = null; st.unread = true;
+    st.msg = 'Could not read which monster this NPC fights as. Reload to try again.'; st.msgKind = 'error';
+  });
+};
+
+// saveFightsAs saves the choice (an object, or {} for none) as the gm half of
+// the page's state, and redraws. Resolves true once saved.
+StatblockPanel.prototype.saveFightsAs = function (choice) {
+  var S = DrawSteelStatblock, st = this.fa;
+  if (st.saving) return Promise.resolve(false);
+  st.saving = true; st.msg = ''; st.msgKind = '';
+  return S.apiFetch(this.formUrl(S.FIGHTS_AS_KEY), {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ gm: choice })
+  }).then(function (res) {
+    if (!res.ok) throw new Error('save ' + res.status);
+    st.choice = choice;
+    st.creatureFor = ''; st.creature = null;
+    return true;
+  }).catch(function (err) {
+    if (typeof console !== 'undefined') console.warn('Stat block: could not save what this NPC fights as', err);
+    st.msg = 'Could not save that. Try again.'; st.msgKind = 'error';
+    return false;
+  }).then(function (ok) {
+    st.saving = false;
+    return ok;
+  });
+};
+
+// stopFightsAs takes the choice off the page; Undo puts it back. Foundry
+// follows and the NPC there has no stat block again.
+StatblockPanel.prototype.stopFightsAs = function () {
+  var self = this, S = DrawSteelStatblock, st = this.fa;
+  var prev = st.choice, fa = S.fightsAs(prev);
+  this.saveFightsAs({}).then(function (ok) {
+    if (ok) { st.undo = prev; st.undoName = fa ? fa.name : ''; }
+    self.render();
+    self.focus(ok ? '[data-sbx-act="fa-undo"]' : '[data-sbx-act="fa-stop"]');
+  });
+};
+
+StatblockPanel.prototype.undoStop = function () {
+  var self = this, st = this.fa, prev = st.undo;
+  if (prev === null) return;
+  this.saveFightsAs(prev).then(function (ok) {
+    if (ok) st.undo = null;
+    self.render();
+    self.focus(ok ? '[data-sbx-act="fa-change"]' : '[data-sbx-act="fa-undo"]');
+  });
+};
+
+// ownCopy is what Copy to edit writes on the NPC's page: the stat block's
+// numbers and abilities that have a value, never the monster's faction, so
+// nothing the NPC already says about itself is overwritten.
+function ownCopy(src) {
+  var S = DrawSteelStatblock, all = S.toFields(S.normalize(src)), out = {}, k, v;
+  for (k in all) {
+    if (!Object.prototype.hasOwnProperty.call(all, k) || k === 'faction') continue;
+    v = all[k];
+    if (v === undefined || v === null || v === '' || v === '[]') continue;
+    out[k] = v;
+  }
+  return out;
+}
+
+// copyFightsAs turns the borrowed stat block into the page's own, to edit
+// freely: a later change to the monster no longer reaches it. A book
+// monster's copy remembers the entry, so Compare with the book still works.
+// The numbers are saved first: a page with its own stat block wins over a
+// choice, so a failed clear after them still leaves the copy in charge.
+StatblockPanel.prototype.copyFightsAs = function () {
+  var self = this, S = DrawSteelStatblock, st = this.fa, fa = S.fightsAs(st.choice);
+  if (!fa || st.saving) return;
+  var src = fa.from === 'book' ? fa.stats : (st.creatureFor === fa.id && st.creature ? st.creature.fields_data : null);
+  if (!src || !S.hasStatblock(src)) return;
+  var own = ownCopy(src);
+  if (fa.from === 'book') own[S.SOURCE_KEY] = fa.id;
+  st.saving = true; st.msg = ''; st.msgKind = '';
+  this.saveFields(own).then(function () {
+    st.saving = false;
+    return self.saveFightsAs({}).then(function (cleared) { return cleared ? true : 'kept'; });
+  }, function (err) {
+    st.saving = false;
+    if (typeof console !== 'undefined') console.warn('Stat block: could not copy the stat block', err);
+    st.msg = 'Could not save that. Try again.'; st.msgKind = 'error';
+    return false;
+  }).then(function (ok) {
+    st.undo = null;
+    self.render();
+    // The copy is the page's own and wins either way; a choice that could not
+    // be cleared comes back only if these numbers are emptied, so say so.
+    if (ok === 'kept') { st.msg = ''; self.say('A copy of ' + fa.name + '’s stat block. The page still names ' + fa.name + ' to fight as, and goes back to it if you clear these numbers.', ''); self.focus('[data-sbx-act="edit"]'); }
+    else if (ok) { self.say('A copy of ' + fa.name + '’s stat block. Changes you make stay on this page.', 'ok'); self.focus('[data-sbx-act="edit"]'); }
+    else self.focus('[data-sbx-act="fa-own"]');
+  });
+};
+
+// The picker's three places, in order.
+var FA_TABS = [['book', 'The book'], ['campaign', 'This campaign'], ['foundry', 'Foundry']];
+
+// openFightsAs opens the picker beside the page (or as a sheet on a phone):
+// a search, then The book, This campaign and Foundry. Picking a row saves it.
+StatblockPanel.prototype.openFightsAs = function () {
+  var self = this, S = DrawSteelStatblock, esc = S.esc, doc = this.el.ownerDocument;
+  // Never offer a choice over one that could not be read.
+  if (this.fa.picker || this.fa.unread || !doc) return;
+  var name = (this.entity && this.entity.name) || '';
+  // The fold-out pads its first child for the editor; the picker sits inside.
+  var host = doc.createElement('div');
+  host.innerHTML = '<div class="sbx-pick"><div class="sbx-pick-top"><h3 class="sbx-pick-h">' + esc(name || 'This NPC') + ' fights as…</h3>' +
+    '<button type="button" class="sbx-word" data-fa-close>Close</button></div>' +
+    '<input class="input sbx-pick-q" type="search" data-fa-q placeholder="Search monsters" autocomplete="off" aria-label="Search monsters">' +
+    '<div class="sbx-pick-tabs" role="tablist" aria-label="Where to look">' + FA_TABS.map(function (t, i) {
+      return '<button type="button" role="tab" class="sbx-tab sbx-pick-tab" data-fa-tab="' + t[0] + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? '0' : '-1') + '">' + t[1] + '</button>';
+    }).join('') + '</div>' +
+    '<ul class="sbx-pick-list" data-fa-list></ul>' +
+    '<p class="sbx-pick-msg" role="status" aria-live="polite"></p>' +
+    '<p class="sbx-pick-note">On the next sync ' + esc(name || 'this NPC') + '’s sheet in Foundry shows that stat block, and it can be placed in a fight.</p></div>';
+  var pk = { tab: 'book', cache: {}, rows: [], seq: 0, timer: null, fold: null };
+  this.fa.picker = pk;
+  pk.fold = S.foldOut(this.el, host, {
+    chronicle: (typeof Chronicle !== 'undefined') ? Chronicle : null,
+    label: name ? name + ' fights as' : 'Fights as',
+    leave: function () { self.closeFightsAs(); }
+  });
+  if (!pk.fold) { this.fa.picker = null; return; }
+  var q = host.querySelector('[data-fa-q]');
+  host.addEventListener('input', function (e) {
+    if (e.target !== q) return;
+    clearTimeout(pk.timer);
+    // Foundry is searched on Chronicle; the other lists filter at once.
+    if (pk.tab === 'foundry') pk.timer = setTimeout(function () { self.paintPicker(); }, 250);
+    else self.paintPicker();
+  });
+  host.addEventListener('click', function (e) {
+    var tb = e.target.closest && e.target.closest('[data-fa-tab]');
+    if (tb) { self.pickerTab(tb.getAttribute('data-fa-tab'), false); return; }
+    if (e.target.closest && e.target.closest('[data-fa-close]')) { self.closeFightsAs(); return; }
+    var row = e.target.closest && e.target.closest('[data-fa-pick]');
+    if (row) self.pickFightsAs(pk.rows[Number(row.getAttribute('data-fa-pick'))]);
+  });
+  // The tabs move with the arrow keys, Home and End, as tabs do.
+  host.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || t.getAttribute('role') !== 'tab') return;
+    var i = -1;
+    FA_TABS.forEach(function (x, n) { if (x[0] === t.getAttribute('data-fa-tab')) i = n; });
+    var to = e.key === 'ArrowRight' ? (i + 1) % FA_TABS.length : e.key === 'ArrowLeft' ? (i - 1 + FA_TABS.length) % FA_TABS.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? FA_TABS.length - 1 : -1;
+    if (to === -1) return;
+    e.preventDefault();
+    self.pickerTab(FA_TABS[to][0], true);
+  });
+  pk.host = host;
+  this.paintPicker();
+  try { q.focus({ preventScroll: true }); } catch (err) { /* best effort */ }
+};
+
+StatblockPanel.prototype.closeFightsAs = function () {
+  var pk = this.fa.picker;
+  if (!pk) return;
+  this.fa.picker = null;
+  clearTimeout(pk.timer);
+  if (pk.fold) pk.fold.close();
+};
+
+StatblockPanel.prototype.pickerTab = function (tab, focus) {
+  var pk = this.fa.picker;
+  if (!pk) return;
+  pk.tab = tab;
+  [].forEach.call(pk.host.querySelectorAll('[data-fa-tab]'), function (b) {
+    var on = b.getAttribute('data-fa-tab') === tab;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.setAttribute('tabindex', on ? '0' : '-1');
+    if (on && focus) b.focus();
+  });
+  this.paintPicker();
+};
+
+// pickerRows lists one place's monsters as {name, sub, choice}: the book's
+// monsters, this campaign's creature pages that have a stat block, or the
+// monsters Foundry last reported (a creature page's own actor counts as that
+// page). The book and the campaign are read once per picker; Foundry is
+// searched on each pause in typing.
+StatblockPanel.prototype.pickerRows = function (tab, term) {
+  var self = this, S = DrawSteelStatblock, pk = this.fa.picker, cid = encodeURIComponent(this.cid);
+  function extra(o, src) {
+    ['level', 'organization', 'role', 'ev'].forEach(function (k) { if (src[k] !== undefined && src[k] !== null && src[k] !== '') o[k] = src[k]; });
+    return o;
+  }
+  if (tab === 'foundry') {
+    return S.getJSON('/api/v1/campaigns/' + cid + '/foundry-monsters?q=' + encodeURIComponent(term)).then(function (body) {
+      var own = String((self.entity && self.entity.name) || '').toLowerCase();
+      return S.unwrap(body).filter(function (m) { return m && m.name && String(m.name).toLowerCase() !== own; }).map(function (m) {
+        var sum = S.fightsAsSummary(m);
+        return {
+          name: m.name,
+          sub: [sum, m.linked ? 'from its Chronicle page' : m.pack ? 'in the ' + m.pack + ' compendium' : 'in this world'].filter(Boolean).join(' · '),
+          choice: m.linked && m.page ? extra({ from: 'page', id: String(m.page), name: m.name }, m) : extra({ from: 'foundry', name: m.name, pack: m.pack || '' }, m)
+        };
+      });
+    });
+  }
+  if (!pk.cache[tab]) {
+    pk.cache[tab] = tab === 'book'
+      ? S.getJSON('/campaigns/' + cid + '/systems/drawsteel/data/monsters.json').then(function (list) {
+        return S.unwrap(list).filter(function (r) { return r && r.slug && r.name && r.properties; }).map(function (r) {
+          var p = r.properties;
+          return { name: r.name, sub: S.fightsAsSummary(p), choice: function () { return extra({ from: 'book', id: r.slug, name: r.name, stats: S.toFields(S.normalize(p)) }, p); } };
+        });
+      })
+      : S.creatureType(this.cid).then(function (type) {
+        if (!type) return [];
+        var acc = [];
+        function page(n) {
+          return S.getJSON('/api/v1/campaigns/' + cid + '/entities?type_id=' + encodeURIComponent(type.id) + '&per_page=100&page=' + n).then(function (b) {
+            var got = S.unwrap(b);
+            acc = acc.concat(got);
+            var total = (b && typeof b.total === 'number') ? b.total : acc.length;
+            if (got.length && acc.length < total && n < 40) return page(n + 1);
+            return acc;
+          });
+        }
+        return page(1).then(function (all) {
+          return all.filter(function (r) { return r && r.name && S.hasStatblock(r.fields_data || {}); }).map(function (r) {
+            var f = r.fields_data;
+            return { name: r.name, sub: S.fightsAsSummary(f), choice: extra({ from: 'page', id: String(r.id), name: r.name }, f) };
+          });
+        });
+      });
+    pk.cache[tab].catch(function () { if (self.fa.picker === pk) delete pk.cache[tab]; });
+  }
+  return pk.cache[tab].then(function (rows) {
+    var t = term.toLowerCase();
+    return t ? rows.filter(function (r) { return r.name.toLowerCase().indexOf(t) >= 0; }) : rows;
+  });
+};
+
+StatblockPanel.prototype.paintPicker = function () {
+  var self = this, S = DrawSteelStatblock, esc = S.esc, pk = this.fa.picker;
+  if (!pk) return;
+  var list = pk.host.querySelector('[data-fa-list]'), q = pk.host.querySelector('[data-fa-q]');
+  var tab = pk.tab, term = String(q.value || '').trim(), seq = ++pk.seq;
+  var cur = S.fightsAs(this.fa.choice);
+  if (!list.children.length || list.getAttribute('data-for') !== tab) list.innerHTML = '<li class="sbx-pick-li-note">Loading…</li>';
+  list.setAttribute('data-for', tab);
+  this.pickerRows(tab, term).then(function (rows) {
+    if (self.fa.picker !== pk || pk.seq !== seq) return;
+    var hits = rows.slice(0, 100);
+    pk.rows = hits;
+    list.innerHTML = hits.map(function (r, i) {
+      var c = typeof r.choice === 'function' ? null : r.choice;
+      var on = !!(cur && (c ? c.from === cur.from && (c.id || c.name) === (cur.id || cur.name) : cur.from === 'book' && cur.name === r.name));
+      return '<li><button type="button" class="sbx-pick-row' + (on ? ' is-on' : '') + '" data-fa-pick="' + i + '"' + (on ? ' aria-current="true"' : '') + '>' +
+        '<b>' + esc(r.name) + '</b>' + (r.sub ? '<span>' + esc(r.sub) + '</span>' : '') + '</button></li>';
+    }).join('') || '<li class="sbx-pick-li-note">' + (tab === 'campaign' && !term ? 'No creature page in this campaign has a stat block yet.' : 'No monsters match.') + '</li>';
+    // Never cut the list silently: say what isn't shown.
+    if (rows.length > hits.length) list.innerHTML += '<li class="sbx-pick-li-note">' + (rows.length - hits.length) + ' more not shown. Type a name to narrow the list.</li>';
+  }, function () {
+    if (self.fa.picker !== pk || pk.seq !== seq) return;
+    pk.rows = [];
+    list.innerHTML = '<li class="sbx-pick-li-note">' + (tab === 'foundry'
+      ? 'Could not read Foundry’s monsters. Foundry sends its list when the Chronicle module connects; try again then.'
+      : 'Could not load these monsters. Try again.') + '</li>';
+  });
+};
+
+StatblockPanel.prototype.pickFightsAs = function (row) {
+  var self = this, pk = this.fa.picker;
+  if (!row || !pk) return;
+  var choice = typeof row.choice === 'function' ? row.choice() : row.choice;
+  this.saveFightsAs(choice).then(function (ok) {
+    if (!ok) {
+      var m = pk.host && pk.host.querySelector('.sbx-pick-msg');
+      if (m) m.textContent = 'Could not save that. Try again.';
+      return;
+    }
+    self.fa.undo = null;
+    self.closeFightsAs();
+    self.render();
+    self.focus('[data-sbx-act="fa-change"]');
   });
 };
 
@@ -2857,6 +3287,10 @@ StatblockPanel.prototype.bind = function () {
     if (act && self.el.contains(act)) {
       var which = act.getAttribute('data-sbx-act');
       if (which === 'edit') self.edit();
+      else if (which === 'fa-open' || which === 'fa-change') self.openFightsAs();
+      else if (which === 'fa-stop') self.stopFightsAs();
+      else if (which === 'fa-undo') self.undoStop();
+      else if (which === 'fa-own') self.copyFightsAs();
       else if (which === 'compare') self.toggleCompare();
       else if (which === 'form-add') self.editForm(null);
       else if (which === 'form-edit') { if (self.form()) self.editForm(self.form()); }
@@ -3458,6 +3892,7 @@ StatblockPanel.prototype.reeditRecipe = function () {
 };
 
 StatblockPanel.prototype.destroy = function () {
+  this.closeFightsAs();
   clearTimeout(this.play.timer);
   if (this.editor && this.editor.destroy) this.editor.destroy();
   this.editor = null;

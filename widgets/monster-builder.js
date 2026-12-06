@@ -2589,8 +2589,15 @@ var DrawSteelCreatureEditor = (function () {
     });
   }
 
-  // openStartFrom lists creatures from the community bestiary and this
-  // campaign in the From a creature panel; picking one hands its full stat
+  // bookRows reads the Draw Steel book's monsters, which ship with this package.
+  function bookRows(cid) {
+    return SB().getJSON('/campaigns/' + encodeURIComponent(cid) + '/systems/drawsteel/data/monsters.json').then(function (list) {
+      return SB().unwrap(list).filter(function (r) { return r && r.name && r.properties; });
+    });
+  }
+
+  // openStartFrom lists creatures from the Draw Steel book, the community
+  // bestiary and this campaign in the From a creature panel; picking one hands its full stat
   // block to `pick(name, statblock, origin)`. `into` is { el, move }: the
   // panel, and the editor's way of sliding the form when the list's height
   // changes. Returns { refresh }, or null without a panel to draw in.
@@ -2598,14 +2605,14 @@ var DrawSteelCreatureEditor = (function () {
     var host = (into && into.el) || doc.getElementById('sbe-from');
     if (!host) return null;
     var move = (into && into.move) || function (fn) { fn(); };
-    var tab = 'bestiary', cache = {}, loaded = {};
+    var tab = 'book', cache = {}, loaded = {};
     host.innerHTML = '<div class="sbe-gen"><p class="sbe-hint">Copies its stat block into this one, level included. Encounter value, Stamina and formula damage are worked out again for that level, and again if you change it.</p>' +
-      '<div class="sbe-tabs" role="tablist" aria-label="Where to look"><button type="button" role="tab" data-sf-tab="bestiary" aria-selected="true">Community bestiary</button><button type="button" role="tab" data-sf-tab="campaign" aria-selected="false">This campaign</button></div>' +
+      '<div class="sbe-tabs" role="tablist" aria-label="Where to look"><button type="button" role="tab" data-sf-tab="book" aria-selected="true">The book</button><button type="button" role="tab" data-sf-tab="bestiary" aria-selected="false">Community bestiary</button><button type="button" role="tab" data-sf-tab="campaign" aria-selected="false">This campaign</button></div>' +
       '<input class="input" type="search" id="sbe-sf-q" placeholder="Search creatures" autocomplete="off" aria-label="Search creatures"><ul class="sbe-sf-list" id="sbe-sf-list"></ul>' +
       '<div class="sbe-gen-go"><span class="sbe-sp"></span><button type="button" class="sbe-word" data-sbe-act="start">Close</button></div></div>';
     var list = host.querySelector('#sbe-sf-list'), q = host.querySelector('#sbe-sf-q');
     function rowsFor(t) {
-      if (!cache[t]) cache[t] = (t === 'bestiary' ? bestiaryRows() : campaignRows(ctx.campaignId).then(function (rows) {
+      if (!cache[t]) cache[t] = (t === 'book' ? bookRows(ctx.campaignId) : t === 'bestiary' ? bestiaryRows() : campaignRows(ctx.campaignId).then(function (rows) {
         // The page being edited is not a creature to copy from.
         var rest = rows.filter(function (r) { return !ctx.entityId || String(r.id) !== String(ctx.entityId); });
         rest.unloaded = rows.unloaded;
@@ -2628,7 +2635,7 @@ var DrawSteelCreatureEditor = (function () {
           // Never cut the list silently: say what isn't shown.
           var more = (all.length - hits.length) + (rows.unloaded || 0);
           list.innerHTML = hits.map(function (r, i) {
-            var f = t === 'bestiary' ? r : (r.fields_data || {});
+            var f = t === 'bestiary' ? r : t === 'book' ? r.properties : (r.fields_data || {});
             var org = SB().cap(f.organization || ''), noRole = /^(leader|solo)$/i.test(f.organization || '');
             var sub = (f.level !== undefined && f.level !== null && f.level !== '' ? 'Level ' + f.level + ' ' : '') + org + (noRole || !f.role ? '' : ' ' + SB().cap(f.role));
             return '<li><button type="button" data-sf-pick="' + i + '"><span><b>' + esc(r.name || 'Unnamed') + '</b><br><span class="sbe-dim sbe-small">' + esc(sub.trim()) + '</span></span>' +
@@ -2652,6 +2659,7 @@ var DrawSteelCreatureEditor = (function () {
       var r = list._rows[Number(pk.getAttribute('data-sf-pick'))];
       if (!r) return;
       if (tab === 'campaign') { pick(r.name, r.fields_data || {}, 'Started from ' + r.name + ' in this campaign.'); return; }
+      if (tab === 'book') { pick(r.name, r.properties, 'Started from ' + r.name + ' in the Draw Steel book.'); return; }
       pk.disabled = true;
       SB().getJSON('/bestiary/' + encodeURIComponent(r.slug) + '/statblock').then(function (sb) {
         pk.disabled = false;
