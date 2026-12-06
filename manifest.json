@@ -1445,7 +1445,13 @@
           "key": "stamina_current",
           "label": "Current Stamina",
           "type": "number",
-          "foundry_path": "system.stamina.value"
+          "foundry_path": "system.stamina.value",
+          "play": {
+            "edit": "owner",
+            "kind": "counter",
+            "max_field": "stamina",
+            "step": 1
+          }
         },
         {
           "key": "winded",

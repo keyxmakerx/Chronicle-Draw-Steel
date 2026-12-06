@@ -1005,6 +1005,15 @@ var DrawSteelStatblock = (function () {
     '.sbx-fvtt-rows div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--color-border,#e5e7eb)}',
     '.sbx-fvtt-rows dt{color:var(--color-text-secondary,#4b5563)}',
     '.sbx-fvtt-rows dd{margin:0;font-weight:600;color:var(--color-text-primary,#111827);font-variant-numeric:tabular-nums;text-align:right}',
+    '.sbx-play{display:flex;flex-direction:column;gap:4px;padding:10px 14px;margin:0 0 10px;border:1px solid var(--color-border,#e5e7eb);border-radius:var(--shape-r-ctl,8px);background:var(--color-card-bg,#fff);font-size:14px;color:var(--color-text-body,#374151)}',
+    '.sbx-play .sbx-sec{margin:0}',
+    '.sbx-play-row{display:flex;align-items:center;gap:6px;min-height:36px}',
+    '.sbx-play-k{flex:1;color:var(--color-text-secondary,#4b5563)}',
+    '.sbx-play-v{min-width:4.5em;text-align:center;font-weight:600;color:var(--color-text-primary,#111827);font-variant-numeric:tabular-nums}',
+    '.sbx-play-b{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid transparent;border-radius:var(--shape-r-ctl,8px);background:none;font:inherit;font-size:18px;line-height:1;color:var(--color-text-secondary,#4b5563);cursor:pointer}',
+    '.sbx-play-b:hover,.sbx-play-b:focus-visible{border-color:var(--color-border,#e5e7eb);color:var(--color-text-primary,#111827)}',
+    '.sbx-play-b:disabled{opacity:.4;cursor:default;border-color:transparent}',
+    '.sbx-play-c{text-align:right;color:var(--color-text-primary,#111827)}',
     '.sbx-fvtt-toggle{display:flex;gap:10px;align-items:flex-start;cursor:pointer}',
     '.sbx-fvtt-toggle input{margin-top:3px;accent-color:var(--color-accent,#6366f1)}',
     '.sbx-fvtt-toggle b{color:var(--color-text-primary,#111827);font-weight:600;display:block}',
@@ -1206,6 +1215,7 @@ var DrawSteelStatblock = (function () {
     byteLength: byteLength,
     num: num,
     parseList: parseList,
+    parseJSON: parseJSON,
     parseObjects: parseObjects,
     normalize: normalize,
     hasStatblock: hasStatblock,
@@ -1802,6 +1812,10 @@ function StatblockPanel(el, config) {
   this.cid = this.config.campaignId ? String(this.config.campaignId) : '';
   this.eid = this.config.entityId ? String(this.config.entityId) : '';
   this.isGM = this.config.isGm === true;
+  // isOwner is the page's player, such as a companion's: the system lets
+  // them move its current Stamina, and the server checks every write.
+  this.isOwner = this.config.isOwner === true;
+  this.play = { cur: null, saved: null, timer: null, saving: false, msg: '' };
   this.entity = null;
   this.refs = { orgs: [], roles: [] };
   this.ref = null;
@@ -1900,7 +1914,7 @@ StatblockPanel.prototype.render = function () {
   } else {
     body = this.sourceHtml() + S.html(name, f, { ref: this.ref, refs: this.refs, book: this.bookProps(), picture: S.pictures(this.entity), key: this.isGM });
   }
-  this.el.innerHTML = '<div class="sbx-wrap">' + bar + pub + this.tabsHtml() + '<div class="sbx-msg" role="status" aria-live="polite"></div>' + body +
+  this.el.innerHTML = '<div class="sbx-wrap">' + bar + pub + this.tabsHtml() + '<div class="sbx-msg" role="status" aria-live="polite"></div>' + this.playHtml() + body +
     (this.isGM && !form ? '<div data-sbx-fvtt-box>' + S.foundryHtml(f, this.fvtt) + '</div>' + this.variantsHtml() : '') + '</div>';
   this.arrive();
   this.bind();
@@ -2522,6 +2536,80 @@ StatblockPanel.prototype.publishHtml = function () {
     '<button type="button" class="btn-ghost btn-sm" data-sbx-act="publish">Cancel</button></p></div>';
 };
 
+// ── At the table: the page's current Stamina ───────────────────────────────
+
+// playShown says who gets the Stamina buttons: the page's player, and the
+// Director on a page a player holds (a companion). A plain monster keeps its
+// one Director view.
+StatblockPanel.prototype.playShown = function () {
+  return !!(this.entity && (this.isOwner || (this.isGM && this.entity.owner_user_id)));
+};
+
+// playStamina is the current and the most Stamina: a page with no current
+// value yet is at its most.
+StatblockPanel.prototype.playStamina = function () {
+  var S = DrawSteelStatblock, f = this.fields();
+  var max = S.num(f.stamina);
+  var cur = this.play.cur !== null ? this.play.cur : S.num(f.stamina_current);
+  if (cur === null) cur = max;
+  return { cur: cur, max: max };
+};
+
+StatblockPanel.prototype.playHtml = function () {
+  if (!this.playShown()) return '';
+  var S = DrawSteelStatblock, esc = S.esc, st = this.playStamina(), f = this.fields();
+  if (st.cur === null) return '';
+  var conds = S.parseJSON(f.conditions_json, []);
+  if (!Array.isArray(conds)) conds = [];
+  conds = conds.map(function (c) { return typeof c === 'string' ? c : (c && c.name) || ''; })
+    .filter(Boolean).map(function (c) { return S.cap(String(c).replace(/[-_]+/g, ' ')); });
+  var shown = st.cur + (st.max !== null ? ' / ' + st.max : '');
+  return '<section class="sbx-play" aria-label="At the table">' +
+    '<p class="sbx-sec">At the table</p>' +
+    '<div class="sbx-play-row"><span class="sbx-play-k">Stamina</span>' +
+      '<button type="button" class="sbx-play-b" data-sbx-play="-1" aria-label="One less Stamina"' + (st.cur <= 0 ? ' disabled' : '') + '>&minus;</button>' +
+      '<span class="sbx-play-v" data-sbx-play-v>' + esc(shown) + '</span>' +
+      '<button type="button" class="sbx-play-b" data-sbx-play="1" aria-label="One more Stamina"' + (st.max !== null && st.cur >= st.max ? ' disabled' : '') + '>+</button></div>' +
+    '<div class="sbx-play-row"><span class="sbx-play-k">Conditions</span><span class="sbx-play-c">' + esc(conds.length ? conds.join(', ') : 'None') + '</span></div>' +
+  '</section>';
+};
+
+// nudge moves current Stamina by one, between 0 and the most. Presses in a
+// row are saved once, after a short pause, and a refused save puts the last
+// saved number back and says so.
+StatblockPanel.prototype.nudge = function (by) {
+  var self = this, st = this.playStamina();
+  if (!by || st.cur === null) return;
+  var next = st.cur + by;
+  if (next < 0 || (st.max !== null && next > st.max)) return;
+  if (this.play.saved === null) this.play.saved = st.cur;
+  this.play.cur = next;
+  this.render();
+  this.focus('[data-sbx-play="' + (by > 0 ? '1' : '-1') + '"]:not([disabled])');
+  clearTimeout(this.play.timer);
+  this.play.timer = setTimeout(function () { self.savePlay(); }, 450);
+};
+
+StatblockPanel.prototype.savePlay = function () {
+  var self = this, p = this.play, want = p.cur;
+  if (want === null || want === p.saved) { p.saved = null; return; }
+  if (typeof Chronicle === 'undefined' || !Chronicle || typeof Chronicle.apiFetch !== 'function') return;
+  p.saving = true;
+  Chronicle.apiFetch('/campaigns/' + encodeURIComponent(this.cid) + '/entities/' + encodeURIComponent(this.eid) + '/fields', {
+    method: 'PUT', body: { fields_patch: { stamina_current: want } }
+  }).then(function (r) {
+    if (!r.ok) throw new Error('save ' + r.status);
+    var f = self.fields();
+    f.stamina_current = want;
+    if (p.cur === want) { p.cur = null; p.saved = null; }
+    else p.saved = want;
+  }).catch(function (err) {
+    if (typeof console !== 'undefined') console.warn('Stat block: could not save Stamina', err);
+    if (p.cur === want) { p.cur = p.saved; p.saved = null; self.render(); }
+    self.say('Could not save Stamina. Try again.', 'error');
+  }).then(function () { p.saving = false; });
+};
+
 StatblockPanel.prototype.bind = function () {
   var self = this;
   if (this._bound) return;
@@ -2552,6 +2640,8 @@ StatblockPanel.prototype.bind = function () {
       else if (v === 'reedit') self.reeditRecipe();
       return;
     }
+    var pb = e.target.closest && e.target.closest('[data-sbx-play]');
+    if (pb && self.el.contains(pb)) { self.nudge(Number(pb.getAttribute('data-sbx-play'))); return; }
     var tab = e.target.closest && e.target.closest('[data-sbx-form]');
     if (tab && self.el.contains(tab)) { self.pickForm(tab.getAttribute('data-sbx-form'), e.detail !== 0 && tab.getAttribute('aria-selected') !== 'true'); return; }
     var reset = e.target.closest && e.target.closest('[data-sbx-reset]');
@@ -3127,6 +3217,7 @@ StatblockPanel.prototype.reeditRecipe = function () {
 };
 
 StatblockPanel.prototype.destroy = function () {
+  clearTimeout(this.play.timer);
   if (this.editor && this.editor.destroy) this.editor.destroy();
   this.editor = null;
   if (this.fold) { this.fold.close(); this.fold = null; }
