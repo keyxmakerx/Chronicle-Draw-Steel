@@ -11,7 +11,7 @@
 
 ### Stat blocks on creature pages
 
-Creature and NPC pages get a Draw Steel stat block under the title. Characteristics, abilities with their power-roll tiers, and villain actions are all there, and rules terms explain themselves on hover. The director edits it in place: Encounter Value, Stamina and free strike follow the published formulas, and each figure says whether it came from a formula or from you. Start from a blank stat block, generate one that fits your party, or have any AI chat fill it in from a guide the editor copies for you. The checks panel tells you whether the stat block is filled in. It does not tell you whether the fight is balanced.
+Creature and NPC pages get a Draw Steel stat block under the title. Characteristics, abilities with their power-roll tiers, and villain actions are all there, and rules terms explain themselves on hover. The director edits it in place: Encounter Value, Stamina and free strike follow the published formulas, and each figure says whether it came from a formula or from you. Start from a blank stat block or one of the Draw Steel book's monsters, generate one that fits your party, or have any AI chat fill it in from a guide the editor copies for you. An NPC who only needs to fight can instead fight as a monster from the book, this campaign or your Foundry world: the page shows that stat block, borrowed, and the Chronicle Foundry module gives the NPC's actor the same numbers and abilities. The checks panel tells you whether the stat block is filled in. It does not tell you whether the fight is balanced.
 
 ### A rulebook players can read
 
