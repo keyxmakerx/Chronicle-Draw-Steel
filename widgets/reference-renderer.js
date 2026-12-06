@@ -305,7 +305,6 @@ var DrawSteelRefRenderer = (function () {
     var unbind = HC.bind(root, '.ds-ref[data-ref-id]', content, { pinOnClick: true });
     var unwatch = this.watchCards(root, content);
     return function () {
-      if (root.classList) root.classList.remove('dsr-cards');
       unwatch();
       unbind();
     };
@@ -313,8 +312,9 @@ var DrawSteelRefRenderer = (function () {
 
   // watchCards answers the presses inside a rule card opened from a word under
   // root, for a widget that binds the hover card itself (the bestiary adds its
-  // own jobs to the card). content(trigger) is the trigger's short card.
-  RefRenderer.prototype.watchCards = function (root, content) {
+  // own jobs to the card). content(trigger) is the trigger's short card;
+  // decorate(card), when given, adds the widget's jobs to every redrawn card.
+  RefRenderer.prototype.watchCards = function (root, content, decorate) {
     var HC = (typeof Chronicle !== 'undefined' && Chronicle && Chronicle.hovercard) ? Chronicle.hovercard : null;
     if (!HC || !root || typeof document === 'undefined') return function () {};
     var self = this;
@@ -338,6 +338,7 @@ var DrawSteelRefRenderer = (function () {
       else if (act.hasAttribute('data-dsr-back')) { next = self.cardContent(from, { full: true }); focusSel = '[data-dsr-less]'; }
       else { next = self.cardContent(act.getAttribute('data-ref-id'), { from: here }); focusSel = '[data-dsr-more], [data-dsr-back]'; }
       if (!next) return;
+      if (decorate) next = decorate(next) || next;
       // Opening something inside the card pins it, as a click on the word does.
       HC.open(cur, next, { pin: true });
       // A keyboard press keeps its place in the card.
@@ -372,6 +373,7 @@ var DrawSteelRefRenderer = (function () {
       document.removeEventListener('click', onCardClick, true);
       document.removeEventListener('keydown', onCardKey, true);
       root.removeEventListener('keydown', onKey);
+      if (root.classList) root.classList.remove('dsr-cards');
     };
   };
 

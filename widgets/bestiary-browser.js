@@ -683,7 +683,14 @@ var DrawSteelBestiary = (function () {
       unbinds.push(HC.bind(el, '.ds-ref, [data-sbx-ab], [data-sbx-org], [data-sbx-role], [data-bb-market]', content, { pinOnClick: true }));
       unbinds.push(HC.bind(el, '[data-bb-cr]', content, {}));
       var rr = ctx().ref;
-      if (rr && rr.watchCards) unbinds.push(rr.watchCards(el, content));
+      // A redrawn rule card (More, Less, a word inside) keeps Pin to the tray.
+      var pinRule = function (c) {
+        var cur = HC.current ? HC.current() : null;
+        var key = cur ? termKey(cur, '') : '';
+        if (key && !compact) c.extraHTML += '<p class="bb-cpin"><button type="button" class="bb-btn" data-bb-pin="' + esc(key) + '" data-bb-inst="' + esc(uid) + '">Pin to the tray</button></p>';
+        return c;
+      };
+      if (rr && rr.watchCards) unbinds.push(rr.watchCards(el, content, pinRule));
     }
 
     return {

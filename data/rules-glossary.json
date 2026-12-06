@@ -2,7 +2,7 @@
   {
     "slug": "frightened",
     "name": "Frightened",
-    "summary": "Bane on ability rolls against the source of their fear, which gains an edge against them. Can't willingly move closer to it.",
+    "summary": "Bane on ability rolls against the source of their fear; a creature source gains an edge against them. Can't willingly move closer.",
     "description": "When a creature is frightened, any ability roll they make against the source of their fear takes a bane. If that source is a creature, their ability rolls made against the frightened creature gain an edge. A frightened creature can't willingly move closer to the source of their fear if they know the location of that source. If a creature gains the frightened condition from one source while already frightened by a different source, the new condition replaces the old one.",
     "properties": {
       "category": "condition"
