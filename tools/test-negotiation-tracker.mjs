@@ -176,13 +176,13 @@ test('ending rules: interest 5 or patience 0 is a final offer, interest 0 is no 
   assert.equal(L.setMeter(rules, g, 'patience', 2, NOW).over, false, 'raising a meter by hand reopens it');
 });
 
-test('log keeps the newest 30', () => {
+test('log keeps the newest 20', () => {
   let g = base({ interest: 2, patience: 5 });
   for (let i = 0; i < 40; i++) g = L.pushLog(g, 'x' + i, NOW) || g;
-  assert.equal(g.log.length, 30);
-  assert.equal(g.log[29].text, 'x39');
-  assert.equal(g.log[0].text, 'x10');
-  assert.equal(L.normalizeGm(rules, { log: Array.from({ length: 50 }, (_, i) => ({ at: '', text: 't' + i })) }).log.length, 30);
+  assert.equal(g.log.length, 20);
+  assert.equal(g.log[19].text, 'x39');
+  assert.equal(g.log[0].text, 'x20');
+  assert.equal(L.normalizeGm(rules, { log: Array.from({ length: 50 }, (_, i) => ({ at: '', text: 't' + i })) }).log.length, 20);
 });
 
 test('public is derived from gm: no unfound names, no meters unless shown', () => {
@@ -419,4 +419,15 @@ test('narrow columns stack the panel with a container query', () => {
   const src = readFileSync(new URL('../widgets/negotiation-tracker.js', import.meta.url), 'utf8');
   assert.match(src, /\.dsn \{ container-type:inline-size; \}/);
   assert.match(src, /@container \(max-width: 420px\)/);
+});
+
+test('the panel shows the newest 3 log lines and keeps the rest behind Earlier', async () => {
+  const log = Array.from({ length: 8 }, (_, i) => ({ at: '', text: 'line ' + i }));
+  const r = await gmMount(Object.assign({}, live, { log }));
+  const html = r.el.innerHTML;
+  const first = html.slice(html.indexOf('aria-label="Negotiation log"'), html.indexOf('class="dsn-earlier"'));
+  assert.deepEqual(first.match(/line \d/g), ['line 7', 'line 6', 'line 5'], 'newest first, three of them');
+  assert.match(html, /data-act="earlier" data-k="earlier">Earlier \(5\)<\/summary>/);
+  const short = await gmMount(Object.assign({}, live, { log: log.slice(0, 3) }));
+  assert.ok(!/class="dsn-earlier"/.test(short.el.innerHTML), 'no Earlier word with three lines or fewer');
 });

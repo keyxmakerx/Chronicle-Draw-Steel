@@ -13,7 +13,10 @@
   'use strict';
 
   var STATE_KEY = 'negotiation';
-  var LOG_CAP = 30;
+  // The log keeps the newest 20 lines and shows 3; the rest sit behind a
+  // quiet word, so a long negotiation never pushes the panel down the page.
+  var LOG_CAP = 20;
+  var LOG_SHOWN = 3;
   var METER_MAX = 5;
   // "Three or more" is the largest group the language rule counts.
   var SPEAKERS_MAX = 3;
@@ -367,6 +370,11 @@
     '.dsn-btn.primary { background:var(--color-accent,#6366f1); border-color:var(--color-accent,#6366f1); color:#fff; }',
     '.dsn-log { list-style:none; margin:0 0 12px; padding:0; font-size:13px; max-height:160px; overflow:auto; }',
     '.dsn-log li { padding:2px 0; border-top:1px solid var(--color-border,#f3f4f6); }',
+    '.dsn-earlier { margin:-8px 0 12px; font-size:13px; }',
+    '.dsn-earlier summary { list-style:none; display:inline; cursor:pointer; color:var(--color-accent,#6366f1); }',
+    '.dsn-earlier summary::-webkit-details-marker { display:none; }',
+    '.dsn-earlier summary:focus-visible { outline:2px solid var(--color-accent,#6366f1); outline-offset:2px; border-radius:2px; }',
+    '.dsn-earlier .dsn-log { margin:6px 0 0; color:var(--color-text-secondary,#6b7280); }',
     '.dsn-over { margin:0; flex:1; min-width:0; line-height:1.45; }',
     '.dsn { container-type:inline-size; }',
     '.dsn-next { display:flex; align-items:baseline; gap:10px; margin:0 0 6px; min-width:0; }',
@@ -691,9 +699,13 @@
         '>Make the argument</button></div>';
     }
     if (gm.log.length) {
-      out += '<ul class="dsn-log" aria-label="Negotiation log">';
-      gm.log.slice().reverse().forEach(function (l) { out += '<li>' + esc(l.text) + '</li>'; });
-      out += '</ul>';
+      var lines = gm.log.slice().reverse().map(function (l) { return '<li>' + esc(l.text) + '</li>'; });
+      out += '<ul class="dsn-log" aria-label="Negotiation log">' + lines.slice(0, LOG_SHOWN).join('') + '</ul>';
+      if (lines.length > LOG_SHOWN) {
+        out += '<details class="dsn-earlier"' + (ui.earlier ? ' open' : '') + '><summary data-act="earlier" data-k="earlier">Earlier (' +
+          (lines.length - LOG_SHOWN) + ')</summary><ul class="dsn-log" aria-label="Earlier in the negotiation">' +
+          lines.slice(LOG_SHOWN).join('') + '</ul></details>';
+      }
     }
     out += '<div class="dsn-row"><button type="button" class="dsn-btn" data-act="show" data-k="show"' + d + '>' +
       (gm.shown ? 'Hide from players' : 'Show players the meters') + '</button>' +
@@ -735,7 +747,7 @@
       this.entityId = config.entity_id || config.entityId || ds.entityId || '';
       this.rules = null;
       this.gm = null;
-      this.ui = { sel: '', tier: 0, repeat: false, natural: false, status: '', open: false, tip: '', how: false };
+      this.ui = { sel: '', tier: 0, repeat: false, natural: false, status: '', open: false, tip: '', how: false, earlier: false };
       this.busy = false;
       this.dirty = false;
       this.timer = null;
@@ -892,9 +904,9 @@
         this._render();
         return;
       }
-      if (act === 'how' && type === 'click') {
+      if ((act === 'how' || act === 'earlier') && type === 'click') {
         var det = t.parentNode;
-        this.ui.how = !(det && det.open);
+        this.ui[act] = !(det && det.open);
         return;
       }
       if (this.busy) return;
