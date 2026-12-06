@@ -71,3 +71,14 @@ test('a creature’s player may move its current Stamina, within its most', () =
   assert.equal(cf('stamina').type, 'number');
   assert.ok(!cf('stamina_current').gm_only);
 });
+
+test('a creature’s player may put on and take off the same conditions as a hero', () => {
+  const creature = manifest.entity_presets.find((p) => p.slug === 'drawsteel-creature');
+  const cf = (k) => creature.fields.find((f) => f.key === k);
+  const p = cf('conditions_json').play;
+  assert.equal(p.edit, 'owner');
+  assert.equal(p.kind, 'conditions');
+  assert.deepEqual(p.options, field('conditions_json').play.options);
+  assert.equal(cf('conditions_json').json_list, true);
+  assert.ok(creature.foundry_pull_fields.includes('conditions_json'), 'Foundry still owns them for a creature in play');
+});

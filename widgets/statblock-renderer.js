@@ -638,11 +638,12 @@ var DrawSteelStatblock = (function () {
   // abilityHtml draws one ability, trait or villain action. `a.label` overrides
   // the kind shown on the right (villain actions use their order). With
   // opts.live and a `key`, the name opens the ability's hover card and the power
-  // roll gets a roll button.
+  // roll gets a roll button; opts.roll gives the roll button alone.
   function abilityHtml(a, opts, key) {
     var o = opts || {};
     var ref = o.ref || null;
     var live = !!(o.live && key);
+    var rollable = !!((o.live || o.roll) && key);
     var type = slug(a.type);
     var kind = a.label || KIND[type] || cap(type);
     var name = marks(esc(a.name || 'Untitled'), ref);
@@ -660,7 +661,7 @@ var DrawSteelStatblock = (function () {
     if (a.tier1 || a.tier2 || a.tier3) {
       var bonus = rollBonus(a.power_roll);
       var roll = bonus !== null ? 'Power roll ' + signed(bonus) : (a.power_roll ? 'Power roll ' + String(a.power_roll) : 'Power roll');
-      h += '<p class="sbx-roll"><span>' + esc(roll) + '</span>' + (live && bonus !== null ? rollButtonHtml(key, bonus, a.name) : '') + oddsHtml(bonus) + '</p><ul class="sbx-tiers">' +
+      h += '<p class="sbx-roll"><span>' + esc(roll) + '</span>' + (rollable && bonus !== null ? rollButtonHtml(key, bonus, a.name) : '') + oddsHtml(bonus) + '</p><ul class="sbx-tiers">' +
         TIERS.map(function (t) {
           return a[t[0]] ? '<li><span class="sbx-t">' + t[1] + '</span><span>' + marks(text(a[t[0]], ref), ref) + '</span></li>' : '';
         }).join('') + '</ul>';
@@ -703,7 +704,8 @@ var DrawSteelStatblock = (function () {
   // html draws the whole stat block. opts: { ref (glossary renderer), refs
   // ({orgs, roles} templates, for the provenance marks), compact (header, figures and the
   // signature ability's name, for a hover card), live (hover-card hooks and roll
-  // buttons, for the bestiary viewer), key (end with what the marks drawn mean) }.
+  // buttons, for the bestiary viewer), roll (roll buttons alone, for a page its
+  // player plays from), key (end with what the marks drawn mean) }.
   function html(name, src, opts) {
     var o = opts || {};
     var c = (src && src._normalized) ? src : normalize(src);
@@ -1160,6 +1162,12 @@ var DrawSteelStatblock = (function () {
     '.sbx-play-b:hover,.sbx-play-b:focus-visible{border-color:var(--color-border,#e5e7eb);color:var(--color-text-primary,#111827)}',
     '.sbx-play-b:disabled{opacity:.4;cursor:default;border-color:transparent}',
     '.sbx-play-c{text-align:right;color:var(--color-text-primary,#111827)}',
+    '.sbx-cond-pick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px}',
+    '.sbx-cond{border:var(--shape-edge,1px) solid var(--color-border,#e5e7eb);border-radius:var(--shape-r-small,6px);background:none;padding:2px 10px;min-height:32px;font:inherit;font-size:13px;color:var(--color-text-secondary,#4b5563);cursor:pointer;transition:background-color var(--dur-micro,120ms),border-color var(--dur-micro,120ms)}',
+    '.sbx-cond:hover{border-color:var(--color-text-muted,#9ca3af);color:var(--color-text-primary,#111827)}',
+    '.sbx-cond[aria-pressed="true"]{border-color:var(--color-accent,#6366f1);background:rgb(var(--color-accent-rgb, 99 102 241) / .12);color:var(--color-accent-link,var(--color-accent,#6366f1));font-weight:600}',
+    '.sbx-cond:focus-visible{outline:2px solid var(--color-accent,#6366f1);outline-offset:2px}',
+    '.sbx-cond:disabled{opacity:.6;cursor:default}',
     '.sbx-fvtt-toggle{display:flex;gap:10px;align-items:flex-start;cursor:pointer}',
     '.sbx-fvtt-toggle input{margin-top:3px;accent-color:var(--color-accent,#6366f1)}',
     '.sbx-fvtt-toggle b{color:var(--color-text-primary,#111827);font-weight:600;display:block}',
@@ -1334,6 +1342,19 @@ var DrawSteelStatblock = (function () {
     });
   }
 
+  // condOptions is the conditions a creature's player may put on and take off,
+  // from the category's play block; none when the server has no such block.
+  function condOptions(type) {
+    var fields = (type && type.fields) || [];
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i], p = f && f.play;
+      if (f && f.key === 'conditions_json' && p && p.edit === 'owner' && p.kind === 'conditions' && Array.isArray(p.options)) {
+        return p.options.filter(function (o) { return typeof o === 'string' && o; });
+      }
+    }
+    return [];
+  }
+
   // toStatblock is the bestiary publication shape: real arrays, a top-level
   // name (the server rejects one without it), level/organization/role so the
   // bestiary can index it.
@@ -1374,6 +1395,7 @@ var DrawSteelStatblock = (function () {
     reviewCheck: reviewCheck,
     unwrap: unwrap,
     creatureType: creatureType,
+    condOptions: condOptions,
     toStatblock: toStatblock,
     toFields: toFields,
     html: html,
@@ -2006,7 +2028,8 @@ function StatblockPanel(el, config) {
   // isOwner is the page's player, such as a companion's: the system lets
   // them move its current Stamina, and the server checks every write.
   this.isOwner = this.config.isOwner === true;
-  this.play = { cur: null, saved: null, timer: null, saving: false, msg: '' };
+  this.play = { cur: null, saved: null, timer: null, saving: false, msg: '', condOpen: false, condSaving: false, rolling: false };
+  this.condOptions = [];
   this.entity = null;
   this.refs = { orgs: [], roles: [] };
   this.ref = null;
@@ -2043,6 +2066,7 @@ StatblockPanel.prototype.start = function () {
   ]).then(function (r) {
     var entity = r[0], type = r[1];
     var fields = (entity && (entity.fields_data || entity.custom_fields)) || {};
+    self.condOptions = S.condOptions(type);
     var isCreature = !!(type && entity && entity.entity_type_id === type.id) || S.hasStatblock(fields);
     // On an NPC page with no stat block the director still gets the quiet way
     // to build one; a player sees the panel only once there is a stat block.
@@ -2106,10 +2130,12 @@ StatblockPanel.prototype.render = function () {
   var body;
   if (form) {
     var v = DrawSteelForms.view(f, S.pictures(this.entity), form);
-    body = this.formNoteHtml(form, v) + this.withRules(name, S.html(name, v.fields, { ref: this.ref, refs: this.refs, picture: { art: v.art, token: v.token, page: v.art || v.token }, tag: this.tagFor(v), key: this.isGM })) +
+    this.shownFields = v.fields;
+    body = this.formNoteHtml(form, v) + this.withRules(name, S.html(name, v.fields, { ref: this.ref, refs: this.refs, picture: { art: v.art, token: v.token, page: v.art || v.token }, tag: this.tagFor(v), key: this.isGM, roll: this.playShown() })) +
       this.goneHtml(v);
   } else {
-    body = this.sourceHtml() + this.withRules(name, S.html(name, f, { ref: this.ref, refs: this.refs, book: this.bookProps(), picture: S.pictures(this.entity), key: this.isGM }));
+    this.shownFields = f;
+    body = this.sourceHtml() + this.withRules(name, S.html(name, f, { ref: this.ref, refs: this.refs, book: this.bookProps(), picture: S.pictures(this.entity), key: this.isGM, roll: this.playShown() }));
   }
   this.el.innerHTML = '<div class="sbx-wrap">' + bar + pub + this.tabsHtml() + '<div class="sbx-msg" role="status" aria-live="polite"></div>' + this.playHtml() + body +
     (this.isGM && !form ? '<div data-sbx-fvtt-box>' + S.foundryHtml(f, this.fvtt) + '</div>' + this.variantsHtml() : '') + '</div>';
@@ -2797,10 +2823,20 @@ StatblockPanel.prototype.playHtml = function () {
   if (!this.playShown()) return '';
   var S = DrawSteelStatblock, esc = S.esc, st = this.playStamina(), f = this.fields();
   if (st.cur === null) return '';
-  var conds = S.parseJSON(f.conditions_json, []);
-  if (!Array.isArray(conds)) conds = [];
-  conds = conds.map(function (c) { return typeof c === 'string' ? c : (c && c.name) || ''; })
-    .filter(Boolean).map(function (c) { return S.cap(String(c).replace(/[-_]+/g, ' ')); });
+  var ids = this.condIds(), ref = this.ref, opts = this.condOptions;
+  var words = ids.map(function (c) { return S.term(ref, c, S.cap(c.replace(/[-_]+/g, ' '))); });
+  var change = opts.length
+    ? '<button type="button" class="sbx-quiet" data-sbx-cond-open aria-expanded="' + (this.play.condOpen ? 'true' : 'false') + '" aria-controls="sbx-cond-pick-' + esc(this.eid) + '">Change</button>'
+    : '';
+  var pick = '';
+  if (opts.length && this.play.condOpen) {
+    var on = {};
+    ids.forEach(function (c) { on[c.toLowerCase()] = true; });
+    var busy = this.play.condSaving;
+    pick = '<div class="sbx-cond-pick" id="sbx-cond-pick-' + esc(this.eid) + '" role="group" aria-label="Conditions">' + opts.map(function (o) {
+      return '<button type="button" class="sbx-cond" data-sbx-cond="' + esc(o) + '" aria-pressed="' + (on[o.toLowerCase()] ? 'true' : 'false') + '"' + (busy ? ' disabled' : '') + '>' + esc(S.cap(o.replace(/[-_]+/g, ' '))) + '</button>';
+    }).join('') + '</div>';
+  }
   var shown = st.cur + (st.max !== null ? ' / ' + st.max : '');
   return '<section class="sbx-play" aria-label="At the table">' +
     '<p class="sbx-sec">At the table</p>' +
@@ -2808,8 +2844,88 @@ StatblockPanel.prototype.playHtml = function () {
       '<button type="button" class="sbx-play-b" data-sbx-play="-1" aria-label="One less Stamina"' + (st.cur <= 0 ? ' disabled' : '') + '>&minus;</button>' +
       '<span class="sbx-play-v" data-sbx-play-v>' + esc(shown) + '</span>' +
       '<button type="button" class="sbx-play-b" data-sbx-play="1" aria-label="One more Stamina"' + (st.max !== null && st.cur >= st.max ? ' disabled' : '') + '>+</button></div>' +
-    '<div class="sbx-play-row"><span class="sbx-play-k">Conditions</span><span class="sbx-play-c">' + esc(conds.length ? conds.join(', ') : 'None') + '</span></div>' +
+    '<div class="sbx-play-row"><span class="sbx-play-k">Conditions</span><span class="sbx-play-c">' + (words.length ? words.join(', ') : 'None') + '</span>' + change + '</div>' +
+    pick +
   '</section>';
+};
+
+// condIds is the page's conditions as ids: the sheet stores a JSON list of
+// ids, or of {name} objects from older syncs.
+StatblockPanel.prototype.condIds = function () {
+  var c = DrawSteelStatblock.parseJSON(this.fields().conditions_json, []);
+  if (!Array.isArray(c)) return [];
+  var seen = {};
+  return c.map(function (x) { return String(typeof x === 'string' ? x : (x && x.name) || '').trim(); })
+    .filter(function (x) { var k = x.toLowerCase(); if (!x || seen[k]) return false; seen[k] = true; return true; });
+};
+
+// toggleCondition puts one condition on or takes it off and saves the whole
+// list at once. Conditions the server would refuse (not in the block's list)
+// are dropped from the write, so one odd entry from an old sync can't block
+// the player; a refused save puts the list back and says so.
+StatblockPanel.prototype.toggleCondition = function (id) {
+  var self = this, p = this.play;
+  if (p.condSaving || !id || typeof Chronicle === 'undefined' || !Chronicle || typeof Chronicle.apiFetch !== 'function') return;
+  var allowed = {};
+  this.condOptions.forEach(function (o) { allowed[o.toLowerCase()] = o; });
+  var key = String(id).toLowerCase();
+  if (!allowed[key]) return;
+  var before = this.fields().conditions_json;
+  var ids = this.condIds().filter(function (c) { return allowed[c.toLowerCase()]; });
+  var has = ids.some(function (c) { return c.toLowerCase() === key; });
+  var next = has ? ids.filter(function (c) { return c.toLowerCase() !== key; }) : ids.concat([allowed[key]]);
+  var text = JSON.stringify(next);
+  this.fields().conditions_json = text;
+  p.condSaving = true;
+  this.render();
+  Chronicle.apiFetch('/campaigns/' + encodeURIComponent(this.cid) + '/entities/' + encodeURIComponent(this.eid) + '/fields', {
+    method: 'PUT', body: { fields_patch: { conditions_json: text } }
+  }).then(function (r) {
+    if (!r.ok) throw new Error('save ' + r.status);
+  }).catch(function (err) {
+    if (typeof console !== 'undefined') console.warn('Stat block: could not save conditions', err);
+    self.fields().conditions_json = before;
+    self.failed = 'Could not save conditions. Try again.';
+  }).then(function () {
+    p.condSaving = false;
+    self.render();
+    self.focus('[data-sbx-cond="' + allowed[key].replace(/"/g, '') + '"]');
+    if (self.failed) { self.say(self.failed, 'error'); self.failed = ''; }
+  });
+};
+
+// rollAbility rolls one of the shown abilities' power rolls at the Table, as
+// this creature: Chronicle checks the roller plays it, and Foundry posts it as
+// its actor. The label is the plain power roll, so the Table's log reads the
+// tier; the panel names the ability.
+StatblockPanel.prototype.rollAbility = function (key) {
+  var self = this, S = DrawSteelStatblock, p = this.play;
+  if (p.rolling || typeof Chronicle === 'undefined' || !Chronicle || typeof Chronicle.apiFetch !== 'function') return;
+  var a = S.abilityByKey(S.normalize(this.shownFields || this.fields()), key);
+  var bonus = a ? S.rollBonus(a.power_roll) : null;
+  if (!a || bonus === null) return;
+  p.rolling = true;
+  var name = a.name || 'Ability';
+  var body = { formula: '2d10' + (bonus < 0 ? '-' + Math.abs(bonus) : '+' + bonus), label: 'Power roll', mode: 'public', characterId: this.eid };
+  Chronicle.apiFetch('/campaigns/' + encodeURIComponent(this.cid) + '/rolls', { method: 'POST', body: body })
+    .then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, d: d || {} }; });
+    })
+    .then(function (out) {
+      if (!out.ok) throw { server: String(out.d.message || out.d.error || '') };
+      var d = out.d, dice = Array.isArray(d.dice) ? d.dice : [];
+      var total = Number(d.total);
+      var line = name + ': ' + (isFinite(total) ? total : 'rolled');
+      if (dice.length === 2 && isFinite(total)) {
+        var nat = (Number(dice[0].value) || 0) + (Number(dice[1].value) || 0);
+        line = name + ': Tier ' + S.rollTier(Number(dice[0].value) || 0, Number(dice[1].value) || 0, total - nat) + ' · ' + total;
+      }
+      self.say(line + '. In the Table’s log.', 'ok');
+    })
+    .catch(function (err) {
+      self.say(err && err.server ? err.server : 'The roll didn’t go through. Check your connection and try again.', 'error');
+    })
+    .then(function () { p.rolling = false; });
 };
 
 // nudge moves current Stamina by one, between 0 and the most. Presses in a
@@ -2883,6 +2999,12 @@ StatblockPanel.prototype.bind = function () {
     }
     var pb = e.target.closest && e.target.closest('[data-sbx-play]');
     if (pb && self.el.contains(pb)) { self.nudge(Number(pb.getAttribute('data-sbx-play'))); return; }
+    var co = e.target.closest && e.target.closest('[data-sbx-cond-open]');
+    if (co && self.el.contains(co)) { self.play.condOpen = !self.play.condOpen; self.render(); self.focus('[data-sbx-cond-open]'); return; }
+    var cb = e.target.closest && e.target.closest('[data-sbx-cond]');
+    if (cb && self.el.contains(cb)) { self.toggleCondition(cb.getAttribute('data-sbx-cond')); return; }
+    var rb = e.target.closest && e.target.closest('[data-sbx-roll]');
+    if (rb && self.el.contains(rb) && self.playShown()) { self.rollAbility(rb.getAttribute('data-sbx-roll')); return; }
     var tab = e.target.closest && e.target.closest('[data-sbx-form]');
     if (tab && self.el.contains(tab)) { self.pickForm(tab.getAttribute('data-sbx-form'), e.detail !== 0 && tab.getAttribute('aria-selected') !== 'true'); return; }
     var reset = e.target.closest && e.target.closest('[data-sbx-reset]');
