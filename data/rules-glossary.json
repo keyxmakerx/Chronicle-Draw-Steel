@@ -2,7 +2,7 @@
   {
     "slug": "frightened",
     "name": "Frightened",
-    "summary": "When a creature is frightened, any ability roll they make against the source of their fear takes a bane. If that source is a creature, their ability rolls made against the frightened creature gain an edge. A frightened creature can't willingly move closer to the source of their fear if they know the location of that source. If a creature gains the frightened condition from one source while already frightened by a different source, the new condition replaces the old one.",
+    "summary": "Bane on ability rolls against the source of their fear, which gains an edge against them. Can't willingly move closer to it.",
     "description": "When a creature is frightened, any ability roll they make against the source of their fear takes a bane. If that source is a creature, their ability rolls made against the frightened creature gain an edge. A frightened creature can't willingly move closer to the source of their fear if they know the location of that source. If a creature gains the frightened condition from one source while already frightened by a different source, the new condition replaces the old one.",
     "properties": {
       "category": "condition"
@@ -12,7 +12,7 @@
   {
     "slug": "dazed",
     "name": "Dazed",
-    "summary": "A creature who is dazed can do only one thing on their turn: use a main action, use a maneuver, or use a move action. A dazed creature also can't use triggered actions, free triggered actions, or free maneuvers.",
+    "summary": "Only one of a main action, maneuver or move action on their turn. No triggered actions, free triggered actions or free maneuvers.",
     "description": "A creature who is dazed can do only one thing on their turn: use a main action, use a maneuver, or use a move action. A dazed creature also can't use triggered actions, free triggered actions, or free maneuvers.",
     "properties": {
       "category": "condition"
@@ -32,7 +32,7 @@
   {
     "slug": "restrained",
     "name": "Restrained",
-    "summary": "A creature who is restrained has speed 0, can't use the Stand Up maneuver, and can't be force moved. A restrained creature takes a bane on ability rolls and on Might and Agility tests, and abilities used against them gain an edge.",
+    "summary": "Speed 0, can't stand up or be force moved. Bane on ability rolls and Might and Agility tests; abilities against them gain an edge.",
     "description": "A creature who is restrained has speed 0, can't use the Stand Up maneuver, and can't be force moved. A restrained creature takes a bane on ability rolls and on Might and Agility tests, and abilities used against them gain an edge.\n\nIf a creature teleports while restrained, that condition ends.",
     "properties": {
       "category": "condition"
@@ -52,7 +52,7 @@
   {
     "slug": "bleeding",
     "name": "Bleeding",
-    "summary": "While a creature is bleeding, whenever they use a main action, use a triggered action, or make a test or ability roll using Might or Agility, they lose Stamina equal to 1d6 + their level after the main action, triggered action, or power roll is resolved. This Stamina loss can't be prevented in any way, and only happens once per action.",
+    "summary": "Loses 1d6 + level Stamina after each main action, triggered action, or Might or Agility roll. Nothing prevents it.",
     "description": "While a creature is bleeding, whenever they use a main action, use a triggered action, or make a test or ability roll using Might or Agility, they lose Stamina equal to 1d6 + their level after the main action, triggered action, or power roll is resolved. This Stamina loss can't be prevented in any way, and only happens once per action.\n\nYou take damage from this condition when you use a main action off your turn. For example, a signature ability used as a free triggered action with the assistance of the tactician's Strike Now ability triggers the damage from the bleeding condition.",
     "properties": {
       "category": "condition"
@@ -62,7 +62,7 @@
   {
     "slug": "burning",
     "name": "Burning",
-    "summary": "Burning is not one of Draw Steel's nine conditions and has no rule of its own. Each ability that sets a creature burning says what the fire does and how it ends, so read the ability that caused it.",
+    "summary": "Not a Draw Steel condition. The ability that set the fire says what it does and how it ends.",
     "description": "Burning is not one of Draw Steel's nine conditions and has no rule of its own. Each ability that sets a creature burning says what the fire does and how it ends, so read the ability that caused it.",
     "properties": {
       "category": "condition"
@@ -72,7 +72,7 @@
   {
     "slug": "taunted",
     "name": "Taunted",
-    "summary": "A creature who is taunted has a double bane on ability rolls for any ability that doesn't target the creature who taunted them, as long as they have line of effect to that creature. If a creature gains the taunted condition from one source while already taunted by a different source, the new condition replaces the old one.",
+    "summary": "Double bane on ability rolls that don't target whoever taunted them, while they have line of effect to that creature.",
     "description": "A creature who is taunted has a double bane on ability rolls for any ability that doesn't target the creature who taunted them, as long as they have line of effect to that creature. If a creature gains the taunted condition from one source while already taunted by a different source, the new condition replaces the old one.",
     "properties": {
       "category": "condition"
@@ -82,7 +82,7 @@
   {
     "slug": "prone",
     "name": "Prone",
-    "summary": "While a creature is prone, they are flat on the ground, any strike they make takes a bane, and melee abilities used against them gain an edge. A prone creature must crawl to move along the ground, which costs 1 additional square of movement for every square crawled. A creature can't climb, jump, swim, or fly while prone. If they are climbing, flying, or jumping when knocked prone, they fall.",
+    "summary": "Flat on the ground. Their strikes take a bane and melee abilities against them gain an edge. Moving means crawling.",
     "description": "While a creature is prone, they are flat on the ground, any strike they make takes a bane, and melee abilities used against them gain an edge. A prone creature must crawl to move along the ground, which costs 1 additional square of movement for every square crawled. A creature can't climb, jump, swim, or fly while prone. If they are climbing, flying, or jumping when knocked prone, they fall.\n\nUnless the ability or effect that imposed the prone condition says otherwise, a prone creature can stand up using the Stand Up maneuver. A creature adjacent to a willing prone creature can likewise use the Stand Up maneuver to make that creature stand up.",
     "properties": {
       "category": "condition"
@@ -92,7 +92,7 @@
   {
     "slug": "charmed",
     "name": "Charmed",
-    "summary": "Charmed is not one of Draw Steel's nine conditions and has no rule of its own. Each ability that charms a creature says what the charm does and how it ends, so read the ability that caused it.",
+    "summary": "Not a Draw Steel condition. The ability that charmed them says what it does and how it ends.",
     "description": "Charmed is not one of Draw Steel's nine conditions and has no rule of its own. Each ability that charms a creature says what the charm does and how it ends, so read the ability that caused it.",
     "properties": {
       "category": "condition"
@@ -102,7 +102,7 @@
   {
     "slug": "grabbed",
     "name": "Grabbed",
-    "summary": "A creature who is grabbed has speed 0, can't be force moved except by a creature, object, or effect that has them grabbed, can't use the Knockback maneuver, and takes a bane on abilities that don't target the creature, object, or effect that has them grabbed. If a creature is grabbed by another creature and that creature moves, they bring the grabbed creature with them. If a creature's size is equal to or less than the size of a creature they have grabbed, their speed is halved while they have that creature grabbed.",
+    "summary": "Speed 0. Can't be force moved by anyone else. Bane on abilities that don't target whoever holds them.",
     "description": "A creature who is grabbed has speed 0, can't be force moved except by a creature, object, or effect that has them grabbed, can't use the Knockback maneuver, and takes a bane on abilities that don't target the creature, object, or effect that has them grabbed. If a creature is grabbed by another creature and that creature moves, they bring the grabbed creature with them. If a creature's size is equal to or less than the size of a creature they have grabbed, their speed is halved while they have that creature grabbed.\n\nA creature who has another creature grabbed can use a maneuver to move the grabbed creature into an unoccupied space adjacent to them.\n\nA creature can release a creature they have grabbed at any time to end that condition (no action required). A grabbed creature can attempt to escape being grabbed using the Escape Grab maneuver. If a grabbed creature teleports, or if either the grabbed creature or the creature grabbing them is force moved so that both creatures are not adjacent to each other, that creature is no longer grabbed.\n\nA creature can grab only creatures of their size or smaller. If a creature's Might score is 2 or higher, they can grab any creature larger than them with a size equal to or less than their Might score.\n\nUnless otherwise indicated, a creature can grab only one creature at a time.",
     "properties": {
       "category": "condition"
@@ -112,7 +112,7 @@
   {
     "slug": "hidden",
     "name": "Hidden",
-    "summary": "While you are hidden from another creature, the creature can't target you with abilities that don't have the Area keyword. This benefit ends as soon as you are no longer hidden from that creature.",
+    "summary": "Can't be targeted by that creature's abilities unless they have the Area keyword.",
     "description": "While you are hidden from another creature, the creature can't target you with abilities that don't have the Area keyword. This benefit ends as soon as you are no longer hidden from that creature.\n\nAdditionally, while you are hidden from another creature, you gain an edge on ability rolls made against that creature. This benefit lasts until the end of the turn in which you are no longer hidden.\n\nYou are no longer hidden from a creature if you don't have cover or concealment from them. If you use an ability, interact with an enemy, move without sneaking, or otherwise make noise or reveal yourself while hidden, you are no longer hidden once the activity that reveals you resolves.",
     "properties": {
       "category": "condition"
@@ -131,7 +131,7 @@
   {
     "slug": "push",
     "name": "Push",
-    "summary": "Forced movement that moves the target the indicated number of squares away from the source. The target doesn't provoke opportunity attacks from this movement.",
+    "summary": "Forced movement straight away from the source, the stated number of squares.",
     "description": "Forced movement that moves the target the indicated number of squares away from the source. The target doesn't provoke opportunity attacks from this movement.",
     "properties": {
       "category": "movement"
@@ -140,7 +140,7 @@
   {
     "slug": "pull",
     "name": "Pull",
-    "summary": "Forced movement that moves the target the indicated number of squares toward the source. The target doesn't provoke opportunity attacks from this movement.",
+    "summary": "Forced movement straight toward the source, the stated number of squares.",
     "description": "Forced movement that moves the target the indicated number of squares toward the source. The target doesn't provoke opportunity attacks from this movement.",
     "properties": {
       "category": "movement"
@@ -158,7 +158,7 @@
   {
     "slug": "save-ends",
     "name": "Save Ends",
-    "summary": "The effect persists until the affected creature succeeds on a saving throw at the end of their turn (roll a d10; 6 or higher ends the effect).",
+    "summary": "Lasts until a saving throw succeeds at the end of the creature's turn (d10, 6 or higher), or the fight ends.",
     "description": "The effect persists until the affected creature succeeds on a saving throw at the end of their turn (roll a d10; 6 or higher ends the effect).",
     "properties": {
       "category": "duration"
@@ -176,7 +176,7 @@
   {
     "slug": "free-strike",
     "name": "Free Strike",
-    "summary": "A quick, automatic attack a creature can make outside their turn. Typically triggered by an enemy moving out of reach or as part of certain abilities.",
+    "summary": "A creature's basic attack, most often made on someone else's turn when a rule allows it.",
     "description": "A quick, automatic attack a creature can make outside their turn. Typically triggered by an enemy moving out of reach or as part of certain abilities.",
     "properties": {
       "category": "action"
@@ -194,7 +194,7 @@
   {
     "slug": "power-roll",
     "name": "Power Roll",
-    "summary": "Roll 2d10 and add a characteristic. Results: 11 or lower (Tier 1), 12-16 (Tier 2), 17+ (Tier 3). An edge adds 2 and a bane subtracts 2. A natural 19 or 20 is always a Tier 3 result.",
+    "summary": "2d10 plus a characteristic: 11 or less is tier 1, 12 to 16 tier 2, 17 or more tier 3. A natural 19 or 20 is tier 3.",
     "description": "Roll 2d10 and add a characteristic. Results: 11 or lower (Tier 1), 12-16 (Tier 2), 17+ (Tier 3). An edge adds 2 and a bane subtracts 2. A natural 19 or 20 is always a Tier 3 result.",
     "properties": {
       "category": "combat"
@@ -212,7 +212,7 @@
   {
     "slug": "winded",
     "name": "Winded",
-    "summary": "A creature is winded when their stamina drops to their winded value (half their maximum stamina) or below. Some abilities trigger or change when the creature is winded.",
+    "summary": "At half Stamina or less. Some abilities trigger or change when a creature is winded.",
     "description": "A creature is winded when their stamina drops to their winded value (half their maximum stamina) or below. Some abilities trigger or change when the creature is winded.",
     "properties": {
       "category": "combat"
@@ -221,7 +221,7 @@
   {
     "slug": "edge",
     "name": "Edge",
-    "summary": "An edge grants +2 to your power roll. Edges and banes never stack past two — a double edge bumps the result up a tier instead, and one edge and one bane cancel out.",
+    "summary": "+2 to a power roll. A double edge raises the result a tier instead; an edge and a bane cancel.",
     "description": "An edge grants +2 to your power roll. Edges and banes never stack past two — a double edge bumps the result up a tier instead, and one edge and one bane cancel out.",
     "properties": {
       "category": "combat"
@@ -230,7 +230,7 @@
   {
     "slug": "bane",
     "name": "Bane",
-    "summary": "A bane imposes −2 on your power roll. Edges and banes never stack past two — a double bane drops the result down a tier instead, and one bane and one edge cancel out.",
+    "summary": "−2 to a power roll. A double bane lowers the result a tier instead; an edge and a bane cancel.",
     "description": "A bane imposes −2 on your power roll. Edges and banes never stack past two — a double bane drops the result down a tier instead, and one bane and one edge cancel out.",
     "properties": {
       "category": "combat"
@@ -302,7 +302,7 @@
   {
     "slug": "slide",
     "name": "Slide",
-    "summary": "Forced movement that moves the target up to the indicated number of squares in any direction except vertically. Unlike a push or a pull, a slide doesn't have to be a straight line.",
+    "summary": "Forced movement in any horizontal direction, up to the stated number of squares, not only in a straight line.",
     "description": "Forced movement that moves the target up to the indicated number of squares in any direction except vertically. Unlike a push or a pull, a slide doesn't have to be a straight line.",
     "properties": {
       "category": "movement"
@@ -311,7 +311,7 @@
   {
     "slug": "saving-throw",
     "name": "Saving Throw",
-    "summary": "A roll made at the end of your turn to shake off an effect that ends with a save. Roll a d10; on a 6 or higher the effect ends, otherwise it continues.",
+    "summary": "At the end of your turn, roll a d10 against an effect that a save ends: 6 or higher ends it.",
     "description": "A roll made at the end of your turn to shake off an effect that ends with a save. Roll a d10; on a 6 or higher the effect ends, otherwise it continues.",
     "properties": {
       "category": "combat"
@@ -320,16 +320,17 @@
   {
     "slug": "potency",
     "name": "Potency",
-    "summary": "An added effect lands only if its potency value is higher than the target's listed characteristic score.",
-    "description": "An added effect lands only if its potency value is higher than the target's listed characteristic score. Potencies are written as a characteristic letter, a less-than sign, and a value — M < WEAK, A < AVERAGE, R < STRONG. Your weak, average, and strong potency values are your highest characteristic score minus 2, minus 1, and unmodified.",
+    "summary": "An extra effect lands only if the target's characteristic is lower than the number: M < 2 means Might below 2.",
+    "description": "An added effect lands only if its potency value is higher than the target's listed characteristic score. A potency is written as the letter of the characteristic the target resists with (M for Might, A for Agility, R for Reason, I for Intuition, P for Presence), a less-than sign, and the value: M < 2 means the effect lands only if the target's Might is below 2. A hero's weak, average and strong potency values are their highest characteristic score minus 2, minus 1, and unmodified.",
     "properties": {
       "category": "combat"
-    }
+    },
+    "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1)"
   },
   {
     "slug": "surge",
     "name": "Surge",
-    "summary": "Stored momentum. Whenever you deal rolled damage you can spend up to 3 surges against one target, each dealing extra damage equal to your highest characteristic score;…",
+    "summary": "Spend up to 3 when you deal rolled damage: each adds damage equal to your highest characteristic.",
     "description": "Stored momentum. Whenever you deal rolled damage you can spend up to 3 surges against one target, each dealing extra damage equal to your highest characteristic score; alternatively, spend 2 surges to raise one potency by 1 for one target. Any surges left over are lost at the end of combat.",
     "properties": {
       "category": "resource"
@@ -338,7 +339,7 @@
   {
     "slug": "recovery",
     "name": "Recovery",
-    "summary": "A second wind you can spend. Your recovery value is one-third of your Stamina maximum rounded down, and spending a Recovery regains that much Stamina. Your number of Recoveries…",
+    "summary": "Spend one to regain Stamina equal to your recovery value, a third of your Stamina maximum.",
     "description": "A second wind you can spend. Your recovery value is one-third of your Stamina maximum rounded down, and spending a Recovery regains that much Stamina. Your number of Recoveries comes from your class, and finishing a respite restores all of them.",
     "properties": {
       "category": "resource"
@@ -356,7 +357,7 @@
   {
     "slug": "damage-immunity",
     "name": "Damage Immunity",
-    "summary": "Reduces damage of the stated type by the immunity's value, to a minimum of 0; an immunity of \"all\" ignores that damage entirely.",
+    "summary": "Reduces damage of that type by the number, to no less than 0. Immunity \"all\" ignores it.",
     "description": "Reduces damage of the stated type by the immunity's value, to a minimum of 0; an immunity of \"all\" ignores that damage entirely. Immunity is applied last when calculating damage, and only the highest applicable immunity counts.",
     "properties": {
       "category": "resource"
@@ -365,7 +366,7 @@
   {
     "slug": "damage-weakness",
     "name": "Damage Weakness",
-    "summary": "The mirror of damage immunity — you take extra damage of the stated type equal to the weakness value.",
+    "summary": "Adds the number to damage of that type taken.",
     "description": "The mirror of damage immunity — you take extra damage of the stated type equal to the weakness value. Weakness is applied before immunity, and only the highest applicable weakness counts.",
     "properties": {
       "category": "resource"
@@ -374,7 +375,7 @@
   {
     "slug": "concealment",
     "name": "Concealment",
-    "summary": "Darkness, fog, invisibility, and any other effect that fully obscures a creature without protecting their physical form grants concealment.",
+    "summary": "Darkness, fog or invisibility hides the creature without protecting it. Strikes against it take a bane.",
     "description": "Darkness, fog, invisibility, and any other effect that fully obscures a creature without protecting their physical form grants concealment. You can still target a creature who has concealment as long as they aren't hidden, but strikes against them take a bane.",
     "properties": {
       "category": "combat"
@@ -383,7 +384,7 @@
   {
     "slug": "cover",
     "name": "Cover",
-    "summary": "A target has cover when you have line of effect to them but at least half their form is blocked by a solid object such as a tree, a wall, or an overturned table.",
+    "summary": "At least half the target is blocked by something solid. Damage-dealing abilities against them take a bane.",
     "description": "A target has cover when you have line of effect to them but at least half their form is blocked by a solid object such as a tree, a wall, or an overturned table. Damage-dealing abilities used against a target with cover take a bane.",
     "properties": {
       "category": "combat"
@@ -410,7 +411,7 @@
   {
     "slug": "critical-hit",
     "name": "Critical Hit",
-    "summary": "An ability roll made as a main action that comes up a natural 19 or 20 — the total on the dice before adding your characteristic score or any other modifier — is a critical hit.",
+    "summary": "A natural 19 or 20 on an ability roll made as a main action. The creature gets another main action at once.",
     "description": "An ability roll made as a main action that comes up a natural 19 or 20 — the total on the dice before adding your characteristic score or any other modifier — is a critical hit. You immediately take an additional main action after resolving the power roll, even off your turn and even while dazed. Rolls made as maneuvers or other action types can't crit.",
     "properties": {
       "category": "combat"
@@ -437,7 +438,7 @@
   {
     "slug": "triggered-action",
     "name": "Triggered Action",
-    "summary": "An action you can take only when its stated trigger occurs, on your turn or another creature's. You get one triggered action per round.",
+    "summary": "Taken only when its trigger happens, on any turn. One per round.",
     "description": "An action you can take only when its stated trigger occurs, on your turn or another creature's. You get one triggered action per round.",
     "properties": {
       "category": "action"
@@ -446,7 +447,7 @@
   {
     "slug": "free-triggered-action",
     "name": "Free Triggered Action",
-    "summary": "Follows the same rules as a triggered action but doesn't count against your one-per-round limit. Anything that stops you taking triggered actions also stops free triggered actions.",
+    "summary": "Like a triggered action, but with no limit per round.",
     "description": "Follows the same rules as a triggered action but doesn't count against your one-per-round limit. Anything that stops you taking triggered actions also stops free triggered actions.",
     "properties": {
       "category": "action"
@@ -473,7 +474,7 @@
   {
     "slug": "move-action",
     "name": "Move Action",
-    "summary": "The part of your turn spent getting around the battlefield: Advance, Disengage, or Ride. You can break the movement up before, after, or between your maneuver and main action.",
+    "summary": "Advance, Disengage or Ride. The movement can be split around your maneuver and main action.",
     "description": "The part of your turn spent getting around the battlefield: Advance, Disengage, or Ride. You can break the movement up before, after, or between your maneuver and main action.",
     "properties": {
       "category": "action"
@@ -491,7 +492,7 @@
   {
     "slug": "catch-breath",
     "name": "Catch Breath",
-    "summary": "A maneuver. You spend a Recovery and regain Stamina equal to your recovery value. A dying creature can't use it in combat, though allies can still help them spend Recoveries.",
+    "summary": "A maneuver: spend a Recovery and regain Stamina equal to your recovery value.",
     "description": "A maneuver. You spend a Recovery and regain Stamina equal to your recovery value. A dying creature can't use it in combat, though allies can still help them spend Recoveries.",
     "properties": {
       "category": "action"
@@ -500,7 +501,7 @@
   {
     "slug": "echelon",
     "name": "Echelon",
-    "summary": "The four tiers of play, each covering a band of levels: 1st echelon is 1st to 3rd level, 2nd echelon is 4th to 6th level, 3rd echelon is 7th to 9th level, and 4th echelon is 10th…",
+    "summary": "A band of levels: 1st echelon is levels 1 to 3, 2nd is 4 to 6, 3rd is 7 to 9, and 4th is level 10.",
     "description": "The four tiers of play, each covering a band of levels: 1st echelon is 1st to 3rd level, 2nd echelon is 4th to 6th level, 3rd echelon is 7th to 9th level, and 4th echelon is 10th level. Bonuses that scale per echelon — such as a kit's Stamina bonus — increase as your hero crosses into each band.",
     "properties": {
       "category": "combat"
@@ -509,7 +510,7 @@
   {
     "slug": "encounter-value",
     "name": "Encounter Value",
-    "summary": "Every Director-controlled creature has an encounter value (EV), the number of budget points it costs to buy that creature for a combat encounter.",
+    "summary": "What a creature costs from the encounter budget (EV).",
     "description": "Every Director-controlled creature has an encounter value (EV), the number of budget points it costs to buy that creature for a combat encounter. The EV printed for a minion covers four minions together, not one.",
     "properties": {
       "category": "combat"
@@ -527,7 +528,7 @@
   {
     "slug": "malice",
     "name": "Malice",
-    "summary": "Malice is the Director's resource, the counterpart to a hero's Heroic Resource, spent to activate monsters' most powerful abilities.",
+    "summary": "The Director's resource, spent on monsters' strongest abilities. Gained each round, lost when the fight ends.",
     "description": "Malice is the Director's resource, the counterpart to a hero's Heroic Resource, spent to activate monsters' most powerful abilities. At the start of combat the Director gains Malice equal to the average number of Victories per hero, then at the start of each combat round gains Malice equal to the number of heroes in the battle plus the round number. A hero who dies stops generating Malice, and any unused Malice is lost at the end of an encounter.",
     "properties": {
       "category": "resource"
@@ -586,7 +587,7 @@
   {
     "slug": "big-versus-little",
     "name": "Big Versus Little",
-    "summary": "When a larger creature force moves a smaller target with a melee weapon ability, the distance of the forced movement is increased by 1. If a smaller creature force moves a larger target with a melee weapon ability, the distance doesn't change.",
+    "summary": "A bigger creature's melee weapon ability force moves a smaller target 1 extra square.",
     "description": "When a larger creature force moves a smaller target with a melee weapon ability, the distance of the forced movement is increased by 1. If a smaller creature force moves a larger target with a melee weapon ability, the distance doesn't change.",
     "properties": {
       "category": "movement"
@@ -596,7 +597,7 @@
   {
     "slug": "burrow",
     "name": "Burrow",
-    "summary": "A creature who has \"burrow\" in their speed entry, or who gains the temporary ability to burrow, can move through dirt horizontally, and either has the means to breathe while doing so or doesn't require air to live. Such creatures can't move through more solid ground, such as stone, unless their stat block or the effect that lets them burrow says otherwise. Similarly, a burrowing creature doesn't leave a tunnel unless the rules say so.",
+    "summary": "Moves through dirt horizontally, but not through stone unless its rules say so. Leaves no tunnel.",
     "description": "A creature who has \"burrow\" in their speed entry, or who gains the temporary ability to burrow, can move through dirt horizontally, and either has the means to breathe while doing so or doesn't require air to live. Such creatures can't move through more solid ground, such as stone, unless their stat block or the effect that lets them burrow says otherwise. Similarly, a burrowing creature doesn't leave a tunnel unless the rules say so.",
     "properties": {
       "category": "movement"
@@ -606,7 +607,7 @@
   {
     "slug": "burrowing-forced-movement",
     "name": "Burrowing Forced Movement",
-    "summary": "While a creature who is completely beneath the ground while burrowing is force moved by movement that isn't vertical, they aren't moved, and they take 1 damage for each square they would have been force moved. If the forced movement is vertical, the creature is moved through the dirt as if it were air.",
+    "summary": "A burrowed creature force moved sideways stays put and takes 1 damage per square instead.",
     "description": "While a creature who is completely beneath the ground while burrowing is force moved by movement that isn't vertical, they aren't moved, and they take 1 damage for each square they would have been force moved. If the forced movement is vertical, the creature is moved through the dirt as if it were air.",
     "properties": {
       "category": "movement"
@@ -616,7 +617,7 @@
   {
     "slug": "climb-or-swim",
     "name": "Climb or Swim",
-    "summary": "A creature who has \"climb\" in their speed entry, or who gains the temporary ability to automatically climb, can climb across vertical and horizontal surfaces at full speed. Likewise, a creature who has \"swim\" in their speed entry, or who gains the temporary ability to automatically swim, can swim in liquid at full speed.",
+    "summary": "With climb or swim in its speed, a creature climbs or swims at full speed.",
     "description": "A creature who has \"climb\" in their speed entry, or who gains the temporary ability to automatically climb, can climb across vertical and horizontal surfaces at full speed. Likewise, a creature who has \"swim\" in their speed entry, or who gains the temporary ability to automatically swim, can swim in liquid at full speed.\n\nCreatures without those types of movement can still climb or swim when a rule allows them to move, but each square of climbing or swimming costs 2 squares of movement. If a surface is difficult to climb (for instance, a sheer cliff or ice-covered wall) or a liquid is hard to swim through (a raging river or whirlpool), the Director can call for a Might test. On a failure, a creature can't climb or swim but wastes no movement in the attempt. The Director can also impose other consequences to failure, such as being caught in the spinning current of a whirlpool.",
     "properties": {
       "category": "movement"
@@ -626,7 +627,7 @@
   {
     "slug": "climbing-other-creatures",
     "name": "Climbing Other Creatures",
-    "summary": "You can attempt to climb a creature whose size is greater than yours. If the creature is willing, you can climb them without any trouble. If the creature is unwilling, you make the following test:",
+    "summary": "You can climb a bigger creature. A willing one lets you; an unwilling one makes you test.",
     "description": "You can attempt to climb a creature whose size is greater than yours. If the creature is willing, you can climb them without any trouble. If the creature is unwilling, you make the following test:\n\nPower Roll + Might or Agility:\n\n- ≤11: You fail to climb the creature, and they can make a free strike against you.\n- 12-16: You fail to climb the creature.\n- 17+: You climb the creature.\n\nWhile you climb or ride a creature, you gain an edge on melee abilities used against them. The creature can use a maneuver to attempt to knock you off, forcing you to make the following test:\n\nPower Roll + Might or Agility:\n\n- ≤11: You fall off the creature into an unoccupied adjacent space of your choice, taking falling damage and landing prone as usual.\n- 12-16: You slide down the creature into an unoccupied adjacent space of your choice and don't land prone.\n- 17+: You continue to hold on to the creature.\n\nIf you are knocked prone while climbing or riding a creature, you fall and land prone in an adjacent space of your choice, taking damage as usual from the fall.",
     "properties": {
       "category": "movement"
@@ -636,7 +637,7 @@
   {
     "slug": "crawl",
     "name": "Crawl",
-    "summary": "If you are prone, you can remain prone and crawl on the ground. Doing so costs you 1 additional square of movement for every square you crawl. If you intentionally want to crawl, you can fall prone as a free maneuver. While voluntarily prone, you can choose to stand as a free maneuver.",
+    "summary": "A prone creature can crawl, at 1 extra square of movement per square.",
     "description": "If you are prone, you can remain prone and crawl on the ground. Doing so costs you 1 additional square of movement for every square you crawl. If you intentionally want to crawl, you can fall prone as a free maneuver. While voluntarily prone, you can choose to stand as a free maneuver.",
     "properties": {
       "category": "movement"
@@ -646,7 +647,7 @@
   {
     "slug": "death-effects-and-forced-movement",
     "name": "Death Effects and Forced Movement",
-    "summary": "Some creatures have traits or abilities that trigger when they die or are reduced to 0 Stamina. If such a creature is reduced to 0 Stamina by damage from an ability or effect that also force moves them, the forced movement takes place before the triggered effect.",
+    "summary": "When a killing blow also force moves a creature, the movement happens before its death effect.",
     "description": "Some creatures have traits or abilities that trigger when they die or are reduced to 0 Stamina. If such a creature is reduced to 0 Stamina by damage from an ability or effect that also force moves them, the forced movement takes place before the triggered effect.",
     "properties": {
       "category": "movement"
@@ -656,7 +657,7 @@
   {
     "slug": "dig-maneuver",
     "name": "Dig Maneuver",
-    "summary": "It takes extra effort to dig vertically through the ground as opposed to tunneling horizontally, requiring a creature to use a special maneuver. To use the Dig maneuver, a creature must have \"burrow\" in their speed entry, they must have a speed that is equal to or greater than their size, and they must be touching terrain that can be burrowed through.",
+    "summary": "A maneuver that lets a burrowing creature move up or down through dirt, as many squares as its size.",
     "description": "It takes extra effort to dig vertically through the ground as opposed to tunneling horizontally, requiring a creature to use a special maneuver. To use the Dig maneuver, a creature must have \"burrow\" in their speed entry, they must have a speed that is equal to or greater than their size, and they must be touching terrain that can be burrowed through.\n\nWhen a creature uses the Dig maneuver, they can move vertically up to a number of squares equal to their size. If a burrowing creature has a creature who is not unconscious grabbed, they can't willingly move deeper into the ground. It's too difficult to dig with a flailing enemy in your claws.",
     "properties": {
       "category": "movement"
@@ -666,7 +667,7 @@
   {
     "slug": "falling-far",
     "name": "Falling Far",
-    "summary": "When a creature first falls from a great height, they fall 100 squares in the first round. At the end of each subsequent round that they remain falling, they fall another 100 squares.",
+    "summary": "A long fall covers 100 squares in the first round and 100 more at the end of each later round.",
     "description": "When a creature first falls from a great height, they fall 100 squares in the first round. At the end of each subsequent round that they remain falling, they fall another 100 squares.",
     "properties": {
       "category": "movement"
@@ -676,7 +677,7 @@
   {
     "slug": "falling-onto-another-creature",
     "name": "Falling Onto Another Creature",
-    "summary": "A creature who falls and lands on another creature causes that creature to take the same damage from the fall. The falling creature then lands prone in the nearest unoccupied space of their choice. If the falling creature's size is greater than the Might score of the creature they land on, that creature is knocked prone.",
+    "summary": "The creature landed on takes the same fall damage, and is knocked prone if the faller's size beats its Might.",
     "description": "A creature who falls and lands on another creature causes that creature to take the same damage from the fall. The falling creature then lands prone in the nearest unoccupied space of their choice. If the falling creature's size is greater than the Might score of the creature they land on, that creature is knocked prone.",
     "properties": {
       "category": "movement"
@@ -686,7 +687,7 @@
   {
     "slug": "fly",
     "name": "Fly",
-    "summary": "A creature who has \"fly\" in their speed entry, or who gains the temporary ability to fly, can move through the air vertically or horizontally at full speed and remain in midair. If a flying creature is knocked prone or has their speed reduced to 0, they fall.",
+    "summary": "Moves through the air at full speed and stays aloft. Falls if knocked prone or its speed drops to 0.",
     "description": "A creature who has \"fly\" in their speed entry, or who gains the temporary ability to fly, can move through the air vertically or horizontally at full speed and remain in midair. If a flying creature is knocked prone or has their speed reduced to 0, they fall.",
     "properties": {
       "category": "movement"
@@ -696,7 +697,7 @@
   {
     "slug": "forced-into-a-fall",
     "name": "Forced Into a Fall",
-    "summary": "If you can't fly and are force moved across an open space that would cause you to fall, such as being pushed over the edge of a cliff, you continue moving the total distance you were moved first. If you are still in a position to fall when the forced movement ends, you fall.",
+    "summary": "Forced over an edge, a creature finishes the whole movement first, then falls if still over open space.",
     "description": "If you can't fly and are force moved across an open space that would cause you to fall, such as being pushed over the edge of a cliff, you continue moving the total distance you were moved first. If you are still in a position to fall when the forced movement ends, you fall.",
     "properties": {
       "category": "movement"
@@ -706,7 +707,7 @@
   {
     "slug": "hover",
     "name": "Hover",
-    "summary": "A creature who has \"hover\" in their speed entry (most commonly alongside \"fly\" or \"teleport\"), or who gains the temporary ability to hover, can remain motionless in midair. They don't fall even if they are knocked prone or their speed is reduced to 0.",
+    "summary": "Stays motionless in midair, and doesn't fall when knocked prone or its speed drops to 0.",
     "description": "A creature who has \"hover\" in their speed entry (most commonly alongside \"fly\" or \"teleport\"), or who gains the temporary ability to hover, can remain motionless in midair. They don't fall even if they are knocked prone or their speed is reduced to 0.",
     "properties": {
       "category": "movement"
@@ -716,7 +717,7 @@
   {
     "slug": "hurling-through-objects",
     "name": "Hurling Through Objects",
-    "summary": "When you move a creature into a mundane object, the object can break depending on how many squares of forced movement remain. The cost of being slammed into an object is tied to the damage a target takes for being hurled through it:",
+    "summary": "A creature force moved into a mundane object can smash through it, taking damage by the material.",
     "description": "When you move a creature into a mundane object, the object can break depending on how many squares of forced movement remain. The cost of being slammed into an object is tied to the damage a target takes for being hurled through it:\n\n- It costs 1 remaining square of forced movement to destroy 1 square of glass. The creature moved takes 3 damage.\n- It costs 3 remaining squares of forced movement to destroy 1 square of wood. The creature moved takes 5 damage.\n- It costs 6 remaining squares of forced movement to destroy 1 square of stone. The creature moved takes 8 damage.\n- It costs 9 remaining squares of forced movement to destroy 1 square of metal. The creature moved takes 11 damage.\n\nIf any forced movement remains after the object is destroyed, you can continue to move the creature who destroyed the object.",
     "properties": {
       "category": "movement"
@@ -726,7 +727,7 @@
   {
     "slug": "jump",
     "name": "Jump",
-    "summary": "Whenever an effect allows you to move (including using the Advance move action), you can automatically long jump a number of squares up to your Might or Agility score (your choice; minimum 1 square) as part of that movement. The height of your jump is automatically 1 square as part of that movement.",
+    "summary": "Any move can include a long jump of up to your Might or Agility in squares, 1 square high.",
     "description": "Whenever an effect allows you to move (including using the Advance move action), you can automatically long jump a number of squares up to your Might or Agility score (your choice; minimum 1 square) as part of that movement. The height of your jump is automatically 1 square as part of that movement.\n\nIf you want to jump even longer or higher than your baseline jump allows, make a Might or Agility test:\n\nPower Roll + Might or Agility:\n\n- ≤11: You don't jump any farther than your baseline jump allows.\n- 12-16: You jump 1 square longer and higher than your baseline jump allows.\n- 17+: You jump 2 squares longer and higher than your baseline jump allows.\n\nYou can't jump farther or higher than the distance of the effect that allows you to move. You can't jump out of difficult terrain or damaging terrain.",
     "properties": {
       "category": "movement"
@@ -736,7 +737,7 @@
   {
     "slug": "non-burrowing-creatures",
     "name": "Non-Burrowing Creatures",
-    "summary": "If you are on the ground and adjacent to a creature who is beneath the ground while burrowing, you can use a maneuver to pull that creature up 1 square out of the ground, provided the creature is willing.",
+    "summary": "As a maneuver, you can pull a willing burrowed creature next to you 1 square up out of the ground.",
     "description": "If you are on the ground and adjacent to a creature who is beneath the ground while burrowing, you can use a maneuver to pull that creature up 1 square out of the ground, provided the creature is willing.\n\nIf a creature who can't burrow wants to dig into the ground, they can use the following ability provided their speed is 2 or more.\n\nClaw Dirt\n\nManeuver\nSelf · Self\n\nPower Roll + Might:\n\n- ≤11: You can move 1 square into, out of, or through ground you are touching that can be burrowed through, and you are slowed and weakened (EoT).\n- 12-16: You can use your main action this turn to move 1 square into, out of, or through ground you are touching that can be burrowed through, and you are slowed (EoT).\n- 17+: You can move 1 square into, out of, or through ground you are touching that can be burrowed through.",
     "properties": {
       "category": "movement"
@@ -746,7 +747,7 @@
   {
     "slug": "slamming-into-objects",
     "name": "Slamming Into Objects",
-    "summary": "When a creature force moves a target into a stationary object that is the target's size or larger and the object doesn't break, the movement ends and the target takes 2 damage plus 1 damage for each square remaining in their forced movement.",
+    "summary": "Force moved into an object that doesn't break: the move ends, and the target takes 2 damage plus 1 per square left.",
     "description": "When a creature force moves a target into a stationary object that is the target's size or larger and the object doesn't break, the movement ends and the target takes 2 damage plus 1 damage for each square remaining in their forced movement.\n\nIf you force move a creature downward into an object that doesn't break (including the ground), they also take falling damage as if they had fallen the distance force moved and their Agility score was 0.\n\nTracking Object Forced-Movement Damage\n\nAt the Director's discretion, mundane objects that are force moved into creatures or other objects take damage as if they were creatures. Sturdy objects can take damage as follows before they are destroyed:\n\n- Wood object: 3 damage for each square it occupies\n- Stone object: 6 damage for each square it occupies\n- Metal object: 9 damage for each square it occupies\n\nMore fragile objects are destroyed after taking any damage.",
     "properties": {
       "category": "movement"
@@ -756,7 +757,7 @@
   {
     "slug": "slamming-into-creatures",
     "name": "Slamming into Creatures",
-    "summary": "When you force move a creature into another creature, the movement ends and both creatures take 1 damage for each square remaining in the first creature's forced movement. You can also force move an object into a creature. The object's movement ends, and the creature takes 1 damage for each square remaining in the object's forced movement.",
+    "summary": "Force moved into another creature: the move ends, and both take 1 damage per square left.",
     "description": "When you force move a creature into another creature, the movement ends and both creatures take 1 damage for each square remaining in the first creature's forced movement. You can also force move an object into a creature. The object's movement ends, and the creature takes 1 damage for each square remaining in the object's forced movement.\n\nIt's possible to move a creature or object of a larger size into several creatures of a smaller size at the same time. When this happens, the larger creature in the collision takes damage only once, not once for each smaller creature they slam into.\n\nIf a creature is killed by damage from an ability or effect that also force moves them, a second creature they are slammed into still takes damage unless the Director deems otherwise.\n\nYou can force move another creature into yourself with a pull or a slide.",
     "properties": {
       "category": "movement"
@@ -766,7 +767,7 @@
   {
     "slug": "targeting-burrowing-creatures",
     "name": "Targeting Burrowing Creatures",
-    "summary": "If you are on the ground, you have line of effect to a burrowing creature if that creature occupies 1 or more squares of terrain that can be burrowed through and that touch the ground, and if you have line of effect to any of those squares. The burrowing creature gains the benefit of cover from you.",
+    "summary": "You can target a burrowed creature if you have line of effect to ground it occupies. It has cover from you.",
     "description": "If you are on the ground, you have line of effect to a burrowing creature if that creature occupies 1 or more squares of terrain that can be burrowed through and that touch the ground, and if you have line of effect to any of those squares. The burrowing creature gains the benefit of cover from you.\n\nIf you are completely beneath the ground while burrowing, you don't have line of effect to any creature on the surface unless a rule states otherwise.\n\nIf you are completely beneath the ground while burrowing and are adjacent to another creature who is burrowing, you have line of effect to that creature, though you both have cover from each other.\n\nYou can't gain the benefit of high ground against creatures who are completely beneath the ground while burrowing.",
     "properties": {
       "category": "movement"
@@ -776,7 +777,7 @@
   {
     "slug": "teleport",
     "name": "Teleport",
-    "summary": "When a creature teleports, they move from one space to another space instantaneously. The following rules apply to teleporting:",
+    "summary": "Moves instantly to a space in line of effect, past obstacles, without provoking opportunity attacks.",
     "description": "When a creature teleports, they move from one space to another space instantaneously. The following rules apply to teleporting:\n\n- Teleporting doesn't provoke opportunity attacks or other effects that are triggered by a creature moving.\n- When a creature teleports, they bypass any obstacles between the space they leave and their destination space.\n- A creature teleporting themself must have line of effect to their destination space. A creature teleporting another creature must have line of effect from the space the teleported creature leaves and to their destination space.\n- A teleporting creature's destination space can't be occupied by another creature or object.\n- The effect that lets a creature teleport indicates how far they can teleport. That distance can be greater than the creature's speed.\n- If a creature can teleport as part of their usual movement, they can use the Advance move action to teleport a number of squares up to their usual speed, unmodified by conditions or effects.\n- If a creature teleports while prone, they can be standing when they reach their destination space provided they are able to stand. If a prone creature is teleported by another creature, it is up to that creature whether the teleported creature remains prone or stands if they are able.\n- If you teleport while affected by the grabbed or restrained conditions, those conditions end for you.\n- When a creature teleports, they must leave the space where they start and enter a new space. A creature can't teleport to and from the same space.",
     "properties": {
       "category": "movement"
@@ -786,7 +787,7 @@
   {
     "slug": "vertical",
     "name": "Vertical",
-    "summary": "If a forced movement effect has the word \"vertical\" in front of it, then the forced movement can move a target up or down in addition to horizontally. For example, if a forced movement effect says \"vertical push 5,\" then a creature targeted by the effect can be pushed up to 5 squares in any direction, as long as the forced movement is a straight line.",
+    "summary": "Forced movement marked vertical can also move the target up or down.",
     "description": "If a forced movement effect has the word \"vertical\" in front of it, then the forced movement can move a target up or down in addition to horizontally. For example, if a forced movement effect says \"vertical push 5,\" then a creature targeted by the effect can be pushed up to 5 squares in any direction, as long as the forced movement is a straight line.\n\nIf a creature who can't fly is left in midair at the end of a vertical forced move, they fall. Forced movement made against a creature who is flying is always a vertical forced move, whether or not the effect specifies it.\n\nThough you can't freely push, pull, or slide a target up and down unless that forced movement specifies \"vertical,\" you can move them along a physical slope such as a hill or staircase. For a target to be force moved along a slope, each square of the slope can be no more than 1 square higher or lower than the previous square.",
     "properties": {
       "category": "movement"
@@ -796,7 +797,7 @@
   {
     "slug": "walk",
     "name": "Walk",
-    "summary": "Walking is the most common movement type, whether it refers to ambulating on legs, rolling, slithering, or some other default method of movement. Unless specified otherwise, all creatures can move over solid horizontal ground without any problem.",
+    "summary": "Moving over solid ground, on legs or otherwise. Every creature can walk unless told otherwise.",
     "description": "Walking is the most common movement type, whether it refers to ambulating on legs, rolling, slithering, or some other default method of movement. Unless specified otherwise, all creatures can move over solid horizontal ground without any problem.",
     "properties": {
       "category": "movement"
@@ -806,7 +807,7 @@
   {
     "slug": "when-a-creature-moves",
     "name": "When a Creature Moves...",
-    "summary": "Certain abilities and effects trigger when a creature moves into a particular area. Forced movement triggers these options unless otherwise noted, including an effect stating that a creature must willingly move to trigger it.",
+    "summary": "Effects that trigger when a creature moves into an area trigger on forced movement too, unless stated.",
     "description": "Certain abilities and effects trigger when a creature moves into a particular area. Forced movement triggers these options unless otherwise noted, including an effect stating that a creature must willingly move to trigger it.",
     "properties": {
       "category": "movement"
@@ -856,7 +857,7 @@
   {
     "slug": "kit",
     "name": "Kit",
-    "summary": "A fighting style: the armor and weapons a hero uses, the bonuses they give (Stamina, speed, stability, damage, distance), and a signature ability.",
+    "summary": "A fighting style: armor, weapons, the bonuses they give, and a signature ability.",
     "description": "A fighting style: the armor and weapons a hero uses, the bonuses they give (Stamina, speed, stability, damage, distance), and a signature ability. Most classes use one kit; some use none.",
     "properties": {
       "category": "keyword"
@@ -926,7 +927,7 @@
   {
     "slug": "size",
     "name": "Size",
-    "summary": "How much space a creature takes up. Sizes 1T, 1S, 1M and 1L each fill one square; size 2 fills a block 2 squares on each side, size 3 a block of 3, and so on.",
+    "summary": "How much space a creature fills. 1T, 1S, 1M and 1L fill one square; size 2 is 2 by 2 squares, and so on.",
     "description": "How much space a creature takes up. Sizes 1T, 1S, 1M and 1L each fill one square; size 2 fills a block 2 squares on each side, size 3 a block of 3, and so on.",
     "properties": {
       "category": "combat"
@@ -1389,5 +1390,195 @@
       "class": "Troubadour"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "signature-ability",
+    "name": "Signature Ability",
+    "summary": "Usable every turn at no cost: no Heroic Resource for a hero, no Malice for a monster.",
+    "description": "An ability a character can use without spending a Heroic Resource, or that a monster can use without the Director spending Malice.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 70 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "distance",
+    "name": "Distance",
+    "summary": "How far away an ability reaches, in squares. An area ability's distance also names its shape.",
+    "description": "The number of squares away that a creature using an ability can affect targets with that ability. The \"Distance\" entry in an area ability also includes the type of area of effect created by that ability.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 71 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "area-of-effect",
+    "name": "Area of Effect",
+    "summary": "An aura, burst, cube, line or wall. Everything inside is affected, with no strike needed.",
+    "description": "The squares affected by an ability that creates an aura, burst, cube, line, or wall. An ability that creates an area of effect affects targets simply by those targets being in its area, as opposed to a strike.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 71 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "aura",
+    "name": "Aura",
+    "summary": "An area around its creator, X squares out from their space, that moves with them.",
+    "description": "When an ability or other effect creates an aura, that area is expressed as \"X aura.\" The number X is the radius of the aura, which always originates from the creature or object who created it, extends from the outside of the creator's space, and moves with them.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 71 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "burst",
+    "name": "Burst",
+    "summary": "An area X squares out from its creator's space, gone once it has affected its targets.",
+    "description": "When an ability or other effect creates a burst, that area is expressed as \"X burst.\" The number X is the radius of the burst, which always originates from the creature or object who created it, extends from the outside of the creator's space, and lasts only for as long as it takes to affect its targets.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 71 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "cube",
+    "name": "Cube",
+    "summary": "A cube X squares on each side.",
+    "description": "When an ability or other effect creates a cube, that area is expressed as \"X cube.\" The number X is the length of each of the area's sides. A cube effect might last only as long as it takes to affect its targets, or it might have a duration specified by the effect.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 71 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "line",
+    "name": "Line",
+    "summary": "A straight line A squares long and B squares wide and high.",
+    "description": "When an ability or other effect creates a line, that area is expressed as \"A × B line.\" The number A denotes the line's length in squares, while the number B equals the line's width and height in squares. When you create a line area of effect, the squares in that area must be in a straight line. A line effect might last only as long as it takes to affect its targets, or it might have a duration specified by the effect.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 71 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "wall",
+    "name": "Wall",
+    "summary": "X squares joined side to side. It lasts as the effect says, or until destroyed.",
+    "description": "When an ability or other effect creates a wall, that area is expressed as \"X wall.\" The number X is how many squares are used to make the wall. Each square must share at least one side (not just a corner) with another square of the wall. A wall effect has a duration specified by the effect, or it lasts indefinitely or until destroyed.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 71 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "line-of-effect",
+    "name": "Line of Effect",
+    "summary": "Needed to target anything: no solid object may completely block the target.",
+    "description": "To target a creature or object with an ability or effect, including making a strike against them, you must have line of effect to that target. If any solid object, such as a wall or pillar, completely blocks the target from you, then you don't have line of effect.\n\nIf you're not sure whether you have line of effect to a target, imagine drawing a straight line from any corner of the space you occupy on an encounter map to any corner of a space the target occupies. If one or more corners of your space connect to any corner of the target's space with no obstruction in between, you have line of effect to the target.\n\nAt the Director's discretion, flimsy or fragile obstructions such as a glass window or linen curtains don't block line of effect. To create an area of effect, you must have line of effect to at least one of the squares in that area.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 76 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "high-ground",
+    "name": "High Ground",
+    "summary": "Standing on the ground fully above the target gives an edge on the power roll against it.",
+    "description": "Whenever a creature uses an ability to target a creature or object while standing on the ground and occupying a space that is fully above the target's space, they gain an edge on the power roll against that target. To be fully above a target, the bottom of a creature's space must be higher than or bordering on the top of the target's space.\n\nA creature can gain this benefit while climbing only if they have \"climb\" in their speed entry or can automatically climb at full speed while moving.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 270 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "damage-type",
+    "name": "Damage Type",
+    "summary": "Acid, cold, corruption, fire, holy, lightning, poison, psychic or sonic. Other damage has no type.",
+    "description": "Typical damage, such as that caused by weapons, falling, traps, and monstrous claws, has no type associated with it. Elemental and supernatural damage sources note their type, because some creatures have an immunity or weakness to it. The damage types are acid, cold, corruption, fire, holy, lightning, poison, psychic, and sonic. Damage with no type is untyped damage.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 277 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "unconscious",
+    "name": "Unconscious",
+    "summary": "No actions of any kind, speed 0, prone and unaware. Ability rolls against them have a double edge.",
+    "description": "While you are unconscious, you can't take main actions, maneuvers, triggered actions, free triggered actions, or free maneuvers; your speed is 0; you are unaware of your surroundings; and you are prone. Ability rolls against you have a double edge. If you wake up from being unconscious, you can stand up from prone as a free maneuver.\n\nIf you damage a creature with an ability that would kill them, you can choose to instead knock them unconscious. If a creature takes damage while unconscious in this way, they die. Director-controlled creatures remain unconscious for 1 hour if no one does anything to wake them, then gain 1 Stamina. Heroes remain unconscious for 1 hour if no one wakes them, then can spend a Recovery; a hero with no Recoveries left can't wake up until they finish a respite.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 278 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "ending-combat",
+    "name": "Ending Combat",
+    "summary": "The Director ends a fight once its objectives are met or the win is clear, and decides any Victories.",
+    "description": "The Director determines when a combat encounter is over. To avoid a battle dragging, the Director can set objectives when they build the encounter. Once the heroes achieve those objectives, or if it becomes clear that they can win the fight with minimal effort, the Director can end the encounter. When the Director ends combat this way, the players typically choose how the battle ends by narrating a dramatic finish.\n\nAt the end of combat, the Director determines if the heroes earn any Victories. Any effect or condition a hero suffered during combat (except for being winded, unconscious, or dying) ends if they want it to.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 279 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "objective",
+    "name": "Objective",
+    "summary": "A goal the heroes must achieve to end an encounter victoriously.",
+    "description": "A goal the heroes have during a combat encounter that must be achieved to end an encounter victoriously. The Director can set one or more objectives while planning an encounter, so the fight can end without every enemy being reduced to 0 Stamina.",
+    "properties": {
+      "category": "combat"
+    },
+    "source": "Draw Steel Heroes Book, p. 279 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "grab",
+    "name": "Grab",
+    "summary": "A maneuver: Melee 1, power roll + Might. Tier 2 grabs but allows a free strike first; tier 3 grabs.",
+    "description": "A maneuver (Melee, Weapon; Melee 1; one creature). Power roll + Might: tier 1, no effect; tier 2, you can grab the target, but if you do, the target can make a melee free strike against you before they are grabbed; tier 3, the target is grabbed by you.\n\nYou can usually target only creatures of your size or smaller. If your Might score is 2 or higher, you can target any creature with a size equal to or less than your Might score. Unless otherwise indicated, a creature can grab only one creature at a time.",
+    "properties": {
+      "category": "action"
+    },
+    "source": "Draw Steel Heroes Book, p. 273 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "escape-grab",
+    "name": "Escape Grab",
+    "summary": "A maneuver: power roll + Might or Agility. Tier 2 escapes but allows a free strike; tier 3 escapes.",
+    "description": "A maneuver a grabbed creature can use to try to escape. Power roll + Might or Agility: tier 1, no effect; tier 2, you can escape the grab, but if you do, a creature who has you grabbed can make a melee free strike against you before you are no longer grabbed; tier 3, you are no longer grabbed. You take a bane on this maneuver if your size is smaller than the size of the creature, object, or effect that has you grabbed.",
+    "properties": {
+      "category": "action"
+    },
+    "source": "Draw Steel Heroes Book, p. 273 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "knockback",
+    "name": "Knockback",
+    "summary": "A maneuver: Melee 1, power roll + Might, push 1, 2 or 3 by tier.",
+    "description": "A maneuver (Melee, Weapon; Melee 1; one creature). Power roll + Might: tier 1, push 1; tier 2, push 2; tier 3, push 3. You can usually target only creatures of your size or smaller. If your Might score is 2 or higher, you can target any creature with a size equal to or less than your Might score.",
+    "properties": {
+      "category": "action"
+    },
+    "source": "Draw Steel Heroes Book, p. 273 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "charge",
+    "name": "Charge",
+    "summary": "A main action: move up to your speed in a straight line, then a melee free strike or a Charge ability.",
+    "description": "When a creature takes the Charge main action, they move up to their speed in a straight line without jumping, then make a melee free strike against a target when they end their move. If the creature has an ability with the Charge keyword, they can use that ability against the target instead of a free strike.\n\nA creature can't move through difficult terrain or shift when they charge. They can fly or burrow as part of the Charge main action if they have that movement available to them, but they can't climb or swim while charging unless they can automatically use that movement at full speed.",
+    "properties": {
+      "category": "action"
+    },
+    "source": "Draw Steel Heroes Book, p. 274 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "opportunity-attack",
+    "name": "Opportunity Attack",
+    "summary": "A melee free strike against an adjacent enemy who willingly moves away without shifting.",
+    "description": "Whenever a creature has an enemy adjacent to them and the enemy willingly moves to a space that isn't adjacent to the creature without shifting, the creature can make a melee free strike against the enemy as a free triggered action. This is called an opportunity attack. If a creature has a bane or double bane on the power roll against the enemy, they can't make an opportunity attack.",
+    "properties": {
+      "category": "action"
+    },
+    "source": "Draw Steel Heroes Book, p. 275 (mcdm.heroes.v1)"
   }
 ]

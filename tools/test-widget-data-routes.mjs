@@ -197,7 +197,9 @@ test('the reference renderer loads the glossary over the systems route', async (
 
   const ref = new R('', 'camp-2');
   await ref.load();
-  assert.deepEqual(seen, ['/campaigns/camp-2/systems/drawsteel/rules-glossary']);
+  // The ability keywords come second, from the package data route, so every
+  // keyword on a stat block has a card.
+  assert.deepEqual(seen, ['/campaigns/camp-2/systems/drawsteel/rules-glossary', '/campaigns/camp-2/systems/drawsteel/data/ability-keywords.json']);
 });
 
 test('with neither a campaign id nor a base path the renderer degrades, it does not guess', async () => {

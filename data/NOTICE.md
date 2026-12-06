@@ -238,6 +238,16 @@ Predator B (Natural Weapon's tier 3 potency), Predator B (level 2), the level 5
 Rival Null (Agile Stride's tier 2 potency damage), the level 10 Rival Fury
 (Death Grip's damage) and the Crucible Dragon (Hammer and Anvil's last sentence).
 
+Eighteen combat entries in `rules-glossary.json` (the area shapes, distance,
+line of effect, high ground, damage types, unconscious, ending combat,
+objectives, signature abilities, Grab, Escape Grab, Knockback, Charge and
+opportunity attacks) are published text from the *Heroes Book*, each citing
+its page in `source`. Some are shortened, and Grab, Escape Grab and Knockback
+are set out as a sentence instead of the book's ability layout; the rule is unchanged.
+The one-line `summary` on the combat entries is this package's own short
+wording of the published rule beside it in `description`, written for the
+rule card that opens on a stat block; the `description` stays the authority.
+
 The nine conditions in `rules-glossary.json` are the text of
 `Rules/Conditions/*.md`, with the chapter pointers removed. Burning and charmed
 are not conditions: an ability that uses one says what it does, and their
