@@ -5106,32 +5106,40 @@
         '<span class="sh-sr"> about ' + esc(name) + '</span></button>' : '') +
     '</div>';
   }
+  // Another player reading this hero sees where they come from by name only,
+  // the Director's call: the hero's own player, a Scribe and the Director
+  // also get each origin's words and its panel.
+  function originsBrief(data) {
+    return !data.isGm && !data.isOwner && !data.canEditIdentity;
+  }
+
   // Inside a panel the rows open nothing: a panel opened from a panel closes
   // its own way back.
   function originRows(data, inPanel) {
+    var brief = originsBrief(data);
     var rows = ['ancestry', 'culture', 'career', 'class'].map(function (kind) {
       var name = originName(data, kind);
       var e = originDef(data, kind);
       var t = originText(e);
       if (kind === 'class') t = t.split('\n')[0].trim();
-      var body = !name ? pEmpty('Not chosen yet.') : t ? '<p class="sh-orig-p">' + refText(t) + '</p>' : pEmpty(NO_DESC);
-      return originRow(ORIGIN_LABELS[kind], name, body, e && !inPanel ? kind : '');
+      var body = !name ? pEmpty('Not chosen yet.') : brief ? '' : t ? '<p class="sh-orig-p">' + refText(t) + '</p>' : pEmpty(NO_DESC);
+      return originRow(ORIGIN_LABELS[kind], name, body, e && !inPanel && !brief ? kind : '');
     });
     var cls = originDef(data, 'class');
     var subType = cls && cls.properties && cls.properties.subclass_type ? String(cls.properties.subclass_type) : '';
     var sub = String(f(data, 'subclass', '') || '').trim();
     if (sub || subType) {
-      var subBody = !sub ? pEmpty('Not chosen yet.') : subclassPicks(data).map(function (p) {
+      var subBody = !sub ? pEmpty('Not chosen yet.') : brief ? '' : subclassPicks(data).map(function (p) {
         var t = p.def ? String(p.def.summary || p.def.description || '').trim() : '';
         return t ? '<p class="sh-orig-p">' + (subclassPicks(data).length > 1 ? '<b>' + esc(p.name) + ':</b> ' : '') + refText(t) + '</p>' : '';
       }).join('') || pEmpty(NO_DESC);
-      rows.push(originRow(subclassLabel(subType), sub, subBody, subclassDescribed(data) && !inPanel ? 'subclass' : ''));
+      rows.push(originRow(subclassLabel(subType), sub, subBody, subclassDescribed(data) && !inPanel && !brief ? 'subclass' : ''));
     }
     // The complication is optional, so it has a row only once there is one.
     var comp = originName(data, 'complication');
     if (comp) {
       var ce = originDef(data, 'complication');
-      rows.push(originRow(ORIGIN_LABELS.complication, comp, ce ? complicationBody(ce) : pEmpty(NO_DESC), ce && !inPanel ? 'complication' : ''));
+      rows.push(originRow(ORIGIN_LABELS.complication, comp, brief ? '' : ce ? complicationBody(ce) : pEmpty(NO_DESC), ce && !inPanel && !brief ? 'complication' : ''));
     }
     return '<div class="sh-whence">' + rows.join('') + '</div>';
   }
@@ -8676,7 +8684,8 @@
       '  Q .sh-dkit dd { margin:0;font-weight:700;color:var(--paper-ink);text-align:right; }',
       '  Q .sh-dpane .sh-dkit { display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px;padding:0 8px; }',
       // Tabs: the open one is underlined in the accent. They stay in view under the pinned strip.
-      '  Q .sh-dtabs { position:sticky;top:calc(var(--sh-stick,0px) + var(--sh-pin-h,52px));z-index:3;display:flex;flex-wrap:wrap;gap:0 28px;margin-top:20px;background:var(--color-bg-primary,var(--paper));border-bottom:var(--shape-rule,1px) solid var(--paper-edge); }',
+      '  Q .sh-dtabs { position:sticky;top:calc(var(--sh-stick,0px) + var(--sh-pin-h,52px));z-index:3;display:flex;flex-wrap:wrap;gap:0 28px;margin-top:20px;padding:0 8px;background:var(--color-bg-primary,var(--paper));border-bottom:var(--shape-rule,1px) solid var(--paper-edge); }',
+      // The tabs, the filter row and the section text share one 8px inset, so the bar's tint never meets its first word.
       '  Q .sh-dtab { display:inline-flex;align-items:baseline;min-height:44px;margin-bottom:-1px;padding:12px 0 10px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font:600 calc(12px * var(--ts)) var(--paper-ui-font);letter-spacing:.09em;text-transform:uppercase;color:var(--paper-mute);transition:color var(--dur-micro) var(--ease-out); }',
       '  Q .sh-dtab:hover { color:var(--paper-ink); }',
       '  Q .sh-dtab[aria-selected="true"] { color:var(--paper-accent);border-bottom-color:var(--paper-accent); }',
@@ -8708,7 +8717,8 @@
       '  Q .sh-dpane .sh-dmore { margin:10px 8px 0; }',
       // Abilities: a filter row, then one grid per action with its own columns, one line per ability.
       '  Q .sh-dabs [hidden] { display:none !important; }',
-      '  Q .sh-dfilt { display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0 0 4px; }',
+      '  Q .sh-dfilt { display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0 0 4px;padding:0 8px; }',
+      '  Q .sh-dmain :is(.sh-dabs, .sh-dpane) > .sh-empty { padding:0 8px; }',
       '  Q .sh-dfilt button { min-height:40px;padding:8px 0;border:0;background:none;cursor:pointer;font:400 calc(13.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink-soft);text-underline-offset:6px; }',
       '  Q .sh-dfilt button:hover { color:var(--paper-ink);text-decoration:underline; }',
       '  Q .sh-dfilt button[aria-pressed="true"] { font-weight:600;color:var(--paper-accent);text-decoration:underline;text-decoration-thickness:2px; }',

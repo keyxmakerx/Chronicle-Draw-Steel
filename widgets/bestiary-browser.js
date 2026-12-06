@@ -667,14 +667,30 @@ var DrawSteelBestiary = (function () {
         var rowKey = rowEl ? rowEl.getAttribute('data-bb-row') : '';
         if (!rowKey) { var r = t.closest('[data-bb-ref]'); if (r) rowKey = String(r.getAttribute('data-bb-ref')).split('|')[1] || ''; }
         var key = termKey(t, rowKey);
-        var card = key && cardFor(key, ctx());
-        if (!card) return null;
-        var pinBtn = !compact && !/^guide\|/.test(key) && key !== 'mk'
+        var x = ctx();
+        // A rule word opens the shared rule card: one line, the whole rule on More.
+        var pinBtn = key && !compact && !/^guide\|/.test(key) && key !== 'mk'
           ? '<p class="bb-cpin"><button type="button" class="bb-btn" data-bb-pin="' + esc(key) + '" data-bb-inst="' + esc(uid) + '">Pin to the tray</button></p>' : '';
+        if (key && /^g\|/.test(key) && x.ref && x.ref.cardContent) {
+          var rc = x.ref.cardContent(key.slice(2), { say: t.getAttribute('data-ref-say') || '' });
+          if (rc) rc.extraHTML += pinBtn;
+          return rc;
+        }
+        var card = key && cardFor(key, x);
+        if (!card) return null;
         return { kind: card.kind, title: card.title, extraHTML: '<div class="bb-cbody">' + card.body + '</div>' + pinBtn };
       };
       unbinds.push(HC.bind(el, '.ds-ref, [data-sbx-ab], [data-sbx-org], [data-sbx-role], [data-bb-market]', content, { pinOnClick: true }));
       unbinds.push(HC.bind(el, '[data-bb-cr]', content, {}));
+      var rr = ctx().ref;
+      // A redrawn rule card (More, Less, a word inside) keeps Pin to the tray.
+      var pinRule = function (c) {
+        var cur = HC.current ? HC.current() : null;
+        var key = cur ? termKey(cur, '') : '';
+        if (key && !compact) c.extraHTML += '<p class="bb-cpin"><button type="button" class="bb-btn" data-bb-pin="' + esc(key) + '" data-bb-inst="' + esc(uid) + '">Pin to the tray</button></p>';
+        return c;
+      };
+      if (rr && rr.watchCards) unbinds.push(rr.watchCards(el, content, pinRule));
     }
 
     return {

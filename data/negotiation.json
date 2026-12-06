@@ -315,7 +315,15 @@
         }
       },
       "tiers_display": "t1: interest: -1; patience: -1; t2: interest: 0; patience: -1; t3: interest: 1; patience: -1",
-      "details_display": "test — more difficult · roll — Power Roll + Reason, Intuition, or Presence"
+      "natural": {
+        "rolls": [
+          19,
+          20
+        ],
+        "patience": 0
+      },
+      "repeat_tier": 1,
+      "details_display": "test — more difficult · roll — Power Roll + Reason, Intuition, or Presence · natural — rolls: 19, 20; patience: 0 · repeat tier — 1"
     },
     "tags": [
       "negotiation"
@@ -546,7 +554,19 @@
     "summary": "If one or more heroes negotiating with an NPC can communicate in the NPC's native language (not including Caelian), then the NPC's patience increases by 1 at the start of the…",
     "description": "If one or more heroes negotiating with an NPC can communicate in the NPC's native language (not including Caelian), then the NPC's patience increases by 1 at the start of the negotiation (to a maximum of 5). If three or more heroes negotiating with an NPC can communicate in the NPC's native language, the NPC's patience increases by 2 (to a maximum of 5). Chapter 4: Background has information on some of the languages in the game.",
     "properties": {
-      "kind": "rule"
+      "kind": "rule",
+      "patience_bonus": [
+        {
+          "speakers": 1,
+          "patience": 1
+        },
+        {
+          "speakers": 3,
+          "patience": 2
+        }
+      ],
+      "maximum": 5,
+      "details_display": "patience bonus — speakers: 1; patience: 1 · speakers: 3; patience: 2 · maximum — 5"
     },
     "tags": [
       "negotiation"

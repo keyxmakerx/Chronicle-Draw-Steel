@@ -168,7 +168,9 @@ nothing to place by hand.
 | `campaign_id` | string | — | Campaign context (auto-set by Chronicle) |
 
 ### Features
-- GM: starting attitude, Interest and Patience pips (click to set), Impression, motivations and pitfalls (mark found), the offer for the current interest, arguments applied with the published outcomes, a log, show/hide for players, Start over
+- GM: starting attitude, how many heroes speak the NPC's language (patience bonus at the start), Interest and Patience pips (click to set), Impression, motivations and pitfalls (mark found), the offer for the current interest, arguments applied with the published outcomes, a log, show/hide for players, Start over
+- Any appeal to a motivation not yet appealed to uses it up and marks it found, whatever the roll (the book counts an appeal as successful when it has no pitfall and no lie). An argument with no motivation takes "Same argument again" (an automatic tier 1, no roll) and "Natural 19 or 20" (patience stays)
+- `ChronicleDrawSteelNegotiation` (the pure `Logic`) is the rule set the Foundry module copies to record arguments from Foundry; its parity test runs both against this file
 - Players: a read-only card with the meters (only once the GM shows them) and the motivations and pitfalls the party has found
 - All numbers come from `data/negotiation.json`
 - State is saved on the NPC through Chronicle's system-state route (`.../system-state/drawsteel/negotiation`): a `gm` half and a `public` half. The widget re-derives `public` from `gm` on every save, and players only ever read `public`. An older Chronicle without that route shows players nothing and the GM one line.

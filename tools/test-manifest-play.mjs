@@ -60,3 +60,14 @@ test('choice options come from the shipped data', () => {
     .filter((x) => x.properties && x.properties.category === 'condition').map((x) => x.slug);
   assert.deepEqual(field('conditions_json').play.options, conds);
 });
+
+test('a creature’s player may move its current Stamina, within its most', () => {
+  const creature = manifest.entity_presets.find((p) => p.slug === 'drawsteel-creature');
+  const cf = (k) => creature.fields.find((f) => f.key === k);
+  const p = cf('stamina_current').play;
+  assert.equal(p.edit, 'owner');
+  assert.equal(p.kind, 'counter');
+  assert.equal(p.max_field, 'stamina');
+  assert.equal(cf('stamina').type, 'number');
+  assert.ok(!cf('stamina_current').gm_only);
+});

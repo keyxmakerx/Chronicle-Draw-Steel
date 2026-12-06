@@ -84,7 +84,7 @@ test('rule terms share the accent link shade; no per-category hue, and no fixed 
   for (const cat of ['condition', 'movement', 'duration', 'resource', 'action', 'combat']) {
     assert.ok(!css.includes('.ds-ref--' + cat), cat + ' has its own colour');
   }
-  assert.ok(!/color: #/.test(css.replace(/background[^;]*;|\.ds-ref:hover::after[\s\S]*/, '')), 'a fixed hex text colour outside the tooltip');
+  assert.ok(!/color: #/.test(css.replace(/background[^;]*;|\.ds-ref\[data-ref-tip\]:hover::after[\s\S]*?\}/g, '')), 'a fixed hex text colour outside the tooltip');
 });
 
 // ── scanText works on text between tags only ──────────────────────────────

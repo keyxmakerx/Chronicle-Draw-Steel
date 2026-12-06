@@ -894,6 +894,21 @@ test('origins: each row has the pack\'s words, a word that opens the long entry,
   assert.ok(/>Tactical doctrine<\/span>[^]*?<b>Vanguard<\/b>[^]*?No description yet\./.test(html), 'the subclass row, named by the class');
 }));
 
+test('origins: another player reads each origin by name only; the hero\'s player, a Scribe and the Director get the words', () => withRefs(() => {
+  const fields = Object.assign({}, PAPER.fields, { career: 'Soldier', subclass: 'Vanguard', complication: 'Amnesia' });
+  const other = Object.assign({}, PAPER, { fields, isGm: false, isOwner: false, canEditIdentity: false });
+  const html = cs.originRows(other);
+  assert.ok(/<b>Human<\/b>/.test(html) && /<b>Soldier<\/b>/.test(html) && /<b>Vanguard<\/b>/.test(html) && /<b>Amnesia<\/b>/.test(html), 'the names stay');
+  assert.ok(!/People of every/.test(html) && !/You lead\./.test(html) && !/Benefit/.test(html) && !/No description yet/.test(html), 'no words');
+  assert.ok(!/data-sheet-open/.test(html), 'nothing opens the long entry');
+  assert.ok(/<b class="sh-orig-none">Still to choose<\/b><p class="sh-sub sh-empty">Not chosen yet\./.test(html), 'an open choice still says so');
+  assert.ok(!/People of every/.test(cs.dashPaneHtml('story', other)), 'the Story tab too');
+  for (const who of [{ isOwner: true }, { canEditIdentity: true }, { isGm: true }]) {
+    const seen = cs.originRows(Object.assign({}, other, who));
+    assert.ok(/People of every/.test(seen) && /data-sheet-open="origin-ancestry"/.test(seen), JSON.stringify(who));
+  }
+}));
+
 test('origins: a name the pack does not have reads "No description yet." and opens nothing', () => withRefs(() => {
   const html = cs.originRows(Object.assign({}, PAPER, { fields: Object.assign({}, PAPER.fields, { ancestry: 'Homebrew Elf' }) }));
   assert.ok(/<b>Homebrew Elf<\/b><p class="sh-sub sh-empty">No description yet\./.test(html));
