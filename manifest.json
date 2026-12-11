@@ -1754,7 +1754,16 @@
       "squads": ["minion"],
       "villains": ["leader", "solo"],
       "villain_actions": 3
-    }
+    },
+    "respite": {
+      "refill": [
+        { "label": "Stamina", "current": "stamina_current", "max": "stamina_max" },
+        { "label": "Recoveries", "current": "recoveries", "max": "recoveries_max" }
+      ],
+      "bank": { "from": "victories", "from_label": "Victories", "into": "xp", "into_label": "XP" },
+      "days": 1
+    },
+    "award": { "field": "victories", "label": "Award a victory" }
   },
   "relation_presets": [
     {

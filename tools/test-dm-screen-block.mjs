@@ -102,3 +102,37 @@ test('fight squads and villains are organizations the creatures use', () => {
     assert.ok(orgs.has(o), `no creature has organization "${o}"`);
   }
 });
+
+// Mirrors Chronicle's validateRespite and validateAward: the DM Screen's
+// "Take a respite" refills and banks these hero fields, and "Award a
+// victory" adds to one, so each must be a field the hero sheet has.
+test('respite and award pass Chronicle validation and name real hero fields', () => {
+  const r = block.respite;
+  assert.ok(r && typeof r === 'object', 'dm_screen.respite is missing');
+  assert.ok(r.refill.length > 0 && r.refill.length <= 8);
+  const written = new Set();
+  const claim = (key) => {
+    assert.match(key, FIELD_KEY);
+    assert.ok(sheetFields.has(key), `"${key}" is not a hero field`);
+    assert.ok(!written.has(key), `"${key}" is written twice`);
+    written.add(key);
+  };
+  for (const f of r.refill) {
+    assert.ok(f.label && f.label.length <= 40, 'each refill needs a short label');
+    claim(f.current);
+    assert.ok(sheetFields.has(f.max) && f.max !== f.current, `refill ${f.label} needs its own max field`);
+  }
+  assert.ok(r.bank.from_label && r.bank.into_label, 'the bank needs both labels');
+  claim(r.bank.from);
+  claim(r.bank.into);
+  assert.ok(Number.isInteger(r.days) && r.days >= 0 && r.days <= 7);
+  // A respite is 24 hours in Draw Steel: Stamina and Recoveries back to
+  // full, and Victories become XP.
+  assert.deepEqual(r.refill.map((f) => f.current), ['stamina_current', 'recoveries']);
+  assert.deepEqual([r.bank.from, r.bank.into], ['victories', 'xp']);
+
+  const a = block.award;
+  assert.ok(a.label && a.label.length <= 40);
+  assert.ok(sheetFields.has(a.field), `award field "${a.field}" is not a hero field`);
+  assert.equal(a.field, r.bank.from, 'the award adds to the number the respite banks');
+});
