@@ -62,3 +62,43 @@ test('conditions point at a declared category whose data has conditions', () => 
   const matches = items.filter((i) => !c.property || i.properties?.[c.property] === c.value);
   assert.ok(matches.length > 0, 'no data entry matches the conditions filter');
 });
+
+// Mirrors Chronicle's validateFight: the Fight tab runs Draw Steel's round
+// from this block, so it must name rules Chronicle knows and fields the hero
+// and creature presets really have.
+test('fight block passes Chronicle validation and names real fields', () => {
+  const f = block.fight;
+  assert.ok(f && typeof f === 'object', 'dm_screen.fight is missing');
+  assert.equal(f.turns, 'sides');
+  const creaturePreset = (manifest.entity_presets || []).find((p) => p.slug === 'drawsteel-creature');
+  const creatureFields = new Set((creaturePreset?.fields || []).map((x) => x.key));
+  for (const [name, p] of [['director_pool', f.director_pool], ['party_pool', f.party_pool]]) {
+    assert.ok(p.label && p.label.length <= 40, `${name} needs a short label`);
+    assert.ok(['heroes', 'average', undefined].includes(p.start), `${name} start "${p.start}" is not one Chronicle knows`);
+    assert.equal(Boolean(p.start_field), p.start === 'average', `${name} start_field goes only with start "average"`);
+    if (p.start_field) assert.ok(sheetFields.has(p.start_field), `${name} start_field "${p.start_field}" is not a hero field`);
+    assert.ok([undefined, 'heroes_plus_round'].includes(p.grow), `${name} grow "${p.grow}" is not one Chronicle knows`);
+  }
+  for (const key of ['creature_stamina', 'organization']) {
+    assert.match(f[key], FIELD_KEY);
+    assert.ok(creatureFields.has(f[key]), `${key} "${f[key]}" is not a creature field`);
+  }
+  assert.ok(f.villain_actions >= 1 && f.villain_actions <= 9);
+});
+
+// The organizations it names must be ones the shipped creatures use, or a
+// squad or a villain's actions would never show.
+test('fight squads and villains are organizations the creatures use', () => {
+  const f = block.fight;
+  const orgs = new Set();
+  for (const file of ['monsters.json', 'creatures.json']) {
+    for (const e of JSON.parse(readFileSync(join(root, 'data', file), 'utf8'))) {
+      const o = e.properties && e.properties.organization;
+      if (typeof o === 'string') orgs.add(o.toLowerCase());
+    }
+  }
+  for (const o of [...f.squads, ...f.villains]) {
+    assert.equal(o, o.toLowerCase(), `"${o}" must be lower case; Chronicle compares in lower case`);
+    assert.ok(orgs.has(o), `no creature has organization "${o}"`);
+  }
+});
