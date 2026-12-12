@@ -1744,7 +1744,26 @@
     ],
     "hero_subtitle": "class",
     "hero_conditions": "conditions_json",
-    "conditions": { "category": "rules-glossary", "property": "category", "value": "condition" }
+    "conditions": { "category": "rules-glossary", "property": "category", "value": "condition" },
+    "fight": {
+      "turns": "sides",
+      "director_pool": { "label": "Malice", "start": "average", "start_field": "victories", "grow": "heroes_plus_round" },
+      "party_pool": { "label": "Hero tokens", "start": "heroes" },
+      "creature_stamina": "stamina",
+      "organization": "organization",
+      "squads": ["minion"],
+      "villains": ["leader", "solo"],
+      "villain_actions": 3
+    },
+    "respite": {
+      "refill": [
+        { "label": "Stamina", "current": "stamina_current", "max": "stamina_max" },
+        { "label": "Recoveries", "current": "recoveries", "max": "recoveries_max" }
+      ],
+      "bank": { "from": "victories", "from_label": "Victories", "into": "xp", "into_label": "XP" },
+      "days": 1
+    },
+    "award": { "field": "victories", "label": "Award a victory" }
   },
   "relation_presets": [
     {
