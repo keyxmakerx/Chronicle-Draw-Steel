@@ -1,0 +1,560 @@
+title: Tactician
+entry: classes/tactician
+intro: A battlefield leader who marks foes, commands allies to move and strike better, and fuels it all with focus.
+pages:
+- title: The tactician
+  blocks:
+  - text: |
+      Strategist. Defender. Leader. With weapon in hand, you lead allies
+      into the maw of battle, barking out commands that inspire your
+      fellow heroes to move faster and strike more precisely. All the
+      while, you stand between your compatriots and death, taunting the
+      followers of evil to best you if they can.
+
+      As a tactician, you have abilities that heal your allies and grant
+      them increased damage, movement, and attacks, even as you leave
+      your enemies struggling to respond.
+  - type: callout
+    title: Basics
+    text: |
+      - **Heroic Resource:** Focus.
+      - **Starting characteristics:** Might 2 and Reason 2. Choose one
+        array for the other three: 2, −1, −1 / 1, 1, −1 / 1, 0, 0.
+      - **Potency:** weak Reason − 2, average Reason − 1, strong Reason.
+      - **Stamina:** 21 at 1st level, +9 at each level after.
+      - **Recoveries:** 10.
+      - **Skills:** you gain the Lead skill. Then choose any two skills
+        from Alertness, Architecture, Blacksmithing, Brag, Culture,
+        Empathize, Fletching, Mechanics, Monsters, Search, Strategy, or
+        the skills of the exploration skill group. *Quick build:* Lead,
+        Monsters, Strategy.
+  - type: flaps
+    items:
+    - title: What you choose at 1st level
+      text: |
+        - A **tactical doctrine**, your subclass: [[Insurgent]],
+          [[Mastermind]] or [[Vanguard]]. Each grants a skill. *Quick
+          build:* Vanguard and the Intimidate skill.
+        - Two [[kit|kits]], through Field Arsenal. *Quick build:*
+          Shining Armor, Sniper.
+        - One 3-focus ability and one 5-focus ability.
+- title: Focus
+  blocks:
+  - text: |
+      The ring of steel panics others but brings order to your mind,
+      granting you a [[Heroic Resource]] called **focus**.
+  - type: callout
+    title: Focus in combat
+    text: |
+      - At the start of a combat encounter or some other stressful
+        situation tracked in combat rounds (as determined by the
+        Director), you gain focus equal to your [[Victories]].
+      - At the start of each of your turns during combat, you gain
+        **2 focus** (3 from 7th level, 4 from 10th level).
+      - The first time each combat round that you or any ally damages a
+        creature **marked by you**, you gain **1 focus** (2 from 4th
+        level).
+      - The first time in a combat round that any ally within 10 squares
+        of you uses a heroic ability, you gain **1 focus**.
+      - You lose any remaining focus at the end of the encounter.
+  - type: callout
+    title: Focus outside of combat
+    text: |
+      Though you can't gain focus outside of combat, you can use your
+      heroic abilities and effects that cost focus without spending it.
+      Whenever you use an ability or effect outside of combat that costs
+      focus, you can't use that same ability or effect outside of combat
+      again until you earn 1 or more Victories or finish a [[respite]].
+
+      When you use an ability outside of combat that lets you spend
+      unlimited focus on its effect, you can use it as if you had spent
+      an amount of focus equal to your Victories. (Such abilities aren't
+      part of the core rules for the tactician, but they might appear in
+      future products.)
+  - type: callout
+    title: Tactician abilities explained
+    text: |
+      Many of the tactician's abilities grant allies extra movement,
+      damage, and actions. But what's happening in the fiction to allow
+      this? The tactician is an incredible strategist and inspiring
+      leader who is quick to give commands and inspiration that causes
+      their allies to act. The tactician can quickly read the
+      battlefield, analyze enemies, and then bark orders and
+      encouragement that pushes their allies to greatness. Many of the
+      names of the tactician's abilities are the actual commands they
+      give their friends!
+  - type: flaps
+    items:
+    - title: How focus grows as you level
+      text: |
+        - **4th level, Focus on Their Weaknesses:** the first time each
+          combat round that you or any ally damages a target marked by
+          you, you gain 2 focus instead of 1.
+        - **7th level, Heightened Focus:** when you gain focus at the
+          start of each of your turns during combat, you gain 3 focus
+          instead of 2.
+        - **10th level, True Focus:** when you gain focus at the start
+          of each of your turns during combat, you gain 4 focus instead
+          of 3.
+        - **10th level, Command:** an epic resource you can spend on
+          your abilities as if it were focus.
+- title: Advancement
+  blocks:
+  - text: |
+      What a tactician gains at each level. **Abilities** are the class
+      heroic abilities you know by focus cost; **doctrine abilities**
+      come from your tactical doctrine.
+  - type: callout
+    title: Level by level
+    text: |
+      - **1st level:** Tactical Doctrine, Focus, Doctrine Feature, Doctrine Triggered Action, Field Arsenal, Mark, Strike Now, Tactician Abilities. *Abilities: 3, 5. Doctrine abilities: none.*
+      - **2nd level:** Perk, Doctrine Feature, Doctrine Ability. *Abilities: 3, 5. Doctrine abilities: 5.*
+      - **3rd level:** Out of Position, 7-Focus Ability. *Abilities: 3, 5, 7. Doctrine abilities: 5.*
+      - **4th level:** Characteristic Increase, Focus on Their Weaknesses, Improved Field Arsenal, Perk, Skill. *Abilities: 3, 5, 7. Doctrine abilities: 5.*
+      - **5th level:** Doctrine Feature, 9-Focus Ability. *Abilities: 3, 5, 7, 9. Doctrine abilities: 5.*
+      - **6th level:** Master of Arms, Perk, Doctrine Ability. *Abilities: 3, 5, 7, 9. Doctrine abilities: 5, 9.*
+      - **7th level:** Characteristic Increase, Heightened Focus, Seize the Initiative, Skill, Doctrine Feature. *Abilities: 3, 5, 7, 9. Doctrine abilities: 5, 9.*
+      - **8th level:** Perk, Doctrine Feature, 11-Focus Ability. *Abilities: 3, 5, 7, 9, 11. Doctrine abilities: 5, 9.*
+      - **9th level:** Grandmaster of Arms, Doctrine Ability. *Abilities: 3, 5, 7, 9, 11. Doctrine abilities: 5, 9, 11.*
+      - **10th level:** Characteristic Increase, Command, Perk, Skill, True Focus, Warmaster. *Abilities: 3, 5, 7, 9, 11. Doctrine abilities: 5, 9, 11.*
+- title: 1st level
+  blocks:
+  - text: As a 1st-level tactician, you gain the following features.
+  - text: |
+      **Tactical doctrine.** Warfare is as old as civilization, and perhaps even older. As battle
+      became ever more complex, military leaders invented tactical
+      doctrine, outlining how combatants should be structured, used, and
+      deployed. You choose a tactical doctrine, each of which grants you
+      a skill. *Quick build:* Vanguard and the Intimidate skill.
+
+      - **Insurgent:** doing your duty, playing fair, and dying honorably
+        in battle is your opponent's job. You'll do whatever it takes to
+        keep your allies alive. You gain a skill from the intrigue skill
+        group.
+      - **Mastermind:** you have an encyclopedic knowledge of warfare,
+        viewing the battlefield as a game board and seeking victory by
+        thinking steps ahead of your opponents. You gain a skill from the
+        lore skill group.
+      - **Vanguard:** you have learned the stratagems of ancient heroes,
+        letting you lead from the front lines and seek victory through
+        sheer force of will and personality. You gain a skill from the
+        interpersonal skill group.
+
+      Your tactical doctrine is your subclass, and your choice of
+      doctrine determines many of the features you'll gain as you gain
+      new levels.
+
+      **Focus.** The ring of steel panics others but brings order to your mind, granting
+      you a Heroic Resource called focus. See the Focus page.
+
+      **Doctrine feature.** Your tactical doctrine grants you a feature (below).
+
+      **Doctrine triggered action.** Your tactical doctrine grants you a triggered action (see
+      1st-level abilities).
+
+      **Field arsenal.** You have drilled with a broad array of arms and armor, and have
+      developed techniques to optimize their use. You can use and gain the
+      benefits of two [[kit|kits]], including both their signature
+      abilities. Whenever you would choose or change one kit, you can
+      choose or change your second kit as well. See the Kits chapter.
+      *Quick build:* Shining Armor, Sniper.
+
+      If both kits grant you the same benefit, you take one or the other
+      and can't change your choice until you finish a respite. (This
+      usually means taking the higher of two bonuses.)
+
+      For example, if you take the Shining Armor and Sniper kits, you
+      gain the following benefits overall:
+
+      - Stamina Bonus: +12 per echelon
+      - Stability Bonus: +1
+      - Melee Damage Bonus: +2/+2/+2
+      - Ranged Damage Bonus: +0/+0/+4
+      - Speed Bonus: +1
+      - Ranged Distance Bonus: +10
+      - Disengage Bonus: +1
+      - You can use the Patient Shot and Protective Attack signature
+        abilities.
+
+      Kit signature abilities have their kit's bonuses already applied,
+      which might require you to adjust the bonuses of the signature
+      abilities you gain from a kit. For example, you might take the
+      Martial Artist kit, which gives a melee weapon damage bonus of
+      +2/+2/+2, and the Mountain kit, which gives a melee weapon damage
+      bonus of +0/+0/+4. If you choose to use the Mountain kit's damage
+      bonus, then the Battle Grace signature ability from the Martial
+      Artist kit loses the +2/+2/+2 bonus from that kit, reducing its
+      usual 5/8/11 damage for its tier 1, tier 2, and tier 3 outcomes to
+      3/6/9. It then gains the +0/+0/+4 of the Mountain kit to deal
+      3/6/13 damage.
+
+      **Mark.** You know how to focus the attention of your allies as you push them
+      toward victory. You have the
+      [[@abilities/tactician-mark|Mark]] ability: a maneuver that marks
+      one creature within 10 squares. While a creature marked by you is
+      within your line of effect, you and allies within your line of
+      effect gain an edge on power rolls made against that creature, and
+      you can spend 1 focus for one of four benefits when you or an ally
+      deals rolled damage to it.
+
+      **Strike Now.** You have the
+      [[@abilities/tactician-strike-now|"Strike Now!"]] ability: a main
+      action that lets one ally within 10 squares use a signature ability
+      as a free triggered action (two allies if you spend 5 focus).
+
+      **Tactician abilities.** You are a formidable combatant in your own right, but your greatest
+      strength is the abilities you wield that let you shape control of the
+      battlefield. Each kit from your Field Arsenal feature grants you a
+      signature ability, which can be used at will. Your heroic abilities
+      cover a range of combat tactics, all of which require focus to use:
+      one 3-focus ability and one 5-focus ability.
+  - type: flaps
+    items:
+    - title: Insurgent, Covert Operations
+      text: |
+        While in your presence or working according to your plans, each
+        of your allies gains an edge on tests using any skill from the
+        intrigue skill group. Additionally, you can use the Lead skill to
+        assist another creature with any test made using a skill from the
+        intrigue group.
+
+        At the Director's discretion, you and your allies can use skills
+        from the intrigue skill group to attempt research or
+        reconnaissance during a negotiation instead of outside of a
+        negotiation.
+    - title: Mastermind, Studied Commander
+      text: |
+        Your encyclopedic knowledge of the history of battle lets you
+        apply that knowledge to current challenges. While you are
+        present, each hero with you treats the Discover Lore project
+        related to a war or battle as one category cheaper. This makes
+        projects seeking common lore free, but such projects still
+        require a respite activity to complete.
+
+        Additionally, if you have 24 hours or more before a combat
+        encounter or negotiation, and you have one or more clues or
+        rumors regarding the encounter or negotiation, you can make a
+        Reason test as a respite activity. The following test outcomes
+        apply to a combat encounter:
+
+        - Tier 1: The Director tells you the number of creatures in the
+          encounter.
+        - Tier 2: The Director tells you the number and level of the
+          creatures in the encounter.
+        - Tier 3: The Director tells you the tier 2 outcome information,
+          and when the encounter begins, all enemies are surprised.
+
+        The following test outcomes apply to a negotiation:
+
+        - Tier 1: The Director gives you three motivations, one of which
+          belongs to an NPC in the negotiation.
+        - Tier 2: The Director gives you one motivation for an NPC in the
+          negotiation.
+        - Tier 3: The Director tells you the tier 2 outcome information,
+          and you and each of your allies gains an edge on tests made to
+          influence NPCs during the negotiation.
+
+        You can make this test only once for any encounter or
+        negotiation.
+    - title: Vanguard, Commanding Presence
+      text: |
+        You command any room you walk into. While you are present during
+        a negotiation, each hero with you treats their Renown as 2 higher
+        than usual. Additionally, each hero with you during a combat
+        encounter has a double edge on tests made to stop combat and
+        start a negotiation.
+- title: 1st-level abilities
+  blocks:
+  - text: |
+      Open any ability for its full text.
+  - type: callout
+    title: Doctrine triggered action
+    text: |
+      Your tactical doctrine grants you a triggered action.
+
+      - **Insurgent:** [[@abilities/tactician-advanced-tactics|Advanced Tactics]]
+      - **Mastermind:** [[@abilities/tactician-overwatch|Overwatch]]
+      - **Vanguard:** [[@abilities/tactician-parry|Parry]]
+  - type: callout
+    title: Mark and Strike Now
+    text: |
+      - [[@abilities/tactician-mark|Mark]]
+      - [[@abilities/tactician-strike-now|"Strike Now!"]]
+  - type: callout
+    title: Kit signature abilities
+    text: |
+      Each kit from your Field Arsenal feature grants you a signature
+      ability. Signature abilities can be used at will.
+  - type: callout
+    title: 3-focus ability, choose one
+    text: |
+      *Quick build:* Inspiring Strike.
+
+      - [[@abilities/tactician-battle-cry-3-focus|Battle Cry]]
+      - [[@abilities/tactician-concussive-strike-3-focus|Concussive Strike]]
+      - [[@abilities/tactician-inspiring-strike-3-focus|Inspiring Strike]]
+      - [[@abilities/tactician-squad-forward-3-focus|Squad! Forward!]]
+  - type: callout
+    title: 5-focus ability, choose one
+    text: |
+      *Quick build:* Hammer and Anvil.
+
+      - [[@abilities/tactician-hammer-and-anvil-5-focus|Hammer and Anvil]]
+      - [[@abilities/tactician-mind-game-5-focus|Mind Game]]
+      - [[@abilities/tactician-now-5-focus|Now!]]
+      - [[@abilities/tactician-this-is-what-we-planned-for-5-focus|This Is What We Planned For]]
+- title: 2nd and 3rd level
+  blocks:
+  - text: As a 2nd-level tactician, you gain the following features.
+  - text: |
+      **Perk.** You gain one exploration, interpersonal, or intrigue perk of your
+      choice. See the Perks chapter.
+
+      **Doctrine feature.** Your tactical doctrine grants you a feature.
+
+      - **Insurgent, Infiltration Tactics:** you have trained your squad
+        to work together, stay silent, and wait for the opportune time
+        to strike. Whenever you or any ally within 10 squares of you
+        becomes hidden, that creature gains 1 surge.
+      - **Mastermind, Goaded:** you have learned to leverage your marked
+        foes' psychology and goad them into acting before they're
+        tactically ready. Whenever a creature marked by you uses a
+        strike that targets you or any ally within your line of effect,
+        you can use a free triggered action to change one target of the
+        strike to you or another ally within your line of effect. The new
+        target must be within distance of the ability and within line of
+        effect of the creature using it.
+      - **Vanguard, Melee Superiority:** after constant drills, you can
+        more accurately anticipate an enemy's plan and thwart their
+        attempts to move across the battlefield. Whenever you make an
+        opportunity attack, the target's speed is reduced to 0 until the
+        end of the current turn. *Mark Benefit:* when a creature marked
+        by you attempts to move or shift within distance of your melee
+        free strike, you can use a free triggered action and spend 2
+        focus to make a melee free strike against that creature.
+
+      **Doctrine ability, choose one.** Your tactical doctrine grants
+      your choice of one of two heroic abilities (5 focus).
+
+      - **Insurgent:** [[@abilities/tactician-fog-of-war-5-focus|Fog of War]]
+        or [[@abilities/tactician-try-me-instead-5-focus|Try Me Instead]].
+      - **Mastermind:** [[@abilities/tactician-ive-got-your-back-5-focus|I've Got Your Back]]
+        or [[@abilities/tactician-targets-of-opportunity-5-focus|Targets of Opportunity]].
+      - **Vanguard:** [[@abilities/tactician-no-dying-on-my-watch-5-focus|No Dying on My Watch]]
+        or [[@abilities/tactician-squad-on-me-5-focus|Squad! On Me!]].
+  - text: As a 3rd-level tactician, you gain the following features.
+  - text: |
+      **Out of Position.** Even before battle begins, your enemies struggle to keep up with your
+      tactics. At the start of an encounter, you can use a free triggered action
+      to use your Mark ability against one enemy you have line of effect to,
+      even if you are surprised. You can then slide the marked target up to
+      3 squares, ignoring stability. The target can't be moved in a way that
+      would harm them (such as over a cliff), leave them dying, or result in
+      them suffering a condition or other negative effect.
+
+      **7-focus ability, choose one.**
+
+      - [[@abilities/tactician-frontal-assault-7-focus|Frontal Assault]]
+      - [[@abilities/tactician-hit-em-hard-7-focus|Hit 'Em Hard!]]
+      - [[@abilities/tactician-rout-7-focus|Rout]]
+      - [[@abilities/tactician-stay-strong-and-focus-7-focus|Stay Strong and Focus!]]
+- title: 4th and 5th level
+  blocks:
+  - text: As a 4th-level tactician, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Might and Reason scores each increase to 3.
+
+      **Focus on Their Weaknesses.** The first time each combat round that you or any ally damages a target
+      marked by you, you gain 2 focus instead of 1.
+
+      **Improved Field Arsenal.** Your expertise with weapons has grown. Whenever you use a signature
+      ability from one of your equipped kits or make a free strike using a
+      weapon from one of your equipped kits, you gain an edge.
+
+      **Perk.** You gain one perk of your choice.
+
+      **Skill.** You gain one skill of your choice.
+  - text: As a 5th-level tactician, you gain the following features.
+  - text: |
+      **Doctrine features.** Your tactical doctrine grants you two features.
+
+      - **Insurgent, Distracted:** you have mastered the ability to
+        distract your foes, allowing you and your allies to take
+        advantage of their gaps in attention. Whenever you or any ally
+        attempts to hide, any creature marked by you doesn't count as an
+        observer. Additionally, you and your allies can use other allies
+        as cover for the purpose of hiding.
+      - **Insurgent, Leave No Trace:** you and any ally within 10 squares
+        of you can move at full speed while sneaking. Additionally,
+        enemies within 10 squares of you take a bane on tests made to
+        search for you or your allies while any of you are hidden.
+      - **Mastermind, Anticipation:** you have learned to be more
+        preemptive on the battlefield, thinking more steps ahead than
+        your opponents. You can target two creatures with your Mark
+        ability.
+      - **Mastermind, I Predicted That:** your expertise in history and
+        lore allows you and your allies to outthink rivals in the present
+        day. You and any ally within 10 squares of you gain an edge on
+        Reason tests.
+      - **Vanguard, Shake It Off:** as a free maneuver, you can spend 1d6
+        Stamina to ignore a consequence from a test, or to end one effect
+        on you that is ended by a saving throw or that ends at the end of
+        your turn. Any ally adjacent to you can also spend Stamina as a
+        free maneuver to gain this benefit.
+      - **Vanguard, Tactical Offensive:** when you use the Charge main
+        action to attack a creature marked by you, you can use a
+        signature or heroic ability with the Melee and Strike keywords
+        instead of a melee free strike.
+
+      **9-focus ability, choose one.**
+
+      - [[@abilities/tactician-squad-gear-check-9-focus|Squad! Gear Check!]]
+      - [[@abilities/tactician-squad-remember-your-training-9-focus|Squad! Remember Your Training!]]
+      - [[@abilities/tactician-win-this-day-9-focus|Win This Day!]]
+      - [[@abilities/tactician-youve-still-got-something-left-9-focus|You've Still Got Something Left]]
+- title: 6th and 7th level
+  blocks:
+  - text: As a 6th-level tactician, you gain the following features.
+  - text: |
+      **Master of Arms.** Your expertise with weapons has grown to true mastery. Whenever
+      you use a signature ability from one of your equipped kits or make
+      a free strike using a weapon from one of your equipped kits, you can
+      negate a bane on the power roll or reduce a double bane to a bane.
+
+      **Perk.** You gain one exploration, interpersonal, or intrigue perk of your choice.
+
+      **Doctrine ability, choose one.** Your tactical doctrine grants your choice of one of two heroic abilities (9 focus).
+
+      - **Insurgent:** [[@abilities/tactician-coordinated-execution-9-focus|Coordinated Execution]]
+        or [[@abilities/tactician-panic-in-their-lines-9-focus|Panic in Their Lines]].
+      - **Mastermind:** [[@abilities/tactician-battle-plan-9-focus|Battle Plan]]
+        or [[@abilities/tactician-hustle-9-focus|Hustle!]].
+      - **Vanguard:** [[@abilities/tactician-instant-retaliation-9-focus|Instant Retaliation]]
+        or [[@abilities/tactician-to-me-squad-9-focus|To Me Squad!]].
+  - text: As a 7th-level tactician, you gain the following features.
+  - text: |
+      **Characteristic increase.** Each of your characteristic scores increases by 1, to a maximum of 4.
+
+      **Heightened Focus.** When you gain focus at the start of each of your turns during
+      combat, you gain 3 focus instead of 2.
+
+      **Seize the Initiative.** If you are not surprised when combat begins, your side gets to go
+      first. If an enemy has an ability that allows their side to go first,
+      you roll as usual to determine who goes first.
+
+      **Skill.** You gain one skill of your choice.
+
+      **Doctrine feature.** Your tactical doctrine grants you a feature.
+
+      - **Insurgent, Asymmetric Warfare:** you have advanced your skills
+        in subterfuge, now directing full battlefield strategy and
+        logistics. During a montage test or negotiation, you can obtain
+        one automatic success on a test made using a skill from the
+        intrigue skill group. Additionally, you can use skills from the
+        intrigue skill group to conceal large groups of people, such as
+        escaping civilians and groups of guerilla warriors.
+      - **Mastermind, Grand Strategy:** you have grown your skills in
+        strategy, wielding intricate battlefield tactics and plans.
+        During a montage test or negotiation, you can obtain one
+        automatic success on a test made using a skill from the lore
+        skill group. Additionally, when you take a respite, you can make
+        a project roll for a research project in addition to undertaking
+        another respite activity.
+      - **Vanguard, Shock and Awe:** you have expanded your leadership
+        skills, strengthening your followers' morale and providing
+        logistical support. During a montage test or negotiation, you can
+        obtain one automatic success on a test made using a skill from
+        the interpersonal skill group. Additionally, you can convince a
+        group of people to help you with a crafting project during a
+        respite. If these people are available when you take a respite,
+        you can make a project roll for a crafting project in addition to
+        undertaking another respite activity.
+- title: 8th and 9th level
+  blocks:
+  - text: As an 8th-level tactician, you gain the following features.
+  - text: |
+      **Perk.** You gain one perk of your choice.
+
+      **Doctrine feature.** Your tactical doctrine grants you a feature.
+
+      - **Insurgent, Bait and Ambush:** you have trained your squad to be
+        silent ambushers. *Mark Benefit:* when you or any ally makes a
+        strike against a creature marked by you, you can spend 2 focus
+        to let the character making the strike shift up to a number of
+        squares equal to your Reason score and use the Hide maneuver as a
+        free maneuver once during the shift. The creature can shift
+        before or after the strike is resolved.
+      - **Mastermind, Pincer Movement:** you have trained your squad to
+        coordinate their movements to maximize combat impact. *Mark
+        Benefit:* when you or any ally makes a strike against a creature
+        marked by you, you can spend 2 focus to have the character making
+        the strike shift up to a number of squares equal to your Reason
+        score before the strike is resolved. If you didn't make the
+        strike, you can make this shift as well. If you did make the
+        strike, one ally within 10 squares of you can make this shift as
+        well.
+      - **Vanguard, See Your Enemies Driven Before You:** you have
+        trained your squad to maximize impact and break enemy lines when
+        they attack. *Mark Benefit:* when you or any ally makes a melee
+        strike against a creature marked by you, you can spend 2 focus to
+        have the character making the strike push the target up to a
+        number of squares equal to your Reason score. That character can
+        then shift up to a number of squares equal to your Reason score,
+        ending this shift adjacent to the target.
+
+      **11-focus ability, choose one.**
+
+      - [[@abilities/tactician-finish-them-11-focus|Finish Them!]]
+      - [[@abilities/tactician-floodgates-open-11-focus|Floodgates Open]]
+      - [[@abilities/tactician-go-now-and-speed-well-11-focus|Go Now and Speed Well]]
+      - [[@abilities/tactician-ill-open-and-youll-close-11-focus|I'll Open and You'll Close]]
+  - text: As a 9th-level tactician, you gain the following features.
+  - text: |
+      **Grandmaster of Arms.** Your expertise with weapons has grown to true mastery. Whenever
+      you use a signature ability from one of your equipped kits or make a
+      free strike using a weapon from one of your equipped kits, you
+      automatically obtain a tier 3 outcome on the power roll. You can
+      still roll to determine if you score a critical hit.
+
+      **Doctrine ability, choose one.** Your tactical doctrine grants your choice of one of two heroic abilities (11 focus).
+
+      - **Insurgent:** [[@abilities/tactician-squad-hit-and-run-11-focus|Squad! Hit and Run!]]
+        or [[@abilities/tactician-their-lack-of-focus-is-their-undoing-11-focus|Their Lack of Focus Is Their Undoing]].
+      - **Mastermind:** [[@abilities/tactician-blot-out-the-sun-11-focus|Blot Out the Sun!]]
+        or [[@abilities/tactician-counterstrategy-11-focus|Counterstrategy]].
+      - **Vanguard:** [[@abilities/tactician-no-escape-11-focus|No Escape]]
+        or [[@abilities/tactician-that-one-is-mine-11-focus|That One Is Mine!]].
+- title: 10th level
+  blocks:
+  - text: As a 10th-level tactician, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Might and Reason scores each increase to 5.
+
+      **Command.** You have an epic resource called command. Each time you finish a
+      respite, you gain command equal to the XP you gain. You can spend
+      command on your abilities as if it were focus.
+
+      Additionally, whenever you or any ally uses an ability to deal
+      rolled damage to a creature marked by you, you can spend 1 command
+      as a free triggered action to increase the power roll outcome for
+      that target by one tier. Whenever an enemy marked by you makes an
+      ability roll, you can spend 1 command as a free triggered action to
+      decrease the power roll outcome by one tier.
+
+      Command remains until you spend it.
+
+      **Perk.** You gain one exploration, interpersonal, or intrigue perk of your choice.
+
+      **Skill.** You gain one skill of your choice.
+
+      **True Focus.** When you gain focus at the start of each of your turns during combat,
+      you gain 4 focus instead of 3.
+
+      **Warmaster.** You have mastered the entirety of possible strategies and tactics.
+      Whenever you or any ally makes an ability roll against a target marked
+      by you, the character making the roll can roll three dice and choose
+      which two to use.
+
+      Additionally, whenever an ally uses a heroic ability that targets one
+      or more creatures marked by you, they spend 2 fewer of their Heroic
+      Resource on that ability (minimum 1).

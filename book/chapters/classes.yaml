@@ -15,36 +15,47 @@ pages:
           - title: Beastheart
             summary: "Ferocity. Fights beside a wild companion."
             chapter: class-beastheart
+            entry: classes/beastheart
           - title: Censor
             summary: "Wrath. Judges and locks down foes."
             chapter: class-censor
+            entry: classes/censor
           - title: Conduit
             summary: "Piety. Divine healer and smiter."
             chapter: class-conduit
+            entry: classes/conduit
           - title: Elementalist
             summary: "Essence. Elemental area control."
             chapter: class-elementalist
+            entry: classes/elementalist
           - title: Fury
             summary: "Ferocity. Fast, close-range damage."
             chapter: class-fury
+            entry: classes/fury
           - title: "Null"
             summary: "Discipline. Unarmed psionic warrior."
             chapter: class-null
+            entry: classes/null
           - title: Shadow
             summary: "Insight. Stealthy assassin."
             chapter: class-shadow
+            entry: classes/shadow
           - title: Summoner
             summary: "Essence. Commands squads of minions."
             chapter: class-summoner
+            entry: classes/summoner
           - title: Tactician
             summary: "Focus. Gives allies actions and movement."
             chapter: class-tactician
+            entry: classes/tactician
           - title: Talent
             summary: "Clarity. Psionic power at a price."
             chapter: class-talent
+            entry: classes/talent
           - title: Troubadour
             summary: "Drama. Magical performer."
             chapter: class-troubadour
+            entry: classes/troubadour
       - type: flaps
         items:
           - title: How a class and a subclass fit together

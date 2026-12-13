@@ -1,0 +1,81 @@
+title: Summoner
+entry: classes/summoner
+intro: Conjures minions to fight for them, and fuels their power with essence.
+pages:
+- title: The summoner
+  blocks:
+  - text: |
+      You are the armada. The kings of old would trade armies for your abilities. You've undertaken the tradition that conjures an endless supply of warriors. You are the summoner, the mage who takes their dreams and makes them manifest.
+
+      You call forth minions to trudge fearlessly into the fray and provide support, holding the enemy at bay while you and your fellow heroes ready the counteroffensive. Your minions serve unflinchingly, unerringly, to their death or to yours.
+
+      You can also take advantage of powerful magic to buff your allies, whittle down your enemies, or enlist the fallen into your ranks. And when push comes to shove, you can call upon your champion to finish the fight.
+  - type: callout
+    title: Basics
+    text: |
+      - **Heroic Resource:** Essence.
+      - **Starting characteristics:** You start with a Reason of 2, and you can choose one array for the others: 2, 2, −1, −1 / 2, 1, 1, −1 / 2, 1, 0, 0 / 1, 1, 1, 0.
+      - **Potency:** weak Reason − 2, average Reason − 1, strong Reason.
+      - **Stamina:** 15 at 1st level, +6 at each level after.
+      - **Recoveries:** 8.
+      - **Skills:** You gain the Magic and Strategy skills and can choose any two skills from the intrigue or lore skill groups. *Quick build:* Eavesdrop, Magic, Monsters, Strategy.
+      - **Subclass:** Summoner circle: Blight, Graves, Spring, Storms.
+      - **Kit:** Summoners don't use a kit at 1st level. They conjure their own kit at 3rd level.
+- title: Essence
+  blocks:
+  - type: callout
+    title: Essence in combat
+    text: |
+      - You gain essence equal to your Victories when the fight starts, then 2 at the start of each of your turns.
+      - The first time each round that any minion, yours or an enemy's, dies unwillingly within your Summoner's Range, you gain 1 essence. When you use a heroic ability or call forth a minion that costs essence, you can willingly sacrifice one or more of your minions within your Summoner's Range to reduce the cost by 1.
+      - You lose what's left at the end of the encounter.
+  - type: callout
+    title: Essence outside of combat
+    text: |
+      You can't gain essence, but you can use an ability that costs it without spending any, once until you earn a Victory or finish a respite.
+- title: Abilities by level
+  blocks:
+  - text: |
+      Every summoner ability in the package, by the level the package gives it. Open any one for its full text.
+  - type: callout
+    title: 1st level
+    text: |
+      - [[@abilities/summoner-call-forth-1-essence|Call Forth (1+ Essence)]]
+      - [[@abilities/summoner-distraction-tactics|Distraction Tactics]]
+      - [[@abilities/summoner-essence-transfer|Essence Transfer]]
+      - [[@abilities/summoner-explosive-parade|Explosive Parade]]
+      - [[@abilities/summoner-focus-fire|Focus Fire!]]
+      - [[@abilities/summoner-halt|Halt!]]
+      - [[@abilities/summoner-minion-bridge|Minion Bridge]]
+      - [[@abilities/summoner-not-yet|Not Yet!]]
+      - [[@abilities/summoner-rallying-cry|Rallying Cry]]
+      - [[@abilities/summoner-shield|Shield!]]
+      - [[@abilities/summoner-shields-of-essence|Shields of Essence]]
+      - [[@abilities/summoner-strike-for-me|Strike for Me]]
+      - [[@abilities/summoner-summoner-strike|Summoner Strike]]
+      - [[@abilities/summoner-summoners-sword|Summoner's Sword]]
+  - type: callout
+    title: 3rd level
+    text: |
+      - [[@abilities/summoner-blitz-tactics-7-essence|Blitz Tactics (7 Essence)]]
+      - [[@abilities/summoner-cavalry-call-7-essence|Cavalry Call (7 Essence)]]
+      - [[@abilities/summoner-essence-funnel-7-essence|Essence Funnel (7 Essence)]]
+      - [[@abilities/summoner-lead-by-example-7-essence|Lead By Example (7 Essence)]]
+  - type: callout
+    title: 6th level
+    text: |
+      - [[@abilities/summoner-a-champions-cry-9-essence|A Champion's Cry (9 Essence)]]
+      - [[@abilities/summoner-armys-idol-9-essence|Army's Idol (9 Essence)]]
+      - [[@abilities/summoner-the-champion-slams-the-earth-9-essence|The Champion Slams the Earth (9 Essence)]]
+      - [[@abilities/summoner-their-pall-shrouds-all-9-essence|Their Pall Shrouds All (9 Essence)]]
+  - type: callout
+    title: 9th level
+    text: |
+      - [[@abilities/summoner-10-000-minions-11-essence|10,000 Minions (11 Essence)]]
+      - [[@abilities/summoner-bodyguard-tactics-11-essence|Bodyguard Tactics (11 Essence)]]
+      - [[@abilities/summoner-i-abjure-thee-11-essence|I Abjure Thee (11 Essence)]]
+      - [[@abilities/summoner-the-champions-wrath-11-essence|The Champion's Wrath (11 Essence)]]
+  - type: callout
+    title: Features by level
+    text: |
+      The summoner's full level-by-level features are in *The Summoner*, which this Handbook doesn't reproduce yet. Its abilities are all listed above.

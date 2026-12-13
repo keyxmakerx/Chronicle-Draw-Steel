@@ -1,0 +1,654 @@
+title: Talent
+entry: classes/talent
+intro: A master of psionics who bends matter, time, gravity or minds by force of will, and pays for it in strain.
+pages:
+- title: The talent
+  blocks:
+  - text: |
+      Rare few people are born with the potential to harness psionic
+      power, but only those who experience an awakening, a significant
+      event that activates a talent's abilities, can tap into the mind's
+      full potential. You are one of those people—a master of psionics
+      and a source of incredible power created through sheer force of
+      will. You can move and change matter, time, gravity, the laws of
+      physics, or another creature's mind.
+
+      As a talent, you are limited only by the strength of your mind.
+      But the ability to wield multiple powers at once and change
+      reality at will involves a gamble. Every manifestation has a chance
+      of harming you, and talents who use too much power too quickly pay
+      a deadly price.
+  - type: callout
+    title: Basics
+    text: |
+      - **Heroic Resource:** Clarity.
+      - **Starting characteristics:** Reason 2 and Presence 2. Choose one
+        array for the other three: 2, −1, −1 / 1, 1, −1 / 1, 0, 0.
+      - **Potency:** weak Reason − 2, average Reason − 1, strong Reason.
+      - **Stamina:** 18 at 1st level, +6 at each level after.
+      - **Recoveries:** 8.
+      - **Skills:** you gain the Psionics and Read Person skills. Then
+        choose any two skills from the interpersonal or lore skill
+        groups. *Quick build:* Empathize, Psionics, Read Person,
+        Timescape.
+  - type: flaps
+    items:
+    - title: What you choose at 1st level
+      text: |
+        - A **talent tradition**, your subclass: Chronopathy, Telekinesis
+          or Telepathy. *Quick build:* Telekinesis.
+        - A **psionic augmentation**. *Quick build:* Force Augmentation.
+        - A **talent ward**. *Quick build:* Repulsive Ward.
+        - Two signature abilities, one 3-clarity ability and one
+          5-clarity ability.
+- title: Clarity and strain
+  blocks:
+  - text: |
+      The focus and precision of your thoughts grant you a
+      [[Heroic Resource]] called **clarity** that empowers your psionic
+      abilities.
+  - type: callout
+    title: Clarity in combat
+    text: |
+      - At the start of a combat encounter or some other stressful
+        situation tracked in combat rounds (as determined by the
+        Director), you gain clarity equal to your [[Victories]].
+      - At the start of each of your turns during combat, you gain
+        **1d3 clarity**.
+      - The first time each combat round that a creature is force moved,
+        you gain **1 clarity**.
+      - You lose any remaining clarity or reset any negative clarity at
+        the end of the encounter.
+  - type: callout
+    title: Strain
+    text: |
+      You can spend clarity you don't have, pushing that Heroic Resource
+      into negative numbers to a maximum negative value equal to 1 + your
+      Reason score. At the end of each of your turns, you take 1 damage
+      for each negative point of clarity.
+
+      Whenever you have clarity below 0, you are **strained**. Some
+      psionic abilities have additional effects if you are already
+      strained or become strained when you use them (the **Strained:**
+      line on the ability). Strained effects can still impact you even
+      after you are no longer strained.
+
+      You lose any remaining clarity or reset any negative clarity at the
+      end of the encounter.
+  - type: callout
+    title: Clarity outside of combat
+    text: |
+      Though you can't gain clarity outside of combat, you can use your
+      heroic abilities and effects that cost clarity without spending it.
+      Whenever you use an ability or effect outside of combat that costs
+      clarity, you can't use that same ability or effect outside of
+      combat again until you earn 1 or more Victories or finish a
+      [[respite]].
+
+      Additionally, whenever you use any ability or effect that costs
+      clarity within 1 minute of using another such ability, you take
+      1d6 damage and incur any strain effect from using the new ability.
+      Whenever you use an ability with a strain effect outside of combat,
+      you can take 1d6 damage and incur the effect if you don't incur it
+      for other reasons.
+
+      When you use an ability outside of combat that lets you spend
+      unlimited clarity on its effect, such as
+      [[@abilities/talent-minor-telekinesis|Minor Telekinesis]], you can
+      use it as if you had spent an amount of clarity equal to your
+      Victories.
+  - type: flaps
+    items:
+    - title: How clarity and strain grow as you level
+      text: |
+        - **4th level, Mind Recovery:** whenever you spend a Recovery to
+          regain Stamina while strained, you can forgo the Stamina and
+          gain 3 clarity instead. Additionally, the first time each
+          combat round that a creature is force moved, you gain 2
+          clarity instead of 1.
+        - **4th level, Suspensor Field:** if you are strained while
+          flying and are force moved, the forced movement distance gains
+          a +2 bonus.
+        - **6th level, Psi Boost:** whenever you use an ability that is a
+          main action or a maneuver with the Psionic keyword, you can
+          spend additional clarity to apply a psi boost to it and enhance
+          its effects.
+        - **7th level, Cascading Strain:** whenever you take damage from
+          a strained effect or from having negative clarity, you can
+          choose one enemy within distance of your Mind Spike ability to
+          take the same damage.
+        - **7th level, Lucid Mind:** at the start of each of your turns
+          during combat, you gain 1d3 + 1 clarity instead of 1d3.
+        - **10th level, Clear Mind:** the first time each combat round
+          that a creature is force moved, you gain 3 clarity instead of
+          2.
+        - **10th level, Psion:** at the start of each of your turns
+          during combat, you gain 1d3 + 2 clarity instead of 1d3 + 1.
+          Additionally, you can choose to not take damage from having
+          negative clarity. You can also choose to take on any ability's
+          strained effect even if you're not strained.
+        - **10th level, Vision:** an epic resource you can spend on your
+          abilities as if it were clarity.
+- title: Advancement
+  blocks:
+  - text: |
+      What a talent gains at each level. **Abilities** are the class
+      heroic abilities you know by clarity cost; **tradition abilities**
+      come from your talent tradition.
+  - type: callout
+    title: Level by level
+    text: |
+      - **1st level:** Talent Tradition, Clarity and Strain, Mind Spike, Psionic Augmentation, Talent Ward, Telepathic Speech, Tradition Features, Talent Abilities. *Abilities: two signature, 3, 5.*
+      - **2nd level:** Perk, Tradition Feature, Tradition Ability. *Abilities: two signature, 3, 5. Tradition abilities: 5.*
+      - **3rd level:** Scan, 7-Clarity Ability. *Abilities: two signature, 3, 5, 7. Tradition abilities: 5.*
+      - **4th level:** Characteristic Increase, Mind Projection, Mind Recovery, Perk, Skill, Suspensor Field. *Abilities: two signature, 3, 5, 7. Tradition abilities: 5.*
+      - **5th level:** Tradition Feature, 9-Clarity Ability. *Abilities: two signature, 3, 5, 7, 9. Tradition abilities: 5.*
+      - **6th level:** Perk, Psi Boost, Tradition Ability. *Abilities: two signature, 3, 5, 7, 9. Tradition abilities: 5, 9.*
+      - **7th level:** Ancestral Memory, Cascading Strain, Characteristic Increase, Lucid Mind, Skill. *Abilities: two signature, 3, 5, 7, 9. Tradition abilities: 5, 9.*
+      - **8th level:** Perk, Tradition Feature, 11-Clarity Ability. *Abilities: two signature, 3, 5, 7, 9, 11. Tradition abilities: 5, 9.*
+      - **9th level:** Fortress of Perfect Thought, Tradition Ability. *Abilities: two signature, 3, 5, 7, 9, 11. Tradition abilities: 5, 9, 11.*
+      - **10th level:** Characteristic Increase, Clear Mind, Omnisensory, Perk, Psion, Skill, Vision. *Abilities: two signature, 3, 5, 7, 9, 11. Tradition abilities: 5, 9, 11.*
+- title: 1st level
+  blocks:
+  - text: As a 1st-level talent, you gain the following features.
+  - text: |
+      **Talent tradition.** Psionic abilities are grouped into categories according to their
+      effects, with each category comprising one of many talent
+      traditions:
+
+      - **Animapathy** abilities allow you to manipulate, meld, and
+        exchange the souls of living things.
+      - **Chronopathy** abilities allow you to view future and past
+        events, and to manipulate time to aid allies and hinder foes.
+      - **Cryokinesis** abilities allow you to manifest and manipulate
+        absolute cold to enemies and the environment alike.
+      - **Metamorphosis** abilities allow you to strengthen and
+        manipulate your body and the bodies of others to perform
+        preternatural exploits.
+      - **Pyrokinesis** abilities allow you to create and manipulate fire
+        by interacting with the potential energy found in all things.
+      - **Resopathy** abilities allow you to manipulate matter and space
+        to create, alter, or displace your environment and the creatures
+        and objects in it.
+      - **Telekinesis** abilities allow you to physically manipulate
+        creatures and objects.
+      - **Telepathy** abilities allow you to communicate with, read, and
+        influence the minds of other creatures.
+
+      You choose a talent tradition from the following options:
+      [[Chronopathy|chronopathy]], [[Telekinesis|telekinesis]], or
+      [[Telepathy|telepathy]]. Your talent tradition is your subclass,
+      and your choice of tradition determines many of the features
+      you'll gain as you gain new levels. (Other talent traditions will
+      be featured in future products.) *Quick build:* Telekinesis.
+
+      **Clarity and Strain.** You gain clarity, a Heroic Resource, and you can push it below 0
+      and become strained. See the Clarity and strain page.
+
+      **Mind Spike.** You have the [[@abilities/talent-mind-spike|Mind Spike]] ability, which
+      can be used as a ranged free strike: a telepathic bolt that zaps
+      a creature's brain (ranged 10, one creature).
+
+      **Psionic augmentation.** Through meditation, you create pathways in your mind that enhance
+      your statistics. Choose one of the augmentations below. You can
+      change your augmentation and ward by undergoing a psionic
+      meditation as a respite activity. *Quick build:* Force
+      Augmentation.
+  - type: flaps
+    items:
+    - title: Battle Augmentation
+      text: |
+        You can wear light armor and wield light weapons effectively,
+        even though you don't have a kit. While you wear light armor, you
+        gain a +3 bonus to Stamina, and that bonus increases by 3 at 4th,
+        7th, and 10th levels. While you wield a light weapon, you gain a
+        +1 damage bonus with weapon abilities, including free strikes.
+        You can use light armor treasures and light weapon treasures.
+
+        If you have a kit, you can't take this augmentation.
+    - title: Density Augmentation
+      text: |
+        You gain a +6 bonus to Stamina, and this bonus increases by 6 at
+        4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to
+        stability.
+    - title: Distance Augmentation
+      text: Your ranged psionic abilities gain a +2 bonus to distance.
+    - title: Force Augmentation
+      text: Your damage-dealing psionic abilities gain a +1 bonus to rolled damage.
+    - title: Speed Augmentation
+      text: |
+        You gain a +1 bonus to speed and to the distance you can shift
+        when you take the Disengage move action.
+  - text: |
+      **Talent ward.** Through meditation, you create a ward that protects you. Choose one
+      of the following wards. You can change your ward and psionic
+      augmentation by undergoing a psionic meditation as a respite
+      activity. *Quick build:* Repulsive Ward.
+  - type: flaps
+    items:
+    - title: Entropy Ward
+      text: |
+        Your ward slows time for your enemies. Whenever a creature deals
+        damage to you, their speed is reduced by an amount equal to your
+        Reason score and they can't use triggered actions until the end
+        of their next turn.
+    - title: Repulsive Ward
+      text: |
+        You surround yourself with an invisible ward of telekinetic
+        energy. Whenever an adjacent creature deals damage to you, you
+        can use a free triggered action to push them up to a number of
+        squares equal to your Reason score.
+    - title: Steel Ward
+      text: |
+        Your ward reacts to danger, protecting you from future harm.
+        Whenever you take damage, after the damage resolves, you gain
+        damage immunity equal to your Reason score until the end of your
+        next turn.
+    - title: Vanishing Ward
+      text: |
+        Your ward allows you to slip away from threats. Whenever you
+        take damage, you become invisible until the end of your next
+        turn.
+  - text: |
+      **Telepathic speech.** You know the Mindspeech language (see Languages in Orden in the
+      Background chapter). Additionally, you can telepathically
+      communicate with any creatures within distance of your Mind Spike
+      ability if they share a language with you and you know of each
+      other. When you communicate with someone this way, they can
+      respond telepathically.
+
+      **Tradition features.** Your talent tradition grants you two features, listed on the next
+      page.
+
+      **Talent abilities.** You manifest a variety of psionic powers that let you impact the
+      environment, bolster your allies, and empower yourself. You can
+      choose abilities across different talent traditions or focus on
+      abilities tied to your chosen tradition to dedicate yourself to
+      its power. Your picks are on the 1st-level abilities page.
+- title: 1st-level tradition features
+  blocks:
+  - text: |
+      Your talent tradition grants you two features. Each one is an
+      ability; open it for its full text.
+  - type: flaps
+    items:
+    - title: Chronopathy, Accelerate
+      text: |
+        You have the [[@abilities/talent-accelerate|Accelerate]]
+        ability: a ranged 10 maneuver on yourself or one creature. The
+        target shifts up to a number of squares equal to your Reason
+        score. Spend 2 clarity and the target can use a maneuver.
+    - title: Chronopathy, Again
+      text: |
+        You have the [[@abilities/talent-again|Again]] ability: a
+        triggered action, ranged 10, on yourself or one creature who
+        makes an ability roll. You can use it after seeing the result of
+        the triggering roll. The target must reroll the power roll and
+        use the new roll.
+    - title: Telekinesis, Minor Telekinesis
+      text: |
+        You have the
+        [[@abilities/talent-minor-telekinesis|Minor Telekinesis]]
+        ability: a ranged 10 maneuver that slides yourself or one size 1
+        creature or object up to a number of squares equal to your
+        Reason score. Spend 2 or more clarity and the size you can
+        target increases by 1 for every 2 clarity spent. Spend 3
+        clarity and you can vertical slide the target.
+    - title: Telekinesis, Repel
+      text: |
+        You have the [[@abilities/talent-repel|Repel]] ability: a
+        triggered action, ranged 10, on yourself or one ally who takes
+        damage or is force moved. The target takes half the triggering
+        damage, or the distance of the triggering forced movement is
+        reduced by a number of squares equal to your Reason score. If
+        the target took damage and was force moved, you choose the
+        effect. If the forced movement is reduced to 0 squares, the
+        target can push the source of the forced movement a number of
+        squares equal to your Reason score.
+    - title: Telepathy, Feedback Loop
+      text: |
+        You have the [[@abilities/talent-feedback-loop|Feedback Loop]]
+        ability: a triggered action, ranged 10, on one creature who
+        deals damage to an ally. The target takes psychic damage equal
+        to half the triggering damage.
+    - title: Telepathy, Remote Assistance
+      text: |
+        You have the
+        [[@abilities/talent-remote-assistance|Remote Assistance]]
+        ability: a ranged 10 maneuver on one creature or object. The next
+        ability roll an ally makes against the target before the start
+        of your next turn gains an edge. Spend 1 clarity to target one
+        additional creature or object.
+- title: 1st-level abilities
+  blocks:
+  - text: |
+      You manifest a variety of psionic powers. Open any ability for its
+      full text. Strained effects are on the ability.
+  - type: callout
+    title: Signature abilities, choose two
+    text: |
+      Signature abilities can be used at will. *Quick build:*
+      Incinerate, Kinetic Grip.
+
+      - [[@abilities/talent-entropic-bolt|Entropic Bolt]]
+      - [[@abilities/talent-hoarfrost|Hoarfrost]]
+      - [[@abilities/talent-incinerate|Incinerate]]
+      - [[@abilities/talent-kinetic-grip|Kinetic Grip]]
+      - [[@abilities/talent-kinetic-pulse|Kinetic Pulse]]
+      - [[@abilities/talent-materialize|Materialize]]
+      - [[@abilities/talent-optic-blast|Optic Blast]]
+      - [[@abilities/talent-spirit-sword|Spirit Sword]]
+  - type: callout
+    title: 3-clarity ability, choose one
+    text: |
+      *Quick build:* Choke.
+
+      - [[@abilities/talent-awe-3-clarity|Awe]]
+      - [[@abilities/talent-choke-3-clarity|Choke]]
+      - [[@abilities/talent-precognition-3-clarity|Precognition]]
+      - [[@abilities/talent-smolder-3-clarity|Smolder]]
+  - type: callout
+    title: 5-clarity ability, choose one
+    text: |
+      *Quick build:* Inertia Soak.
+
+      - [[@abilities/talent-flashback-5-clarity|Flashback]]
+      - [[@abilities/talent-inertia-soak-5-clarity|Inertia Soak]]
+      - [[@abilities/talent-iron-5-clarity|Iron]]
+      - [[@abilities/talent-perfect-clarity-5-clarity|Perfect Clarity]]
+- title: 2nd and 3rd level
+  blocks:
+  - text: As a 2nd-level talent, you gain the following features.
+  - text: |
+      **Perk.** You gain one interpersonal, lore, or supernatural perk of your choice.
+      See the Perks chapter.
+
+      **Tradition feature.** Your talent tradition grants you a feature.
+
+      - **Chronopathy, Ease the Hours:** you can increase the number of
+        rounds in a [[Montage Test|montage test]] by 1 if the test would
+        end before the heroes hit the success limit.
+      - **Telekinesis, Ease Their Fall:** whenever you land after a fall,
+        or if any falling creature lands within 2 squares of you, you
+        can use a free triggered action to reduce the falling damage by
+        an amount equal to 2 + your Reason score.
+      - **Telepathy, Ease the Mind:** you gain an edge on tests made to
+        stop combat and start a negotiation. Additionally, if you are
+        present during a negotiation, any NPC who has a hostile or
+        suspicious starting attitude has their patience increased by 1
+        (to a maximum of 5).
+
+      **Tradition ability.** Your talent tradition grants your choice of one of two heroic
+      abilities (5 clarity).
+  - type: callout
+    title: Chronopathy ability, choose one
+    text: |
+      - [[@abilities/talent-applied-chronometrics-5-clarity|Applied Chronometrics]]
+      - [[@abilities/talent-slow-5-clarity|Slow]]
+  - type: callout
+    title: Telekinesis ability, choose one
+    text: |
+      - [[@abilities/talent-gravitic-burst-5-clarity|Gravitic Burst]]
+      - [[@abilities/talent-levity-and-gravity-5-clarity|Levity and Gravity]]
+  - type: callout
+    title: Telepathy ability, choose one
+    text: |
+      - [[@abilities/talent-overwhelm-5-clarity|Overwhelm]]
+      - [[@abilities/talent-synaptic-override-5-clarity|Synaptic Override]]
+  - text: As a 3rd-level talent, you gain the following features.
+  - text: |
+      **Scan.** You can extend your psionic senses beyond their usual range. Once on
+      each of your turns, you can search for hidden creatures as a free
+      maneuver (see Hide and Sneak in the Tests chapter). Additionally,
+      once you establish line of effect to a thinking creature within
+      distance of your Mind Spike ability, you always have line of
+      effect to that creature until they move beyond that distance.
+
+      **7-clarity ability, choose one.** Each costs 7 clarity to use.
+
+      - [[@abilities/talent-fling-through-time-7-clarity|Fling Through Time]]
+      - [[@abilities/talent-force-orbs-7-clarity|Force Orbs]]
+      - [[@abilities/talent-reflector-field-7-clarity|Reflector Field]]
+      - [[@abilities/talent-soul-burn-7-clarity|Soul Burn]]
+- title: 4th and 5th level
+  blocks:
+  - text: As a 4th-level talent, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Reason and Presence scores each increase to 3.
+
+      **Mind Projection.** As a maneuver, you project your mind outside your body. While you
+      are in this state, your body remains unconscious and prone, and
+      your mind is a separate entity with size 1T. Your mind
+      automatically has concealment, and can freely move through solid
+      matter. If you end your turn inside solid matter, you are forced
+      out into the space where you entered it.
+
+      Any abilities or features you use originate from your mind. Both
+      your mind and your body can take damage while separated, with any
+      such damage applied to your Stamina. Your mind is instantly forced
+      back into your body if you take any damage, and you can
+      immediately return to your body as a free maneuver.
+
+      **Mind Recovery.** Whenever you spend a Recovery to regain Stamina while strained, you
+      can forgo the Stamina and gain 3 clarity instead. Additionally,
+      the first time each combat round that a creature is force moved,
+      you gain 2 clarity instead of 1.
+
+      **Perk and skill.** You gain one perk of your choice, and one skill of your choice.
+
+      **Suspensor Field.** You can fly. While flying, your stability is reduced to 0 and can't
+      be increased. If you can already fly, you have a +2 bonus to speed
+      while flying instead.
+
+      If you are strained while flying and are force moved, the forced
+      movement distance gains a +2 bonus.
+  - text: As a 5th-level talent, you gain the following features.
+  - text: |
+      **Tradition features.** Your talent tradition grants you two features.
+
+      - **Chronopathy, Distortion Temporal:** while you are not dying,
+        time behaves irregularly around you in a 3 aura. That area is
+        difficult terrain for enemies. Additionally, when an ally enters
+        the area for the first time in a combat round or starts their
+        turn there, they gain a +2 bonus to speed until the end of the
+        turn.
+      - **Chronopathy, Speed of Thought:** once per combat round while
+        you are not dying, you can spend 2 clarity when you use a
+        triggered action to turn it into a free triggered action.
+      - **Telekinesis, Kinetic Amplifier:** whenever you force move a
+        creature, you can spend up to 2 surges. For each surge spent,
+        the forced movement distance gains a bonus equal to your Reason
+        score.
+      - **Telekinesis, Triangulate:** whenever an ally uses a ranged
+        ability while you are within the ability's distance, you can
+        spend 1 clarity as a free triggered action to allow them to use
+        the ability as if they were in your space.
+      - **Telepathy, Compulsion:** whenever you obtain a success on a
+        test using a skill from the interpersonal skill group while
+        interacting with an NPC, you can ask them a question using your
+        Telepathic Speech feature. The NPC must answer the question
+        truthfully to the best of their ability.
+      - **Telepathy, Remote Amplification:** the distance of your ranged
+        psionic abilities increases by 5. Additionally, the range of
+        your Telepathic Speech feature increases to 1 mile.
+
+      **9-clarity ability, choose one.** Each costs 9 clarity to use.
+
+      - [[@abilities/talent-exothermic-shield-9-clarity|Exothermic Shield]]
+      - [[@abilities/talent-hypersonic-9-clarity|Hypersonic]]
+      - [[@abilities/talent-mind-snare-9-clarity|Mind Snare]]
+      - [[@abilities/talent-soulbound-9-clarity|Soulbound]]
+- title: 6th and 7th level
+  blocks:
+  - text: As a 6th-level talent, you gain the following features.
+  - text: |
+      **Perk.** You gain one interpersonal, lore, or supernatural perk of your choice.
+
+      **Psi Boost.** Whenever you use an ability that is a main action or a maneuver with
+      the Psionic keyword, you can spend additional clarity to apply a
+      psi boost to it and enhance its effects. A psi boost's effects
+      only last until the end of the turn which the ability is first
+      used. You can apply multiple psi boosts to an ability, but only
+      one instance of each specific boost. You can use the following psi
+      boosts.
+
+      - **Dynamic Power (1 clarity):** if the ability force moves a
+        target, the forced movement distance gains a bonus equal to your
+        Reason score.
+      - **Expanded Power (3 clarity):** if the ability targets an area,
+        you increase the size of the area by 1. If the area is a line,
+        you increase the size of one dimension, not both.
+      - **Extended Power (1 clarity):** if the ability is ranged, the
+        distance gains a bonus equal to your Reason score. If the
+        ability is melee, the distance gains a +2 bonus.
+      - **Heightened Power (1 clarity):** if the ability deals rolled
+        damage, it deals extra damage equal to your Reason score.
+      - **Magnified Power (5 clarity):** if the ability has a potency,
+        you increase that potency by an amount equal to your Reason
+        score.
+      - **Shared Power (5 clarity):** if the ability targets individual
+        creatures or objects, you target one additional creature or
+        object within distance.
+      - **Sharpened Power (1 clarity):** if the ability has any power
+        roll, that roll gains an edge.
+
+      **Tradition ability.** Your talent tradition grants your choice of one of two heroic
+      abilities (9 clarity).
+  - type: callout
+    title: Chronopathy ability, choose one
+    text: |
+      - [[@abilities/talent-fate-9-clarity|Fate]]
+      - [[@abilities/talent-stasis-field-9-clarity|Stasis Field]]
+  - type: callout
+    title: Telekinesis ability, choose one
+    text: |
+      - [[@abilities/talent-gravitic-well-9-clarity|Gravitic Well]]
+      - [[@abilities/talent-greater-kinetic-grip-9-clarity|Greater Kinetic Grip]]
+  - type: callout
+    title: Telepathy ability, choose one
+    text: |
+      - [[@abilities/talent-synaptic-conditioning-9-clarity|Synaptic Conditioning]]
+      - [[@abilities/talent-synaptic-dissipation-9-clarity|Synaptic Dissipation]]
+  - text: As a 7th-level talent, you gain the following features.
+  - text: |
+      **Ancestral Memory.** Each time you finish a respite, you can choose a number of skills you
+      have up to your Reason score and replace them with an equal number
+      of skills from the interpersonal and lore skill groups. These
+      replacements last until the end of your next respite.
+
+      **Cascading Strain.** Whenever you take damage from a strained effect or from having
+      negative clarity, you can choose one enemy within distance of your
+      Mind Spike ability to take the same damage.
+
+      **Characteristic increase.** Each of your characteristic scores increases by 1, to a maximum of
+      4.
+
+      **Lucid Mind.** At the start of each of your turns during combat, you gain 1d3 + 1
+      clarity instead of 1d3.
+
+      **Skill.** You gain one skill of your choice.
+- title: 8th and 9th level
+  blocks:
+  - text: As an 8th-level talent, you gain the following features.
+  - text: |
+      **Perk.** You gain one perk of your choice.
+
+      **Tradition features.** Your talent tradition grants you two features.
+
+      - **Chronopathy, Doubling the Hours:** while you have 5 or more
+        Victories, you can undertake an additional respite activity
+        during a respite.
+      - **Chronopathy, Stasis Shield:** you have the
+        [[@abilities/talent-stasis-shield-3-clarity|Stasis Shield]]
+        ability (3 clarity): a triggered action that, when a target
+        takes damage, teleports yourself or one creature or object to an
+        unoccupied space adjacent to you.
+      - **Telekinesis, Levitation Field:** you have the
+        [[@abilities/talent-levitation-field|Levitation Field]]
+        ability: a 3 burst maneuver; each ally in the area can fly until
+        the start of your next turn and can immediately shift up to
+        their speed. Spend 5 clarity and the effects last for 1 hour
+        instead.
+      - **Telekinesis, Low Gravity:** your mind can carry your body
+        through tough times. You ignore difficult terrain and don't need
+        to spend additional movement while prone.
+      - **Telepathy, Mindlink:** during a respite, you can choose a
+        number of creatures up to your Reason score who you have
+        communicated with using your Telepathic Speech feature, creating
+        a telepathic link among all of you. Whenever a linked creature
+        spends one or more Recoveries, each other linked creature can
+        spend a Recovery.
+      - **Telepathy, Universal Connection:** the range of your
+        Telepathic Speech feature increases to anywhere on the same
+        world.
+
+      **11-clarity ability, choose one.** Each costs 11 clarity to use.
+
+      - [[@abilities/talent-doubt-11-clarity|Doubt]]
+      - [[@abilities/talent-mindwipe-11-clarity|Mindwipe]]
+      - [[@abilities/talent-steel-11-clarity|Steel]]
+      - [[@abilities/talent-rejuvenate-11-clarity|Rejuvenate]]
+  - text: As a 9th-level talent, you gain the following features.
+  - text: |
+      **Fortress of Perfect Thought.** Your mind is an impenetrable palace that shields you from danger. You
+      gain the following effects:
+
+      - You can breathe even when there is no breathable air.
+      - You have psychic immunity 10.
+      - Creatures can't read your thoughts unless you allow them to.
+      - Your Reason and Intuition are treated as 2 higher for the
+        purpose of resisting the potency of abilities.
+      - You can't be made taunted or frightened.
+
+      **Tradition ability.** Your talent tradition grants your choice of one of two heroic
+      abilities (11 clarity).
+  - type: callout
+    title: Chronopathy ability, choose one
+    text: |
+      - [[@abilities/talent-acceleration-field-11-clarity|Acceleration Field]]
+      - [[@abilities/talent-borrow-from-the-future-11-clarity|Borrow From the Future]]
+  - type: callout
+    title: Telekinesis ability, choose one
+    text: |
+      - [[@abilities/talent-fulcrum-11-clarity|Fulcrum]]
+      - [[@abilities/talent-gravitic-nova-11-clarity|Gravitic Nova]]
+  - type: callout
+    title: Telepathy ability, choose one
+    text: |
+      - [[@abilities/talent-resonant-mind-spike-11-clarity|Resonant Mind Spike]]
+      - [[@abilities/talent-synaptic-terror-11-clarity|Synaptic Terror]]
+- title: 10th level
+  blocks:
+  - text: As a 10th-level talent, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Reason and Presence scores each increase to 5.
+
+      **Clear Mind.** The first time each combat round that a creature is force moved, you
+      gain 3 clarity instead of 2.
+
+      **Omnisensory.** You have a +10 bonus to the distance of your ranged abilities.
+      Additionally, you don't need line of effect to a target of a
+      ranged ability if the target is a creature capable of thought who
+      you have previously had line of effect to.
+
+      **Perk.** You gain one interpersonal, lore, or supernatural perk of your choice.
+
+      **Psion.** At the start of each of your turns during combat, you gain 1d3 + 2
+      clarity instead of 1d3 + 1.
+
+      Additionally, you can choose to not take damage from having
+      negative clarity. You can also choose to take on any ability's
+      strained effect even if you're not strained.
+
+      **Skill.** You gain one skill of your choice.
+
+      **Vision.** You have an epic resource called vision. Each time you finish a
+      respite, you gain vision equal to the XP you gain. You can spend
+      vision on your abilities as if it were clarity.
+
+      Additionally, you can spend vision to use one additional psionic
+      ability on your turn, provided you pay the entire cost of the
+      ability in vision. If you choose to use a psionic ability that
+      usually costs no clarity, you must spend 1 vision to use it.
+
+      Vision remains until you spend it.

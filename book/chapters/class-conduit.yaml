@@ -1,0 +1,1041 @@
+title: Conduit
+entry: classes/conduit
+intro: A vessel for divine power who heals and empowers allies, weakens foes and smites them with divine magic, fueled by piety.
+pages:
+- title: The conduit
+  blocks:
+  - text: |
+      The power of the gods flows through you! As a vessel for divine
+      power, you don't just keep your allies in the fight. You make those
+      allies more effective, even as you rain divine energy down upon your
+      foes. Though the deity or saint you serve might have other faithful
+      and clergy, you are special among worshippers, receiving your
+      abilities from the highest source.
+
+      As a conduit, you heal and buff your allies, and debuff your foes
+      while smiting them with divine magic. The spark of divinity within
+      you shines, filling your enemies with awe and making you more
+      worldly and aware.
+  - type: callout
+    title: Basics
+    text: |
+      - **Heroic Resource:** Piety.
+      - **Starting characteristics:** Intuition 2. Choose one array for
+        the other characteristic scores: 2, 2, −1, −1 / 2, 1, 1, −1 /
+        2, 1, 0, 0 / 1, 1, 1, 0.
+      - **Potency:** weak Intuition − 2, average Intuition − 1, strong
+        Intuition.
+      - **Stamina:** 18 at 1st level, +6 at each level after.
+      - **Recoveries:** 8.
+      - **Skills:** any two from the interpersonal or lore skill groups.
+        *Quick build:* Read Person, Religion.
+  - type: flaps
+    items:
+    - title: What you choose at 1st level
+      text: |
+        - A **deity** and two of its [[domain|domains]]; the two domains
+          are your subclass. *Quick build:* Adûn, with Life and
+          Protection.
+        - One domain feature and a skill from that domain (the other
+          domain's comes at 2nd level). *Quick build:* Revitalizing
+          Ritual and the Heal skill from the Life domain.
+        - One triggered action. *Quick build:* Word of Guidance.
+        - One prayer and one ward. *Quick build:* Prayer of Distance and
+          Bastion Ward.
+        - Two signature abilities, one 3-piety ability and one 5-piety
+          ability. *Quick build:* Blessed Light and Staggering Curse;
+          Violence Will Not Aid Thee; Curse of Terror.
+- title: Piety
+  blocks:
+  - text: |
+      Your deity grants you a [[Heroic Resource]] called **piety**,
+      letting you heal and empower your allies, and unleash holy power
+      upon your foes.
+  - type: callout
+    title: Piety in combat
+    text: |
+      At the start of a combat encounter or some other stressful
+      situation tracked in combat rounds (as determined by the Director),
+      you gain piety equal to your [[Victories]]. At the start of each of
+      your turns during combat, you gain **1d3 piety**.
+
+      Additionally, you can gain more piety by praying to the gods, but
+      beware! Doing so can easily draw their ire, as the gods hate to be
+      annoyed. Before you roll to gain piety at the start of your turn,
+      you can pray (no action required). If you do, your roll gains the
+      following additional effects:
+
+      - If the roll is a 1, you gain 1 additional piety but anger the
+        gods! You take psychic damage equal to 1d6 + your level, which
+        can't be reduced in any way.
+      - If the roll is a 2, you gain 1 additional piety.
+      - If the roll is a 3, you gain 2 piety and can activate
+        a domain effect of your choice (see below).
+
+      You lose any remaining piety at the end of the encounter.
+  - type: callout
+    title: Piety outside of combat
+    text: |
+      Though you can't gain piety outside of combat, you can use your
+      heroic abilities and effects that cost piety without spending it.
+      Whenever you use an ability or effect outside of combat that costs
+      piety, you can't use that same ability or effect outside of combat
+      again until you earn 1 or more Victories or finish a [[respite]].
+
+      When you use an ability outside of combat that lets you spend
+      unlimited piety on its effect, such as Healing Grace, you can use
+      it as if you had spent an amount of piety equal to your Victories.
+  - text: |
+      **Domain piety and effects.** Your choice of domains provides you
+      with two additional ways to earn piety during combat, as triggered
+      by specific events. You might even have a single event trigger both
+      your piety effects. For example, the Sun domain grants piety when a
+      nearby creature takes fire or holy damage, while the War domain
+      grants piety when a nearby creature takes damage of 10 + your level
+      or higher. If you have both those domains and a nearby creature
+      takes an appropriate amount of fire damage, you gain piety from
+      both your domains.
+
+      Additionally, whenever you activate a domain effect by praying for
+      piety, you can choose one of your domains and have that domain's
+      prayer effect take effect immediately.
+  - type: flaps
+    items:
+    - title: Creation domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        a creature within 10 squares uses an area ability.
+
+        **Prayer effect:** You summon the forces of creation and create
+        a wall of stone within 10 squares whose size is 5 + your
+        Intuition score. The wall lasts until the end of the encounter.
+    - title: Death domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        a creature within 10 squares who isn't a minion is reduced to 0
+        Stamina, or the first time in an encounter that a solo creature
+        within 10 squares becomes winded.
+
+        **Prayer effect:** You inflict a deadly curse on up to two
+        enemies within 10 squares of you. Each target takes corruption
+        damage equal to twice your Intuition score.
+    - title: Fate domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        an ally within 10 squares obtains a tier 3 outcome on a power
+        roll, or an enemy within 10 squares obtains a tier 1 outcome on
+        a power roll.
+
+        **Prayer effect:** You call on the forces of fate to create a
+        reliable future. Choose a creature within 10 squares. That
+        creature automatically obtains a tier 1 or tier 3 outcome (your
+        choice) on their next power roll made before the end of the
+        encounter.
+    - title: Knowledge domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        the Director spends Malice.
+
+        **Prayer effect:** Choose up to five allies within 10 squares of
+        you, or choose yourself instead of one ally. Each target gains 1
+        surge.
+    - title: Life domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        a creature within 10 squares regains Stamina.
+
+        **Prayer effect:** Choose yourself or one ally within 10
+        squares. That character can spend a Recovery, can end one effect
+        on them that is ended by a saving throw or that ends at the end
+        of their turn, or can stand up if they are prone. Alternatively,
+        you or one ally within 10 squares gains temporary Stamina equal
+        to two times your Intuition score.
+    - title: Love domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        you or any ally within 10 squares uses the Aid Attack maneuver
+        or an ability that targets an ally.
+
+        **Prayer effect:** Each ally within 10 squares of you gains
+        temporary Stamina equal to two times your Intuition score.
+    - title: Nature domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        you or a creature within 10 squares takes acid, cold, fire,
+        lightning, poison, or sonic damage.
+
+        **Prayer effect:** Vines whip up from the floor or ground within
+        10 squares, wrapping around a number of creatures equal to your
+        Intuition score. You can slide each creature up to a number of
+        squares equal to your Intuition score. The vines then fade away.
+    - title: Protection domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        you or any ally within 10 squares gains temporary Stamina, or
+        uses a triggered action to reduce incoming damage or to impose a
+        bane or double bane on an enemy's power roll.
+
+        **Prayer effect:** One ally within 10 squares gains temporary
+        Stamina equal to four times your Intuition score.
+    - title: Storm domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        an enemy within 10 squares is force moved.
+
+        **Prayer effect:** Each enemy in a 3 cube within 10 squares
+        takes lightning damage equal to twice your Intuition score.
+    - title: Sun domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        an enemy within 10 squares takes fire or holy damage.
+
+        **Prayer effect:** One enemy within 10 squares takes fire damage
+        equal to three times your Intuition score.
+    - title: Trickery domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        you or a creature within 10 squares takes the Aid Attack or Hide
+        maneuver.
+
+        **Prayer effect:** You slide one creature within 10 squares of
+        you up to a number of squares equal to 5 + your conduit level.
+    - title: War domain piety and effect
+      text: |
+        **Piety:** You gain 2 piety the first time in an encounter that
+        you or a creature within 10 squares takes damage greater than 10
+        + your level in a single turn.
+
+        **Prayer effect:** Choose up to three allies within 10 squares
+        of you, or choose yourself instead of one ally. Each target
+        gains 2 surges.
+  - type: flaps
+    items:
+    - title: How piety grows as you level
+      text: |
+        - **4th level, Blessed Domain:** whenever you gain piety from a
+          domain effect, you gain 1 additional piety.
+        - **7th level, Faithful's Reward:** when you roll for piety at
+          the start of your turn in combat, you gain 1d3 + 1 piety.
+        - **7th level, Font of Grace (Life domain):** each time you use
+          your Healing Grace ability, you gain 1 piety that can be spent
+          only on that ability during the same turn. If you don't use
+          this piety, it is lost.
+        - **10th level, Avatar:** you can use a maneuver to activate one
+          of your domain effects without needing to pray.
+        - **10th level, Most Pious:** when you roll for piety at the
+          start of your turn in combat and you pray, you gain 1
+          additional piety.
+        - **10th level, Divine Power:** an epic resource you can spend
+          on your abilities as if it were piety.
+- title: Advancement
+  blocks:
+  - text: |
+      What a conduit gains at each level. **Abilities** are the class
+      heroic abilities you know by piety cost; **domain abilities** come
+      from your domains.
+  - type: callout
+    title: Level by level
+    text: |
+      - **1st level:** Deity and Domains, Piety, Domain Feature, Healing Grace, Ray of Wrath, Triggered Action, Prayer, Conduit Ward, Conduit Abilities. *Abilities: two signature, 3, 5.*
+      - **2nd level:** The Lists of Heaven, Perk, Domain Feature, Domain Ability. *Abilities: two signature, 3, 5. Domain abilities: 5.*
+      - **3rd level:** Minor Miracle, 7-Piety Ability. *Abilities: two signature, 3, 5, 7. Domain abilities: 5.*
+      - **4th level:** Blessed Domain, Characteristic Increase, Domain Feature, Perk, Skill Increase. *Abilities: two signature, 3, 5, 7. Domain abilities: 5.*
+      - **5th level:** Domain Feature, 9-Piety Ability. *Abilities: two signature, 3, 5, 7, 9. Domain abilities: 5.*
+      - **6th level:** Burgeoning Saint, Perk, Domain Ability. *Abilities: two signature, 3, 5, 7, 9. Domain abilities: 5, 9.*
+      - **7th level:** Characteristic Increase, Domain Feature, Faithful's Reward, Skill Increase. *Abilities: two signature, 3, 5, 7, 9. Domain abilities: 5, 9.*
+      - **8th level:** Domain Feature, Perk, 11-Piety Ability. *Abilities: two signature, 3, 5, 7, 9, 11. Domain abilities: 5, 9.*
+      - **9th level:** Domain Ability, Faith's Sword, Ordained. *Abilities: two signature, 3, 5, 7, 9, 11. Domain abilities: 5, 9, 11.*
+      - **10th level:** Avatar, Characteristic Increase, Divine Power, Most Pious, Perk, Skill Increase. *Abilities: two signature, 3, 5, 7, 9, 11. Domain abilities: 5, 9, 11.*
+- title: 1st level
+  blocks:
+  - text: As a 1st-level conduit, you gain the following features.
+  - text: |
+      **Deity and domains.** Choose a god or saint who your character
+      reveres (see Gods and Religion), or ask your Director about the
+      deities in your campaign world. With the Director's permission,
+      you can also create your own deity and choose four domains to be
+      part of their portfolio.
+
+      After choosing your deity, pick two [[domain|domains]] from their
+      portfolio. The two domains you pick make up your subclass, and your
+      choice of domains determines many of the features you'll gain as
+      you gain new levels. *Quick build:* Adûn for deity, and Life and
+      Protection as domains.
+
+      **Piety.** Your deity grants you a [[Heroic Resource]] called
+      piety, letting you heal and empower your allies, and unleash holy
+      power upon your foes. See the Piety page.
+
+      **Domain feature.** Choose one of your domains. You gain a domain
+      feature for that domain, and a skill from the skill group the
+      domain names. Both are on the next page. *Quick build:*
+      Revitalizing Ritual and the Heal skill from the Life domain.
+
+      **Healing Grace.** You have the
+      [[@abilities/conduit-healing-grace|Healing Grace]] ability, which
+      you can use once on your turn: a maneuver that lets one ally within
+      10 squares, or you, spend a Recovery. Spend 1+ piety for one
+      enhancement per piety spent: one additional ally within distance,
+      end one effect that is ended by a saving throw or that ends at the
+      end of the target's turn, a prone target stands up, or a target
+      spends 1 additional Recovery.
+
+      **Ray of Wrath.** You have the
+      [[@abilities/conduit-ray-of-wrath|Ray of Wrath]] ability, which can
+      be used as a ranged free strike. You can have it deal holy damage.
+
+      **Triggered action.** Choose one of the following triggered
+      actions. *Quick build:* Word of Guidance.
+
+      - [[@abilities/conduit-word-of-guidance|Word of Guidance]]: when an
+        ally makes an ability roll for a damage-dealing ability, the
+        power roll gains an edge (a double edge if you spend 1 piety).
+      - [[@abilities/conduit-word-of-judgment|Word of Judgment]]: when
+        the target would take damage from an ability that uses a power
+        roll, the power roll takes a bane against the target (a double
+        bane if you spend 1 piety).
+
+      **Prayer.** Your god answers a prayer with enhancements to your
+      body and mind. Choose one of the following prayers. You can change
+      your prayer along with your ward by praying to your god as a
+      respite activity. *Quick build:* Prayer of Distance.
+  - type: flaps
+    items:
+    - title: Prayer of Destruction
+      text: |
+        Your god infuses wrath within your being. You gain a +1 bonus to
+        rolled damage with magic abilities.
+    - title: Prayer of Distance
+      text: |
+        Your god blesses you with the ability to stretch your divine
+        magic farther. You have a +2 bonus to the distance of your
+        ranged magic abilities.
+    - title: Prayer of Soldier's Skill
+      text: |
+        Your god gives your mind the training of a soldier. You can wear
+        light armor and wield light weapons effectively, even though you
+        don't have a kit. While you wear light armor, you gain a +3 bonus
+        to Stamina, and that bonus increases by 3 at 4th, 7th, and 10th
+        levels. While you wield a light weapon, you gain a +1 damage
+        bonus with weapon abilities, including free strikes. You can use
+        light armor treasures and light weapon treasures.
+
+        If you have a kit, you can't take this blessing.
+    - title: Prayer of Speed
+      text: |
+        Your god blesses your flesh and infuses it with divine
+        quickness. You gain a +1 bonus to speed and to the distance you
+        can shift when you take the Disengage move action.
+    - title: Prayer of Steel
+      text: |
+        Your god fills your body with the light of creation, making you
+        harder to hurt and move. You gain a +6 bonus to Stamina, and
+        this bonus increases by 6 at 4th, 7th, and 10th levels.
+        Additionally, you gain a +1 bonus to stability.
+  - text: |
+      **Conduit ward.** Your god grants you a ward that protects you from
+      the faithless. Choose one of the following wards. You can change
+      your ward along with your prayer by praying to your god as a
+      respite activity. *Quick build:* Bastion Ward.
+  - type: flaps
+    items:
+    - title: Bastion Ward
+      text: |
+        Your god grants you a holy countenance that protects you at all
+        times. You gain a +1 bonus to saving throws.
+    - title: Quickness Ward
+      text: |
+        The gods imbue a divine swiftness within you. Whenever an
+        adjacent creature deals damage to you, you can shift up to a
+        number of squares equal to your Intuition score after the damage
+        is dealt.
+    - title: Sanctuary Ward
+      text: |
+        In response to a foe's aggression, your god protects you.
+        Whenever another creature damages you, that creature can't target
+        you with a strike until you harm them or one of their allies, or
+        until the end of their next turn.
+    - title: Spirit Ward
+      text: |
+        Invisible spirits surround you if you are harmed. Whenever an
+        adjacent creature deals damage to you, they take corruption
+        damage equal to your Intuition score.
+  - text: |
+      **Conduit abilities.** Your training and faith let you specialize
+      in magic that buffs your allies, debuffs your foes, and allows you
+      to hold your own in combat alongside your friends. You make use of
+      a number of heroic abilities, all of which channel piety to empower
+      them. They are on the 1st-level abilities page.
+- title: 1st-level domain features
+  blocks:
+  - text: |
+      Your domain gives you a feature and a skill from one skill group.
+  - type: flaps
+    items:
+    - title: Creation, Hands of the Maker
+      text: |
+        *Skill group:* crafting. You have the
+        [[@abilities/conduit-hands-of-the-maker|Hands of the Maker]]
+        ability: a maneuver that creates a mundane object of size 1S or
+        smaller; you can maintain as many objects created this way as
+        your Intuition score, and can destroy one with a thought, no
+        matter how far you are from it (no action required).
+    - title: Death, Grave Speech
+      text: |
+        *Skill group:* lore. You have the
+        [[@abilities/conduit-grave-speech|Grave Speech]] ability: a
+        maneuver to speak to a creature who has died within the last 24
+        hours and who can speak a language you know, even if they are
+        just a head. After 1 minute, the effect ends. You can't use this
+        ability on the same creature twice.
+    - title: Fate, Oracular Visions
+      text: |
+        *Skill group:* lore. Your deity rewards you with hazy visions of
+        things to come. Each time you earn 1 or more Victories, you earn
+        an equal number of fate points. Whenever you or a creature
+        within 10 squares makes a test, you can spend 1 fate point to tap
+        into a vision of the outcome, granting that creature an edge on
+        the test. You lose any remaining fate points when you finish a
+        respite.
+    - title: Knowledge, Blessing of Comprehension
+      text: |
+        *Skill group:* lore. You can interpret diagrams and charts even
+        if you don't understand the language associated with them. You
+        are considered fluent in all languages for the purpose of
+        understanding the project source for any research or crafting
+        project.
+    - title: Life, Revitalizing Ritual
+      text: |
+        *Skill group:* exploration. Each time you finish a respite, you
+        can choose yourself or one ally who is also finishing a respite
+        to gain the benefit of a divine ritual. The chosen character
+        gains a bonus to their recovery value equal to your level that
+        lasts until you finish another respite.
+    - title: Love, Blessing of Compassion
+      text: |
+        *Skill group:* interpersonal. You exude a magic presence that can
+        soothe those willing to socially engage with you. You gain an
+        edge on any test made to assist another creature with a test.
+
+        Additionally, when you are present at the start of a
+        negotiation, one NPC of your choice has their patience increased
+        by 1 (to a maximum of 5), and the first test made to influence
+        them gains an edge.
+    - title: Nature, Faithful Friend
+      text: |
+        *Skill group:* exploration. You have the
+        [[@abilities/conduit-faithful-friend|Faithful Friend]] ability: a
+        main action that conjures an incorporeal animal spirit of any
+        animal you have seen; while you are within 10 squares of the
+        spirit, you automatically sense everything that type of animal
+        would sense. If the spirit takes any damage, it is dismissed and
+        you take 1d10 psychic damage that can't be reduced in any way.
+    - title: Protection, Protective Circle
+      text: |
+        *Skill group:* exploration. You can spend 10 uninterrupted
+        minutes to create a protective circle on the ground large enough
+        to hold one size 1 creature. The circle lasts for 24 hours, until
+        you create another, or until you dismiss it (no action
+        required). Only creatures you designate at the time of drawing
+        the circle can enter and exit the area. While in the protective
+        circle, a creature can't be targeted by strikes.
+    - title: Storm, Blessing of Fortunate Weather
+      text: |
+        *Skill group:* exploration. Each time you finish a respite, you
+        can decide the weather conditions within 100 squares. Until you
+        finish another respite, the weather conditions you establish
+        follow you through any mundane outdoor locations. Choose one of
+        the following types of weather, each of which grants a benefit
+        to you and your allies:
+
+        - **Clear:** you and your allies gain an edge on tests that use
+          the Search or Navigate skills.
+        - **Foggy:** you and your allies gain an edge on tests that use
+          the Hide skill.
+        - **Overcast:** you and your allies gain an edge on tests that
+          use the Endurance skill.
+        - **Precipitation:** when the ground is muddy or snowy, you and
+          your allies gain an edge on tests that use the Track skill.
+
+        If you are in the same area as a creature using this or a
+        similar feature who has chosen a different weather effect, the
+        features negate each other where their areas overlap.
+    - title: Sun, Inner Light
+      text: |
+        *Skill group:* lore. Each time you finish a respite, you can
+        choose yourself or one ally who is also finishing a respite to
+        gain the benefit of a divine ritual. You place a ray of morning
+        light into the chosen character's soul, granting them a +1 bonus
+        to saving throws that lasts until you finish another respite.
+    - title: Trickery, Inspired Deception
+      text: |
+        *Skill group:* intrigue. The gods favor your thievery with magic.
+        Whenever you make a test that uses a skill you have from the
+        intrigue skill group, you can use Intuition on the test instead
+        of another characteristic.
+    - title: War, Sanctified Weapon
+      text: |
+        *Skill group:* exploration. As a respite activity, you can bless
+        a weapon. Any creature who wields the weapon gains a +1 bonus to
+        rolled damage with abilities that use the weapon. This benefit
+        lasts until you finish another respite.
+- title: 1st-level abilities
+  blocks:
+  - text: |
+      Your training and faith let you specialize in magic that buffs your
+      allies, debuffs your foes, and lets you hold your own in combat.
+      Open any ability for its full text.
+  - type: callout
+    title: Signature abilities, choose two
+    text: |
+      Signature abilities can be used at will. *Quick build:* Blessed
+      Light, Staggering Curse.
+
+      - [[@abilities/conduit-blessed-light|Blessed Light]]
+      - [[@abilities/conduit-drain|Drain]]
+      - [[@abilities/conduit-holy-lash|Holy Lash]]
+      - [[@abilities/conduit-lightfall|Lightfall]]
+      - [[@abilities/conduit-sacrificial-offer|Sacrificial Offer]]
+      - [[@abilities/conduit-staggering-curse|Staggering Curse]]
+      - [[@abilities/conduit-warriors-prayer|Warrior's Prayer]]
+      - [[@abilities/conduit-wither|Wither]]
+  - type: callout
+    title: 3-piety ability, choose one
+    text: |
+      *Quick build:* Violence Will Not Aid Thee.
+
+      - [[@abilities/conduit-call-the-thunder-down-3-piety|Call the Thunder Down]]
+      - [[@abilities/conduit-font-of-wrath-3-piety|Font of Wrath]]
+      - [[@abilities/conduit-judgments-hammer-3-piety|Judgment's Hammer]]
+      - [[@abilities/conduit-violence-will-not-aid-thee-3-piety|Violence Will Not Aid Thee]]
+  - type: callout
+    title: 5-piety ability, choose one
+    text: |
+      *Quick build:* Curse of Terror.
+
+      - [[@abilities/conduit-corruptions-curse-5-piety|Corruption's Curse]]
+      - [[@abilities/conduit-curse-of-terror-5-piety|Curse of Terror]]
+      - [[@abilities/conduit-faith-is-our-armor-5-piety|Faith Is Our Armor]]
+      - [[@abilities/conduit-sermon-of-grace-5-piety|Sermon of Grace]]
+- title: 2nd and 3rd level
+  blocks:
+  - text: As a 2nd-level conduit, you gain the following features.
+  - text: |
+      **The Lists of Heaven.** Your deity is aware of your growing
+      influence, making it easier to draw their attention and power when
+      you heal your allies. Whenever you allow another creature to spend
+      a Recovery, you can also spend a Recovery.
+
+      **Perk.** You gain one crafting, lore, or supernatural perk of your
+      choice. See the Perks chapter.
+
+      **2nd-level domain feature.** You gain the 1st-level domain
+      feature and ability to choose a skill for the domain you selected
+      at 1st level but whose domain feature you didn't take at that
+      level.
+
+      **2nd-level domain ability.** Choose one of your domains. You gain
+      a heroic ability from that domain, as shown below.
+  - type: flaps
+    items:
+    - title: Creation, Statue of Power
+      text: |
+        [[@abilities/conduit-statue-of-power-5-piety|Statue of Power]]
+        (5 piety).
+    - title: Death, Reap
+      text: |
+        [[@abilities/conduit-reap-5-piety|Reap]] (5 piety).
+    - title: Fate, Blessing of Fate and Destiny
+      text: |
+        [[@abilities/conduit-blessing-of-fate-and-destiny-5-piety|Blessing of Fate and Destiny]]
+        (5 piety).
+    - title: Knowledge, The Gods Command You Obey
+      text: |
+        [[@abilities/conduit-the-gods-command-you-obey-5-piety|The Gods Command You Obey]]
+        (5 piety).
+    - title: Life, Wellspring of Grace
+      text: |
+        [[@abilities/conduit-wellspring-of-grace-5-piety|Wellspring of Grace]]
+        (5 piety).
+    - title: Love, Our Hearts Your Strength
+      text: |
+        [[@abilities/conduit-our-hearts-your-strength-5-piety|Our Hearts Your Strength]]
+        (5 piety).
+    - title: Nature, Nature Judges Thee
+      text: |
+        [[@abilities/conduit-nature-judges-thee-5-piety|Nature Judges Thee]]
+        (5 piety).
+    - title: Protection, Sacred Bond
+      text: |
+        [[@abilities/conduit-sacred-bond-5-piety|Sacred Bond]]
+        (5 piety).
+    - title: Storm, Saint's Tempest
+      text: |
+        [[@abilities/conduit-saints-tempest-5-piety|Saint's Tempest]]
+        (5 piety).
+    - title: Sun, Morning Light
+      text: |
+        [[@abilities/conduit-morning-light-5-piety|Morning Light]]
+        (5 piety).
+    - title: Trickery, Divine Comedy
+      text: |
+        [[@abilities/conduit-divine-comedy-5-piety|Divine Comedy]]
+        (5 piety).
+    - title: War, Blessing of Insight
+      text: |
+        [[@abilities/conduit-blessing-of-insight-5-piety|Blessing of Insight]]
+        (5 piety).
+  - text: As a 3rd-level conduit, you gain the following features.
+  - text: |
+      **Minor Miracle.** As a respite activity, you can perform a
+      religious ritual and beseech the gods to restore a dead creature to
+      life. You must have at least half the creature's remains, and they
+      must have died within the last 24 hours from an effect that isn't
+      age related. The creature's soul must be willing to return to life
+      for the ritual to work. If they are not willing, you instinctively
+      understand that as you start the respite activity and can cease it
+      immediately.
+
+      A creature with a willing soul returns to life at the end of the
+      respite with full Stamina and half their Recoveries. You regain
+      only half your Recoveries at the end of the respite.
+
+      **7-piety ability, choose one.**
+
+      - [[@abilities/conduit-fear-of-the-gods-7-piety|Fear of the Gods]]
+      - [[@abilities/conduit-saints-raiment-7-piety|Saint's Raiment]]
+      - [[@abilities/conduit-soul-siphon-7-piety|Soul Siphon]]
+      - [[@abilities/conduit-words-of-wrath-and-grace-7-piety|Words of Wrath and Grace]]
+- title: 4th and 5th level
+  blocks:
+  - text: As a 4th-level conduit, you gain the following features.
+  - text: |
+      **Blessed Domain.** Whenever you gain piety from a domain effect,
+      you gain 1 additional piety.
+
+      **Characteristic Increase.** Your Intuition score increases to 3.
+      Additionally, you can increase one of your characteristic scores by
+      1, to a maximum of 3.
+
+      **Perk.** You gain one perk of your choice.
+
+      **Skill.** You gain one skill of your choice. See Skills in the
+      Tests chapter.
+
+      **4th-level domain feature.** Choose one of your domains. You gain
+      a domain feature for that domain, as shown below.
+  - type: flaps
+    items:
+    - title: Creation, Improved Hands of the Maker
+      text: |
+        When you use your
+        [[@abilities/conduit-hands-of-the-maker|Hands of the Maker]]
+        ability, you can create a mundane object that is size 2 or
+        smaller.
+    - title: Death, Séance
+      text: |
+        You can commune with a network of spirits. As a respite
+        activity, you speak the name of a creature who died and isn't
+        undead. If the creature's spirit is free and willing to speak
+        with you, they appear and you can have a conversation with them.
+        During this time, the creature responds to you as they would
+        have in life. If the creature isn't free or willing to appear,
+        you can speak another name or choose another respite activity.
+    - title: Fate, Oracular Warning
+      text: |
+        Each time you finish a respite, you can share the vague dreams of
+        the future granted to you by the gods with allies who finished
+        the respite with you. These premonitions help you and your allies
+        stay alive, granting each of you temporary Stamina equal to 10 +
+        your level that lasts until you finish a respite.
+    - title: Knowledge, Saint's Epiphany
+      text: |
+        At the start of a respite, you can inspire yourself or another
+        creature taking the same respite with divine knowledge. If the
+        target makes a project roll during this respite, they can add
+        1d10 plus your Intuition score to the roll.
+    - title: Life, Blessing of Life
+      text: |
+        Your divine presence causes those you deem worthy to recover
+        quickly from a fight. Whenever an ally within distance of your
+        Healing Grace ability regains Stamina, they regain additional
+        Stamina equal to your Intuition score.
+    - title: Love, Invocation of the Heart
+      text: |
+        As a main action, you forge a bond of love and friendship with a
+        willing creature you touch. While this bond is active, you can
+        telepathically speak with the creature over any distance,
+        including across different worlds. Additionally, while this bond
+        is active, you can attempt to assist the creature with any test
+        they make regardless of their proximity to you. You can maintain
+        only one bond at a time, and you can end a bond at any time (no
+        action required).
+    - title: Nature, Wode Road
+      text: |
+        As a main action, you touch a living tree and make it part of a
+        divine transportation network. You can maintain a number of trees
+        in your network equal to your Intuition score. Whenever you touch
+        any tree in your network, you can use a main action to teleport
+        yourself and any willing creatures within 10 squares of you to a
+        tree in your network on the same world. If a tree in your network
+        dies, it is no longer part of the network. You can remove a tree
+        from your network no matter your distance from it, including
+        across different worlds (no action required).
+    - title: Protection, Impervious Touch
+      text: |
+        As a maneuver, you can touch an object with a size equal to your
+        Intuition score or smaller and place a protective spell on it.
+        The object has immunity all to untyped damage. You can maintain
+        this spell on a number of objects equal to your Intuition score,
+        and you can end the spell on any object at any time (no action
+        required).
+
+        Additionally, you can place this spell on a building or vehicle
+        (or a similar structure with the Director's approval) that is of
+        a size larger than your Intuition score. You can place the spell
+        on only one such target at a time, and you can maintain the spell
+        on a larger target and a number of objects equal to your
+        Intuition score simultaneously.
+    - title: Storm, Windwalk
+      text: |
+        While you have 5 or more Victories, you can fly. If you can
+        already fly, you have a +2 bonus to speed while flying instead.
+    - title: Sun, Light of Revelation
+      text: |
+        As a maneuver, you make your body shine brightly, illuminating
+        your space and each square within 5 squares. This light shines
+        through any darkness. Hidden creatures in the area are
+        automatically revealed, and creatures in the light, including
+        you, can't hide. While this feature is active, you gain an edge
+        on tests made to notice hidden objects and entrances and to
+        detect supernatural illusions.
+    - title: Trickery, Blessing of Secrets
+      text: |
+        You have the
+        [[@abilities/conduit-blessing-of-secrets|Blessing of Secrets]]
+        ability: a maneuver that makes you and allies in a 3 aura harder
+        to notice, with a double edge on tests made to hide or sneak.
+        The aura lasts until you end it (no action required) or until a
+        target harms or deals damage to a creature or object.
+    - title: War, Improved Sanctified Weapon
+      text: |
+        The weapon improved by your Sanctified Weapon feature grants a +3
+        bonus to rolled damage instead of +1.
+  - text: As a 5th-level conduit, you gain the following features.
+  - text: |
+      **5th-level domain feature.** You gain the 4th-level domain
+      feature for the domain whose feature you didn't select at that
+      level.
+
+      **9-piety ability, choose one.**
+
+      - [[@abilities/conduit-beacon-of-grace-9-piety|Beacon of Grace]]
+      - [[@abilities/conduit-penance-9-piety|Penance]]
+      - [[@abilities/conduit-sanctuary-9-piety|Sanctuary]]
+      - [[@abilities/conduit-vessel-of-retribution-9-piety|Vessel of Retribution]]
+- title: 6th and 7th level
+  blocks:
+  - text: As a 6th-level conduit, you gain the following features.
+  - text: |
+      **Burgeoning Saint.** You are infused with the power your deity
+      reserves for their most worthy instruments. You have the following
+      benefits:
+
+      - You gain an edge on Presence tests made to interact with other
+        creatures.
+      - Whenever you deal damage to an enemy, you can spend a Recovery.
+      - You have corruption immunity 10 or holy immunity 10 (your
+        choice).
+      - Your clothing and equipment changes in a way that reflects your
+        status as your deity's chosen champion, such as ordinary robes
+        turning into gold vestments or a simple dagger becoming a wicked
+        blade with intricate etching.
+
+      **Perk.** You gain one crafting, lore, or supernatural perk of your
+      choice.
+
+      **6th-level domain ability.** Choose one of your domains. You gain
+      a heroic ability from that domain, as shown below.
+  - type: flaps
+    items:
+    - title: Creation, Gods' Machine
+      text: |
+        [[@abilities/conduit-gods-machine-9-piety|Gods' Machine]] (9 piety).
+    - title: Death, Aura of Souls
+      text: |
+        [[@abilities/conduit-aura-of-souls-9-piety|Aura of Souls]] (9 piety).
+    - title: Fate, Your Story Ends Here
+      text: |
+        [[@abilities/conduit-your-story-ends-here-9-piety|Your Story Ends Here]]
+        (9 piety).
+    - title: Knowledge, Invocation of Undoing
+      text: |
+        [[@abilities/conduit-invocation-of-undoing-9-piety|Invocation of Undoing]]
+        (9 piety).
+    - title: Life, Revitalizing Grace
+      text: |
+        [[@abilities/conduit-revitalizing-grace-9-piety|Revitalizing Grace]]
+        (9 piety).
+    - title: Love, Lauded by God
+      text: |
+        [[@abilities/conduit-lauded-by-god-9-piety|Lauded by God]] (9 piety).
+    - title: Nature, Spirit Stampede
+      text: |
+        [[@abilities/conduit-spirit-stampede-9-piety|Spirit Stampede]]
+        (9 piety).
+    - title: Protection, Cuirass of the Gods
+      text: |
+        [[@abilities/conduit-cuirass-of-the-gods-9-piety|Cuirass of the Gods]]
+        (9 piety).
+    - title: Storm, Lightning Lord
+      text: |
+        [[@abilities/conduit-lightning-lord-9-piety|Lightning Lord]]
+        (9 piety).
+    - title: Sun, Blessing of the Midday Sun
+      text: |
+        [[@abilities/conduit-blessing-of-the-midday-sun-9-piety|Blessing of the Midday Sun]]
+        (9 piety).
+    - title: Trickery, Invocation of Mystery
+      text: |
+        [[@abilities/conduit-invocation-of-mystery-9-piety|Invocation of Mystery]]
+        (9 piety).
+    - title: War, Blade of the Heavens
+      text: |
+        [[@abilities/conduit-blade-of-the-heavens-9-piety|Blade of the Heavens]]
+        (9 piety).
+  - text: As a 7th-level conduit, you gain the following features.
+  - text: |
+      **Characteristic Increase.** Each of your characteristic scores
+      increases by 1, to a maximum of 4.
+
+      **Faithful's Reward.** When you roll for piety at the start of your
+      turn in combat, you gain 1d3 + 1 piety.
+
+      **Skill.** You gain one skill of your choice.
+
+      **7th-level domain feature.** Choose one of your domains. You gain
+      a domain feature for that domain, as shown below.
+  - type: flaps
+    items:
+    - title: Creation, Divine Quartermaster
+      text: |
+        Each time you finish a respite, you can choose a treasure with a
+        project goal equal to 50 times your level or less. You gain a
+        divine version of this treasure that lasts until you finish
+        another respite or it is consumed.
+    - title: Death, Word of Death Deferred
+      text: |
+        You can stop death from taking your allies. When an ally within
+        distance of your Healing Grace ability dies and you are not
+        dying, you can use a free triggered action to instead have that
+        ally fall unconscious until they regain Stamina.
+
+        Additionally, your abilities deal an extra 5 damage to winded
+        creatures.
+    - title: Fate, Word of Fate Denied
+      text: |
+        When an ally within 10 squares takes damage that would leave them
+        dying, you can use a free triggered action to make yourself or
+        another willing creature within 10 squares of you the target of
+        the triggering damage instead. The creature you choose takes the
+        damage and suffers any effects associated with it, and that
+        damage can't be reduced in any way.
+    - title: Knowledge, Gods' Library
+      text: |
+        You can gain access to information you need through prayer, so
+        that you no longer require research materials for crafting and
+        research projects. Additionally, you add your level to project
+        rolls you make for crafting and research projects. You also have
+        any skills in the lore skill group you don't already have, and
+        you gain a number of skills from any other skill groups equal to
+        the number of skills you had in the lore skill group before you
+        gained this feature.
+    - title: Life, Font of Grace
+      text: |
+        Each time you use your Healing Grace ability, you gain 1 piety
+        that can be spent only on that ability during the same turn. If
+        you don't use this piety, it is lost. Additionally, you can use
+        your Minor Miracle feature to return a creature to life even if
+        you don't have their remains.
+    - title: Love, Covenant of the Heart
+      text: |
+        You can maintain bonds with up to three willing creatures using
+        your Invocation of the Heart feature. Additionally, you have the
+        [[@abilities/conduit-guided-to-your-side|Guided to Your Side]]
+        ability: a main action that teleports you and each ally to
+        unoccupied spaces within 5 squares of a willing creature who you
+        are bonded to; you don't need line of effect to the bonded
+        creature but you must be on the same world.
+    - title: Nature, Nature's Bounty
+      text: |
+        When you finish a respite, you can prepare a magic meal using
+        local flora for any companions who rested with you. Choose two
+        of the following benefits for creatures who consume the meal:
+
+        - Each creature gains immunity to acid, cold, corruption, fire,
+          lightning, poison, or sonic damage equal to your level. You can
+          choose this benefit twice, choosing a different damage immunity
+          each time.
+        - Each creature gains 20 temporary Stamina.
+        - Each creature gains a +1 bonus to speed.
+        - Each creature gains a +1 bonus to saving throws.
+        - Each creature gains an edge on tests made to influence other
+          creatures.
+
+        Each benefit lasts until the creature who gains it finishes
+        another respite.
+    - title: Protection, Blessing of Iron
+      text: |
+        The gods send divine favor to you and your allies. While you are
+        not dying, enemies take a bane on strikes against you or any ally
+        within 3 squares of you.
+    - title: Storm, Thunderstruck
+      text: |
+        Lightning and thunder infuse your body. Whenever you use an
+        ability to deal lightning or sonic damage to another creature,
+        you gain 1 surge. Additionally, if you use an ability that force
+        moves a creature, the forced movement distance gains a bonus
+        equal to your Intuition score.
+    - title: Sun, Light of the Burning Sun
+      text: |
+        Sun infuses your body. Whenever you use an ability to deal rolled
+        damage to another creature, that ability deals an extra 5 fire
+        damage, or an extra 15 fire damage if the creature is undead.
+        Additionally, you have fire immunity equal to your level, which
+        is added to any other fire immunity you have.
+    - title: Trickery, Trinity of Trickery
+      text: |
+        You have the
+        [[@abilities/conduit-trinity-of-trickery-9-piety|Trinity of Trickery]]
+        ability (9 piety): a maneuver that creates two illusory
+        duplicates of the target.
+    - title: War, Your Triumphs Are Remembered
+      text: |
+        The gods allow you and your companions to bask in the glory of
+        past successes. Whenever you finish a respite, you and any other
+        heroes who rested with you regain 1 Victory after your Victories
+        are converted to XP. This Victory isn't converted into XP at the
+        end of a subsequent respite.
+- title: 8th and 9th level
+  blocks:
+  - text: As an 8th-level conduit, you gain the following features.
+  - text: |
+      **Perk.** You gain one perk of your choice.
+
+      **8th-level domain feature.** You gain the 7th-level domain
+      feature for the domain whose feature you didn't select at that
+      level.
+
+      **11-piety ability, choose one.**
+
+      - [[@abilities/conduit-arise-11-piety|Arise!]]
+      - [[@abilities/conduit-blessing-of-steel-11-piety|Blessing of Steel]]
+      - [[@abilities/conduit-blessing-of-the-blade-11-piety|Blessing of the Blade]]
+      - [[@abilities/conduit-drag-the-unworthy-11-piety|Drag the Unworthy]]
+  - text: As a 9th-level conduit, you gain the following features.
+  - text: |
+      **Faith's Sword.** Each time you finish a respite, you can choose a
+      willing hero ally who finished the respite with you. That ally
+      gains the benefits of your Burgeoning Saint feature until you
+      finish another respite. Additionally, you can spend piety as a free
+      maneuver to give the hero 1 of their Heroic Resource for every 2
+      piety spent.
+
+      **Ordained.** Your god elevates the power flowing through you. Your
+      characteristic scores are treated as 1 higher for the purpose of
+      resisting potencies. Additionally, while you have 5 or more
+      Victories, you speak with the voice of your deity. You have a
+      double edge on Presence tests made to influence other creatures.
+
+      **9th-level domain ability.** Choose one of your domains. You gain
+      a heroic ability from that domain, as shown below.
+  - type: flaps
+    items:
+    - title: Creation, Divine Dragon
+      text: |
+        [[@abilities/conduit-divine-dragon-11-piety|Divine Dragon]]
+        (11 piety).
+    - title: Death, Word of Final Redemption
+      text: |
+        [[@abilities/conduit-word-of-final-redemption-11-piety|Word of Final Redemption]]
+        (11 piety).
+    - title: Fate, Bend Fate
+      text: |
+        [[@abilities/conduit-bend-fate-11-piety|Bend Fate]] (11 piety).
+    - title: Knowledge, Word of Weakening
+      text: |
+        [[@abilities/conduit-word-of-weakening-11-piety|Word of Weakening]]
+        (11 piety).
+    - title: Life, Radiance of Grace
+      text: |
+        [[@abilities/conduit-radiance-of-grace-11-piety|Radiance of Grace]]
+        (11 piety).
+    - title: Love, Alacrity of the Heart
+      text: |
+        [[@abilities/conduit-alacrity-of-the-heart-11-piety|Alacrity of the Heart]]
+        (11 piety).
+    - title: Nature, Thorn Cage
+      text: |
+        [[@abilities/conduit-thorn-cage-11-piety|Thorn Cage]] (11 piety).
+    - title: Protection, Blessing of the Fortress
+      text: |
+        [[@abilities/conduit-blessing-of-the-fortress-11-piety|Blessing of the Fortress]]
+        (11 piety).
+    - title: Storm, Godstorm
+      text: |
+        [[@abilities/conduit-godstorm-11-piety|Godstorm]] (11 piety).
+    - title: Sun, Solar Flare
+      text: |
+        [[@abilities/conduit-solar-flare-11-piety|Solar Flare]]
+        (11 piety).
+    - title: Trickery, Night Falls
+      text: |
+        [[@abilities/conduit-night-falls-11-piety|Night Falls]]
+        (11 piety).
+    - title: War, Righteous Phalanx
+      text: |
+        [[@abilities/conduit-righteous-phalanx-11-piety|Righteous Phalanx]]
+        (11 piety).
+- title: 10th level
+  blocks:
+  - text: As a 10th-level conduit, you gain the following features.
+  - text: |
+      **Avatar.** You are now an avatar of your god! When you use your
+      Prayer feature, you can be affected by up to three prayers at
+      once, and you can change all those prayers and your ward as a
+      respite activity. You can also use a maneuver to activate one of
+      your domain effects (see Domain Piety and Effects) without needing
+      to pray.
+
+      Additionally, whenever you take a respite, you can open a portal to
+      rest in the presence of your deity and bring along any allies. When
+      you do, you can ask your deity three questions, which the Director
+      must answer honestly if your deity knows the answers (though they
+      might answer cryptically or incompletely). When you finish your
+      respite, you and your allies can appear at any location in the
+      timescape where someone worships your deity.
+
+      **Characteristic Increase.** Your Intuition score increases to 5.
+      Additionally, you can increase one of your characteristic scores
+      by 1, to a maximum of 5.
+
+      **Divine Power.** You have an epic resource called divine power.
+      Each time you finish a respite, you gain divine power equal to the
+      XP you gain. You can spend divine power on your abilities as if it
+      were piety.
+
+      Additionally, you can spend divine power as if it were piety to
+      use any conduit abilities you don't have, as the gods answer your
+      prayers with temporary and unique gifts. If you use a conduit
+      ability you don't have that usually costs no piety, you must spend
+      1 divine power to use it.
+
+      Divine power remains until you spend it.
+
+      **Most Pious.** When you roll for piety at the start of your turn
+      in combat and you pray, you gain 1 additional piety.
+
+      **Perk.** You gain one crafting, lore, or supernatural perk of your
+      choice.
+
+      **Skill.** You gain one skill of your choice.

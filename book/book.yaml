@@ -55,7 +55,17 @@ parts:
       - ancestries
       - culture-and-career
       - classes
+      - class-beastheart
       - class-censor
+      - class-conduit
+      - class-elementalist
+      - class-fury
+      - class-null
+      - class-shadow
+      - class-summoner
+      - class-tactician
+      - class-talent
+      - class-troubadour
       - gods-and-religion
       - kits
       - perks-and-complications
