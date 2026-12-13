@@ -64,7 +64,94 @@
       ],
       "card_border": "thorn-glass",
       "card_colour": "#c4243a",
-      "provenance_display": "custom fields — description"
+      "skill_grants": [
+        {
+          "label": "Silver Tongue",
+          "count": 1,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            }
+          ]
+        }
+      ],
+      "provenance_display": "custom fields — description",
+      "details_display": "skill grants — Silver Tongue — count: 1; options: Brag (value: brag; group: Interpersonal) — Impress others with stories of your deeds · Empathize (value: empathize; group: Interpersonal) — Relate to someone on a personal level · Flirt (value: flirt; group: Interpersonal) — Attract romantic attention from someone · Gamble (value: gamble; group: Interpersonal) — Make bets with others · Handle Animals (value: handleAnimals; group: Interpersonal) — Interact with nonsapient animal wildlife · Interrogate (value: interrogate; group: Interpersonal) — Obtain information from a creature withholding it · Intimidate (value: intimidate; group: Interpersonal) — Awe or scare a creature · Lead (value: lead; group: Interpersonal) — Inspire people to action · Lie (value: lie; group: Interpersonal) — Convince someone that a falsehood is true · Music (value: music; group: Interpersonal) — Perform music vocally or with an instrument · Perform (value: perform; group: Interpersonal) — Engage in dance, oratory, acting, or some other physical performance · Persuade (value: persuade; group: Interpersonal) — Convince someone to agree with you through use of your charms and grace · Read Person (value: readPerson; group: Interpersonal) — Read the emotions and body language of other creatures"
     },
     "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
   },

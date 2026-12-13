@@ -457,7 +457,7 @@
       "color": "#7C3AED",
       "category": "character",
       "foundry_actor_type": "hero",
-      "creator_order": ["ancestry", "culture", "career", "class", "subclass", "kit", "complication"],
+      "creator_order": ["ancestry", "culture", "culture_environment", "culture_organization", "culture_upbringing", "career", "class", "subclass", "kit", "complication"],
       "creator_numbers": {
         "characteristics": {
           "label": "Characteristics",
@@ -502,6 +502,7 @@
             }
           },
           "creator": {
+            "grants": { "property": "skill_grants", "field": "skills_json" },
             "needed": true,
             "levels": {
               "max": 10,
@@ -534,6 +535,7 @@
           "foundry_item_single": true,
           "foundry_item_join": true,
           "creator": {
+            "grants": { "property": "skill_grants", "field": "skills_json" },
             "needed": true,
             "from": {
               "step": "class",
@@ -599,6 +601,7 @@
             "max_length": 64
           },
           "creator": {
+            "grants": { "property": "skill_grants", "field": "skills_json" },
             "needed": true
           }
         },
@@ -617,7 +620,38 @@
             "max_length": 64
           },
           "creator": {
+            "grants": { "property": "skill_grants", "field": "skills_json" },
             "needed": true
+          }
+        },
+        {
+          "key": "culture_environment",
+          "label": "Environment",
+          "type": "string",
+          "play": { "edit": "owner", "kind": "text", "max_length": 64 },
+          "creator": {
+            "from": { "step": "culture", "property": "environments" },
+            "grants": { "property": "skill_grants", "field": "skills_json" }
+          }
+        },
+        {
+          "key": "culture_organization",
+          "label": "Organization",
+          "type": "string",
+          "play": { "edit": "owner", "kind": "text", "max_length": 64 },
+          "creator": {
+            "from": { "step": "culture", "property": "organizations" },
+            "grants": { "property": "skill_grants", "field": "skills_json" }
+          }
+        },
+        {
+          "key": "culture_upbringing",
+          "label": "Upbringing",
+          "type": "string",
+          "play": { "edit": "owner", "kind": "text", "max_length": 64 },
+          "creator": {
+            "from": { "step": "culture", "property": "upbringings" },
+            "grants": { "property": "skill_grants", "field": "skills_json" }
           }
         },
         {
@@ -671,6 +705,7 @@
             "max_length": 64
           },
           "creator": {
+            "grants": { "property": "skill_grants", "field": "skills_json" },
             "needed": true
           }
         },
