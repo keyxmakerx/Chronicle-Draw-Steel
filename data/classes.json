@@ -26,7 +26,156 @@
       "recoveries": 12,
       "skills_quick_build": "Animal Handling, Navigate, Track",
       "skills": "You gain the Animal Handling skill. Then choose any two skills from the exploration or intrigue skill groups.",
-      "kits": 1
+      "kits": 1,
+      "skill_grants": [
+        {
+          "label": "Beastheart",
+          "gives": [
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals"
+            }
+          ]
+        },
+        {
+          "label": "Beastheart",
+          "count": 2,
+          "options": [
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            },
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            }
+          ]
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -62,21 +211,212 @@
         {
           "name": "Exorcist",
           "summary": "An order of censors who hunt their order's hidden enemies.",
-          "description": "You have the Read Person skill. Judgment order benefit: the first time on a turn you judge a creature, you can teleport up to twice your Presence score in squares, ending closer to it; you don't need line of effect. The order also shapes the censor features you gain at higher levels."
+          "description": "You have the Read Person skill. Judgment order benefit: the first time on a turn you judge a creature, you can teleport up to twice your Presence score in squares, ending closer to it; you don't need line of effect. The order also shapes the censor features you gain at higher levels.",
+          "skill_grants": [
+            {
+              "label": "Exorcist",
+              "gives": [
+                {
+                  "name": "Read Person",
+                  "value": "readPerson"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Oracle",
           "summary": "An order of censors who uncover clandestine threats to their order.",
-          "description": "You have the Magic skill. Judgment order benefit: the first time on a turn you judge a creature, you can deal it holy damage equal to twice your Presence score. The order also shapes the censor features you gain at higher levels."
+          "description": "You have the Magic skill. Judgment order benefit: the first time on a turn you judge a creature, you can deal it holy damage equal to twice your Presence score. The order also shapes the censor features you gain at higher levels.",
+          "skill_grants": [
+            {
+              "label": "Oracle",
+              "gives": [
+                {
+                  "name": "Magic",
+                  "value": "magic"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Paragon",
           "summary": "An order of censors who set the example for their order.",
-          "description": "You have the Lead skill. Judgment order benefit: the first time on a turn you judge a creature, you can vertical pull it up to twice your Presence score in squares. The order also shapes the censor features you gain at higher levels."
+          "description": "You have the Lead skill. Judgment order benefit: the first time on a turn you judge a creature, you can vertical pull it up to twice your Presence score in squares. The order also shapes the censor features you gain at higher levels.",
+          "skill_grants": [
+            {
+              "label": "Paragon",
+              "gives": [
+                {
+                  "name": "Lead",
+                  "value": "lead"
+                }
+              ]
+            }
+          ]
         }
       ],
       "kits": 1,
-      "subclasses_text": "Exorcist, Oracle, Paragon"
+      "subclasses_text": "Exorcist, Oracle, Paragon",
+      "skill_grants": [
+        {
+          "label": "Censor",
+          "count": 2,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -173,7 +513,165 @@
       ],
       "kits": 0,
       "kit_note": "Conduits don't use a kit. They choose a prayer and a ward instead.",
-      "subclasses_text": "Creation, Death, Fate, Knowledge, Life, Love, Nature, Protection, Storm, Sun, Trickery, War"
+      "subclasses_text": "Creation, Death, Fate, Knowledge, Life, Love, Nature, Protection, Storm, Sun, Trickery, War",
+      "skill_grants": [
+        {
+          "label": "Conduit",
+          "count": 2,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -229,7 +727,156 @@
       ],
       "kits": 0,
       "kit_note": "Elementalists don't use a kit. They choose an enchantment and a ward instead.",
-      "subclasses_text": "Earth, Fire, Green, Void"
+      "subclasses_text": "Earth, Fire, Green, Void",
+      "skill_grants": [
+        {
+          "label": "Elementalist",
+          "gives": [
+            {
+              "name": "Magic",
+              "value": "magic"
+            }
+          ]
+        },
+        {
+          "label": "Elementalist",
+          "count": 3,
+          "options": [
+            {
+              "name": "Alchemy",
+              "value": "alchemy",
+              "group": "Crafting",
+              "description": "Make bombs and potions"
+            },
+            {
+              "name": "Architecture",
+              "value": "architecture",
+              "group": "Crafting",
+              "description": "Create buildings and vehicles"
+            },
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Carpentry",
+              "value": "carpentry",
+              "group": "Crafting",
+              "description": "Create items out of wood"
+            },
+            {
+              "name": "Cooking",
+              "value": "cooking",
+              "group": "Crafting",
+              "description": "Create delicious dishes"
+            },
+            {
+              "name": "Fletching",
+              "value": "fletching",
+              "group": "Crafting",
+              "description": "Make ranged weapons and ammunition"
+            },
+            {
+              "name": "Forgery",
+              "value": "forgery",
+              "group": "Crafting",
+              "description": "Create false badges, documents, and other items"
+            },
+            {
+              "name": "Jewelry",
+              "value": "jewelry",
+              "group": "Crafting",
+              "description": "Create bracelets, crowns, rings, and other jewelry"
+            },
+            {
+              "name": "Mechanics",
+              "value": "mechanics",
+              "group": "Crafting",
+              "description": "Build machines and clockwork items"
+            },
+            {
+              "name": "Tailoring",
+              "value": "tailoring",
+              "group": "Crafting",
+              "description": "Craft clothing of cloth or leather"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -265,24 +912,206 @@
         {
           "name": "Berserker",
           "summary": "Berserkers turn ferocity into physical might.",
-          "description": "You have the Lift skill. 1st-level features: a kit, and Primordial Strength, which adds your Might score to damage when a weapon strike hits an object or you push a creature into one. Growing Ferocity gives Might-based benefits as your ferocity rises. Triggered action: Lines of Force."
+          "description": "You have the Lift skill. 1st-level features: a kit, and Primordial Strength, which adds your Might score to damage when a weapon strike hits an object or you push a creature into one. Growing Ferocity gives Might-based benefits as your ferocity rises. Triggered action: Lines of Force.",
+          "skill_grants": [
+            {
+              "label": "Berserker",
+              "gives": [
+                {
+                  "name": "Lift",
+                  "value": "lift"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Reaver",
           "summary": "Reavers turn ferocity into instinct and cunning.",
-          "description": "You have the Hide skill. 1st-level features: a kit, and Primordial Cunning, which means you are never surprised and can slide a target instead of pushing it. Growing Ferocity gives Agility-based benefits as your ferocity rises. Triggered action: Unearthly Reflexes."
+          "description": "You have the Hide skill. 1st-level features: a kit, and Primordial Cunning, which means you are never surprised and can slide a target instead of pushing it. Growing Ferocity gives Agility-based benefits as your ferocity rises. Triggered action: Unearthly Reflexes.",
+          "skill_grants": [
+            {
+              "label": "Reaver",
+              "gives": [
+                {
+                  "name": "Hide",
+                  "value": "hide"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Stormwight",
           "summary": "Stormwights turn ferocity into primordial storms and take animal or hybrid form.",
           "description": "You have the Track skill. 1st-level features: Beast Shape, which lets you use a stormwight kit, and Relentless Hunter, which gives you an edge on Track tests. Triggered action: Furious Change.",
           "kits": 0,
-          "kit_note": "Stormwight furies use a stormwight kit (Boren, Corven, Raden or Vuken) instead of these kits. Chronicle doesn't list the stormwight kits yet."
+          "kit_note": "Stormwight furies use a stormwight kit (Boren, Corven, Raden or Vuken) instead of these kits. Chronicle doesn't list the stormwight kits yet.",
+          "skill_grants": [
+            {
+              "label": "Stormwight",
+              "gives": [
+                {
+                  "name": "Track",
+                  "value": "track"
+                }
+              ]
+            }
+          ]
         }
       ],
       "kits": 1,
       "kit_note": "Berserker and reaver furies use a kit. Stormwight furies use a stormwight kit instead.",
-      "subclasses_text": "Berserker, Reaver, Stormwight"
+      "subclasses_text": "Berserker, Reaver, Stormwight",
+      "skill_grants": [
+        {
+          "label": "Fury",
+          "gives": [
+            {
+              "name": "Nature",
+              "value": "nature"
+            }
+          ]
+        },
+        {
+          "label": "Fury",
+          "count": 2,
+          "options": [
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            },
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -318,22 +1147,405 @@
         {
           "name": "Chronokinetic",
           "summary": "Chronokinetic nulls move through the flow of time as another dimension.",
-          "description": "You gain one skill from the lore group. 1st-level feature Chronokinetic Mastery: whenever you use Inertial Shield, you can use the Disengage move action as a free triggered action. As your discipline grows you gain more: at 2, Disengage before or after Knockback; at 4, 1 surge the first time on a turn you willingly move as part of an ability; at 6, an edge on Grab and Knockback."
+          "description": "You gain one skill from the lore group. 1st-level feature Chronokinetic Mastery: whenever you use Inertial Shield, you can use the Disengage move action as a free triggered action. As your discipline grows you gain more: at 2, Disengage before or after Knockback; at 4, 1 surge the first time on a turn you willingly move as part of an ability; at 6, an edge on Grab and Knockback.",
+          "skill_grants": [
+            {
+              "label": "Chronokinetic",
+              "count": 1,
+              "options": [
+                {
+                  "name": "Criminal Underworld",
+                  "value": "criminalUnderworld",
+                  "group": "Lore",
+                  "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+                },
+                {
+                  "name": "Culture",
+                  "value": "culture",
+                  "group": "Lore",
+                  "description": "Knowing about a culture's customs, folktales, and taboos"
+                },
+                {
+                  "name": "History",
+                  "value": "history",
+                  "group": "Lore",
+                  "description": "Knowing about significant past events"
+                },
+                {
+                  "name": "Magic",
+                  "value": "magic",
+                  "group": "Lore",
+                  "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+                },
+                {
+                  "name": "Monsters",
+                  "value": "monsters",
+                  "group": "Lore",
+                  "description": "Knowing monster ecology, strengths, and weaknesses"
+                },
+                {
+                  "name": "Nature",
+                  "value": "nature",
+                  "group": "Lore",
+                  "description": "Knowing about natural flora, fauna, and weather"
+                },
+                {
+                  "name": "Psionics",
+                  "value": "psionics",
+                  "group": "Lore",
+                  "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+                },
+                {
+                  "name": "Religion",
+                  "value": "religion",
+                  "group": "Lore",
+                  "description": "Knowing about religious mythology, practices, and rituals"
+                },
+                {
+                  "name": "Rumors",
+                  "value": "rumors",
+                  "group": "Lore",
+                  "description": "Knowing gossip, legends, and uncertain truths"
+                },
+                {
+                  "name": "Society",
+                  "value": "society",
+                  "group": "Lore",
+                  "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+                },
+                {
+                  "name": "Strategy",
+                  "value": "strategy",
+                  "group": "Lore",
+                  "description": "Knowing about battle tactics and logistics"
+                },
+                {
+                  "name": "Timescape",
+                  "value": "timescape",
+                  "group": "Lore",
+                  "description": "Knowing about the many worlds of the timescape"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Cryokinetic",
           "summary": "Cryokinetic nulls tap absolute cold and manifest it in their bodies.",
-          "description": "You gain one skill from the crafting group. 1st-level feature Cryokinetic Mastery: whenever you use Inertial Shield, you can then use the Grab maneuver as a free triggered action. As your discipline grows you gain more: at 2, Knockback targets one more creature and your psionic untyped damage can be cold; at 4, 1 surge the first time on a turn you grab a creature or an enemy moves in your Null Field; at 6, an edge on Grab and Knockback."
+          "description": "You gain one skill from the crafting group. 1st-level feature Cryokinetic Mastery: whenever you use Inertial Shield, you can then use the Grab maneuver as a free triggered action. As your discipline grows you gain more: at 2, Knockback targets one more creature and your psionic untyped damage can be cold; at 4, 1 surge the first time on a turn you grab a creature or an enemy moves in your Null Field; at 6, an edge on Grab and Knockback.",
+          "skill_grants": [
+            {
+              "label": "Cryokinetic",
+              "count": 1,
+              "options": [
+                {
+                  "name": "Alchemy",
+                  "value": "alchemy",
+                  "group": "Crafting",
+                  "description": "Make bombs and potions"
+                },
+                {
+                  "name": "Architecture",
+                  "value": "architecture",
+                  "group": "Crafting",
+                  "description": "Create buildings and vehicles"
+                },
+                {
+                  "name": "Blacksmithing",
+                  "value": "blacksmithing",
+                  "group": "Crafting",
+                  "description": "Forge metal armor and weapons"
+                },
+                {
+                  "name": "Carpentry",
+                  "value": "carpentry",
+                  "group": "Crafting",
+                  "description": "Create items out of wood"
+                },
+                {
+                  "name": "Cooking",
+                  "value": "cooking",
+                  "group": "Crafting",
+                  "description": "Create delicious dishes"
+                },
+                {
+                  "name": "Fletching",
+                  "value": "fletching",
+                  "group": "Crafting",
+                  "description": "Make ranged weapons and ammunition"
+                },
+                {
+                  "name": "Forgery",
+                  "value": "forgery",
+                  "group": "Crafting",
+                  "description": "Create false badges, documents, and other items"
+                },
+                {
+                  "name": "Jewelry",
+                  "value": "jewelry",
+                  "group": "Crafting",
+                  "description": "Create bracelets, crowns, rings, and other jewelry"
+                },
+                {
+                  "name": "Mechanics",
+                  "value": "mechanics",
+                  "group": "Crafting",
+                  "description": "Build machines and clockwork items"
+                },
+                {
+                  "name": "Tailoring",
+                  "value": "tailoring",
+                  "group": "Crafting",
+                  "description": "Craft clothing of cloth or leather"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Metakinetic",
           "summary": "Metakinetic nulls see through the universe's illusions to understand their bodies and psionic potential.",
-          "description": "You gain one skill from the exploration group. 1st-level feature Metakinetic Mastery: whenever you use Inertial Shield, you can then use the Knockback maneuver as a free triggered action. As your discipline grows you gain more: at 2, Knockback moves the target extra squares equal to your Intuition score; at 4, 1 surge the first time in a round you take damage or are force moved; at 6, an edge on Grab and Knockback."
+          "description": "You gain one skill from the exploration group. 1st-level feature Metakinetic Mastery: whenever you use Inertial Shield, you can then use the Knockback maneuver as a free triggered action. As your discipline grows you gain more: at 2, Knockback moves the target extra squares equal to your Intuition score; at 4, 1 surge the first time in a round you take damage or are force moved; at 6, an edge on Grab and Knockback.",
+          "skill_grants": [
+            {
+              "label": "Metakinetic",
+              "count": 1,
+              "options": [
+                {
+                  "name": "Climb",
+                  "value": "climb",
+                  "group": "Exploration",
+                  "description": "Move up vertical surfaces"
+                },
+                {
+                  "name": "Drive",
+                  "value": "drive",
+                  "group": "Exploration",
+                  "description": "Control vehicles"
+                },
+                {
+                  "name": "Endurance",
+                  "value": "endurance",
+                  "group": "Exploration",
+                  "description": "Remain engaged in strenuous activity over a long period of time"
+                },
+                {
+                  "name": "Gymnastics",
+                  "value": "gymnastics",
+                  "group": "Exploration",
+                  "description": "Move across unsteady or narrow surfaces; tumble"
+                },
+                {
+                  "name": "Heal",
+                  "value": "heal",
+                  "group": "Exploration",
+                  "description": "Use mundane first aid"
+                },
+                {
+                  "name": "Jump",
+                  "value": "jump",
+                  "group": "Exploration",
+                  "description": "Leap vertical and horizontal distances"
+                },
+                {
+                  "name": "Lift",
+                  "value": "lift",
+                  "group": "Exploration",
+                  "description": "Pick up, carry, and throw heavy objects"
+                },
+                {
+                  "name": "Navigate",
+                  "value": "navigate",
+                  "group": "Exploration",
+                  "description": "Read a map and travel without becoming lost"
+                },
+                {
+                  "name": "Ride",
+                  "value": "ride",
+                  "group": "Exploration",
+                  "description": "Ride and control a nonsapient mount, such as a horse"
+                },
+                {
+                  "name": "Swim",
+                  "value": "swim",
+                  "group": "Exploration",
+                  "description": "Move through deep liquid"
+                }
+              ]
+            }
+          ]
         }
       ],
       "kits": 0,
       "kit_note": "Nulls don't use a kit. They choose a psionic augmentation instead.",
-      "subclasses_text": "Chronokinetic, Cryokinetic, Metakinetic"
+      "subclasses_text": "Chronokinetic, Cryokinetic, Metakinetic",
+      "skill_grants": [
+        {
+          "label": "Null",
+          "gives": [
+            {
+              "name": "Psionics",
+              "value": "psionics"
+            }
+          ]
+        },
+        {
+          "label": "Null",
+          "count": 2,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -369,17 +1581,50 @@
         {
           "name": "College of Black Ash",
           "summary": "The college that founded the shadow art, known for teleportation, shadows and darkness.",
-          "description": "You have the Magic skill. 1st-level feature Black Ash Teleport: a maneuver to teleport up to 5 squares, with a free Hide and 1 surge if it ends in cover or concealment, and 1 more square per insight spent. Triggered action: In All This Confusion."
+          "description": "You have the Magic skill. 1st-level feature Black Ash Teleport: a maneuver to teleport up to 5 squares, with a free Hide and 1 surge if it ends in cover or concealment, and 1 more square per insight spent. Triggered action: In All This Confusion.",
+          "skill_grants": [
+            {
+              "label": "College of Black Ash",
+              "gives": [
+                {
+                  "name": "Magic",
+                  "value": "magic"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "College of Caustic Alchemy",
           "summary": "The college of acids, bombs and poisons for exceptional assassins.",
-          "description": "You have the Alchemy skill. 1st-level features: Coat the Blade, a maneuver that gives you 2 surges which can deal poison damage, and Smoke Bomb, which lets you Hide while observed and shift your Agility score in squares first. Triggered action: Defensive Roll."
+          "description": "You have the Alchemy skill. 1st-level features: Coat the Blade, a maneuver that gives you 2 surges which can deal poison damage, and Smoke Bomb, which lets you Hide while observed and shift your Agility score in squares first. Triggered action: Defensive Roll.",
+          "skill_grants": [
+            {
+              "label": "College of Caustic Alchemy",
+              "gives": [
+                {
+                  "name": "Alchemy",
+                  "value": "alchemy"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "College of the Harlequin Mask",
           "summary": "The college of illusion magic for infiltration and orchestrated chaos.",
-          "description": "You have the Lie skill. 1st-level feature I'm No Threat: a maneuver that makes you look harmless, giving your strikes an edge and +1 shift distance on Disengage until you harm or touch a creature. Triggered action: Clever Trick."
+          "description": "You have the Lie skill. 1st-level feature I'm No Threat: a maneuver that makes you look harmless, giving your strikes an edge and +1 shift distance on Disengage until you harm or touch a creature. Triggered action: Clever Trick.",
+          "skill_grants": [
+            {
+              "label": "College of the Harlequin Mask",
+              "gives": [
+                {
+                  "name": "Lie",
+                  "value": "lie"
+                }
+              ]
+            }
+          ]
         }
       ],
       "omissions": [
@@ -387,6 +1632,243 @@
       ],
       "kits": 1,
       "subclasses_text": "College of Black Ash, College of Caustic Alchemy, College of the Harlequin Mask",
+      "skill_grants": [
+        {
+          "label": "Shadow",
+          "gives": [
+            {
+              "name": "Hide",
+              "value": "hide"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak"
+            }
+          ]
+        },
+        {
+          "label": "Shadow",
+          "count": 5,
+          "options": [
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            },
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            }
+          ]
+        }
+      ],
       "provenance_display": "omissions — The epigraph quotation and its attribution to a named institution are not reproduced; the class description is otherwise complete."
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
@@ -435,7 +1917,172 @@
       ],
       "kits": 0,
       "kit_note": "Summoners don't use a kit at 1st level. They conjure their own kit at 3rd level.",
-      "subclasses_text": "Blight, Graves, Spring, Storms"
+      "subclasses_text": "Blight, Graves, Spring, Storms",
+      "skill_grants": [
+        {
+          "label": "Summoner",
+          "gives": [
+            {
+              "name": "Magic",
+              "value": "magic"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy"
+            }
+          ]
+        },
+        {
+          "label": "Summoner",
+          "count": 2,
+          "options": [
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -471,22 +2118,411 @@
         {
           "name": "Insurgent",
           "summary": "Insurgents do whatever it takes to keep their allies alive, fair play or not.",
-          "description": "You gain a skill from the intrigue group. 1st-level feature Covert Operations: you and allies in your presence gain an edge on intrigue tests, and you can use Lead to assist intrigue tests. Triggered action: Advanced Tactics."
+          "description": "You gain a skill from the intrigue group. 1st-level feature Covert Operations: you and allies in your presence gain an edge on intrigue tests, and you can use Lead to assist intrigue tests. Triggered action: Advanced Tactics.",
+          "skill_grants": [
+            {
+              "label": "Insurgent",
+              "count": 1,
+              "options": [
+                {
+                  "name": "Alertness",
+                  "value": "alertness",
+                  "group": "Intrigue",
+                  "description": "Intuitively sense the details of your surroundings"
+                },
+                {
+                  "name": "Conceal Object",
+                  "value": "concealObject",
+                  "group": "Intrigue",
+                  "description": "Hide an object on your person or in your environment"
+                },
+                {
+                  "name": "Disguise",
+                  "value": "disguise",
+                  "group": "Intrigue",
+                  "description": "Change your appearance to look like a different person"
+                },
+                {
+                  "name": "Eavesdrop",
+                  "value": "eavesdrop",
+                  "group": "Intrigue",
+                  "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+                },
+                {
+                  "name": "Escape Artist",
+                  "value": "escapeArtist",
+                  "group": "Intrigue",
+                  "description": "Escape from bonds such as rope or manacles"
+                },
+                {
+                  "name": "Hide",
+                  "value": "hide",
+                  "group": "Intrigue",
+                  "description": "Conceal yourself from others' observation"
+                },
+                {
+                  "name": "Pick Lock",
+                  "value": "pickLock",
+                  "group": "Intrigue",
+                  "description": "Open a lock without using the key"
+                },
+                {
+                  "name": "Pick Pocket",
+                  "value": "pickPocket",
+                  "group": "Intrigue",
+                  "description": "Steal an item that another person wears or carries without them noticing"
+                },
+                {
+                  "name": "Sabotage",
+                  "value": "sabotage",
+                  "group": "Intrigue",
+                  "description": "Disable a mechanical device such as a trap"
+                },
+                {
+                  "name": "Search",
+                  "value": "search",
+                  "group": "Intrigue",
+                  "description": "Actively search an environment for important details and items"
+                },
+                {
+                  "name": "Sneak",
+                  "value": "sneak",
+                  "group": "Intrigue",
+                  "description": "Move silently"
+                },
+                {
+                  "name": "Track",
+                  "value": "track",
+                  "group": "Intrigue",
+                  "description": "Follow a trail that another creature has left behind"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Mastermind",
           "summary": "Masterminds treat the battlefield as a game board and think steps ahead.",
-          "description": "You gain a skill from the lore group. 1st-level feature Studied Commander: heroes with you treat war or battle Discover Lore projects as one category cheaper, and you can test Reason as a respite activity to learn about an upcoming encounter or negotiation. Triggered action: Overwatch."
+          "description": "You gain a skill from the lore group. 1st-level feature Studied Commander: heroes with you treat war or battle Discover Lore projects as one category cheaper, and you can test Reason as a respite activity to learn about an upcoming encounter or negotiation. Triggered action: Overwatch.",
+          "skill_grants": [
+            {
+              "label": "Mastermind",
+              "count": 1,
+              "options": [
+                {
+                  "name": "Criminal Underworld",
+                  "value": "criminalUnderworld",
+                  "group": "Lore",
+                  "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+                },
+                {
+                  "name": "Culture",
+                  "value": "culture",
+                  "group": "Lore",
+                  "description": "Knowing about a culture's customs, folktales, and taboos"
+                },
+                {
+                  "name": "History",
+                  "value": "history",
+                  "group": "Lore",
+                  "description": "Knowing about significant past events"
+                },
+                {
+                  "name": "Magic",
+                  "value": "magic",
+                  "group": "Lore",
+                  "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+                },
+                {
+                  "name": "Monsters",
+                  "value": "monsters",
+                  "group": "Lore",
+                  "description": "Knowing monster ecology, strengths, and weaknesses"
+                },
+                {
+                  "name": "Nature",
+                  "value": "nature",
+                  "group": "Lore",
+                  "description": "Knowing about natural flora, fauna, and weather"
+                },
+                {
+                  "name": "Psionics",
+                  "value": "psionics",
+                  "group": "Lore",
+                  "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+                },
+                {
+                  "name": "Religion",
+                  "value": "religion",
+                  "group": "Lore",
+                  "description": "Knowing about religious mythology, practices, and rituals"
+                },
+                {
+                  "name": "Rumors",
+                  "value": "rumors",
+                  "group": "Lore",
+                  "description": "Knowing gossip, legends, and uncertain truths"
+                },
+                {
+                  "name": "Society",
+                  "value": "society",
+                  "group": "Lore",
+                  "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+                },
+                {
+                  "name": "Strategy",
+                  "value": "strategy",
+                  "group": "Lore",
+                  "description": "Knowing about battle tactics and logistics"
+                },
+                {
+                  "name": "Timescape",
+                  "value": "timescape",
+                  "group": "Lore",
+                  "description": "Knowing about the many worlds of the timescape"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Vanguard",
           "summary": "Vanguards lead from the front lines by force of will and personality.",
-          "description": "You gain a skill from the interpersonal group. 1st-level feature Commanding Presence: heroes with you treat their Renown as 2 higher in negotiations and have a double edge on tests to stop combat and start a negotiation. Triggered action: Parry."
+          "description": "You gain a skill from the interpersonal group. 1st-level feature Commanding Presence: heroes with you treat their Renown as 2 higher in negotiations and have a double edge on tests to stop combat and start a negotiation. Triggered action: Parry.",
+          "skill_grants": [
+            {
+              "label": "Vanguard",
+              "count": 1,
+              "options": [
+                {
+                  "name": "Brag",
+                  "value": "brag",
+                  "group": "Interpersonal",
+                  "description": "Impress others with stories of your deeds"
+                },
+                {
+                  "name": "Empathize",
+                  "value": "empathize",
+                  "group": "Interpersonal",
+                  "description": "Relate to someone on a personal level"
+                },
+                {
+                  "name": "Flirt",
+                  "value": "flirt",
+                  "group": "Interpersonal",
+                  "description": "Attract romantic attention from someone"
+                },
+                {
+                  "name": "Gamble",
+                  "value": "gamble",
+                  "group": "Interpersonal",
+                  "description": "Make bets with others"
+                },
+                {
+                  "name": "Handle Animals",
+                  "value": "handleAnimals",
+                  "group": "Interpersonal",
+                  "description": "Interact with nonsapient animal wildlife"
+                },
+                {
+                  "name": "Interrogate",
+                  "value": "interrogate",
+                  "group": "Interpersonal",
+                  "description": "Obtain information from a creature withholding it"
+                },
+                {
+                  "name": "Intimidate",
+                  "value": "intimidate",
+                  "group": "Interpersonal",
+                  "description": "Awe or scare a creature"
+                },
+                {
+                  "name": "Lead",
+                  "value": "lead",
+                  "group": "Interpersonal",
+                  "description": "Inspire people to action"
+                },
+                {
+                  "name": "Lie",
+                  "value": "lie",
+                  "group": "Interpersonal",
+                  "description": "Convince someone that a falsehood is true"
+                },
+                {
+                  "name": "Music",
+                  "value": "music",
+                  "group": "Interpersonal",
+                  "description": "Perform music vocally or with an instrument"
+                },
+                {
+                  "name": "Perform",
+                  "value": "perform",
+                  "group": "Interpersonal",
+                  "description": "Engage in dance, oratory, acting, or some other physical performance"
+                },
+                {
+                  "name": "Persuade",
+                  "value": "persuade",
+                  "group": "Interpersonal",
+                  "description": "Convince someone to agree with you through use of your charms and grace"
+                },
+                {
+                  "name": "Read Person",
+                  "value": "readPerson",
+                  "group": "Interpersonal",
+                  "description": "Read the emotions and body language of other creatures"
+                }
+              ]
+            }
+          ]
         }
       ],
       "kits": 2,
       "kit_note": "Tacticians carry two kits and use both signature abilities.",
-      "subclasses_text": "Insurgent, Mastermind, Vanguard"
+      "subclasses_text": "Insurgent, Mastermind, Vanguard",
+      "skill_grants": [
+        {
+          "label": "Tactician",
+          "gives": [
+            {
+              "name": "Lead",
+              "value": "lead"
+            }
+          ]
+        },
+        {
+          "label": "Tactician",
+          "count": 2,
+          "options": [
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Architecture",
+              "value": "architecture",
+              "group": "Crafting",
+              "description": "Create buildings and vehicles"
+            },
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Fletching",
+              "value": "fletching",
+              "group": "Crafting",
+              "description": "Make ranged weapons and ammunition"
+            },
+            {
+              "name": "Mechanics",
+              "value": "mechanics",
+              "group": "Crafting",
+              "description": "Build machines and clockwork items"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -537,7 +2573,178 @@
       ],
       "kits": 0,
       "kit_note": "Talents don't use a kit. They choose a psionic augmentation and a ward instead.",
-      "subclasses_text": "Chronopathy, Telekinesis, Telepathy"
+      "subclasses_text": "Chronopathy, Telekinesis, Telepathy",
+      "skill_grants": [
+        {
+          "label": "Talent",
+          "gives": [
+            {
+              "name": "Psionics",
+              "value": "psionics"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson"
+            }
+          ]
+        },
+        {
+          "label": "Talent",
+          "count": 2,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -573,17 +2780,50 @@
         {
           "name": "Auteur",
           "summary": "Auteurs find drama in story and use magic to manipulate events.",
-          "description": "You have the Brag skill. 1st-level features: Blocking, a performance that teleports creatures in a 2 aura, and Dramatic Monologue, a maneuver granting an ally an edge or a surge, or giving an enemy a bane."
+          "description": "You have the Brag skill. 1st-level features: Blocking, a performance that teleports creatures in a 2 aura, and Dramatic Monologue, a maneuver granting an ally an edge or a surge, or giving an enemy a bane.",
+          "skill_grants": [
+            {
+              "label": "Auteur",
+              "gives": [
+                {
+                  "name": "Brag",
+                  "value": "brag"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Duelist",
           "summary": "Duelists find drama in movement done in tandem with another.",
-          "description": "You have the Gymnastics skill. 1st-level features: Acrobatics, a 5 aura performance that lets you and allies get a tier 3 outcome on one jump, tumble or climb test, and Star Power, a maneuver giving +2 speed and a minimum tier 2 on your next power roll."
+          "description": "You have the Gymnastics skill. 1st-level features: Acrobatics, a 5 aura performance that lets you and allies get a tier 3 outcome on one jump, tumble or climb test, and Star Power, a maneuver giving +2 speed and a minimum tier 2 on your next power roll.",
+          "skill_grants": [
+            {
+              "label": "Duelist",
+              "gives": [
+                {
+                  "name": "Gymnastics",
+                  "value": "gymnastics"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Virtuoso",
           "summary": "Virtuosos find drama in music and song.",
-          "description": "You have the Music skill and can play an instrument. 1st-level features: Power Chord, a 2 burst maneuver that pushes enemies, and Virtuoso Performances, the performances Thunder Mother and Ballad of the Beast."
+          "description": "You have the Music skill and can play an instrument. 1st-level features: Power Chord, a 2 burst maneuver that pushes enemies, and Virtuoso Performances, the performances Thunder Mother and Ballad of the Beast.",
+          "skill_grants": [
+            {
+              "label": "Virtuoso",
+              "gives": [
+                {
+                  "name": "Music",
+                  "value": "music"
+                }
+              ]
+            }
+          ]
         }
       ],
       "omissions": [
@@ -591,6 +2831,251 @@
       ],
       "kits": 1,
       "subclasses_text": "Auteur, Duelist, Virtuoso",
+      "skill_grants": [
+        {
+          "label": "Troubadour",
+          "gives": [
+            {
+              "name": "Read Person",
+              "value": "readPerson"
+            }
+          ]
+        },
+        {
+          "label": "Troubadour",
+          "count": 2,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            }
+          ]
+        },
+        {
+          "label": "Troubadour",
+          "count": 1,
+          "options": [
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        }
+      ],
       "provenance_display": "omissions — The epigraph quotation and its attribution to a named character are not reproduced; the class description is otherwise complete."
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"

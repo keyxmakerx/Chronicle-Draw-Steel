@@ -9,7 +9,154 @@
       "kind": "culture aspect",
       "aspect": "environment",
       "skill_options_quick_build": "Navigate",
-      "skill_options": "One skill from the exploration or interpersonal skill groups."
+      "skill_options": "One skill from the exploration or interpersonal skill groups.",
+      "skill_grants": [
+        {
+          "label": "Nomadic environment",
+          "count": 1,
+          "options": [
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            },
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            }
+          ],
+          "short": "Nomadic"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -23,7 +170,148 @@
       "kind": "culture aspect",
       "aspect": "environment",
       "skill_options_quick_build": "Nature",
-      "skill_options": "One skill from the crafting or lore skill groups."
+      "skill_options": "One skill from the crafting or lore skill groups.",
+      "skill_grants": [
+        {
+          "label": "Rural environment",
+          "count": 1,
+          "options": [
+            {
+              "name": "Alchemy",
+              "value": "alchemy",
+              "group": "Crafting",
+              "description": "Make bombs and potions"
+            },
+            {
+              "name": "Architecture",
+              "value": "architecture",
+              "group": "Crafting",
+              "description": "Create buildings and vehicles"
+            },
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Carpentry",
+              "value": "carpentry",
+              "group": "Crafting",
+              "description": "Create items out of wood"
+            },
+            {
+              "name": "Cooking",
+              "value": "cooking",
+              "group": "Crafting",
+              "description": "Create delicious dishes"
+            },
+            {
+              "name": "Fletching",
+              "value": "fletching",
+              "group": "Crafting",
+              "description": "Make ranged weapons and ammunition"
+            },
+            {
+              "name": "Forgery",
+              "value": "forgery",
+              "group": "Crafting",
+              "description": "Create false badges, documents, and other items"
+            },
+            {
+              "name": "Jewelry",
+              "value": "jewelry",
+              "group": "Crafting",
+              "description": "Create bracelets, crowns, rings, and other jewelry"
+            },
+            {
+              "name": "Mechanics",
+              "value": "mechanics",
+              "group": "Crafting",
+              "description": "Build machines and clockwork items"
+            },
+            {
+              "name": "Tailoring",
+              "value": "tailoring",
+              "group": "Crafting",
+              "description": "Craft clothing of cloth or leather"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ],
+          "short": "Rural"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -37,7 +325,166 @@
       "kind": "culture aspect",
       "aspect": "environment",
       "skill_options_quick_build": "Read Person",
-      "skill_options": "One skill from the interpersonal or lore skill groups."
+      "skill_options": "One skill from the interpersonal or lore skill groups.",
+      "skill_grants": [
+        {
+          "label": "Secluded environment",
+          "count": 1,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ],
+          "short": "Secluded"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -55,6 +502,165 @@
       "omissions": [
         "The clause naming a setting city as an example is not reproduced; the description is otherwise complete."
       ],
+      "skill_grants": [
+        {
+          "label": "Urban environment",
+          "count": 1,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            }
+          ],
+          "short": "Urban"
+        }
+      ],
       "provenance_display": "omissions — The clause naming a setting city as an example is not reproduced; the description is otherwise complete."
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
@@ -69,7 +675,136 @@
       "kind": "culture aspect",
       "aspect": "environment",
       "skill_options_quick_build": "Endurance",
-      "skill_options": "One skill from the crafting or exploration skill groups."
+      "skill_options": "One skill from the crafting or exploration skill groups.",
+      "skill_grants": [
+        {
+          "label": "Wilderness environment",
+          "count": 1,
+          "options": [
+            {
+              "name": "Alchemy",
+              "value": "alchemy",
+              "group": "Crafting",
+              "description": "Make bombs and potions"
+            },
+            {
+              "name": "Architecture",
+              "value": "architecture",
+              "group": "Crafting",
+              "description": "Create buildings and vehicles"
+            },
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Carpentry",
+              "value": "carpentry",
+              "group": "Crafting",
+              "description": "Create items out of wood"
+            },
+            {
+              "name": "Cooking",
+              "value": "cooking",
+              "group": "Crafting",
+              "description": "Create delicious dishes"
+            },
+            {
+              "name": "Fletching",
+              "value": "fletching",
+              "group": "Crafting",
+              "description": "Make ranged weapons and ammunition"
+            },
+            {
+              "name": "Forgery",
+              "value": "forgery",
+              "group": "Crafting",
+              "description": "Create false badges, documents, and other items"
+            },
+            {
+              "name": "Jewelry",
+              "value": "jewelry",
+              "group": "Crafting",
+              "description": "Create bracelets, crowns, rings, and other jewelry"
+            },
+            {
+              "name": "Mechanics",
+              "value": "mechanics",
+              "group": "Crafting",
+              "description": "Build machines and clockwork items"
+            },
+            {
+              "name": "Tailoring",
+              "value": "tailoring",
+              "group": "Crafting",
+              "description": "Craft clothing of cloth or leather"
+            },
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            }
+          ],
+          "short": "Wilderness"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -83,7 +818,166 @@
       "kind": "culture aspect",
       "aspect": "organization",
       "skill_options_quick_build": "Persuade",
-      "skill_options": "One skill from the interpersonal or intrigue skill groups."
+      "skill_options": "One skill from the interpersonal or intrigue skill groups.",
+      "skill_grants": [
+        {
+          "label": "Bureaucratic organization",
+          "count": 1,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            },
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            }
+          ],
+          "short": "Bureaucratic"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -97,7 +991,136 @@
       "kind": "culture aspect",
       "aspect": "organization",
       "skill_options_quick_build": "Jump",
-      "skill_options": "One skill from the crafting or exploration skill groups."
+      "skill_options": "One skill from the crafting or exploration skill groups.",
+      "skill_grants": [
+        {
+          "label": "Communal organization",
+          "count": 1,
+          "options": [
+            {
+              "name": "Alchemy",
+              "value": "alchemy",
+              "group": "Crafting",
+              "description": "Make bombs and potions"
+            },
+            {
+              "name": "Architecture",
+              "value": "architecture",
+              "group": "Crafting",
+              "description": "Create buildings and vehicles"
+            },
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Carpentry",
+              "value": "carpentry",
+              "group": "Crafting",
+              "description": "Create items out of wood"
+            },
+            {
+              "name": "Cooking",
+              "value": "cooking",
+              "group": "Crafting",
+              "description": "Create delicious dishes"
+            },
+            {
+              "name": "Fletching",
+              "value": "fletching",
+              "group": "Crafting",
+              "description": "Make ranged weapons and ammunition"
+            },
+            {
+              "name": "Forgery",
+              "value": "forgery",
+              "group": "Crafting",
+              "description": "Create false badges, documents, and other items"
+            },
+            {
+              "name": "Jewelry",
+              "value": "jewelry",
+              "group": "Crafting",
+              "description": "Create bracelets, crowns, rings, and other jewelry"
+            },
+            {
+              "name": "Mechanics",
+              "value": "mechanics",
+              "group": "Crafting",
+              "description": "Build machines and clockwork items"
+            },
+            {
+              "name": "Tailoring",
+              "value": "tailoring",
+              "group": "Crafting",
+              "description": "Craft clothing of cloth or leather"
+            },
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            }
+          ],
+          "short": "Communal"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -111,7 +1134,88 @@
       "kind": "culture aspect",
       "aspect": "upbringing",
       "skill_options_quick_build": "History",
-      "skill_options": "One skill from the lore skill group."
+      "skill_options": "One skill from the lore skill group.",
+      "skill_grants": [
+        {
+          "label": "Academic upbringing",
+          "count": 1,
+          "options": [
+            {
+              "name": "Criminal Underworld",
+              "value": "criminalUnderworld",
+              "group": "Lore",
+              "description": "Knowing about criminal organizations, their crimes, their relationships, and their leaders"
+            },
+            {
+              "name": "Culture",
+              "value": "culture",
+              "group": "Lore",
+              "description": "Knowing about a culture's customs, folktales, and taboos"
+            },
+            {
+              "name": "History",
+              "value": "history",
+              "group": "Lore",
+              "description": "Knowing about significant past events"
+            },
+            {
+              "name": "Magic",
+              "value": "magic",
+              "group": "Lore",
+              "description": "Knowing about magical places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Nature",
+              "value": "nature",
+              "group": "Lore",
+              "description": "Knowing about natural flora, fauna, and weather"
+            },
+            {
+              "name": "Psionics",
+              "value": "psionics",
+              "group": "Lore",
+              "description": "Knowing about psionic places, spells, rituals, items, and phenomena"
+            },
+            {
+              "name": "Religion",
+              "value": "religion",
+              "group": "Lore",
+              "description": "Knowing about religious mythology, practices, and rituals"
+            },
+            {
+              "name": "Rumors",
+              "value": "rumors",
+              "group": "Lore",
+              "description": "Knowing gossip, legends, and uncertain truths"
+            },
+            {
+              "name": "Society",
+              "value": "society",
+              "group": "Lore",
+              "description": "Knowing noble etiquette and the leadership and power dynamics of noble families"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            },
+            {
+              "name": "Timescape",
+              "value": "timescape",
+              "group": "Lore",
+              "description": "Knowing about the many worlds of the timescape"
+            }
+          ],
+          "short": "Academic"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -125,7 +1229,88 @@
       "kind": "culture aspect",
       "aspect": "upbringing",
       "skill_options_quick_build": "Perform",
-      "skill_options": "The Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group."
+      "skill_options": "The Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
+      "skill_grants": [
+        {
+          "label": "Creative upbringing",
+          "count": 1,
+          "options": [
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Alchemy",
+              "value": "alchemy",
+              "group": "Crafting",
+              "description": "Make bombs and potions"
+            },
+            {
+              "name": "Architecture",
+              "value": "architecture",
+              "group": "Crafting",
+              "description": "Create buildings and vehicles"
+            },
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Carpentry",
+              "value": "carpentry",
+              "group": "Crafting",
+              "description": "Create items out of wood"
+            },
+            {
+              "name": "Cooking",
+              "value": "cooking",
+              "group": "Crafting",
+              "description": "Create delicious dishes"
+            },
+            {
+              "name": "Fletching",
+              "value": "fletching",
+              "group": "Crafting",
+              "description": "Make ranged weapons and ammunition"
+            },
+            {
+              "name": "Forgery",
+              "value": "forgery",
+              "group": "Crafting",
+              "description": "Create false badges, documents, and other items"
+            },
+            {
+              "name": "Jewelry",
+              "value": "jewelry",
+              "group": "Crafting",
+              "description": "Create bracelets, crowns, rings, and other jewelry"
+            },
+            {
+              "name": "Mechanics",
+              "value": "mechanics",
+              "group": "Crafting",
+              "description": "Build machines and clockwork items"
+            },
+            {
+              "name": "Tailoring",
+              "value": "tailoring",
+              "group": "Crafting",
+              "description": "Craft clothing of cloth or leather"
+            }
+          ],
+          "short": "Creative"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -139,7 +1324,88 @@
       "kind": "culture aspect",
       "aspect": "upbringing",
       "skill_options_quick_build": "Lift",
-      "skill_options": "The Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group."
+      "skill_options": "The Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
+      "skill_grants": [
+        {
+          "label": "Labor upbringing",
+          "count": 1,
+          "options": [
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Drive",
+              "value": "drive",
+              "group": "Exploration",
+              "description": "Control vehicles"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Gymnastics",
+              "value": "gymnastics",
+              "group": "Exploration",
+              "description": "Move across unsteady or narrow surfaces; tumble"
+            },
+            {
+              "name": "Heal",
+              "value": "heal",
+              "group": "Exploration",
+              "description": "Use mundane first aid"
+            },
+            {
+              "name": "Jump",
+              "value": "jump",
+              "group": "Exploration",
+              "description": "Leap vertical and horizontal distances"
+            },
+            {
+              "name": "Lift",
+              "value": "lift",
+              "group": "Exploration",
+              "description": "Pick up, carry, and throw heavy objects"
+            },
+            {
+              "name": "Navigate",
+              "value": "navigate",
+              "group": "Exploration",
+              "description": "Read a map and travel without becoming lost"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Swim",
+              "value": "swim",
+              "group": "Exploration",
+              "description": "Move through deep liquid"
+            }
+          ],
+          "short": "Labor"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -153,7 +1419,88 @@
       "kind": "culture aspect",
       "aspect": "upbringing",
       "skill_options_quick_build": "Sneak",
-      "skill_options": "One skill from the intrigue skill group."
+      "skill_options": "One skill from the intrigue skill group.",
+      "skill_grants": [
+        {
+          "label": "Lawless upbringing",
+          "count": 1,
+          "options": [
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Conceal Object",
+              "value": "concealObject",
+              "group": "Intrigue",
+              "description": "Hide an object on your person or in your environment"
+            },
+            {
+              "name": "Disguise",
+              "value": "disguise",
+              "group": "Intrigue",
+              "description": "Change your appearance to look like a different person"
+            },
+            {
+              "name": "Eavesdrop",
+              "value": "eavesdrop",
+              "group": "Intrigue",
+              "description": "Actively listen to something that is hard to hear, such as a whispered conversation through a door"
+            },
+            {
+              "name": "Escape Artist",
+              "value": "escapeArtist",
+              "group": "Intrigue",
+              "description": "Escape from bonds such as rope or manacles"
+            },
+            {
+              "name": "Hide",
+              "value": "hide",
+              "group": "Intrigue",
+              "description": "Conceal yourself from others' observation"
+            },
+            {
+              "name": "Pick Lock",
+              "value": "pickLock",
+              "group": "Intrigue",
+              "description": "Open a lock without using the key"
+            },
+            {
+              "name": "Pick Pocket",
+              "value": "pickPocket",
+              "group": "Intrigue",
+              "description": "Steal an item that another person wears or carries without them noticing"
+            },
+            {
+              "name": "Sabotage",
+              "value": "sabotage",
+              "group": "Intrigue",
+              "description": "Disable a mechanical device such as a trap"
+            },
+            {
+              "name": "Search",
+              "value": "search",
+              "group": "Intrigue",
+              "description": "Actively search an environment for important details and items"
+            },
+            {
+              "name": "Sneak",
+              "value": "sneak",
+              "group": "Intrigue",
+              "description": "Move silently"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            }
+          ],
+          "short": "Lawless"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -167,7 +1514,76 @@
       "kind": "culture aspect",
       "aspect": "upbringing",
       "skill_options_quick_build": "Intimidate",
-      "skill_options": "One of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group"
+      "skill_options": "One of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group",
+      "skill_grants": [
+        {
+          "label": "Martial upbringing",
+          "count": 1,
+          "options": [
+            {
+              "name": "Blacksmithing",
+              "value": "blacksmithing",
+              "group": "Crafting",
+              "description": "Forge metal armor and weapons"
+            },
+            {
+              "name": "Fletching",
+              "value": "fletching",
+              "group": "Crafting",
+              "description": "Make ranged weapons and ammunition"
+            },
+            {
+              "name": "Climb",
+              "value": "climb",
+              "group": "Exploration",
+              "description": "Move up vertical surfaces"
+            },
+            {
+              "name": "Endurance",
+              "value": "endurance",
+              "group": "Exploration",
+              "description": "Remain engaged in strenuous activity over a long period of time"
+            },
+            {
+              "name": "Ride",
+              "value": "ride",
+              "group": "Exploration",
+              "description": "Ride and control a nonsapient mount, such as a horse"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Alertness",
+              "value": "alertness",
+              "group": "Intrigue",
+              "description": "Intuitively sense the details of your surroundings"
+            },
+            {
+              "name": "Track",
+              "value": "track",
+              "group": "Intrigue",
+              "description": "Follow a trail that another creature has left behind"
+            },
+            {
+              "name": "Monsters",
+              "value": "monsters",
+              "group": "Lore",
+              "description": "Knowing monster ecology, strengths, and weaknesses"
+            },
+            {
+              "name": "Strategy",
+              "value": "strategy",
+              "group": "Lore",
+              "description": "Knowing about battle tactics and logistics"
+            }
+          ],
+          "short": "Martial"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -181,7 +1597,94 @@
       "kind": "culture aspect",
       "aspect": "upbringing",
       "skill_options_quick_build": "Lead",
-      "skill_options": "One skill from the interpersonal skill group."
+      "skill_options": "One skill from the interpersonal skill group.",
+      "skill_grants": [
+        {
+          "label": "Noble upbringing",
+          "count": 1,
+          "options": [
+            {
+              "name": "Brag",
+              "value": "brag",
+              "group": "Interpersonal",
+              "description": "Impress others with stories of your deeds"
+            },
+            {
+              "name": "Empathize",
+              "value": "empathize",
+              "group": "Interpersonal",
+              "description": "Relate to someone on a personal level"
+            },
+            {
+              "name": "Flirt",
+              "value": "flirt",
+              "group": "Interpersonal",
+              "description": "Attract romantic attention from someone"
+            },
+            {
+              "name": "Gamble",
+              "value": "gamble",
+              "group": "Interpersonal",
+              "description": "Make bets with others"
+            },
+            {
+              "name": "Handle Animals",
+              "value": "handleAnimals",
+              "group": "Interpersonal",
+              "description": "Interact with nonsapient animal wildlife"
+            },
+            {
+              "name": "Interrogate",
+              "value": "interrogate",
+              "group": "Interpersonal",
+              "description": "Obtain information from a creature withholding it"
+            },
+            {
+              "name": "Intimidate",
+              "value": "intimidate",
+              "group": "Interpersonal",
+              "description": "Awe or scare a creature"
+            },
+            {
+              "name": "Lead",
+              "value": "lead",
+              "group": "Interpersonal",
+              "description": "Inspire people to action"
+            },
+            {
+              "name": "Lie",
+              "value": "lie",
+              "group": "Interpersonal",
+              "description": "Convince someone that a falsehood is true"
+            },
+            {
+              "name": "Music",
+              "value": "music",
+              "group": "Interpersonal",
+              "description": "Perform music vocally or with an instrument"
+            },
+            {
+              "name": "Perform",
+              "value": "perform",
+              "group": "Interpersonal",
+              "description": "Engage in dance, oratory, acting, or some other physical performance"
+            },
+            {
+              "name": "Persuade",
+              "value": "persuade",
+              "group": "Interpersonal",
+              "description": "Convince someone to agree with you through use of your charms and grace"
+            },
+            {
+              "name": "Read Person",
+              "value": "readPerson",
+              "group": "Interpersonal",
+              "description": "Read the emotions and body language of other creatures"
+            }
+          ],
+          "short": "Noble"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   }

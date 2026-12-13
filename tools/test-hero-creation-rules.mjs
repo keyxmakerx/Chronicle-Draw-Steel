@@ -62,8 +62,9 @@ test('every sourced subclass has a summary and a description for the creator car
 });
 
 test('a culture pick is a whole culture with three skill options and a language', () => {
-  assert.equal(cultures.length, 27);
-  for (const c of cultures) {
+  const whole = cultures.filter((c) => c.slug !== 'build-your-own');
+  assert.equal(whole.length, 27);
+  for (const c of whole) {
     const p = c.properties;
     assert.notEqual(p.kind, 'culture aspect', c.name);
     for (const k of ['environment', 'organization', 'upbringing']) assert.ok(p[k], c.name + ' ' + k);
@@ -75,6 +76,20 @@ test('a culture pick is a whole culture with three skill options and a language'
   }
 });
 
+test('a culture can be built one aspect at a time, from every aspect', () => {
+  const own = cultures.find((c) => c.slug === 'build-your-own');
+  assert.ok(own, 'the build-your-own entry exists');
+  for (const [kind, key, n] of [['environment', 'environments', 5], ['organization', 'organizations', 2], ['upbringing', 'upbringings', 6]]) {
+    const listed = own.properties[key].map((a) => a.name);
+    assert.deepEqual(listed, aspects.filter((a) => a.properties.aspect === kind).map((a) => a.name), key);
+    assert.equal(listed.length, n, key);
+    for (const a of own.properties[key]) assert.equal(a.skill_grants[0].count, 1, a.name + ' gives one skill');
+    const f = field('culture_' + kind);
+    assert.deepEqual(f.creator.from, { step: 'culture', property: key });
+    assert.equal(f.creator.needed, undefined, 'a ready-made culture leaves the aspect steps out');
+  }
+});
+
 test('the thirteen aspects live in their own file', () => {
   assert.equal(aspects.length, 13);
   const kinds = aspects.map((a) => a.properties.aspect);
@@ -83,7 +98,8 @@ test('the thirteen aspects live in their own file', () => {
 });
 
 test('the creator follows the book: order, needed steps, subclass from class, kits from class', () => {
-  assert.deepEqual(hero.creator_order, ['ancestry', 'culture', 'career', 'class', 'subclass', 'kit', 'complication']);
+  assert.deepEqual(hero.creator_order, ['ancestry', 'culture', 'culture_environment', 'culture_organization', 'culture_upbringing',
+    'career', 'class', 'subclass', 'kit', 'complication']);
   for (const k of hero.creator_order) assert.ok(field(k), k + ' is a preset field');
   for (const k of ['ancestry', 'culture', 'career', 'class', 'subclass']) assert.equal(field(k).creator?.needed, true, k);
   assert.equal(field('complication').creator, undefined, 'the complication stays optional');
