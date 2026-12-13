@@ -3169,6 +3169,102 @@
     var kits = kitNames(data).length;
     return typeof p.kits === 'number' && p.kits > 1 && kits && kits < p.kits ? kits + ' of ' + p.kits + ' kits' : '';
   }
+
+  // How many skills the hero's picks give at least. A class or career gives
+  // as many as its quick build names (the book's suggestion fills every
+  // slot), a culture one per aspect, a subclass or domain that names a skill
+  // one, and an ancestry trait that gives "one skill of your choice" one.
+  // A pick the pack does not know adds nothing, so this never overcounts;
+  // 0 when the class is unknown, since the class gives most of them.
+  var SKILL_TRAIT = /\bone skill of your choice\b/i;
+  function skillsWanted(data) {
+    var cls = originDef(data, 'class');
+    if (!cls) return 0;
+    function quick(e) { var p = (e && e.properties) || {}; return splitNames(p.skills_quick_build).length; }
+    var n = quick(cls) + quick(originDef(data, 'career'));
+    if (originVal(data, 'culture')) n += 3;
+    var sub = subclassPicks(data).some(function (s) {
+      var d = s.def && String(s.def.description || '');
+      return d && (/\bSkill group:/i.test(d) || /\bYou (?:have|gain) (?:the \w[\w ]* skill|a skill)\b/i.test(d));
+    });
+    if (sub) n += 1;
+    var anc = originDef(data, 'ancestry'), ap = (anc && anc.properties) || {};
+    var bought = parseJson(f(data, 'ancestry_choices_json', ''), []);
+    bought = Array.isArray(bought) ? bought.map(function (x) { return String(x).toLowerCase(); }) : [];
+    (Array.isArray(ap.signature_traits) ? ap.signature_traits : []).forEach(function (t) {
+      if (t && SKILL_TRAIT.test(String(t.description || ''))) n += 1;
+    });
+    (Array.isArray(ap.purchased_traits) ? ap.purchased_traits : []).forEach(function (t) {
+      if (t && bought.indexOf(String(t.name || '').toLowerCase()) !== -1 && SKILL_TRAIT.test(String(t.description || ''))) n += 1;
+    });
+    return n;
+  }
+  // "7 of 9 skills" when the hero holds fewer skills than the picks give;
+  // '' when the count is met or unknown.
+  function skillsShort(data) {
+    var want = skillsWanted(data);
+    var have = cleanList(listNames(data, 'skills_json')).length;
+    return want && have < want ? have + ' of ' + want + ' skills' : '';
+  }
+  // The skills item for the to-choose lists: red, and it names where the
+  // picks are made, since a Foundry hero's skills are Foundry's to change.
+  function skillsTodoHtml(data, tag) {
+    var t = data.canEditIdentity ? skillsShort(data) : '';
+    if (!t) return '';
+    var tip = foundryLinked(data) ? 'Pick the rest on the hero in Foundry.' : 'Pick the rest under Skills.';
+    return tag === 'dl'
+      ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + '</dd></div>'
+      : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + '</span>';
+  }
+  // The abilities a 1st-level hero picks, as the Classes chapter lists them:
+  // signature abilities, then one heroic ability at each cost. A tactician's
+  // signatures come from its kits; the beastheart and summoner pick
+  // differently and are not counted.
+  var FIRST_ABILITIES = {
+    censor: { signature: 1, costs: [3, 5] }, conduit: { signature: 2, costs: [3, 5] },
+    elementalist: { signature: 2, costs: [3, 5] }, fury: { signature: 1, costs: [3, 5] },
+    'null': { signature: 2, costs: [3, 5] }, shadow: { signature: 1, costs: [3, 5] },
+    tactician: { signature: 0, costs: [3, 5] }, talent: { signature: 2, costs: [3, 5] },
+    troubadour: { signature: 1, costs: [3, 5] }
+  };
+  // What a hero still has to pick of those, like "1 signature ability and
+  // a 5-Wrath ability"; '' when all are there or the count is unknown. An
+  // ability is the class's signature or heroic one by the package's list,
+  // so the features every censor gets (Judgment) never count as a pick; a
+  // homebrew heroic ability counts by its own cost.
+  function abilitiesShort(data) {
+    var want = FIRST_ABILITIES[String(f(data, 'class', '')).trim().toLowerCase()];
+    if (!want || !abilityDefs) return '';
+    var cls = String(f(data, 'class', '')).trim().toLowerCase();
+    // A sheet that keeps no ability list at all (one no sync has filled)
+    // has nothing to count against.
+    var raw = f(data, 'abilities_json', '');
+    if (!raw) return '';
+    var list = parseJson(raw, []);
+    var sig = 0, costs = {};
+    (Array.isArray(list) ? list : []).forEach(function (a) {
+      if (!a || typeof a !== 'object') return;
+      var e = abilityDefs[abilityKey(a.name)], p = (e && e.properties) || {};
+      var ours = String(p['class'] || '').toLowerCase() === cls;
+      if (ours && p.type === 'signature') sig += 1;
+      var cost = ours && p.type === 'heroic' ? Number(p.cost_amount) : (!e && a.category === 'heroic' ? Number(a.cost) : 0);
+      if (cost > 0) costs[cost] = true;
+    });
+    var hr = String(f(data, 'heroic_resource_name', '') || '').trim();
+    hr = hr ? hr.charAt(0).toUpperCase() + hr.slice(1) : '';
+    var parts = [];
+    if (sig < want.signature) parts.push((want.signature - sig) + ' signature ' + (want.signature - sig === 1 ? 'ability' : 'abilities'));
+    want.costs.forEach(function (c) { if (!costs[c]) parts.push('a ' + c + (hr ? '-' + hr : '-cost') + ' ability'); });
+    return parts.length ? parts.join(' and ') + ' to pick' : '';
+  }
+  function abilitiesTodoHtml(data, tag) {
+    var t = data.canEditIdentity ? abilitiesShort(data) : '';
+    if (!t) return '';
+    var tip = foundryLinked(data) ? 'Add them to the hero in Foundry, from the class\'s abilities.' : 'Add them from the class\'s abilities.';
+    return tag === 'dl'
+      ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Abilities</dt><dd>' + esc(t) + '</dd></div>'
+      : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + '</span>';
+  }
   // The red word beside a short pick. Only the hero's player and Directors
   // see it, as they do the Unfinished tape that points at it.
   // The mark opens the hero builder. On a Foundry-linked hero the pick is
@@ -3191,7 +3287,7 @@
   // "Still to choose" line counts them.
   function unfinished(data) {
     var unused = noKitNote(data);
-    return morePicks(data).length > 0 || ORIGIN_SLOTS.some(function (s) {
+    return morePicks(data).length > 0 || !!skillsShort(data) || !!abilitiesShort(data) || ORIGIN_SLOTS.some(function (s) {
       return !s.optional && !originVal(data, s.key) && !(s.key === 'kit' && unused);
     });
   }
@@ -3209,8 +3305,8 @@
     if (canPick && !foundryLinked(data)) slots.unshift(CLASS_SLOT);
     var unused = noKitNote(data);
     var left = slots.filter(function (s) { return !originVal(data, s.key) && !(s.key === 'kit' && unused); });
-    var more = todoMore(data);
-    if (!left.length && !more.length) return '';
+    var more = todoMore(data), sk = skillsTodoHtml(data, 'p') + abilitiesTodoHtml(data, 'p');
+    if (!left.length && !more.length && !sk) return '';
     // A pick that adds to others (a second domain) is made in the hero
     // builder, which keeps the first; the sheet's picker would replace it.
     var builder = canPick && data.campaignId ? '/campaigns/' + encodeURIComponent(data.campaignId) + '/characters' : '';
@@ -3222,7 +3318,7 @@
         : '<span>' + s.label + '</span>';
     }).concat(more.map(function (label) {
       return builder ? '<a class="sh-idpick' + miss + '" href="' + escAttr(builder) + '">' + esc(label) + '</a>' : '<span class="' + miss.trim() + '" tabindex="-1">' + esc(label) + '</span>';
-    })).join('') + '</p>';
+    })).join('') + sk + '</p>';
   }
 
   // The dashboard names a choice not made yet as a dashed tag beside the
@@ -3232,10 +3328,10 @@
     if (canPick && !foundryLinked(data)) slots.unshift(CLASS_SLOT);
     var unused = noKitNote(data);
     var left = slots.filter(function (s) { return !originVal(data, s.key) && !(s.key === 'kit' && unused); });
-    var more = todoMore(data);
-    if (!left.length && !more.length) return '';
+    var more = todoMore(data), sk = skillsTodoHtml(data, 'dl') + abilitiesTodoHtml(data, 'dl');
+    if (!left.length && !more.length && !sk) return '';
     var miss = data.canEditIdentity ? ' class="sh-miss" tabindex="-1"' : '';
-    return '<dl class="sh-idset-todo sh-dq">' + more.map(function (label) {
+    return '<dl class="sh-idset-todo sh-dq">' + sk + more.map(function (label) {
       return '<div' + miss + '><dt>' + esc(label) + '</dt><dd>Still to choose</dd></div>';
     }).join('') + left.map(function (s) {
       return '<div' + miss + '><dt>' + s.label + '</dt><dd>' + (canPick
@@ -5825,7 +5921,7 @@
   // identity band shows the bought traits on first paint.
   var EDIT_FILES = {
     traits: ['ancestries.json'],
-    skills: ['skills.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
+    skills: ['skills.json', 'classes.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
     perks: ['perks.json', 'careers.json', 'cultures.json', 'kits.json']
   };
 
@@ -5935,6 +6031,37 @@
       if (!entry && o[1] === 'culture') entry = findEntry(editRefs['culture-aspects.json'], name);
       var g = grantsFor(entry)[kind];
       if (name && (g.text || g.quick.length)) rows.push({ label: o[0], name: name, text: g.text, quick: g.quick });
+    });
+    if (kind === 'skills') return classSkillRows(data).concat(rows);
+    return rows;
+  }
+
+  // The skills the class, its subclass picks and the ancestry's traits give,
+  // as rule text rows above the culture's and career's: the book's sentence
+  // for each, so the player sees every source the count adds up.
+  function classSkillRows(data) {
+    var rows = [], cls = originDef(data, 'class');
+    if (cls) {
+      var g = grantsFor(cls).skills;
+      if (g.text || g.quick.length) rows.push({ label: 'Class', name: cls.name, text: g.text, quick: g.quick });
+    }
+    var said = false;
+    subclassPicks(data).forEach(function (s) {
+      var d = s.def ? String(s.def.description || '') : '';
+      var m = d.match(/Skill group: (\w+)/i) || d.match(/You (?:have|gain) (?:the \w[\w ]* skill|a skill from the \w+ group)/i);
+      if (!m || said) return;
+      said = true;
+      var text = m[0].indexOf('Skill group') === 0 ? 'One skill from the ' + m[1].toLowerCase() + ' skill group (one for all your domains).' : m[0] + '.';
+      rows.push({ label: 'Subclass', name: s.name, text: text, quick: [] });
+    });
+    var anc = originDef(data, 'ancestry'), ap = (anc && anc.properties) || {};
+    var bought = parseJson(f(data, 'ancestry_choices_json', ''), []);
+    bought = Array.isArray(bought) ? bought.map(function (x) { return String(x).toLowerCase(); }) : [];
+    var traits = (Array.isArray(ap.signature_traits) ? ap.signature_traits : []).concat(
+      (Array.isArray(ap.purchased_traits) ? ap.purchased_traits : []).filter(function (t) { return t && bought.indexOf(String(t.name || '').toLowerCase()) !== -1; }));
+    traits.forEach(function (t) {
+      var m = t && String(t.description || '').match(/You have one skill of your choice from the \w+ skill group/i);
+      if (m) rows.push({ label: 'Ancestry', name: anc.name + ' · ' + t.name, text: m[0] + '.', quick: [] });
     });
     return rows;
   }
@@ -9895,7 +10022,7 @@
     module.exports = {
       setRefRenderer: function (r) { refRenderer = r; }, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
       statCardHtml: statCardHtml, statSources: statSources, saveSources: saveSources, saveText: saveText, saveRollText: saveRollText, formulaText: formulaText, canRollStats: canRollStats,
-      loadAbilityDefs: loadAbilityDefs, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
+      loadAbilityDefs: loadAbilityDefs, setAbilityDefs: function (arr) { abilityDefs = null; if (arr) { var m = {}; arr.forEach(function (e) { if (e && e.name && !m[abilityKey(e.name)]) m[abilityKey(e.name)] = e; }); abilityDefs = m; } }, abilitiesShort: abilitiesShort, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
       jumpTop: jumpTop, groupOf: groupOf, charLabel: charLabel, firstName: firstName, slugify: slugify,
       humanizeId: humanizeId, powerRollLabel: powerRollLabel, distanceLabel: distanceLabel,
       targetLabel: targetLabel, costLabel: costLabel, safeEvalArith: safeEvalArith,
@@ -9914,14 +10041,14 @@
       topChar: topChar, potencyOf: potencyOf, dashTabList: dashTabList, dashBoxes: dashBoxes, dashUnder: dashUnder, dashRailInner: dashRailInner,
       dashPaneHtml: dashPaneHtml, dashTodoTags: dashTodoTags, setDashTab: setDashTab, keepDashView: keepDashView, dashViewToKeep: dashViewToKeep, holdKeptHeight: holdKeptHeight, applyDashView: applyDashView, dashCss: dashCss,
       dashAbilities: dashAbilities, dashAbCard: dashAbCard, setDashFilter: setDashFilter, setDashAfford: setDashAfford,
-      originRows: originRows, kitWords: kitWords, kitNames: kitNames, morePicks: morePicks, pIdentityTodo: pIdentityTodo, shortOf: shortOf, unfinishedTape: unfinishedTape, goToMissing: goToMissing, noKitNote: noKitNote, originPanelHtml: originPanelHtml, syncPageHooks: syncPageHooks,
+      originRows: originRows, kitWords: kitWords, kitNames: kitNames, morePicks: morePicks, skillsWanted: skillsWanted, skillsShort: skillsShort, pIdentityTodo: pIdentityTodo, shortOf: shortOf, unfinishedTape: unfinishedTape, goToMissing: goToMissing, noKitNote: noKitNote, originPanelHtml: originPanelHtml, syncPageHooks: syncPageHooks,
       staminaState: staminaState, vtLimits: vtLimits, vtClamp: vtClamp, vtParse: vtParse, vtPopHtml: vtPopHtml, markGroup: markGroup, markWords: markWords, attachMarks: attachMarks, MARK_AT: MARK_AT, mountSheet: mountSheet, shutCommonFolds: shutCommonFolds,
       Layers: Layers, withLayers: withLayers, fetchLayers: fetchLayers,
       presetLayer: presetLayer, oldAncestryTraits: oldAncestryTraits, originEntry: originEntry, pChanges: pChanges, tfPreview: tfPreview,
       tfState: tfState, quickPicks: quickPicks, attachChanges: attachChanges, loadTransformData: loadTransformData,
       ownPreset: ownPreset, presetRecipe: presetRecipe, tfFromAddress: tfFromAddress, putOnFromRule: putOnFromRule,
       loadOwnPresets: loadOwnPresets, choiceNotesHtml: choiceNotesHtml, fetchChoiceRules: fetchChoiceRules,
-      ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, skillSlug: skillSlug, cleanList: cleanList,
+      ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, classSkillRows: classSkillRows, skillSlug: skillSlug, cleanList: cleanList,
       fixedSkill: fixedSkill, grantedSkills: grantedSkills, grantSourceText: grantSourceText,
       listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
       edSkillsHtml: edSkillsHtml, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists,
