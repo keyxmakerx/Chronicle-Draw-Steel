@@ -64,6 +64,9 @@ test('languages, perks and abilities are asked where the book gives them', () =>
   const guild = kind(cultures.find((c) => c.name === 'Artisan guild'), 'language');
   assert.deepEqual(guild[0].gives.map((o) => o.name), ['Caelian']);
   assert.ok(guild[1].count === 1 && !guild[1].options.some((o) => o.name === 'Caelian') && guild[1].options.some((o) => o.name === 'Variac'));
+  // Every language card says who speaks it, so none reads as blank.
+  for (const o of [...guild[0].gives, ...guild[1].options]) assert.match(o.description, /^(The common tongue|Spoken (by|in) [a-z])/i, o.name);
+  assert.equal(guild[1].options.find((o) => o.name === 'Anjali').description, 'Spoken by devil, hobgoblin. The language of contract law.');
   const abil = (n) => kind(classes.find((c) => c.name === n), 'ability').map((g) => [g.short, g.count]);
   assert.deepEqual(abil('Censor'), [['signature', 1], ['3-Wrath', 1], ['5-Wrath', 1]]);
   assert.deepEqual(abil('Conduit'), [['signature', 2], ['3-Piety', 1], ['5-Piety', 1]]);

@@ -229,127 +229,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -618,127 +649,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -920,127 +982,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -1304,127 +1397,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -1637,127 +1761,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -2124,127 +2279,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -2445,127 +2631,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -2757,127 +2974,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -3138,127 +3386,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -3471,127 +3750,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -4003,127 +4313,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -4327,127 +4668,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -4637,127 +5009,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -5027,127 +5430,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -5426,127 +5860,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },
@@ -5759,127 +6224,158 @@
           "options": [
             {
               "name": "Anjali",
-              "value": "Anjali"
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
             },
             {
               "name": "Vastariax",
-              "value": "Vastariax"
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
             },
             {
               "name": "Zaliac",
-              "value": "Zaliac"
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
             },
             {
               "name": "Hyrallic",
-              "value": "Hyrallic"
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
             },
             {
               "name": "Yllyric",
-              "value": "Yllyric"
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
             },
             {
               "name": "Vhoric",
-              "value": "Vhoric"
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
             },
             {
               "name": "Axiomatic",
-              "value": "Axiomatic"
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
             },
             {
               "name": "Kalliak",
-              "value": "Kalliak"
+              "value": "Kalliak",
+              "description": "Spoken by orc."
             },
             {
               "name": "Khoursirian",
-              "value": "Khoursirian"
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
             },
             {
               "name": "Voll",
-              "value": "Voll"
+              "value": "Voll",
+              "description": "Spoken by time raider."
             },
             {
               "name": "Filliaric",
-              "value": "Filliaric"
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
             },
             {
               "name": "Illyvric",
-              "value": "Illyvric"
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
             },
             {
               "name": "Kethaic",
-              "value": "Kethaic"
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
             },
             {
               "name": "Khelt",
-              "value": "Khelt"
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
             },
             {
               "name": "High Kuric",
-              "value": "High Kuric"
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
             },
             {
               "name": "Low Kuric",
-              "value": "Low Kuric"
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
             },
             {
               "name": "Szetch",
-              "value": "Szetch"
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
             },
             {
               "name": "Tholl",
-              "value": "Tholl"
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
             },
             {
               "name": "Proto-Ctholl",
-              "value": "Proto-Ctholl"
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
             },
             {
               "name": "Variac",
-              "value": "Variac"
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
             },
             {
               "name": "Mindspeech",
-              "value": "Mindspeech"
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
             },
             {
               "name": "The First Language",
-              "value": "The First Language"
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
             },
             {
               "name": "Za'hariax",
-              "value": "Za'hariax"
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
             },
             {
               "name": "Uvalic",
-              "value": "Uvalic"
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
             },
             {
               "name": "Higaran",
-              "value": "Higaran"
+              "value": "Higaran",
+              "description": "Spoken in Higara."
             },
             {
               "name": "Oaxuatl",
-              "value": "Oaxuatl"
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
             },
             {
               "name": "Khemharic",
-              "value": "Khemharic"
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
             },
             {
               "name": "Phaedran",
-              "value": "Phaedran"
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
             },
             {
               "name": "Riojan",
-              "value": "Riojan"
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
             },
             {
               "name": "Vaniric",
-              "value": "Vaniric"
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
             },
             {
               "name": "Vaslorian",
-              "value": "Vaslorian"
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
             }
           ]
         },

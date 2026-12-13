@@ -147,19 +147,33 @@ function buildYourOwn(aspects) {
 
 // The living languages the Languages section lists, Caelian first; dead
 // languages are not a hero's starting pick.
+// Each living language with a line saying who speaks it, from the book's
+// lists, so a language card has words of its own like every other card.
 function bookLanguages() {
   const sec = BOOK.slice(BOOK.indexOf('- title: Languages'), BOOK.indexOf('title: Dead languages'));
-  const names = [];
+  const out = new Map([['Caelian', 'The common tongue, from the fallen Caelian Empire. Every hero knows it.']]);
+  let where = false, item = null;
+  const items = [];
   for (const line of sec.split('\n')) {
-    if (/title:/.test(line)) continue;
-    const bold = [...line.matchAll(/\*\*([A-Z][\w' -]*?)\*\*/g)].map((m) => m[1]);
-    const plain = line.match(/^\s*- [^:*]+: ([A-Z][\w' -]*?)(?: \(|,|$)/);
-    for (const n of bold.length ? bold : plain ? [plain[1]] : []) if (!names.includes(n)) names.push(n);
+    if (/title:/.test(line)) { where = /Vasloria/.test(line); continue; }
+    const m = line.match(/^\s*- (.+)$/);
+    if (m) { item = { text: m[1], where }; items.push(item); } else if (item && /^\s*[^\s-]/.test(line) && !/^\s*\w+:/.test(line)) item.text += ' ' + line.trim();
   }
-  return ['Caelian', ...names.filter((n) => n !== 'Caelian')];
+  for (const { text, where: place } of items) {
+    const m = text.match(/^([^:*]+): (?:\*\*([A-Z][\w' -]*?)\*\*|([A-Z][\w' -]*?))(?: \((.+)\)|, (.+)|$)/);
+    if (!m) continue;
+    const name = m[2] || m[3], note = m[4] || m[5] || '';
+    if (out.has(name)) continue;
+    const by = m[1].trim();
+    let line = (place ? 'Spoken in ' + by : 'Spoken by ' + by.toLowerCase()) + '.';
+    if (note) line += ' ' + note.charAt(0).toUpperCase() + note.slice(1) + '.';
+    out.set(name, line);
+  }
+  return out;
 }
-const LANGS = bookLanguages();
-const langOpt = (n) => ({ name: n, value: n });
+const LANG_TEXT = bookLanguages();
+const LANGS = [...LANG_TEXT.keys()];
+const langOpt = (n) => ({ name: n, value: n, description: LANG_TEXT.get(n) || '' });
 
 // "Caelian and Anjali" gives both; "Caelian, plus one language that fits the
 // culture" gives Caelian and asks one.
