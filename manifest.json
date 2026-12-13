@@ -1779,7 +1779,7 @@
     ],
     "hero_subtitle": "class",
     "hero_conditions": "conditions_json",
-    "conditions": { "category": "rules-glossary", "property": "category", "value": "condition" },
+    "conditions": { "category": "rules-glossary", "property": "category", "value": "condition", "also": ["winded", "dying"] },
     "fight": {
       "turns": "sides",
       "director_pool": { "label": "Malice", "start": "average", "start_field": "victories", "grow": "heroes_plus_round" },

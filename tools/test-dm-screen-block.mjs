@@ -63,6 +63,17 @@ test('conditions point at a declared category whose data has conditions', () => 
   assert.ok(matches.length > 0, 'no data entry matches the conditions filter');
 });
 
+// Winded and Dying are filed as combat states, not conditions, yet a table
+// looks them up as often; `also` lists them by slug, so each must exist.
+test('conditions also names real entries, Winded and Dying among them', () => {
+  const c = block.conditions;
+  const items = JSON.parse(readFileSync(join(root, 'data', `${c.category}.json`), 'utf8'));
+  const slugs = new Set(items.map((i) => i.slug));
+  assert.ok(Array.isArray(c.also) && c.also.length <= 12, 'also must be a list of at most 12');
+  for (const s of c.also) assert.ok(slugs.has(s), `also names "${s}", which is not in ${c.category}.json`);
+  for (const s of ['winded', 'dying']) assert.ok(c.also.includes(s), `${s} is missing from the rules list`);
+});
+
 // Mirrors Chronicle's validateFight: the Fight tab runs Draw Steel's round
 // from this block, so it must name rules Chronicle knows and fields the hero
 // and creature presets really have.
