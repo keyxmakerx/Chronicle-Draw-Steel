@@ -37,6 +37,15 @@
     ],
     "edge": 2,
     "bane": -2,
+    "tests": {
+      "skill": 2,
+      "critical": [19, 20],
+      "difficulties": [
+        { "key": "easy", "label": "Easy", "outcomes": ["success_cost", "success", "success_reward"] },
+        { "key": "medium", "label": "Medium", "outcomes": ["fail", "success_cost", "success"] },
+        { "key": "hard", "label": "Hard", "outcomes": ["fail_cost", "fail", "success"] }
+      ]
+    },
     "tiers": [
       11,
       16

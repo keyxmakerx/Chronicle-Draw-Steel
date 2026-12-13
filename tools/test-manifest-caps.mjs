@@ -111,6 +111,23 @@ test('the crafting block is a project roll Chronicle accepts', () => {
   }
 });
 
+// Chronicle judges a test to study or work something out with this table
+// (internal/systems/tests.go, validateTests). It is the Test Difficulty
+// Outcomes table from the Heroes book: a skill that applies adds +2, each
+// difficulty turns the three tiers into a result, and a natural 19 or 20
+// succeeds with a reward.
+test('the tests block is the book\'s test difficulty table', () => {
+  const t = manifest.crafting.tests;
+  assert.ok(t, 'the crafting block has no tests table');
+  assert.equal(t.skill, 2);
+  assert.deepEqual(t.critical, [19, 20]);
+  assert.deepEqual(t.difficulties.map((d) => [d.key, d.label, d.outcomes]), [
+    ['easy', 'Easy', ['success_cost', 'success', 'success_reward']],
+    ['medium', 'Medium', ['fail', 'success_cost', 'success']],
+    ['hard', 'Hard', ['fail_cost', 'fail', 'success']],
+  ]);
+});
+
 // Chronicle's shop Fill the shelves reads the goods list
 // (internal/systems/shop_goods.go, validateGoods) and rejects the whole
 // manifest for one it cannot read. Draw Steel gives treasures no price in
