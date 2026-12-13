@@ -55,6 +55,7 @@ parts:
       - ancestries
       - culture-and-career
       - classes
+      - class-censor
       - gods-and-religion
       - kits
       - perks-and-complications
