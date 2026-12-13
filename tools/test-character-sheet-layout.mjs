@@ -1034,7 +1034,7 @@ test('still to choose: a conduit\'s second domain and a tactician\'s second kit'
     assert.ok(/<a class="sh-miss" href="\/campaigns\/c1\/characters"[^>]*>1 of 2 domains</.test(local), 'a Chronicle hero\'s mark opens the hero builder');
     const reader = cs.pIdentity(Object.assign({}, linked, { canEditIdentity: false }));
     assert.ok(!/data-cs-unfin/.test(reader) && !/sh-miss/.test(reader), 'other readers see neither');
-    const done = cs.pIdentity(Object.assign(hero({ class: 'Conduit', subclass: 'Life, War', kit: '', ancestry: 'Human', culture: 'Urban', career: 'Sage' }), { canEditIdentity: true }));
+    const done = cs.pIdentity(Object.assign(hero({ class: 'Conduit', subclass: 'Life, War', kit: '', ancestry: 'Human', culture: 'Urban', career: 'Sage', skills_json: '["a","b","c"]' }), { canEditIdentity: true }));
     assert.ok(!/data-cs-unfin/.test(done), 'a finished hero has no tape');
   } finally { cs.setEditRefs({}); }
 });
@@ -1074,7 +1074,7 @@ test('a class that uses no kit: no "still to choose", the kit reads "Not used" w
   ];
   cs.setEditRefs({ 'classes.json': classes });
   try {
-    const hero = (fields) => ({ name: 'Ash', isOwner: true, canEditIdentity: true, fields: Object.assign({ ancestry: 'Human', culture: 'X', career: 'Y', level: 1 }, fields) });
+    const hero = (fields) => ({ name: 'Ash', isOwner: true, canEditIdentity: true, fields: Object.assign({ ancestry: 'Human', culture: 'X', career: 'Y', level: 1, skills_json: '["a","b","c"]' }, fields) });
     const conduit = hero({ class: 'Conduit' });
     assert.equal(cs.noKitNote(conduit), 'Conduits don\'t use a kit.');
     const id = cs.pIdentityInner(conduit);
