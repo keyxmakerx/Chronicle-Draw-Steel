@@ -1,0 +1,120 @@
+title: Beastheart
+entry: classes/beastheart
+intro: Fights beside an untamed companion, and fuels their power with ferocity.
+pages:
+- title: The beastheart
+  blocks:
+  - text: |
+      A beastheart never fights alone! You travel with a ferocious beast by your side—no trained pet, but an untamed creature such as a wolf, a basilisk, or even a young dragon. Bound to you by a primordial connection, your companion honors your wishes just as you are guided by their instincts. But beware! As battle rages on, your companion may succumb to a blood-soaked rampage, lashing out at enemies and friends alike.
+
+      As a beastheart, you face the world's dangers alongside your wild companion. With your combined might, you rush into the thick of combat to challenge enemy champions or prowl around the outskirts to pick off vulnerable foes.
+  - type: callout
+    title: Basics
+    text: |
+      - **Heroic Resource:** Ferocity.
+      - **Starting characteristics:** You start with a Might of 2 and an Intuition of 2, and can choose one array for the others: 2, −1, −1 / 1, 1, −1 / 1, 0, 0.
+      - **Potency:** weak Might − 2, average Might − 1, strong Might.
+      - **Stamina:** 21 at 1st level, +12 at each level after.
+      - **Recoveries:** 12.
+      - **Skills:** You gain the Animal Handling skill. Then choose any two skills from the exploration or intrigue skill groups. *Quick build:* Animal Handling, Navigate, Track.
+      - **Kit:** One kit.
+- title: Ferocity
+  blocks:
+  - type: callout
+    title: Ferocity in combat
+    text: |
+      - You gain ferocity equal to your Victories when the fight starts, then 1d3 at the start of each of your turns.
+      - The first time each combat round that a creature adjacent to your companion takes damage, you gain 2 ferocity.
+      - You lose what's left at the end of the encounter.
+  - type: callout
+    title: Ferocity outside of combat
+    text: |
+      You can't gain ferocity, but you can use an ability that costs it without spending any, once until you earn a Victory or finish a respite.
+- title: Abilities by level
+  blocks:
+  - text: |
+      Every beastheart ability in the package, by the level the package gives it. Open any one for its full text.
+  - type: callout
+    title: 1st level
+    text: |
+      - [[@abilities/beastheart-bodyswap|Bodyswap]]
+      - [[@abilities/beastheart-come-on|Come On!]]
+      - [[@abilities/beastheart-covering-fire|Covering Fire]]
+      - [[@abilities/beastheart-feral-strike|Feral Strike]]
+      - [[@abilities/beastheart-stormrage|Stormrage]]
+      - [[@abilities/beastheart-avalanche-rush|Avalanche Rush]]
+      - [[@abilities/beastheart-heart-of-the-beast|Heart of the Beast]]
+      - [[@abilities/beastheart-jaws-of-the-storm|Jaws of the Storm]]
+      - [[@abilities/beastheart-lightning-leap|Lightning Leap]]
+      - [[@abilities/beastheart-living-arrow|Living Arrow]]
+      - [[@abilities/beastheart-pyre|Pyre]]
+      - [[@abilities/beastheart-shadow-in-the-mist|Shadow in the Mist]]
+      - [[@abilities/beastheart-the-pack-defends|The Pack Defends]]
+      - [[@abilities/beastheart-thunderclap|Thunderclap]]
+      - [[@abilities/beastheart-bring-the-thunder-3-ferocity|Bring the Thunder (3 Ferocity)]]
+      - [[@abilities/beastheart-herd-the-sheep-3-ferocity|Herd the Sheep (3 Ferocity)]]
+      - [[@abilities/beastheart-hungry-like-the-wolf-3-ferocity|Hungry Like the Wolf (3 Ferocity)]]
+      - [[@abilities/beastheart-pushover-3-ferocity|Pushover (3 Ferocity)]]
+      - [[@abilities/beastheart-all-of-you-versus-all-of-me-5-ferocity|All of You Versus All of Me (5 Ferocity)]]
+      - [[@abilities/beastheart-i-feed-on-your-pain-5-ferocity|I Feed On Your Pain! (5 Ferocity)]]
+      - [[@abilities/beastheart-rain-of-fire-5-ferocity|Rain of Fire (5 Ferocity)]]
+      - [[@abilities/beastheart-you-let-me-get-too-close-5-ferocity|You Let Me Get Too Close (5 Ferocity)]]
+  - type: callout
+    title: 2nd level
+    text: |
+      - [[@abilities/beastheart-this-ones-yours|This One's Yours]]
+      - [[@abilities/beastheart-burning-lash-5-ferocity|Burning Lash (5 Ferocity)]]
+      - [[@abilities/beastheart-fetch-5-ferocity|Fetch! (5 Ferocity)]]
+      - [[@abilities/beastheart-foe-bowling-5-ferocity|Foe Bowling (5 Ferocity)]]
+      - [[@abilities/beastheart-howling-gale-5-ferocity|Howling Gale (5 Ferocity)]]
+      - [[@abilities/beastheart-jump-scare-5-ferocity|Jump Scare (5 Ferocity)]]
+      - [[@abilities/beastheart-omnomnom-5-ferocity|Omnomnom (5 Ferocity)]]
+      - [[@abilities/beastheart-on-you-like-your-shadow-5-ferocity|On You Like Your Shadow (5 Ferocity)]]
+      - [[@abilities/beastheart-one-roar-and-were-back-in-the-fight-5-ferocity|One Roar and We're Back In the Fight (5 Ferocity)]]
+  - type: callout
+    title: 3rd level
+    text: |
+      - [[@abilities/beastheart-death-and-violence-7-ferocity|Death and Violence (7 Ferocity)]]
+      - [[@abilities/beastheart-head-to-head-7-ferocity|Head to Head (7 Ferocity)]]
+      - [[@abilities/beastheart-jaws-of-death-7-ferocity|Jaws of Death (7 Ferocity)]]
+      - [[@abilities/beastheart-shieldbreaker-7-ferocity|Shieldbreaker (7 Ferocity)]]
+  - type: callout
+    title: 5th level
+    text: |
+      - [[@abilities/beastheart-deadshot-9-ferocity|Deadshot (9 Ferocity)]]
+      - [[@abilities/beastheart-dogpile-9-ferocity|Dogpile (9 Ferocity)]]
+      - [[@abilities/beastheart-one-two-three-heave-9-ferocity|One, Two, Three, Heave (9 Ferocity)]]
+      - [[@abilities/beastheart-rip-them-apart-9-ferocity|Rip Them Apart! (9 Ferocity)]]
+  - type: callout
+    title: 6th level
+    text: |
+      - [[@abilities/beastheart-elements-unleashed-9-ferocity|Elements Unleashed (9 Ferocity)]]
+      - [[@abilities/beastheart-killing-frost-9-ferocity|Killing Frost (9 Ferocity)]]
+      - [[@abilities/beastheart-lead-the-pack-9-ferocity|Lead the Pack (9 Ferocity)]]
+      - [[@abilities/beastheart-rolling-thunder-9-ferocity|Rolling Thunder (9 Ferocity)]]
+      - [[@abilities/beastheart-sic-em-9-ferocity|Sic 'Em! (9 Ferocity)]]
+      - [[@abilities/beastheart-soft-underbelly-9-ferocity|Soft Underbelly (9 Ferocity)]]
+      - [[@abilities/beastheart-stare-down-9-ferocity|Stare Down (9 Ferocity)]]
+      - [[@abilities/beastheart-wraith-heart-9-ferocity|Wraith Heart (9 Ferocity)]]
+  - type: callout
+    title: 8th level
+    text: |
+      - [[@abilities/beastheart-life-drinking-wound-11-ferocity|Life-Drinking Wound (11 Ferocity)]]
+      - [[@abilities/beastheart-on-the-razors-edge-11-ferocity|On the Razor's Edge (11 Ferocity)]]
+      - [[@abilities/beastheart-ride-or-die-11-ferocity|Ride or Die (11 Ferocity)]]
+      - [[@abilities/beastheart-turn-the-world-to-ash-11-ferocity|Turn the World To Ash (11 Ferocity)]]
+  - type: callout
+    title: 9th level
+    text: |
+      - [[@abilities/beastheart-banshee-howl-11-ferocity|Banshee Howl (11 Ferocity)]]
+      - [[@abilities/beastheart-battle-frenzy-11-ferocity|Battle Frenzy (11 Ferocity)]]
+      - [[@abilities/beastheart-behold-the-face-of-chaos-11-ferocity|Behold the Face of Chaos (11 Ferocity)]]
+      - [[@abilities/beastheart-for-the-pack-11-ferocity|For the Pack! (11 Ferocity)]]
+      - [[@abilities/beastheart-juggernaut-11-ferocity|Juggernaut (11 Ferocity)]]
+      - [[@abilities/beastheart-lets-take-this-outside-11-ferocity|Let's Take This Outside (11 Ferocity)]]
+      - [[@abilities/beastheart-relentless-11-ferocity|Relentless (11 Ferocity)]]
+      - [[@abilities/beastheart-wild-hunt-11-ferocity|Wild Hunt (11 Ferocity)]]
+  - type: callout
+    title: Features by level
+    text: |
+      The beastheart's full level-by-level features are in *The Beastheart for Draw Steel*, which this Handbook doesn't reproduce yet. Its abilities are all listed above.

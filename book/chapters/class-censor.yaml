@@ -1,0 +1,593 @@
+title: Censor
+entry: classes/censor
+intro: A holy warrior who judges one foe at a time and fuels their power with wrath.
+pages:
+- title: The censor
+  blocks:
+  - text: |
+      Demons and deathless fear you. Criminals run from the sight of your
+      shadow. Agents of chaos, blasphemers and heretics tremble at the
+      sound of your voice. You carry the power of the gods, armed with
+      wrath and sent out into the world first to seek, then censor those
+      whose actions, or even existence, are anathema to your church.
+
+      As a censor, you're at your best against the strongest foes. Your
+      judgment terrifies heretics, stops enemies in their tracks, and even
+      hurls them across the battlefield.
+  - type: callout
+    title: Basics
+    text: |
+      - **Heroic Resource:** Wrath.
+      - **Starting characteristics:** Might 2 and Presence 2. Choose one
+        array for the other three: 2, −1, −1 / 1, 1, −1 / 1, 0, 0.
+      - **Potency:** weak Presence − 2, average Presence − 1, strong
+        Presence.
+      - **Stamina:** 21 at 1st level, +9 at each level after.
+      - **Recoveries:** 12.
+      - **Skills:** any two from the interpersonal or lore skill groups.
+        *Quick build:* Intimidate, Religion.
+  - type: flaps
+    items:
+    - title: What you choose at 1st level
+      text: |
+        - A **censor order**, your subclass: [[Exorcist]], [[Oracle]] or
+          [[Paragon]]. *Quick build:* Paragon.
+        - A **deity** and one of its [[domain|domains]]. *Quick build:*
+          Cavall and War.
+        - A [[kit]]. *Quick build:* Warrior Priest.
+        - One signature ability, one 3-wrath ability and one 5-wrath
+          ability.
+- title: Wrath
+  blocks:
+  - text: |
+      The power you serve grants you a [[Heroic Resource]] called
+      **wrath**, fueling your abilities as you censor those your church
+      deems to be heretics.
+  - type: callout
+    title: Wrath in combat
+    text: |
+      - At the start of a combat encounter, or some other stressful
+        situation tracked in combat rounds (as the Director decides), you
+        gain wrath equal to your [[Victories]].
+      - At the start of each of your turns during combat, you gain
+        **2 wrath** (3 from 7th level, 4 from 10th level).
+      - The first time each combat round that a creature **judged by you**
+        deals damage to you, you gain **1 wrath**.
+      - The first time each combat round that you deal damage to a
+        creature **judged by you**, you gain **1 wrath** (2 from 4th
+        level).
+      - You lose any remaining wrath at the end of the encounter.
+  - text: |
+      A creature is judged by you once you use your
+      [[@abilities/censor-judgment|Judgment]] ability on it, and stays
+      judged until the end of the encounter, until you judge another
+      creature, until you end it, or until another censor judges it.
+  - type: callout
+    title: Wrath outside of combat
+    text: |
+      You can't gain wrath outside of combat, but you can use your heroic
+      abilities and effects that cost wrath without spending it. Whenever
+      you use an ability or effect outside of combat that costs wrath, you
+      can't use that same ability or effect outside of combat again until
+      you earn 1 or more Victories or finish a [[respite]].
+
+      When you use an ability outside of combat that lets you spend
+      unlimited wrath on its effect, you can use it as if you had spent
+      an amount of wrath equal to your Victories.
+  - type: flaps
+    items:
+    - title: How wrath grows as you level
+      text: |
+        - **4th level, Wrath Beyond Wrath:** the first time each combat
+          round that you deal damage to a creature judged by you, you
+          gain 2 wrath instead of 1.
+        - **7th level, Focused Wrath:** you gain 3 wrath at the start of
+          each of your turns instead of 2.
+        - **10th level, Wrath of the Gods:** you gain 4 wrath at the
+          start of each of your turns instead of 3.
+        - **10th level, Virtue:** an epic resource you can spend on your
+          abilities as if it were wrath.
+- title: Advancement
+  blocks:
+  - text: |
+      What a censor gains at each level. **Abilities** are the class
+      heroic abilities you know by wrath cost; **order abilities** come
+      from your censor order.
+  - type: callout
+    title: Level by level
+    text: |
+      - **1st level:** Censor Order, Deity and Domains, Wrath, Judgment, Kit, My Life for Yours, Domain Feature, Censor Abilities. *Abilities: signature, 3, 5.*
+      - **2nd level:** Perk, Order Features, Order Ability. *Abilities: signature, 3, 5. Order abilities: 5.*
+      - **3rd level:** Look On My Work and Despair, 7-Wrath Ability. *Abilities: signature, 3, 5, 7. Order abilities: 5.*
+      - **4th level:** Characteristic Increase, Perk, Skill, Wrath Beyond Wrath, Domain Feature. *Abilities: signature, 3, 5, 7. Order abilities: 5.*
+      - **5th level:** Order Feature, 9-Wrath Ability. *Abilities: signature, 3, 5, 7, 9. Order abilities: 5.*
+      - **6th level:** Implement of Wrath, Perk, Order Ability. *Abilities: signature, 3, 5, 7, 9. Order abilities: 5, 9.*
+      - **7th level:** Characteristic Increase, Domain Feature, Focused Wrath, Skill. *Abilities: signature, 3, 5, 7, 9. Order abilities: 5, 9.*
+      - **8th level:** Perk, Order Feature, 11-Wrath Ability. *Abilities: signature, 3, 5, 7, 9, 11. Order abilities: 5, 9.*
+      - **9th level:** Improved Implement of Wrath, Order Ability. *Abilities: signature, 3, 5, 7, 9, 11. Order abilities: 5, 9, 11.*
+      - **10th level:** Characteristic Increase, Perk, Skill, Templar, Virtue, Wrath of the Gods. *Abilities: signature, 3, 5, 7, 9, 11. Order abilities: 5, 9, 11.*
+- title: 1st level
+  blocks:
+  - text: As a 1st-level censor, you gain the following features.
+  - text: |
+      **Censor order.** Censors are the will of their god made physically manifest, and
+      you act as your god's agent in the world. Choose a censor order;
+      each grants you a skill. Your order is your subclass, and it
+      decides many of the features you gain at later levels.
+      *Quick build:* Paragon.
+
+      - **Exorcist:** you hunt your order's hidden enemies, knowing
+        that an open mind is an unguarded fortress. You have the Read
+        Person skill.
+      - **Oracle:** corruption has deep tendrils that can be missed,
+        so you uncover clandestine threats to your order. You have the
+        Magic skill.
+      - **Paragon:** without a strong example and a firm hand, the
+        weak will be corrupted. You set an example for your order. You
+        have the Lead skill.
+
+      **Deity and domains.** Choose a god or saint your character reveres (see Gods and
+      Religion), or ask your Director about the deities in your
+      campaign world. With the Director's permission you can create
+      your own deity and choose four domains for its portfolio.
+
+      Then pick one [[domain]] from your deity's portfolio. Your
+      domain decides many of the features you gain from this class.
+      *Quick build:* Cavall as deity and War as domain.
+
+      **Judgment.** You pick out the enemies most worthy of your wrath and place a
+      divine judgment upon them. You have the
+      [[@abilities/censor-judgment|Judgment]] ability: a maneuver that
+      judges one enemy within 10 squares. While a creature is judged
+      by you, you can punish its main actions with holy damage, and
+      you can spend 1 wrath on one of four free triggered actions
+      against it.
+
+      **Judgment order benefit.** The first time on a turn that you use Judgment to judge a
+      creature, you gain a benefit from your order:
+
+      - **Exorcist:** you can teleport up to twice your Presence score
+        in squares. This movement must take you closer to the judged
+        creature. You don't need line of effect to your destination.
+      - **Oracle:** you can deal holy damage equal to twice your
+        Presence score to the judged creature.
+      - **Paragon:** you can vertical pull the judged creature up to
+        twice your Presence score in squares.
+
+      **Kit.** You can use and gain the benefits of a [[kit]]. See the Kits
+      chapter. *Quick build:* Warrior Priest.
+
+      **My Life for Yours.** You channel your will to mend your wounds or the wounds of your
+      allies. You have the
+      [[@abilities/censor-my-life-for-yours|My Life for Yours]]
+      triggered action: when you or an ally within 10 squares starts
+      their turn or takes damage, you spend a Recovery and the target
+      regains Stamina equal to your recovery value. Spend 1 wrath to
+      also end one effect on the target, or let a prone target stand.
+
+      **Domain feature.** You gain a feature from your domain and a skill from the skill
+      group your domain names. Both are on the next page.
+- title: 1st-level domain features
+  blocks:
+  - text: |
+      Your domain gives you a feature and a skill from one skill group.
+  - type: flaps
+    items:
+    - title: Creation, Hands of the Maker
+      text: |
+        *Skill group:* crafting. You have the
+        [[@abilities/censor-hands-of-the-maker|Hands of the Maker]]
+        ability: you create a mundane object of size 1S or smaller, and
+        can keep as many as your Presence score.
+    - title: Death, Grave Speech
+      text: |
+        *Skill group:* lore. You have the
+        [[@abilities/censor-grave-speech|Grave Speech]] ability: you
+        speak with a creature who died within the last 24 hours.
+    - title: Fate, Oracular Visions
+      text: |
+        *Skill group:* lore. Your deity rewards you with hazy visions of
+        things to come. Each time you earn 1 or more Victories, you earn
+        an equal number of fate points. Whenever you or a creature
+        within 10 squares makes a test, you can spend 1 fate point to
+        grant that creature an edge on the test. You lose any remaining
+        fate points when you finish a respite.
+    - title: Knowledge, Blessing of Comprehension
+      text: |
+        *Skill group:* lore. You can interpret diagrams and charts even
+        if you don't understand the language associated with them. You
+        are considered fluent in all languages for the purpose of
+        understanding the project source for any crafting or research
+        project.
+    - title: Life, Revitalizing Ritual
+      text: |
+        *Skill group:* exploration. Each time you finish a respite, you
+        can choose yourself or one ally who is also finishing a respite.
+        The chosen character gains a bonus to their recovery value equal
+        to your level until you finish another respite.
+    - title: Love, Blessing of Compassion
+      text: |
+        *Skill group:* interpersonal. You gain an edge on any test made
+        to assist another creature with a test. When you are present at
+        the start of a negotiation, one NPC of your choice has their
+        patience increased by 1 (to a maximum of 5), and the first test
+        made to influence them gains an edge.
+    - title: Nature, Faithful Friend
+      text: |
+        *Skill group:* exploration. You have the
+        [[@abilities/censor-faithful-friend|Faithful Friend]] ability:
+        you conjure an incorporeal animal spirit and sense what it
+        senses while within 10 squares of it.
+    - title: Protection, Protective Circle
+      text: |
+        *Skill group:* exploration. You can spend 10 uninterrupted
+        minutes to create a protective circle on the ground large
+        enough to hold one size 1 creature. It lasts 24 hours, until you
+        create another, or until you dismiss it. Only creatures you
+        designate when you draw it can enter and exit it. While in the
+        circle, a creature can't be targeted by strikes.
+    - title: Storm, Blessing of Fortunate Weather
+      text: |
+        *Skill group:* exploration. Each time you finish a respite, you
+        can decide the weather within 100 squares, and it follows you
+        through mundane outdoor locations until your next respite. Each
+        choice gives you and your allies an edge on tests: **clear**,
+        Search or Navigate; **foggy**, Hide; **overcast**, Endurance;
+        **precipitation** (on muddy or snowy ground), Track. Where your
+        area overlaps another creature's different weather, the two
+        negate each other.
+    - title: Sun, Inner Light
+      text: |
+        *Skill group:* lore. Each time you finish a respite, you can
+        choose yourself or one ally who is also finishing a respite. You
+        place a ray of morning light in their soul, granting a +1 bonus
+        to saving throws until you finish another respite.
+    - title: Trickery, Inspired Deception
+      text: |
+        *Skill group:* intrigue. Whenever you make a test that uses a
+        skill you have from the intrigue skill group, you can use
+        Presence on the test instead of another characteristic.
+    - title: War, Sanctified Weapon
+      text: |
+        *Skill group:* exploration. As a respite activity, you can bless
+        a weapon. Any creature who wields it gains a +1 bonus to rolled
+        damage with abilities that use the weapon, until you finish
+        another respite.
+- title: 1st-level abilities
+  blocks:
+  - text: |
+      You use a blend of martial techniques and divine magic to attack
+      your foes and defend your allies. Open any ability for its full
+      text.
+  - type: callout
+    title: Signature ability, choose one
+    text: |
+      Signature abilities can be used at will. *Quick build:* Your Allies
+      Cannot Save You!
+
+      - [[@abilities/censor-back-blasphemer|Back Blasphemer!]]
+      - [[@abilities/censor-every-step-death|Every Step... Death!]]
+      - [[@abilities/censor-halt-miscreant|Halt Miscreant!]]
+      - [[@abilities/censor-your-allies-cannot-save-you|Your Allies Cannot Save You!]]
+  - type: callout
+    title: 3-wrath ability, choose one
+    text: |
+      *Quick build:* The Gods Punish and Defend.
+
+      - [[@abilities/censor-behold-a-shield-of-faith-3-wrath|Behold a Shield of Faith!]]
+      - [[@abilities/censor-driving-assault-3-wrath|Driving Assault]]
+      - [[@abilities/censor-repent-3-wrath|Repent!]]
+      - [[@abilities/censor-the-gods-punish-and-defend-3-wrath|The Gods Punish and Defend]]
+  - type: callout
+    title: 5-wrath ability, choose one
+    text: |
+      *Quick build:* Purifying Fire.
+
+      - [[@abilities/censor-arrest-5-wrath|Arrest]]
+      - [[@abilities/censor-behold-the-face-of-justice-5-wrath|Behold the Face of Justice!]]
+      - [[@abilities/censor-censored-5-wrath|Censored]]
+      - [[@abilities/censor-purifying-fire-5-wrath|Purifying Fire]]
+- title: 2nd and 3rd level
+  blocks:
+  - text: As a 2nd-level censor, you gain the following features.
+  - text: |
+      **Perk.** You gain one interpersonal, lore or supernatural perk of your
+      choice. See the Perks chapter.
+
+      **Order features.** Your censor order grants you two features.
+
+      - **Exorcist, Saint's Vigilance:** any creature judged by you
+        can't use the Hide maneuver. You gain an edge when searching
+        for hidden creatures, and if you find one, you can use
+        Judgment against them as a free triggered action.
+      - **Exorcist, A Sense for Truth:** if a creature is of a lower
+        level than you, you automatically know when they are lying,
+        though not necessarily the truth behind the lie. You gain an
+        edge on tests made to detect lies or hidden motives.
+      - **Oracle, It Was Foretold:** at the start of an encounter, you
+        can take one main action before any other creature and before
+        your first turn. Whenever the Director calls for a montage
+        test, you can make one free test before the montage begins,
+        which counts as an earned success or failure as usual.
+      - **Oracle, Judge of Character:** whenever you would make an
+        Intuition test, you can make a Presence test instead.
+      - **Paragon, Lead by Example:** while you are adjacent to a
+        creature, your allies gain the benefits of flanking against
+        it. Your allies gain an edge on tests made to aid other
+        creatures with their tests.
+      - **Paragon, Stalwart Icon:** you gain an edge on tests made to
+        intimidate or persuade others.
+
+      **Order ability, choose one.**
+
+      - **Exorcist:** [[@abilities/censor-it-is-justice-you-fear-5-wrath|It Is Justice You Fear]]
+        or [[@abilities/censor-revelator-5-wrath|Revelator]] (5 wrath).
+      - **Oracle:** [[@abilities/censor-prescient-grace-5-wrath|Prescient Grace]]
+        or [[@abilities/censor-with-my-blessing-5-wrath|With My Blessing]] (5 wrath).
+      - **Paragon:** [[@abilities/censor-blessing-of-the-faithful-5-wrath|Blessing of the Faithful]]
+        or [[@abilities/censor-sentenced-5-wrath|Sentenced]] (5 wrath).
+  - text: As a 3rd-level censor, you gain the following features.
+  - text: |
+      **Look On My Work and Despair.** Whenever you use your Judgment ability, you can spend 1 wrath,
+      and if the target has P < AVERAGE,
+      they are frightened of you (save ends). Whenever a creature
+      judged by you is reduced to 0 Stamina and you use Judgment as a
+      free triggered action, if the new target has P < STRONG, they
+      are frightened of you (save ends). If the target is already
+      frightened of you, they instead take holy damage equal to twice
+      your Presence score.
+
+      **7-wrath ability, choose one.**
+
+      - [[@abilities/censor-edict-of-disruptive-isolation-7-wrath|Edict of Disruptive Isolation]]
+      - [[@abilities/censor-edict-of-perfect-order-7-wrath|Edict of Perfect Order]]
+      - [[@abilities/censor-edict-of-purifying-pacifism-7-wrath|Edict of Purifying Pacifism]]
+      - [[@abilities/censor-edict-of-stillness-7-wrath|Edict of Stillness]]
+- title: 4th and 5th level
+  blocks:
+  - text: As a 4th-level censor, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Might and Presence scores each increase to 3.
+
+      **Wrath Beyond Wrath.** The first time each combat round that you deal damage to a
+      creature judged by you, you gain 2 wrath instead of 1.
+
+      **Perk and skill.** You gain one perk of your choice, and one skill of your choice.
+  - text: |
+      **Domain feature.** You gain a feature from your domain. Open yours below.
+  - type: flaps
+    items:
+    - title: Creation, Improved Hands of the Maker
+      text: |
+        Hands of the Maker can create a mundane object of size 2 or smaller.
+    - title: Death, Seance
+      text: |
+        As a respite activity, you speak the name of a creature who died and isn't undead. If their spirit is free and willing, they appear and you can talk with them; they respond as they would have in life. If not, you can speak another name or choose another respite activity.
+    - title: Fate, Oracular Warning
+      text: |
+        Each time you finish a respite, you and allies who finished it with you each gain temporary Stamina equal to 10 + your level, lasting until you finish another respite.
+    - title: Knowledge, Saint's Epiphany
+      text: |
+        At the start of a respite, you can inspire yourself or another creature taking it. If the target makes a project roll during this respite, they can add 1d10 plus your Presence score to the roll.
+    - title: Life, Blessing of Life
+      text: |
+        Whenever an ally within distance of your My Life for Yours ability regains Stamina, they regain additional Stamina equal to your Presence score.
+    - title: Love, Invocation of the Heart
+      text: |
+        As a main action, you bond with one willing creature you touch. You can speak with them telepathically over any distance, even across worlds, and can assist any test they make wherever they are. One bond at a time; you can end it at any time.
+    - title: Nature, Wode Road
+      text: |
+        As a main action, you touch a living tree and make it part of a divine transportation network. You can maintain as many trees in it as your Presence score. Whenever you touch any tree in your network, you can use a main action to teleport yourself and any willing creatures within 10 squares of you to a tree in your network on the same world. A tree that dies leaves the network, and you can remove a tree from any distance, even across worlds (no action required).
+    - title: Protection, Impervious Touch
+      text: |
+        As a maneuver, you touch an object of a size equal to your Presence score or smaller and place a protective spell on it: the object has immunity all to untyped damage. You can keep this on as many objects as your Presence score and end it at any time (no action required). You can also place it on one building or vehicle (or a similar structure, with the Director's approval) larger than your Presence score, at the same time as your objects.
+    - title: Storm, Windwalk
+      text: |
+        While you have 5 or more Victories, you can fly. If you can already fly, you have a +2 bonus to speed while flying instead.
+    - title: Sun, Light of Revelation
+      text: |
+        As a maneuver, you make your body shine, lighting your space and each square within 5 squares until you dismiss it (no action required). The light shines through any darkness. Hidden creatures in it are revealed, and creatures in the light, you included, can't hide. You gain an edge on tests to notice hidden objects and entrances and to detect supernatural illusions.
+    - title: Trickery, Blessing of Secrets
+      text: |
+        You have the [[@abilities/censor-blessing-of-secrets|Blessing of Secrets]] ability, an aura giving you and allies a double edge to hide or sneak.
+    - title: War, Improved Sanctified Weapon
+      text: |
+        The weapon blessed by Sanctified Weapon grants a +3 bonus to rolled damage instead of +1.
+  - text: As a 5th-level censor, you gain the following features.
+  - text: |
+      **Order feature.**
+
+      - **Exorcist, Evil Revealed:** you automatically see through
+        disguises and illusions created by creatures of your level or
+        lower, and gain an edge on tests to see through those of more
+        powerful creatures. Whenever you see through a disguise or
+        illusion, you can use Judgment against its creator as a free
+        triggered action.
+      - **Oracle, Prophecy:** each time you earn 1 or more Victories,
+        make that many 2d10 rolls and record them in order. Whenever
+        you or a creature within 10 squares makes a power roll, you
+        can use a free triggered action to replace the dice total with
+        your first recorded roll, then discard it. Unused rolls are
+        discarded when you finish a respite.
+      - **Paragon, Stand Fast!:** at the start of each of your turns,
+        you can spend 1d6 Stamina to end one effect on you that is
+        ended by a saving throw or that ends at the end of your turn.
+        Any ally who starts their turn within 5 squares of you can
+        also spend Stamina to gain this benefit.
+
+      **9-wrath ability, choose one.**
+
+      - [[@abilities/censor-gods-grant-thee-strength-9-wrath|Gods Grant Thee Strength]]
+      - [[@abilities/censor-orison-of-victory-9-wrath|Orison of Victory]]
+      - [[@abilities/censor-righteous-judgment-9-wrath|Righteous Judgment]]
+      - [[@abilities/censor-shield-of-the-righteous-9-wrath|Shield of the Righteous]]
+- title: 6th and 7th level
+  blocks:
+  - text: As a 6th-level censor, you gain the following features.
+  - text: |
+      **Implement of Wrath.** Each time you finish a respite, you can choose one hero's
+      weapon, including your own, to channel supernatural power as an
+      implement of your god's wrath. The weapon becomes magic and
+      gains these benefits until your next respite:
+
+      - Strikes with the weapon deal extra holy damage equal to the
+        wielder's highest characteristic score.
+      - Any creature struck by the weapon who has holy weakness and
+        has P < STRONG is frightened and weakened (save ends).
+      - Any minion targeted by a strike using the weapon dies. That
+        minion's Stamina maximum is removed from the minion Stamina
+        pool before any damage is applied to the rest of the squad.
+      - The weapon's wielder can't be made frightened.
+
+      **Perk.** You gain one interpersonal, lore or supernatural perk of your choice.
+
+      **Order ability, choose one.**
+
+      - **Exorcist:** [[@abilities/censor-begone-9-wrath|Begone!]]
+        or [[@abilities/censor-pain-of-your-own-making-9-wrath|Pain of Your Own Making]] (9 wrath).
+      - **Oracle:** [[@abilities/censor-burden-of-evil-9-wrath|Burden of Evil]]
+        or [[@abilities/censor-edict-of-peace-9-wrath|Edict of Peace]] (9 wrath).
+      - **Paragon:** [[@abilities/censor-congregation-9-wrath|Congregation]]
+        or [[@abilities/censor-intercede-9-wrath|Intercede]] (9 wrath).
+  - text: As a 7th-level censor, you gain the following features.
+  - text: |
+      **Characteristic increase.** Each of your characteristic scores increases by 1, to a maximum of 4.
+
+      **Focused Wrath.** When you gain wrath at the start of each of your turns during
+      combat, you gain 3 wrath instead of 2.
+
+      **Skill.** You gain one skill of your choice.
+  - text: |
+      **Domain feature.** You gain a feature from your domain. Open yours below.
+  - type: flaps
+    items:
+    - title: Creation, Divine Quartermaster
+      text: |
+        Each time you finish a respite, you can choose a treasure with a project goal of 50 times your level or less. You gain a divine version of it that lasts until you finish another respite or it is consumed.
+    - title: Death, Word of Death Deferred
+      text: |
+        When an ally within distance of your My Life for Yours ability dies and you are not dying, you can use a free triggered action to have that ally fall unconscious instead, until they regain Stamina. Your abilities also deal an extra 5 damage to winded creatures.
+    - title: Fate, Word of Fate Denied
+      text: |
+        When an ally within 10 squares takes damage that would leave them dying, you can use a free triggered action to make yourself or another willing creature within 10 squares the target of that damage instead. The chosen creature takes the damage and its effects, and it can't be reduced in any way.
+    - title: Knowledge, Gods' Library
+      text: |
+        You no longer need research materials for crafting and research projects, and you add your level to project rolls for them. You also have every lore skill you don't already have, and gain as many skills from other skill groups as the lore skills you had before.
+    - title: Life, Font of Grace
+      text: |
+        Each time you use My Life for Yours, you gain 1 wrath that can be spent only on that ability during the same turn, or it is lost. The target of My Life for Yours also gains 10 temporary Stamina.
+    - title: Love, Covenant of the Heart
+      text: |
+        You can keep bonds with up to three willing creatures with Invocation of the Heart, and you have the [[@abilities/censor-guided-to-your-side|Guided to Your Side]] ability, teleporting to a bonded creature.
+    - title: Nature, Nature's Bounty
+      text: |
+        When you finish a respite, you can prepare a magic meal for companions who rested with you. Choose two benefits for those who eat it, each lasting until they finish another respite: immunity to acid, cold, corruption, fire, lightning, poison or sonic damage equal to your level (can be chosen twice, a different type each time); 20 temporary Stamina; +1 speed; +1 to saving throws; or an edge on tests to influence other creatures.
+    - title: Protection, Blessing of Iron
+      text: |
+        While you are not dying, enemies take a bane on strikes against you or any ally within 3 squares of you.
+    - title: Storm, Ride the Lightning
+      text: |
+        Whenever you use an ability to deal rolled damage to another creature, it deals extra lightning damage equal to your Presence score. Forced movement you impose gains a bonus equal to your Presence score. While Windwalk is in effect, you gain a bonus to speed equal to your Might score, added to any bonus Windwalk gives.
+    - title: Sun, Light of the Burning Sun
+      text: |
+        Whenever you use an ability to deal rolled damage to another creature, it deals an extra 5 fire damage, or 15 if the creature is undead. You have fire immunity equal to your level, added to any other fire immunity.
+    - title: Trickery, Trinity of Trickery
+      text: |
+        You have the [[@abilities/censor-trinity-of-trickery-9-wrath|Trinity of Trickery]] ability, creating two illusory duplicates of a target.
+    - title: War, Your Triumphs Are Remembered
+      text: |
+        Whenever you finish a respite, you and any other heroes who rested with you regain 1 Victory after your Victories are converted to XP. This Victory isn't converted into XP at the end of a later respite.
+- title: 8th and 9th level
+  blocks:
+  - text: As an 8th-level censor, you gain the following features.
+  - text: |
+      **Perk.** You gain one perk of your choice.
+
+      **Order feature.**
+
+      - **Exorcist, Demonologist:** you treat your Renown as 2 higher
+        than usual when dealing with demons, devils and other agents
+        of chaos. If you successfully complete a negotiation with one
+        of these creatures, you gain an edge on power rolls made
+        against them and can use Judgment against them as a free
+        triggered action before an encounter begins.
+      - **Oracle, Their Past Revealed:** while speaking with any
+        creature, you can make a medium Presence test to see visions
+        from their past. On a success, you see a clear view of any
+        subject related to the creature's past that you wish to
+        understand. On a success with a consequence, you see two
+        visions, one false and one true. On a failure, you lose 2d6
+        Stamina.
+      - **Paragon, Vow:** if you convince a creature to take an oath,
+        they can't break it for 7 days. If you take an oath, you can't
+        break it for 7 days.
+
+      **11-wrath ability, choose one.**
+
+      - [[@abilities/censor-excommunication-11-wrath|Excommunication]]
+      - [[@abilities/censor-hand-of-the-gods-11-wrath|Hand of the Gods]]
+      - [[@abilities/censor-pillar-of-holy-fire-11-wrath|Pillar of Holy Fire]]
+      - [[@abilities/censor-your-allies-turn-on-you-11-wrath|Your Allies Turn on You!]]
+  - text: As a 9th-level censor, you gain the following features.
+  - text: |
+      **Improved Implement of Wrath.** The weapon you target with Implement of Wrath also gains these
+      benefits:
+
+      - The weapon's wielder and each ally adjacent to them gain a +2
+        bonus to saving throws.
+      - At the end of each of the wielder's turns, each ally adjacent
+        to them makes a saving throw against each effect on them that
+        is ended by a saving throw.
+      - The weapon's wielder has corruption immunity 10.
+
+      **Order ability, choose one.**
+
+      - **Exorcist:** [[@abilities/censor-banish-11-wrath|Banish]]
+        or [[@abilities/censor-terror-manifest-11-wrath|Terror Manifest]] (11 wrath).
+      - **Oracle:** [[@abilities/censor-blessing-and-a-curse-11-wrath|Blessing and a Curse]]
+        or [[@abilities/censor-fulfill-your-destiny-11-wrath|Fulfill Your Destiny]] (11 wrath).
+      - **Paragon:** [[@abilities/censor-apostate-11-wrath|Apostate]]
+        or [[@abilities/censor-edict-of-unyielding-resolve-11-wrath|Edict of Unyielding Resolve]] (11 wrath).
+- title: 10th level
+  blocks:
+  - text: As a 10th-level censor, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Might and Presence scores each increase to 5.
+
+      **Perk and skill.** You gain one crafting, lore or supernatural perk of your choice,
+      and one skill of your choice.
+
+      **Templar.** You are the ultimate representation of your god's justice in the
+      timescape. Whenever you use your Judgment ability, you can use a
+      free triggered action to use a conduit domain effect (see Hero
+      Tokens) tied to your chosen domain, or to a domain you access
+      with virtue. If the effect calls for your Intuition score, use
+      your Presence score instead. If it uses your conduit level, use
+      your censor level instead.
+
+      Whenever you take a respite, you can open a portal to rest in
+      the presence of your deity and bring along any allies. You can
+      ask your deity three questions, which the Director must answer
+      honestly if your deity knows the answers (though they might
+      answer cryptically or incompletely). When you finish your
+      respite, you and your allies can appear at any location in the
+      timescape where someone worships your deity.
+
+      While you rest in their presence, your god might also give you
+      priority targets to enact justice upon. You and your allies each
+      have a double edge on power rolls made against such targets. If
+      you try to open a portal to your deity again before you have
+      defeated your priority targets, you suffer your god's wrath, as
+      the Director determines.
+
+      **Virtue.** You have an epic resource called virtue. Each time you finish a
+      respite, you gain virtue equal to the XP you gain. You can spend
+      virtue on your abilities as if it were wrath.
+
+      You can also spend 3 virtue to access one of your deity's
+      domains that you usually don't have access to, and use that
+      domain's features until you finish another respite. Virtue
+      remains until you spend it.
+
+      **Wrath of the Gods.** When you gain wrath at the start of each of your turns during
+      combat, you gain 4 wrath instead of 3.

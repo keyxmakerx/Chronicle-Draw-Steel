@@ -1,0 +1,581 @@
+title: "Null"
+entry: classes/null
+intro: An unarmed psionic warrior who dampens and absorbs magic and psionics, fueled by discipline.
+pages:
+- title: The null
+  blocks:
+  - text: |
+      The mind is not separate from the body. Perfection of one requires
+      perfection of the other. You strive for perfect discipline, perfect
+      order, mastery over mind and body, becoming an unarmed psionic
+      warrior who dampens and absorbs magic and psionics. You require no
+      weapons, no tools. You suffice.
+
+      As a null, you resist the supernatural forces of the universe with
+      composure and confidence. As you strive for perfect order, you are
+      an enemy of the ultimate expression of chaos: the supernatural.
+      Those who break the laws of nature using sorcery or psionics should
+      fear you.
+  - type: callout
+    title: Basics
+    text: |
+      - **Heroic Resource:** Discipline.
+      - **Starting characteristics:** Agility 2 and Intuition 2. Choose
+        one array for the other three: 2, −1, −1 / 1, 1, −1 / 1, 0, 0.
+      - **Potency:** weak Intuition − 2, average Intuition − 1, strong
+        Intuition.
+      - **Stamina:** 21 at 1st level, +9 at each level after.
+      - **Recoveries:** 8.
+      - **Skills:** you gain the Psionics skill, then choose any two
+        skills from the interpersonal or lore skill groups. *Quick
+        build:* Psionics, Read Person, Timescape.
+  - type: flaps
+    items:
+    - title: What you choose at 1st level
+      text: |
+        - A **null tradition**, your subclass: [[Chronokinetic]],
+          [[Cryokinetic]] or [[Metakinetic]]. *Quick build:*
+          Chronokinetic and the Monsters skill.
+        - A **psionic augmentation**: Density, Force or Speed. *Quick
+          build:* Speed Augmentation.
+        - Two signature abilities, one 3-discipline ability and one
+          5-discipline ability.
+- title: Discipline
+  blocks:
+  - text: |
+      As your mastery of your body and tradition grows, it imbues you
+      with a [[Heroic Resource]] called **discipline**.
+  - type: callout
+    title: Discipline in combat
+    text: |
+      - At the start of a combat encounter or some other stressful
+        situation tracked in combat rounds (as determined by the
+        Director), you gain discipline equal to your [[Victories]].
+      - At the start of each of your turns during combat, you gain
+        **2 discipline** (3 from 7th level, 4 from 10th level).
+      - The first time each combat round that an enemy in the area of
+        your Null Field ability uses a main action, you gain **1
+        discipline** (2 from 4th level).
+      - The first time each combat round that the Director uses an
+        ability that costs [[Malice]], you gain **1 discipline**.
+      - You lose any remaining discipline at the end of the encounter.
+  - type: callout
+    title: Discipline outside of combat
+    text: |
+      Though you can't gain discipline outside of combat, you can use
+      your heroic abilities and effects that cost discipline without
+      spending it. Whenever you use an ability or effect outside of
+      combat that costs discipline, you can't use that same ability or
+      effect outside of combat again until you earn 1 or more Victories
+      or finish a [[respite]].
+
+      When you use an ability outside of combat that lets you spend
+      unlimited discipline on its effect, you can use it as if you had
+      spent an amount of discipline equal to your Victories. (Such
+      abilities aren't part of the core rules for the null, but they
+      might appear in future products.)
+  - type: flaps
+    items:
+    - title: Discipline Mastery
+      text: |
+        As you advance in your chosen null tradition, you gain certain
+        benefits in combat, including benefits based on the amount of
+        discipline you have. Benefits based on how much discipline you
+        have last until the end of your turn, even if a benefit would
+        become unavailable to you because of the amount of discipline
+        you spend during your turn.
+
+        Some Discipline Mastery benefits can be applied only if you are
+        a specific level or higher, with the level of those benefits
+        noted in the tables below.
+    - title: Chronokinetic Mastery
+      text: |
+        Whenever you use the Inertial Shield ability, you can use the
+        Disengage move action as a free triggered action.
+
+        Additionally, as your discipline grows, your psionic mastery of
+        your body intensifies, granting benefits from this table.
+        Benefits are cumulative except where an improved benefit
+        replaces a lesser benefit.
+
+        - **2 discipline:** whenever you use the Knockback maneuver, you
+          can use the Disengage move action as a free triggered action
+          either before or after the maneuver.
+        - **4 discipline:** the first time on a turn that you willingly
+          move 1 or more squares as part of an ability, you gain 1
+          surge.
+        - **6 discipline:** you gain an edge on the Grab and Knockback
+          maneuvers.
+        - **8 discipline (4th level):** the first time on a turn that
+          you willingly move 1 or more squares as part of an ability,
+          you gain 2 surges.
+        - **10 discipline (7th level):** you have a double edge on the
+          Grab and Knockback maneuvers.
+        - **12 discipline (10th level):** whenever you force move a
+          target, the forced movement distance gains a bonus equal to
+          your Intuition score. Additionally, whenever you use a heroic
+          ability, you gain 10 temporary Stamina.
+    - title: Cryokinetic Mastery
+      text: |
+        Whenever you use your Inertial Shield ability, you can then use
+        the Grab maneuver as a free triggered action.
+
+        Additionally, as your discipline grows, you strengthen the
+        psionic power suffusing you, granting benefits from this table.
+        Benefits are cumulative except where an improved benefit
+        replaces a lesser benefit.
+
+        - **2 discipline:** whenever you use the Knockback maneuver, you
+          can target one additional creature. Additionally, whenever you
+          deal untyped damage with a psionic ability, you can change it
+          to cold damage instead.
+        - **4 discipline:** the first time on a turn that you grab a
+          creature or an enemy moves 1 or more squares in the area of
+          your Null Field ability, you gain 1 surge.
+        - **6 discipline:** you gain an edge on the Grab and Knockback
+          maneuvers.
+        - **8 discipline (4th level):** the first time on a turn that
+          you grab a creature or an enemy moves 1 or more squares in the
+          area of your Null Field ability, you gain 2 surges.
+        - **10 discipline (7th level):** you have a double edge on the
+          Grab and Knockback maneuvers.
+        - **12 discipline (10th level):** whenever you force move a
+          target, the forced movement distance gains a bonus equal to
+          your Intuition score. Additionally, whenever you use a heroic
+          ability, you gain 10 temporary Stamina.
+    - title: Metakinetic Mastery
+      text: |
+        Whenever you use your Inertial Shield ability, you can then use
+        the Knockback maneuver as a free triggered action.
+
+        Additionally, as your discipline grows, your psionic potential
+        is amplified, granting benefits from this table. Benefits are
+        cumulative except where an improved benefit replaces a lesser
+        benefit.
+
+        - **2 discipline:** whenever you use the Knockback maneuver, the
+          forced movement distance gains a bonus equal to your Intuition
+          score.
+        - **4 discipline:** the first time in a combat round that you
+          take damage or are force moved, you gain 1 surge, even if you
+          resist the effect.
+        - **6 discipline:** you gain an edge on the Grab and Knockback
+          maneuvers.
+        - **8 discipline (4th level):** the first time in a combat round
+          that you take damage or are force moved, you gain 2 surges,
+          even if you resist the effect.
+        - **10 discipline (7th level):** you have a double edge on the
+          Grab and Knockback maneuvers.
+        - **12 discipline (10th level):** whenever you force move a
+          target, the forced movement distance gains a bonus equal to
+          your Intuition score. Additionally, whenever you use a heroic
+          ability, you gain 10 temporary Stamina.
+    - title: How discipline grows as you level
+      text: |
+        - **4th level, Regenerative Field:** the first time each combat
+          round that an enemy in the area of your Null Field ability
+          uses a main action, you gain 2 discipline instead of 1.
+        - **7th level, Improved Body:** when you gain discipline at the
+          start of each of your turns during combat, you gain 3
+          discipline instead of 2.
+        - **10th level, Manifold Body:** when you gain discipline at
+          the start of each of your turns during combat, you gain 4
+          discipline instead of 3.
+        - **10th level, Manifold Resonance:** whenever you use an
+          ability, you gain 1 discipline that can be used only to apply
+          a benefit from your Psi Boost feature to that ability.
+        - **10th level, Order:** an epic resource you can spend on your
+          abilities as if it were discipline.
+- title: Advancement
+  blocks:
+  - text: |
+      What a null gains at each level. **Abilities** are the class
+      abilities you know; **tradition abilities** come from your null
+      tradition and are listed by discipline cost.
+  - type: callout
+    title: Level by level
+    text: |
+      - **1st level:** Null Tradition, Discipline, Null Field, Inertial Shield, Discipline Mastery, Null Speed, Psionic Augmentation, Psionic Martial Arts, Null Abilities. *Abilities: two signature, 3, 5.*
+      - **2nd level:** Perk, Tradition Feature, Tradition Ability. *Abilities: two signature, 3, 5. Tradition abilities: 5.*
+      - **3rd level:** Psionic Leap, Reorder, 7-Discipline Ability. *Abilities: two signature, 3, 5, 7. Tradition abilities: 5.*
+      - **4th level:** Characteristic Increase, Discipline Mastery Improvement, Enhanced Null Field, Perk, Regenerative Field, Skill. *Abilities: two signature, 3, 5, 7. Tradition abilities: 5.*
+      - **5th level:** Tradition Feature, 9-Discipline Ability. *Abilities: two signature, 3, 5, 7, 9. Tradition abilities: 5.*
+      - **6th level:** Elemental Absorption, Elemental Buffer, Perk, Tradition Ability. *Abilities: two signature, 3, 5, 7, 9. Tradition abilities: 5, 9.*
+      - **7th level:** Characteristic Increase, Discipline Mastery Improvement, Psi Boost, Improved Body, Skill. *Abilities: two signature, 3, 5, 7, 9. Tradition abilities: 5, 9.*
+      - **8th level:** Perk, Tradition Feature, 11-Discipline Ability. *Abilities: two signature, 3, 5, 7, 9, 11. Tradition abilities: 5, 9.*
+      - **9th level:** I Am the Weapon, Tradition Ability. *Abilities: two signature, 3, 5, 7, 9, 11. Tradition abilities: 5, 9, 11.*
+      - **10th level:** Characteristic Increase, Discipline Mastery Improvement, Manifold Body, Manifold Resonance, Order, Perk, Skill. *Abilities: two signature, 3, 5, 7, 9, 11. Tradition abilities: 5, 9, 11.*
+- title: 1st level
+  blocks:
+  - text: As a 1st-level null, you gain the following features.
+  - text: |
+      **Null tradition.** Through extensive physical and psionic training, you have learned
+      to unlock the full potential of your body. As you shape the growth
+      of your power, you choose a null tradition from the following
+      options, each of which grants you a skill. Your null tradition is
+      your subclass, and your choice of tradition determines many of the
+      features you'll gain as you gain new levels. *Quick build:*
+      Chronokinetic and the Monsters skill.
+
+      - **[[Chronokinetic]]:** your training unmoors you from temporal
+        reality, allowing you to use the flow of time as another
+        dimension that all things move through. You gain one skill from
+        the lore group.
+      - **[[Cryokinetic]]:** you can tap into absolute cold, the most
+        essential energy of myriad manifolds, and manifest its effects
+        in your body. You gain one skill from the crafting group.
+      - **[[Metakinetic]]:** you learn to see through the illusions of
+        the universe to more fully understand your body and its psionic
+        potential. You gain one skill from the exploration group.
+
+      **Discipline.** As your mastery of your body and tradition grows, it imbues you with a
+      [[Heroic Resource]] called discipline. See the Discipline page.
+
+      **Null Field.** You project a psionic field of order around your body, dampening the
+      effects of supernatural abilities harmful to you and your allies.
+      You have the [[@abilities/null-null-field|Null Field]] ability: a
+      maneuver that projects an aura of 1 square, where each enemy in
+      the area reduces their potencies by 1. Once as a free maneuver on
+      each of your turns, you can spend 1 discipline to give it one of
+      three additional effects until the start of your next turn
+      (Gravitic Disruption, Inertial Anchor or Synaptic Break). This
+      ability remains active even after an encounter ends. It ends only
+      if you are dying or if you willingly end it (no action required).
+
+      **Inertial Shield.** Your instincts for danger let you predict attacks before they
+      happen. You have the
+      [[@abilities/null-inertial-shield|Inertial Shield]] triggered
+      action: when you take damage, you take half the damage, and you
+      can spend 1 discipline to reduce the potency of one effect
+      associated with the damage by 1 for you.
+
+      **Discipline Mastery.** As you advance in your chosen null tradition, you gain certain
+      benefits in combat, including benefits based on the amount of
+      discipline you have. Your tradition's mastery table is on the
+      Discipline page.
+
+      **Null Speed.** The flow of psionic power through you allows you to achieve high
+      velocity. You gain a bonus to speed and to the number of squares
+      you can shift when you take the Disengage move action equal to
+      your Agility score.
+
+      **Psionic Augmentation.** Your training has turned your body into the perfect psionic
+      weapon, shaping pathways in your mind that enhance your physical
+      form. Choose one of the following augmentations. You can change
+      your augmentation by undergoing a psionic meditation as a respite
+      activity. *Quick build:* Speed Augmentation.
+
+      - **Density Augmentation:** you gain a +6 bonus to Stamina, and
+        this bonus increases by 6 at 4th, 7th, and 10th levels.
+        Additionally, you gain a +1 bonus to stability.
+      - **Force Augmentation:** your damage-dealing psionic abilities
+        gain a +1 bonus to rolled damage.
+      - **Speed Augmentation:** you gain a +1 bonus to speed and to the
+        distance you can shift when you take the Disengage move action.
+
+      **Psionic Martial Arts.** Whenever you use the Knockback or Grab maneuver, you use
+      Intuition instead of Might for the power roll and for determining
+      if you can target creatures larger than you. Additionally,
+      whenever you use the Knockback maneuver, you can choose to slide
+      the target instead of pushing them.
+
+      **Null abilities.** You rely on a unique blend of martial techniques and psionic
+      prowess to take down your foes and defend your allies. You choose
+      two signature abilities, a 3-discipline ability and a
+      5-discipline ability; they are listed on the 1st-level abilities page.
+- title: 1st-level abilities
+  blocks:
+  - text: |
+      You rely on a unique blend of martial techniques and psionic
+      prowess to take down your foes and defend your allies. Open any
+      ability for its full text.
+  - type: callout
+    title: Signature abilities, choose two
+    text: |
+      Signature abilities can be used at will. *Quick build:* Faster
+      Than the Eye, Inertial Step.
+
+      - [[@abilities/null-dance-of-blows|Dance of Blows]]
+      - [[@abilities/null-faster-than-the-eye|Faster Than the Eye]]
+      - [[@abilities/null-inertial-step|Inertial Step]]
+      - [[@abilities/null-joint-lock|Joint Lock]]
+      - [[@abilities/null-kinetic-strike|Kinetic Strike]]
+      - [[@abilities/null-magnetic-strike|Magnetic Strike]]
+      - [[@abilities/null-phase-inversion-strike|Phase Inversion Strike]]
+      - [[@abilities/null-pressure-points|Pressure Points]]
+  - type: callout
+    title: 3-discipline ability, choose one
+    text: |
+      You have mastered a range of heroic abilities, all of them
+      channeled through your discipline. *Quick build:* Chronal Spike.
+
+      - [[@abilities/null-chronal-spike-3-discipline|Chronal Spike]]
+      - [[@abilities/null-psychic-pulse-3-discipline|Psychic Pulse]]
+      - [[@abilities/null-relentless-nemesis-3-discipline|Relentless Nemesis]]
+      - [[@abilities/null-stunning-blow-3-discipline|Stunning Blow]]
+  - type: callout
+    title: 5-discipline ability, choose one
+    text: |
+      *Quick build:* A Squad Unto Myself.
+
+      - [[@abilities/null-arcane-disruptor-5-discipline|Arcane Disruptor]]
+      - [[@abilities/null-impart-force-5-discipline|Impart Force]]
+      - [[@abilities/null-phase-strike-5-discipline|Phase Strike]]
+      - [[@abilities/null-a-squad-unto-myself-5-discipline|A Squad Unto Myself]]
+- title: 2nd and 3rd level
+  blocks:
+  - text: As a 2nd-level null, you gain the following features.
+  - text: |
+      **Perk.** You gain one exploration, interpersonal, or intrigue perk of your
+      choice. See the Perks chapter.
+
+      **Tradition feature.** Your null tradition grants you a feature.
+
+      - **Chronokinetic, Rapid Processing:** as a maneuver, you can read
+        an entire book or process a similar amount of information.
+        Additionally, during any respite, you can take an additional
+        respite activity.
+      - **Cryokinetic, Entropic Adaptability:** you have cold immunity
+        equal to twice your Intuition score. Additionally, you ignore
+        difficult terrain related to cold and ice, and you can
+        automatically climb at full speed while moving.
+      - **Metakinetic, Inertial Sink:** you add your Intuition score to
+        your effective size for the purpose of interacting with
+        creatures and objects, such as for determining whether you can
+        lift an object, whether you are affected by forced movement,
+        and so forth. This has no effect on whether you can be grabbed.
+        Additionally, when you fall, you reduce the effective height of
+        the fall by 5 squares in addition to any other reductions.
+        Whenever you take damage from being force moved, you reduce
+        that damage by an amount equal to your level.
+
+      **Tradition ability, choose one.** Your null tradition grants your choice of one of two abilities.
+
+      - **Chronokinetic:** [[@abilities/null-blur-5-discipline|Blur]]
+        or [[@abilities/null-force-redirected-5-discipline|Force Redirected]] (5 discipline).
+      - **Cryokinetic:** [[@abilities/null-entropic-field-5-discipline|Entropic Field]]
+        or [[@abilities/null-heat-sink-5-discipline|Heat Sink]] (5 discipline).
+      - **Metakinetic:** [[@abilities/null-gravitic-strike-5-discipline|Gravitic Strike]]
+        or [[@abilities/null-kinetic-shield-5-discipline|Kinetic Shield]] (5 discipline).
+  - text: As a 3rd-level null, you gain the following features.
+  - text: |
+      **Psionic Leap.** You can long jump and high jump a distance equal to twice your
+      Agility score without needing to make a test.
+
+      **Reorder.** At the start of each of your turns, you can use a free triggered
+      action to end one effect on you that is ended by a saving throw or
+      that ends at the end of your turn. Alternatively, you can grant
+      this benefit to one creature in the area of your Null Field
+      ability.
+
+      **7-discipline ability, choose one.**
+
+      - [[@abilities/null-absorption-field-7-discipline|Absorption Field]]
+      - [[@abilities/null-molecular-rearrangement-field-7-discipline|Molecular Rearrangement Field]]
+      - [[@abilities/null-stabilizing-field-7-discipline|Stabilizing Field]]
+      - [[@abilities/null-synapse-field-7-discipline|Synapse Field]]
+- title: 4th and 5th level
+  blocks:
+  - text: As a 4th-level null, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Agility and Intuition scores each increase to 3.
+
+      **Discipline Mastery Improvement.** Your Discipline Mastery feature provides additional benefits
+      when you have 8 or more discipline.
+
+      **Enhanced Null Field.** While using your Null Field ability, you disrupt magic and psionic
+      power suffusing the area around you. During combat, any temporary
+      supernatural terrain effects of your level or lower are removed
+      when your aura partially or fully overlaps with their location.
+      Permanent supernatural terrain effects of your level or lower are
+      temporarily negated while your aura overlaps with their location,
+      but return when the aura no longer overlaps with them.
+
+      **Perk.** You gain one perk of your choice.
+
+      **Regenerative Field.** The first time each combat round that an enemy in the area of your
+      Null Field ability uses a main action, you gain 2 discipline
+      instead of 1.
+
+      **Skill.** You gain one skill of your choice.
+  - text: As a 5th-level null, you gain the following features.
+  - text: |
+      **Tradition feature.** Your null tradition grants you a feature.
+
+      - **Chronokinetic, Instant Action:** if you're not surprised at
+        the start of your first turn in combat, you gain an edge on
+        ability rolls and gain 2 surges. If you are surprised, you can
+        spend 3 discipline to no longer be surprised and gain the
+        benefits of this feature.
+      - **Cryokinetic, Chilling Readiness:** you steel yourself for
+        imminent danger by tapping into your body's cold energy. At the
+        start of any combat, you gain a number of surges equal to your
+        Victories.
+      - **Metakinetic, Inertial Fulcrum:** whenever you use an ability
+        to reduce damage dealt to you or to reduce the distance of
+        forced movement imposed upon you, you can deal damage to one
+        enemy in the area of your Null Field ability equal to your
+        Intuition score.
+
+      **9-discipline ability, choose one.**
+
+      - [[@abilities/null-anticipating-strike-9-discipline|Anticipating Strike]]
+      - [[@abilities/null-iron-grip-9-discipline|Iron Grip]]
+      - [[@abilities/null-phase-leap-9-discipline|Phase Leap]]
+      - [[@abilities/null-synaptic-reset-9-discipline|Synaptic Reset]]
+- title: 6th and 7th level
+  blocks:
+  - text: As a 6th-level null, you gain the following features.
+  - text: |
+      **Elemental Absorption.** Whenever you use your Inertial Shield triggered action, you gain
+      immunity to acid, cold, corruption, fire, lightning, poison, and
+      sonic damage equal to your Intuition score against the triggering
+      damage.
+
+      **Elemental Buffer.** Whenever you reduce acid, cold, corruption, fire, lightning,
+      poison, or sonic damage with damage immunity, you gain 2 surges
+      that can be used only to increase the damage of your next strike.
+
+      **Perk.** You gain one exploration, interpersonal, or intrigue perk of your
+      choice.
+
+      **Tradition ability, choose one.** Your null tradition grants your choice of one of two heroic
+      abilities.
+
+      - **Chronokinetic:** [[@abilities/null-interphase-9-discipline|Interphase]]
+        or [[@abilities/null-phase-step-9-discipline|Phase Step]] (9 discipline).
+      - **Cryokinetic:** [[@abilities/null-ice-pillars-9-discipline|Ice Pillars]]
+        or [[@abilities/null-wall-of-ice-9-discipline|Wall of Ice]] (9 discipline).
+      - **Metakinetic:** [[@abilities/null-gravitic-charge-9-discipline|Gravitic Charge]]
+        or [[@abilities/null-iron-body-9-discipline|Iron Body]] (9 discipline).
+  - text: As a 7th-level null, you gain the following features.
+  - text: |
+      **Characteristic increase.** Each of your characteristic scores increases by 1, to a maximum
+      of 4.
+
+      **Discipline Mastery Improvement.** Your Discipline Mastery feature provides additional benefits
+      when you have 10 or more discipline.
+
+      **Psi Boost.** Whenever you use an ability that is a main action or a maneuver
+      with the Psionic keyword, you can spend additional discipline to
+      apply a psi boost to it and enhance its effects. A psi boost's
+      effects only last until the end of the turn which the ability is
+      first used. You can apply multiple psi boosts to an ability, but
+      only one instance of each specific boost. You can use the
+      following psi boosts.
+  - type: flaps
+    items:
+    - title: Dynamic Power (1 discipline)
+      text: |
+        If the ability force moves a target, the forced movement
+        distance gains a bonus equal to your Intuition score.
+    - title: Expanded Power (3 discipline)
+      text: |
+        If the ability targets an area, you increase the size of the
+        area by 1. If the area is a line, you increase the size of one
+        dimension, not both.
+    - title: Extended Power (1 discipline)
+      text: |
+        If the ability is ranged, the distance gains a bonus equal to
+        your Intuition score. If the ability is melee, the distance
+        gains a +2 bonus.
+    - title: Heightened Power (1 discipline)
+      text: |
+        If the ability deals rolled damage, it deals extra damage equal
+        to your Intuition score.
+    - title: Magnified Power (5 discipline)
+      text: |
+        If the ability has a potency, you increase that potency by an
+        amount equal to your Intuition score.
+    - title: Shared Power (5 discipline)
+      text: |
+        If the ability targets individual creatures or objects, you
+        target one additional creature or object within distance.
+    - title: Sharpened Power (1 discipline)
+      text: |
+        If the ability has any power roll, that roll gains an edge.
+  - text: |
+      **Improved Body.** When you gain discipline at the start of each of your turns during
+      combat, you gain 3 discipline instead of 2.
+
+      **Skill.** You gain one skill of your choice.
+- title: 8th and 9th level
+  blocks:
+  - text: As an 8th-level null, you gain the following features.
+  - text: |
+      **Perk.** You gain one perk of your choice.
+
+      **Tradition feature.** Your null tradition grants you a feature.
+
+      - **Chronokinetic, Shared Momentum:** when you take the Disengage
+        move action, one ally in the area of your Null Field ability
+        can also take the Disengage move action as a free triggered
+        action, using your distance for that move action.
+      - **Cryokinetic, Synaptic Triage:** as a free maneuver, you can
+        spend 1d6 Stamina to remove one effect on you. Each creature of
+        your choice in the area of your Null Field ability also gains
+        this benefit.
+      - **Metakinetic, Inertial Dampener:** you and each creature or
+        object of your choice in the area of your Null Field ability
+        gain a bonus to stability equal to your Intuition score. A
+        creature who attempts to force move a target with this bonus
+        takes psychic damage equal to your Intuition score.
+
+      **11-discipline ability, choose one.**
+
+      - [[@abilities/null-arcane-purge-11-discipline|Arcane Purge]]
+      - [[@abilities/null-phase-hurl-11-discipline|Phase Hurl]]
+      - [[@abilities/null-scalar-assault-11-discipline|Scalar Assault]]
+      - [[@abilities/null-synaptic-anchor-11-discipline|Synaptic Anchor]]
+  - text: As a 9th-level null, you gain the following features.
+  - text: |
+      **I Am the Weapon.** Your Stamina increases by 21 and you can't be made bleeding even
+      while dying. You no longer age or have need of food. Additionally,
+      you can use Intuition instead of another characteristic when
+      resisting potencies.
+
+      **Tradition ability, choose one.** Your null tradition grants your choice of one of two heroic
+      abilities.
+
+      - **Chronokinetic:** [[@abilities/null-arrestor-cycle-11-discipline|Arrestor Cycle]]
+        or [[@abilities/null-time-loop-11-discipline|Time Loop]] (11 discipline).
+      - **Cryokinetic:** [[@abilities/null-absolute-zero-11-discipline|Absolute Zero]]
+        or [[@abilities/null-heat-drain-11-discipline|Heat Drain]] (11 discipline).
+      - **Metakinetic:** [[@abilities/null-inertial-absorption-11-discipline|Inertial Absorption]]
+        or [[@abilities/null-realitas-11-discipline|Realitas]] (11 discipline).
+- title: 10th level
+  blocks:
+  - text: As a 10th-level null, you gain the following features.
+  - text: |
+      **Characteristic increase.** Your Agility and Intuition scores each increase to 5.
+
+      **Discipline Mastery Improvement.** Your Discipline Mastery feature provides additional benefits
+      when you have 12 or more discipline.
+
+      **Manifold Body.** When you gain discipline at the start of each of your turns during
+      combat, you gain 4 discipline instead of 3.
+
+      **Manifold Resonance.** Your body becomes perfected matter, beyond the whims and chaos of
+      the timescape and the restrictions of the manifolds. Each time you
+      finish a respite, you can shift yourself and any creatures in the
+      area of your Null Field ability to any location in the timescape
+      known to you, known to any other creature in the area, or where
+      any supernatural treasure in the area has been before.
+
+      Whenever you use an ability, you gain 1 discipline that can be
+      used only to apply a benefit from your Psi Boost feature to that
+      ability. Additionally, you and allies in the area of your Null
+      Field ability ignore banes and double banes on your power rolls.
+
+      **Order.** You have an epic resource called order. Each time you finish a respite,
+      you gain order equal to the XP you gain. You can spend order on
+      your abilities as if it were discipline.
+
+      At the start of a combat encounter, you can spend 1 order to
+      increase the size of your Null Field by 1 until the end of the
+      encounter. Order remains until you spend it.
+
+      **Perk.** You gain one exploration, interpersonal, or intrigue perk of your
+      choice.
+
+      **Skill.** You gain one skill of your choice.

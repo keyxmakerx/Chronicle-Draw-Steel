@@ -6,8 +6,56 @@ pages:
       - text: |
           A class gives you most of your abilities, your Stamina and
           Recoveries, your starting characteristics and a **Heroic Resource**
-          that pays for your strongest abilities. Open a card for the class at
-          a glance. Every card follows the same order.
+          that pays for your strongest abilities. Each class has its own
+          chapter: how it gains its Heroic Resource, what it gets at 1st level,
+          its subclasses, and what it gains at every level to 10th.
+      - type: links
+        title: Each class in full
+        items:
+          - title: Beastheart
+            summary: "Ferocity. Fights beside a wild companion."
+            chapter: class-beastheart
+            entry: classes/beastheart
+          - title: Censor
+            summary: "Wrath. Judges and locks down foes."
+            chapter: class-censor
+            entry: classes/censor
+          - title: Conduit
+            summary: "Piety. Divine healer and smiter."
+            chapter: class-conduit
+            entry: classes/conduit
+          - title: Elementalist
+            summary: "Essence. Elemental area control."
+            chapter: class-elementalist
+            entry: classes/elementalist
+          - title: Fury
+            summary: "Ferocity. Fast, close-range damage."
+            chapter: class-fury
+            entry: classes/fury
+          - title: "Null"
+            summary: "Discipline. Unarmed psionic warrior."
+            chapter: class-null
+            entry: classes/null
+          - title: Shadow
+            summary: "Insight. Stealthy assassin."
+            chapter: class-shadow
+            entry: classes/shadow
+          - title: Summoner
+            summary: "Essence. Commands squads of minions."
+            chapter: class-summoner
+            entry: classes/summoner
+          - title: Tactician
+            summary: "Focus. Gives allies actions and movement."
+            chapter: class-tactician
+            entry: classes/tactician
+          - title: Talent
+            summary: "Clarity. Psionic power at a price."
+            chapter: class-talent
+            entry: classes/talent
+          - title: Troubadour
+            summary: "Drama. Magical performer."
+            chapter: class-troubadour
+            entry: classes/troubadour
       - type: flaps
         items:
           - title: How a class and a subclass fit together
@@ -31,233 +79,6 @@ pages:
               Every hero also has a melee and a ranged weapon free strike, and
               basic maneuvers like Grab and Knockback, whatever the class.
               See the Combat chapter.
-      - type: cards
-        items:
-          - title: Beastheart
-            entry: classes/beastheart
-            summary: "Heroic Resource, Ferocity. Fights beside a wild companion."
-            text: |
-              Fights beside an untamed companion. Your companion can fall into a rampage and lash out at friends as well as foes.
-
-              **Heroic Resource:** Ferocity.
-
-              **Starting scores:** Might and Intuition start at 2. Spread one of these sets over the other characteristics: 2, -1, -1 / 1, 1, -1 / 1, 0, 0.
-
-              **Stamina:** 21 at 1st level, +12 each level after. **Recoveries:** 12.
-
-              **Skills:** You gain the Animal Handling skill. Then choose any two skills from the exploration or intrigue skill groups. *Quick build:* Animal Handling, Navigate, Track.
-
-              **Kit:** One kit.
-
-              **1st-level abilities:** See this class's page in All abilities.
-          - title: Censor
-            entry: classes/censor
-            summary: "Heroic Resource, Wrath. Judges and locks down foes."
-            text: |
-              A holy warrior who judges one enemy at a time and locks it down.
-
-              **Heroic Resource:** Wrath.
-
-              **Starting scores:** Might and Presence start at 2. Spread one of these sets over the other characteristics: 2, -1, -1 / 1, 1, -1 / 1, 0, 0.
-
-              **Stamina:** 21 at 1st level, +9 each level after. **Recoveries:** 12.
-
-              **Skills:** Choose any two skills from the interpersonal or lore skill groups. *Quick build:* Intimidate, Religion.
-
-              **Subclass:** Censor order: [[Exorcist]] (Read Person skill), [[Oracle]] (Magic) or [[Paragon]] (Lead). You also pick a deity and one of its [[domain|domains]].
-
-              **Kit:** One kit.
-
-              **1st-level abilities:** One signature ability, one 3-Wrath ability and one 5-Wrath ability.
-
-              **Class features:** Judgment (marks a foe), My Life for Yours (a triggered heal).
-          - title: Conduit
-            entry: classes/conduit
-            summary: "Heroic Resource, Piety. Divine healer and smiter."
-            text: |
-              A priest who heals and empowers allies and smites foes with holy power.
-
-              **Heroic Resource:** Piety.
-
-              **Starting scores:** Intuition start at 2. Spread one of these sets over the other characteristics: 2, 2, -1, -1 / 2, 1, 1, -1 / 2, 1, 0, 0 / 1, 1, 1, 0.
-
-              **Stamina:** 18 at 1st level, +6 each level after. **Recoveries:** 8.
-
-              **Skills:** Choose any two skills from the interpersonal or lore skill groups. *Quick build:* Read Person, Religion.
-
-              **Subclass:** Pick a deity and two [[domain|domains]] from [[Creation domain|Creation]], [[Death domain|Death]], [[Fate domain|Fate]], [[Knowledge domain|Knowledge]], [[Life domain|Life]], [[Love domain|Love]], [[Nature domain|Nature]], [[Protection domain|Protection]], [[Storm domain|Storm]], [[Sun domain|Sun]], [[Trickery domain|Trickery]] and [[War domain|War]].
-
-              **Kit:** No kit. Pick a prayer and a ward instead.
-
-              **1st-level abilities:** Two signature abilities, one 3-Piety ability and one 5-Piety ability.
-
-              **Class features:** Healing Grace, Ray of Wrath, a triggered action, a prayer and a ward.
-          - title: Elementalist
-            entry: classes/elementalist
-            summary: "Heroic Resource, Essence. Elemental area control."
-            text: |
-              A caster of wide-area elemental magic, with tricks for the fight and for the world after it.
-
-              **Heroic Resource:** Essence.
-
-              **Starting scores:** Reason start at 2. Spread one of these sets over the other characteristics: 2, 2, -1, -1 / 2, 1, 1, -1 / 2, 1, 0, 0 / 1, 1, 1, 0.
-
-              **Stamina:** 18 at 1st level, +6 each level after. **Recoveries:** 8.
-
-              **Skills:** You gain the Magic skill. Then choose any three skills from the crafting or lore skill groups. *Quick build:* Alchemy, Blacksmithing, History, Magic.
-
-              **Subclass:** Elemental specialization: [[Earth specialization|Earth]], [[Fire specialization|Fire]], [[Green specialization|Green]] or [[Void specialization|Void]].
-
-              **Kit:** No kit. Pick an enchantment and a ward instead.
-
-              **1st-level abilities:** Two signature abilities, one 3-Essence ability and one 5-Essence ability.
-
-              **Class features:** Hurl Element, Persistent Magic, Practical Magic, an enchantment and a ward.
-          - title: Fury
-            entry: classes/fury
-            summary: "Heroic Resource, Ferocity. Fast, close-range damage."
-            text: |
-              A mobile brawler who gets close, hits hard and grows stronger as they get hurt.
-
-              **Heroic Resource:** Ferocity.
-
-              **Starting scores:** Might and Agility start at 2. Spread one of these sets over the other characteristics: 2, -1, -1 / 1, 1, -1 / 1, 0, 0.
-
-              **Stamina:** 21 at 1st level, +9 each level after. **Recoveries:** 10.
-
-              **Skills:** You gain the Nature skill. Then choose any two skills from the exploration or intrigue skill groups. *Quick build:* Alertness, Jump, Nature.
-
-              **Subclass:** Primordial aspect: [[Berserker]], [[Reaver]] or [[Stormwight]].
-
-              **Kit:** A berserker or reaver takes one kit. A stormwight takes a stormwight kit.
-
-              **1st-level abilities:** One signature ability, one 3-Ferocity ability and one 5-Ferocity ability.
-
-              **Class features:** Growing Ferocity and Mighty Leaps.
-          - title: "Null"
-            entry: classes/null
-            summary: "Heroic Resource, Discipline. Unarmed psionic warrior."
-            text: |
-              An unarmed psionic warrior whose aura hinders enemies and quells the supernatural.
-
-              **Heroic Resource:** Discipline.
-
-              **Starting scores:** Agility and Intuition start at 2. Spread one of these sets over the other characteristics: 2, -1, -1 / 1, 1, -1 / 1, 0, 0.
-
-              **Stamina:** 21 at 1st level, +9 each level after. **Recoveries:** 8.
-
-              **Skills:** You gain the Psionics skill. Then choose any two skills from the interpersonal or lore skill groups. *Quick build:* Psionics, Read Person, Timescape.
-
-              **Subclass:** Null tradition: [[Chronokinetic]], [[Cryokinetic]] or [[Metakinetic]].
-
-              **Kit:** No kit. Pick a psionic augmentation instead.
-
-              **1st-level abilities:** Two signature abilities, one 3-Discipline ability and one 5-Discipline ability.
-
-              **Class features:** Null Field, Inertial Shield, Null Speed and Psionic Martial Arts.
-          - title: Shadow
-            entry: classes/shadow
-            summary: "Heroic Resource, Insight. Stealthy assassin."
-            text: |
-              An assassin and thief who strikes from hiding, in melee or at range, and moves by magic.
-
-              **Heroic Resource:** Insight.
-
-              **Starting scores:** Agility start at 2. Spread one of these sets over the other characteristics: 2, 2, -1, -1 / 2, 1, 1, -1 / 2, 1, 0, 0 / 1, 1, 1, 0.
-
-              **Stamina:** 18 at 1st level, +6 each level after. **Recoveries:** 8.
-
-              **Skills:** You gain the Hide and Sneak skills. Then choose any five skills from Criminal Underworld or the skills of the exploration, interpersonal, or intrigue skill groups. *Quick build:* Criminal Underworld, Hide, Lie, Pick Lock, Pick Pocket, Sabotage, Sneak.
-
-              **Subclass:** Shadow college: [[College of Black Ash|Black Ash]], [[College of Caustic Alchemy|Caustic Alchemy]] or [[College of the Harlequin Mask|the Harlequin Mask]].
-
-              **Kit:** One kit.
-
-              **1st-level abilities:** One signature ability, one 3-Insight ability and one 5-Insight ability.
-
-              **Class features:** Hesitation Is Weakness and a college triggered action.
-          - title: Summoner
-            entry: classes/summoner
-            summary: "Heroic Resource, Essence. Commands squads of minions."
-            text: |
-              A mage who calls squads of minions to hold the line, and a champion to finish the fight.
-
-              **Heroic Resource:** Essence.
-
-              **Starting scores:** Reason start at 2. Spread one of these sets over the other characteristics: 2, 2, -1, -1 / 2, 1, 1, -1 / 2, 1, 0, 0 / 1, 1, 1, 0.
-
-              **Stamina:** 15 at 1st level, +6 each level after. **Recoveries:** 8.
-
-              **Skills:** You gain the Magic and Strategy skills and can choose any two skills from the intrigue or lore skill groups. *Quick build:* Eavesdrop, Magic, Monsters, Strategy.
-
-              **Subclass:** Summoner circle: Blight, Graves, Spring or Storms.
-
-              **Kit:** No kit at 1st level. You conjure your own at 3rd level.
-
-              **1st-level abilities:** See this class's page in All abilities.
-          - title: Tactician
-            entry: classes/tactician
-            summary: "Heroic Resource, Focus. Gives allies actions and movement."
-            text: |
-              A strategist and weapons master who gives allies extra movement, damage and actions.
-
-              **Heroic Resource:** Focus.
-
-              **Starting scores:** Might and Reason start at 2. Spread one of these sets over the other characteristics: 2, -1, -1 / 1, 1, -1 / 1, 0, 0.
-
-              **Stamina:** 21 at 1st level, +9 each level after. **Recoveries:** 10.
-
-              **Skills:** You gain the Lead skill. Then choose any two skills from Alertness, Architecture, Blacksmithing, Brag, Culture, Empathize, Fletching, Mechanics, Monsters, Search, Strategy, or the skills of the exploration skill group. *Quick build:* Lead, Monsters, Strategy.
-
-              **Subclass:** Tactical doctrine: [[Insurgent]], [[Mastermind]] or [[Vanguard]].
-
-              **Kit:** Two kits, with both signature abilities.
-
-              **1st-level abilities:** A 3-Focus and a 5-Focus ability. Your signature abilities come from your two kits.
-
-              **Class features:** Mark, Strike Now and Field Arsenal.
-          - title: Talent
-            entry: classes/talent
-            summary: "Heroic Resource, Clarity. Psionic power at a price."
-            text: |
-              A psionic master of objects, minds and time who can overreach and pay for it.
-
-              **Heroic Resource:** Clarity.
-
-              **Starting scores:** Reason and Presence start at 2. Spread one of these sets over the other characteristics: 2, -1, -1 / 1, 1, -1 / 1, 0, 0.
-
-              **Stamina:** 18 at 1st level, +6 each level after. **Recoveries:** 8.
-
-              **Skills:** You gain the Psionics and Read Person skills. Then choose any two skills from the interpersonal or lore skill groups. *Quick build:* Empathize, Psionics, Read Person, Timescape.
-
-              **Subclass:** Talent tradition: [[Chronopathy]], [[Telekinesis]] or [[Telepathy]].
-
-              **Kit:** No kit. Pick a psionic augmentation and a ward instead.
-
-              **1st-level abilities:** Two signature abilities, one 3-Clarity ability and one 5-Clarity ability.
-
-              **Class features:** Mind Spike, Telepathic Speech, an augmentation and a ward.
-          - title: Troubadour
-            entry: classes/troubadour
-            summary: "Heroic Resource, Drama. Magical performer."
-            text: |
-              A performer whose songs, stories and swordplay become real magic.
-
-              **Heroic Resource:** Drama.
-
-              **Starting scores:** Agility and Presence start at 2. Spread one of these sets over the other characteristics: 2, -1, -1 / 1, 1, -1 / 1, 0, 0.
-
-              **Stamina:** 18 at 1st level, +6 each level after. **Recoveries:** 8.
-
-              **Skills:** You gain the Read Person skill. Then choose two skills from the interpersonal skill group and one skill from the intrigue or lore skill groups. *Quick build:* Brag, Flirt, Read Person, Rumors.
-
-              **Subclass:** Class act: [[Auteur]], [[Duelist]] or [[Virtuoso]].
-
-              **Kit:** One kit.
-
-              **1st-level abilities:** One signature ability, one 3-Drama ability and one 5-Drama ability.
-
-              **Class features:** Scene Partner and Routines.
       - type: links
         title: Every ability
         items:
