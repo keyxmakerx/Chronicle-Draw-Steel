@@ -599,7 +599,7 @@ test('dashboard: a choice not made is a dashed tag that opens the same picker', 
   assert.ok(/class="sh-idset-todo sh-dq"/.test(tags) && /Still to choose/.test(tags));
   const ro = cs.dashTodoTags(PAPER, false);
   assert.ok(!/<button/.test(ro) && /Culture/.test(ro), 'a reader sees the words, not buttons');
-  const full = Object.assign({}, PAPER, { fields: Object.assign({}, PAPER.fields, { culture: 'Nomadic', career: 'Disciple', kit: 'Mountain' }) });
+  const full = Object.assign({}, PAPER, { fields: Object.assign({}, PAPER.fields, { culture: 'Nomadic', career: 'Disciple', kit: 'Mountain', abilities_json: '' }) });
   assert.equal(cs.dashTodoTags(full, true), '');
 });
 
@@ -1034,7 +1034,7 @@ test('still to choose: a conduit\'s second domain and a tactician\'s second kit'
     assert.ok(/<a class="sh-miss" href="\/campaigns\/c1\/characters"[^>]*>1 of 2 domains</.test(local), 'a Chronicle hero\'s mark opens the hero builder');
     const reader = cs.pIdentity(Object.assign({}, linked, { canEditIdentity: false }));
     assert.ok(!/data-cs-unfin/.test(reader) && !/sh-miss/.test(reader), 'other readers see neither');
-    const done = cs.pIdentity(Object.assign(hero({ class: 'Conduit', subclass: 'Life, War', kit: '', ancestry: 'Human', culture: 'Urban', career: 'Sage', skills_json: '["a","b","c"]' }), { canEditIdentity: true }));
+    const done = cs.pIdentity(Object.assign(hero({ class: 'Conduit', subclass: 'Life, War', kit: '', ancestry: 'Human', culture: 'Urban', career: 'Sage', skills_json: '["a","b","c"]', abilities_json: '' }), { canEditIdentity: true }));
     assert.ok(!/data-cs-unfin/.test(done), 'a finished hero has no tape');
   } finally { cs.setEditRefs({}); }
 });

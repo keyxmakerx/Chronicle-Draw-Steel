@@ -3216,6 +3216,55 @@
       ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + '</dd></div>'
       : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + '</span>';
   }
+  // The abilities a 1st-level hero picks, as the Classes chapter lists them:
+  // signature abilities, then one heroic ability at each cost. A tactician's
+  // signatures come from its kits; the beastheart and summoner pick
+  // differently and are not counted.
+  var FIRST_ABILITIES = {
+    censor: { signature: 1, costs: [3, 5] }, conduit: { signature: 2, costs: [3, 5] },
+    elementalist: { signature: 2, costs: [3, 5] }, fury: { signature: 1, costs: [3, 5] },
+    'null': { signature: 2, costs: [3, 5] }, shadow: { signature: 1, costs: [3, 5] },
+    tactician: { signature: 0, costs: [3, 5] }, talent: { signature: 2, costs: [3, 5] },
+    troubadour: { signature: 1, costs: [3, 5] }
+  };
+  // What a hero still has to pick of those, like "1 signature ability and
+  // a 5-Wrath ability"; '' when all are there or the count is unknown. An
+  // ability is the class's signature or heroic one by the package's list,
+  // so the features every censor gets (Judgment) never count as a pick; a
+  // homebrew heroic ability counts by its own cost.
+  function abilitiesShort(data) {
+    var want = FIRST_ABILITIES[String(f(data, 'class', '')).trim().toLowerCase()];
+    if (!want || !abilityDefs) return '';
+    var cls = String(f(data, 'class', '')).trim().toLowerCase();
+    // A sheet that keeps no ability list at all (one no sync has filled)
+    // has nothing to count against.
+    var raw = f(data, 'abilities_json', '');
+    if (!raw) return '';
+    var list = parseJson(raw, []);
+    var sig = 0, costs = {};
+    (Array.isArray(list) ? list : []).forEach(function (a) {
+      if (!a || typeof a !== 'object') return;
+      var e = abilityDefs[abilityKey(a.name)], p = (e && e.properties) || {};
+      var ours = String(p['class'] || '').toLowerCase() === cls;
+      if (ours && p.type === 'signature') sig += 1;
+      var cost = ours && p.type === 'heroic' ? Number(p.cost_amount) : (!e && a.category === 'heroic' ? Number(a.cost) : 0);
+      if (cost > 0) costs[cost] = true;
+    });
+    var hr = String(f(data, 'heroic_resource_name', '') || '').trim();
+    hr = hr ? hr.charAt(0).toUpperCase() + hr.slice(1) : '';
+    var parts = [];
+    if (sig < want.signature) parts.push((want.signature - sig) + ' signature ' + (want.signature - sig === 1 ? 'ability' : 'abilities'));
+    want.costs.forEach(function (c) { if (!costs[c]) parts.push('a ' + c + (hr ? '-' + hr : '-cost') + ' ability'); });
+    return parts.length ? parts.join(' and ') + ' to pick' : '';
+  }
+  function abilitiesTodoHtml(data, tag) {
+    var t = data.canEditIdentity ? abilitiesShort(data) : '';
+    if (!t) return '';
+    var tip = foundryLinked(data) ? 'Add them to the hero in Foundry, from the class\'s abilities.' : 'Add them from the class\'s abilities.';
+    return tag === 'dl'
+      ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Abilities</dt><dd>' + esc(t) + '</dd></div>'
+      : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + '</span>';
+  }
   // The red word beside a short pick. Only the hero's player and Directors
   // see it, as they do the Unfinished tape that points at it.
   // The mark opens the hero builder. On a Foundry-linked hero the pick is
@@ -3238,7 +3287,7 @@
   // "Still to choose" line counts them.
   function unfinished(data) {
     var unused = noKitNote(data);
-    return morePicks(data).length > 0 || !!skillsShort(data) || ORIGIN_SLOTS.some(function (s) {
+    return morePicks(data).length > 0 || !!skillsShort(data) || !!abilitiesShort(data) || ORIGIN_SLOTS.some(function (s) {
       return !s.optional && !originVal(data, s.key) && !(s.key === 'kit' && unused);
     });
   }
@@ -3256,7 +3305,7 @@
     if (canPick && !foundryLinked(data)) slots.unshift(CLASS_SLOT);
     var unused = noKitNote(data);
     var left = slots.filter(function (s) { return !originVal(data, s.key) && !(s.key === 'kit' && unused); });
-    var more = todoMore(data), sk = skillsTodoHtml(data, 'p');
+    var more = todoMore(data), sk = skillsTodoHtml(data, 'p') + abilitiesTodoHtml(data, 'p');
     if (!left.length && !more.length && !sk) return '';
     // A pick that adds to others (a second domain) is made in the hero
     // builder, which keeps the first; the sheet's picker would replace it.
@@ -3279,7 +3328,7 @@
     if (canPick && !foundryLinked(data)) slots.unshift(CLASS_SLOT);
     var unused = noKitNote(data);
     var left = slots.filter(function (s) { return !originVal(data, s.key) && !(s.key === 'kit' && unused); });
-    var more = todoMore(data), sk = skillsTodoHtml(data, 'dl');
+    var more = todoMore(data), sk = skillsTodoHtml(data, 'dl') + abilitiesTodoHtml(data, 'dl');
     if (!left.length && !more.length && !sk) return '';
     var miss = data.canEditIdentity ? ' class="sh-miss" tabindex="-1"' : '';
     return '<dl class="sh-idset-todo sh-dq">' + sk + more.map(function (label) {
@@ -9973,7 +10022,7 @@
     module.exports = {
       setRefRenderer: function (r) { refRenderer = r; }, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
       statCardHtml: statCardHtml, statSources: statSources, saveSources: saveSources, saveText: saveText, saveRollText: saveRollText, formulaText: formulaText, canRollStats: canRollStats,
-      loadAbilityDefs: loadAbilityDefs, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
+      loadAbilityDefs: loadAbilityDefs, setAbilityDefs: function (arr) { abilityDefs = null; if (arr) { var m = {}; arr.forEach(function (e) { if (e && e.name && !m[abilityKey(e.name)]) m[abilityKey(e.name)] = e; }); abilityDefs = m; } }, abilitiesShort: abilitiesShort, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
       jumpTop: jumpTop, groupOf: groupOf, charLabel: charLabel, firstName: firstName, slugify: slugify,
       humanizeId: humanizeId, powerRollLabel: powerRollLabel, distanceLabel: distanceLabel,
       targetLabel: targetLabel, costLabel: costLabel, safeEvalArith: safeEvalArith,
