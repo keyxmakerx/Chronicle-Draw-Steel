@@ -39,7 +39,8 @@ test('short skills mark the hero unfinished, for its player and Directors only',
     assert.equal(cs.skillsShort(hero(f)), '2 of 10 skills');
     assert.ok(/Unfinished/.test(cs.unfinishedTape(hero(f))), 'the tape shows');
     const todo = cs.pIdentityTodo(hero(f), false);
-    assert.ok(/sh-miss[^>]*>2 of 10 skills</.test(todo) && /in Foundry/.test(todo), todo);
+    assert.ok(/sh-miss[^>]*>2 of 10 skills </.test(todo) && /in Foundry/.test(todo), todo);
+    assert.ok(/sh-miss-where">· pick them in Foundry</.test(todo), 'the place is written out, not only a hover title');
     assert.equal(cs.unfinishedTape(hero(f, { canEditIdentity: false })), '', 'other readers see no tape');
     assert.ok(!/skills/.test(cs.pIdentityTodo(hero(f, { canEditIdentity: false }), false)), 'nor the count');
     const done = Object.assign({}, f, { skills_json: skills(10) });

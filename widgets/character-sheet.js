@@ -3211,10 +3211,13 @@
   function skillsTodoHtml(data, tag) {
     var t = data.canEditIdentity ? skillsShort(data) : '';
     if (!t) return '';
-    var tip = foundryLinked(data) ? 'Pick the rest on the hero in Foundry.' : 'Pick the rest under Skills.';
+    var linked = foundryLinked(data);
+    var tip = linked ? 'Pick the rest on the hero in Foundry.' : 'Pick the rest under Skills.';
+    // The place is written out too: a hover title never shows on a phone.
+    var where = ' <small class="sh-miss-where">· ' + (linked ? 'pick them in Foundry' : 'pick them under Skills') + '</small>';
     return tag === 'dl'
-      ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + '</dd></div>'
-      : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + '</span>';
+      ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + where + '</dd></div>'
+      : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + where + '</span>';
   }
   // The abilities a 1st-level hero picks, as the Classes chapter lists them:
   // signature abilities, then one heroic ability at each cost. A tactician's
