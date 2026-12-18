@@ -450,158 +450,37 @@ pages:
         items:
           - title: "Agent"
             entry: careers/agent
-            summary: "Spy for a government or organization. Intrigue skills, two languages."
-            text: |
-              - Skills: The Sneak skill from the intrigue skill group, plus one skill from the interpersonal group and one other skill from the intrigue group.
-              - Languages: Two languages.
-              - Perk: One intrigue perk.
-              - Quick build: Disguise, Lie, Sneak; perk Forgettable Face.
           - title: "Aristocrat"
             entry: careers/aristocrat
-            summary: "Born, married or conned into money. Renown +1, Wealth +1."
-            text: |
-              - Skills: One skill from the interpersonal skill group and one skill from the lore group.
-              - Languages: One language.
-              - Renown: +1.
-              - Wealth: +1.
-              - Perk: One lore perk.
-              - Quick build: Brag, Society; perk I've Read About This Place.
           - title: "Artisan"
             entry: careers/artisan
-            summary: "You made and sold useful wares. Crafting skills, 240 project points."
-            text: |
-              - Skills: Two skills from the crafting skill group.
-              - Languages: One language.
-              - Project points: 240.
-              - Perk: One crafting perk.
-              - Quick build: Blacksmithing, Carpentry; perk Area of Expertise.
           - title: "Beggar"
             entry: careers/beggar
-            summary: "You lived on the generosity of crowds. Rumors, two languages."
-            text: |
-              - Skills: The Rumors skill (from the lore skill group), plus one skill from the exploration group and one skill from the interpersonal group.
-              - Languages: Two languages.
-              - Perk: One interpersonal perk.
-              - Quick build: Empathize, Endurance, Rumors; perk Spot the Tell.
           - title: "Criminal"
             entry: careers/criminal
-            summary: "Bandit, smuggler, outlaw or assassin. Criminal Underworld, 120 project points."
-            text: |
-              - Skills: The Criminal Underworld skill (from the lore skill group), plus two skills from the intrigue group.
-              - Languages: One language.
-              - Project points: 120.
-              - Perk: One intrigue perk.
-              - Quick build: Criminal Underworld, Pick Lock, Pick Pocket; perk Criminal Contacts.
           - title: "Disciple"
             entry: careers/disciple
-            summary: "Clergy in a church or temple. Religion, 240 project points."
-            text: |
-              - Skills: The Religion skill (from the lore skill group), plus two more skills from the lore group.
-              - Project points: 240.
-              - Perk: One supernatural perk.
-              - Quick build: Culture, Magic, Religion; perk Ritualist.
           - title: "Explorer"
             entry: careers/explorer
-            summary: "Cartographer, researcher or resource finder. Navigate, two languages."
-            text: |
-              - Skills: The Navigate skill (from the exploration skill group), plus two more skills from the exploration group.
-              - Languages: Two languages.
-              - Perk: One exploration perk.
-              - Quick build: Climb, Heal, Navigate; perk Wood Wise.
           - title: "Farmer"
             entry: careers/farmer
-            summary: "You grew crops or cared for livestock. Handle Animals, 120 project points."
-            text: |
-              - Skills: The Handle Animals skill (from the interpersonal skill group), plus two skills from the exploration group.
-              - Languages: One language.
-              - Project points: 120.
-              - Perk: One exploration perk.
-              - Quick build: Drive, Handle Animals, Lift; perk Monster Whisperer.
           - title: "Gladiator"
             entry: careers/gladiator
-            summary: "Arena entertainer. Exploration skills, Renown +2."
-            text: |
-              - Skills: Two skills from the exploration skill group.
-              - Languages: One language.
-              - Renown: +2.
-              - Perk: One exploration perk.
-              - Quick build: Gymnastics, Jump; perk Friend Catapult.
           - title: "Laborer"
             entry: careers/laborer
-            summary: "Builder, miner, forester and other hard work. Endurance, 120 project points."
-            text: |
-              - Skills: The Endurance skill (from the exploration skill group), plus two skills from either the crafting group or the exploration group.
-              - Languages: One language.
-              - Project points: 120.
-              - Perk: One exploration perk.
-              - Quick build: Blacksmithing, Endurance, Lift; perk Brawny.
           - title: "Mage's Apprentice"
             entry: careers/mages-apprentice
-            summary: "Years studying under a mage. Magic, Renown +1."
-            text: |
-              - Skills: The Magic skill (from the lore skill group), plus two other skills from the lore group.
-              - Languages: One language.
-              - Renown: +1.
-              - Perk: One supernatural perk.
-              - Quick build: Magic, Monsters, Timescape; perk Arcane Trick.
           - title: "Performer"
             entry: careers/performer
-            summary: "You sing, act or dance for pay. Music or Perform, Renown +2."
-            text: |
-              - Skills: The Music or Perform skill (from the interpersonal skill group), plus two more skills from the interpersonal group.
-              - Renown: +2.
-              - Perk: One interpersonal perk.
-              - Quick build: Flirt, Music, Perform; perk Harmonizer.
           - title: "Politician"
             entry: careers/politician
-            summary: "Leader in a formal organization or government. Renown +1, Wealth +1."
-            text: |
-              - Skills: Two skills from the interpersonal skill group.
-              - Languages: One language.
-              - Renown: +1.
-              - Wealth: +1.
-              - Perk: One interpersonal perk.
-              - Quick build: Lead, Lie; perk Engrossing Monologue.
           - title: "Sage"
             entry: careers/sage
-            summary: "A life of learning. Two lore skills, 240 project points."
-            text: |
-              - Skills: Two skills from the lore skill group.
-              - Languages: One language.
-              - Project points: 240.
-              - Perk: One lore perk.
-              - Quick build: History, Magic; perk Expert Sage.
           - title: "Sailor"
             entry: careers/sailor
-            summary: "Crew on a merchant, military or pirate ship. Swim, two languages."
-            text: |
-              - Skills: Swim (from the exploration skill group), plus two more skills from the exploration group.
-              - Languages: Two languages.
-              - Perk: One exploration perk.
-              - Quick build: Climb, Gymnastics, Swim; perk Put Your Back Into It!.
           - title: "Soldier"
             entry: careers/soldier
-            summary: "You fought in skirmishes and campaigns. Renown +1, two languages."
-            text: |
-              - Skills: One skill from the exploration skill group and one skill from the intrigue group.
-              - Languages: Two languages.
-              - Renown: +1.
-              - Perk: One exploration perk.
-              - Quick build: Alertness, Endurance; perk Teamwork.
           - title: "Warden"
             entry: careers/warden
-            summary: "You protected a wild region. Nature, 120 project points."
-            text: |
-              - Skills: Nature (from the lore skill group), plus one skill from the exploration group and one skill from the intrigue group.
-              - Languages: One language.
-              - Project points: 120.
-              - Perk: One exploration perk.
-              - Quick build: Nature, Navigate, Track; perk Camouflage Hunter.
           - title: "Watch Officer"
             entry: careers/watch-officer
-            summary: "Officer of the law for a local government. Alertness, two languages."
-            text: |
-              - Skills: Alertness (from the intrigue skill group), plus two more skills from the intrigue group.
-              - Languages: Two languages.
-              - Perk: One exploration perk.
-              - Quick build: Alertness, Search, Track; perk Team Leader.
