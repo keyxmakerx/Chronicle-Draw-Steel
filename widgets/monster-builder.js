@@ -1586,15 +1586,19 @@ var DrawSteelCreatureEditor = (function () {
     };
   }
 
-  // Chronicle's token maker frames a picture into a token; older Chronicle
-  // versions have none, and the token slot then offers only an upload.
+  // Chronicle's Editor (the Hero stage) frames a picture into a token; an
+  // older Chronicle has only its token maker, and one older still has
+  // neither, when the token slot offers only an upload.
+  function stageOpen() {
+    return typeof Chronicle !== 'undefined' && !!Chronicle.heroStage && typeof Chronicle.heroStage.open === 'function';
+  }
   function canMakeToken() {
-    return typeof Chronicle !== 'undefined' && !!Chronicle.tokenMaker && typeof Chronicle.tokenMaker.open === 'function';
+    return stageOpen() || (typeof Chronicle !== 'undefined' && !!Chronicle.tokenMaker && typeof Chronicle.tokenMaker.open === 'function');
   }
 
   // busy: this slot is uploading; anyBusy: either is, which also holds the
   // token maker, since its token would land in the middle of an upload.
-  function picSlot(k, label, id, round, busy, hint, anyBusy) {
+  function picSlot(k, label, id, round, busy, hint, anyBusy, hasArt) {
     var S = SB();
     var prev = busy ? '<span class="sbe-pic-none">Uploading…</span>'
       : id ? '<img src="' + esc(S.mediaSrc(id)) + '" alt="' + esc(label) + '">'
@@ -1603,7 +1607,9 @@ var DrawSteelCreatureEditor = (function () {
       '<span class="sbe-pic-prev' + (round ? ' is-round' : '') + (round && !id && !busy ? ' is-generic' : '') + '">' + prev + '</span>' +
       '<span class="sbe-pic-acts"><label class="btn-secondary btn-sm sbe-pic-up">' + (id ? 'Change…' : 'Upload…') +
       '<input type="file" class="sbe-sr" accept="' + PIC_TYPES.join(',') + '" data-sbe-pic="' + k + '" aria-label="' + esc(id ? 'Change the ' + label.toLowerCase() : 'Upload ' + label.toLowerCase()) + '"' + (busy ? ' disabled' : '') + '></label>' +
-      (k === 'token' && canMakeToken() ? '<button type="button" class="btn-secondary btn-sm" id="sbe-pic-make" data-sbe-act="pic-make"' + (anyBusy ? ' disabled' : '') + '>Make token…</button>' : '') +
+      // The Editor starts from the creature's art, so it waits for some.
+      (k === 'token' && canMakeToken() ? '<button type="button" class="btn-secondary btn-sm" id="sbe-pic-make" data-sbe-act="pic-make"' +
+        (anyBusy || (stageOpen() && !hasArt) ? ' disabled' : '') + (stageOpen() && !hasArt ? ' title="Upload the art first"' : '') + '>' + (stageOpen() ? 'Editor' : 'Make token…') + '</button>' : '') +
       (id ? '<button type="button" class="btn-ghost btn-sm" data-sbe-act="pic-clear" data-sbe-pic-k="' + k + '"' + (busy ? ' disabled' : '') + '>Remove</button>' : '') + '</span>' +
       '<span class="sbe-hint">' + hint + '</span></div>';
   }
@@ -1616,7 +1622,7 @@ var DrawSteelCreatureEditor = (function () {
       : 'Empty: Foundry’s token uses <b>the generic monster token</b>.';
     return '<h4 class="sbe-h">Pictures <span class="sbe-hint">Both optional</span></h4><div class="sbe-pics">' +
       picSlot('art', 'Art', p.art, false, p.busy === 'art', 'The page’s own picture, at the top of the page and the stat block.') +
-      picSlot('token', 'Token', p.token, true, p.busy === 'token', tokHint, !!p.busy) + '</div>' +
+      picSlot('token', 'Token', p.token, true, p.busy === 'token', tokHint, !!p.busy, !!p.art) + '</div>' +
       (p.msg ? '<p class="sbe-msg' + (p.msgKind ? ' is-' + p.msgKind : '') + '" role="status">' + esc(p.msg) + '</p>' : '');
   }
 
@@ -2371,16 +2377,19 @@ var DrawSteelCreatureEditor = (function () {
       dirty(); draw();
     }
 
-    // makeToken opens Chronicle's token maker on the art, or on a picture the
-    // director picks there. The token it saves becomes this editor's token,
-    // kept like an upload until the director saves the stat block.
+    // makeToken opens Chronicle's Editor on the creature's art (or, on an
+    // older Chronicle, its token maker). The token it saves becomes this
+    // editor's token, kept like an upload until the director saves the stat
+    // block.
     function makeToken(from) {
       var p = ui.pics;
       if (!canMakeToken() || p.busy) return;
       var start = makerStart(p, st.base);
-      Chronicle.tokenMaker.open({
+      var useStage = stageOpen();
+      if (useStage && !p.art) return;
+      (useStage ? Chronicle.heroStage : Chronicle.tokenMaker).open({
         campaignId: ctx.campaignId, entityId: ctx.entityId, name: st.name || '',
-        art: p.art ? SB().mediaSrc(p.art) : '', from: from,
+        art: p.art ? SB().mediaSrc(p.art) : '', from: from, press: 'token', subtitle: 'Creature',
         framing: start.framing,
         motion: start.motion,
         // The maker hands back the same fields it would write to the page (the
