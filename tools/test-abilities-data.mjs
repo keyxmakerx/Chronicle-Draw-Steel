@@ -61,7 +61,7 @@ test('domain fields live under properties; the root carries only ReferenceItem k
 });
 
 test('every entry records its category, type and provenance', () => {
-  const categories = new Set(['class', 'kit', 'common']);
+  const categories = new Set(['class', 'kit', 'common', 'perk', 'title', 'treasure', 'ancestry', 'complication']);
   for (const a of ABILITIES) {
     const p = a.properties;
     assert.ok(categories.has(p.category), `${a.slug} has unknown category "${p.category}"`);

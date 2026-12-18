@@ -16,7 +16,7 @@ from the published Draw Steel 1.0 ruleset (the *Heroes Book*):
 | `cultures.json` | The Typical Ancestry Cultures and Archetypical Cultures tables as sample cultures, each with the skill options of its three aspects and its languages (Caelian plus the culture's own) | *Heroes Book* ch. 4 (Background) |
 | `culture-aspects.json` | The thirteen culture aspects (five environments, two organizations, six upbringings) with their skill options | *Heroes Book* ch. 4 (Background) |
 | `complications.json` | The one hundred complications with their benefit and drawback text (including the abilities and projects a few of them grant) | *Heroes Book* ch. 8 (Complications) |
-| `abilities.json` | 604 abilities: the eleven classes' signature/heroic/other abilities with their Heroic Resource costs, the twenty-one kit signature abilities, and the common main actions, maneuvers and move actions — each with keywords, type, distance, target, power-roll tiers and effect text | *Heroes Book* ch. 5 (Classes), ch. 6 (Kits), ch. 10 (Combat) |
+| `abilities.json` | 634 abilities: the eleven classes' signature/heroic/other abilities with their Heroic Resource costs, the twenty-one kit signature abilities, the common main actions, maneuvers and move actions, and the thirty abilities that perks, titles, treasures, ancestry traits and complications grant (copied from those entries, each pointing back by `granted_by`) — each with keywords, type, distance, target, power-roll tiers and effect text | *Heroes Book* ch. 3 (Ancestries), ch. 5 (Classes), ch. 6 (Kits), ch. 7 (Perks), ch. 8 (Complications), ch. 10 (Combat), ch. 13 (Rewards) |
 | `ability-keywords.json` | The ability keywords, the four elemental specializations, and the talent traditions | *Heroes Book* ch. 5 (Classes) |
 | `ancestry-point-buy.json` | The ancestry-points budget rule, signature vs. purchased traits, the starting size/speed/stability baseline, the per-ancestry budget table, and the revenant's Previous Life case | *Heroes Book* ch. 3 (Ancestries) |
 | `transformations.json` | The ready-made transformations a Director can put on a hero partway through a campaign: Vampire Scion (the complication's benefit and drawback text) and Revenant (its signature and purchased traits, its ancestry points, and its immunity and weakness figures). The text is copied from `complications.json` and `ancestries.json`; the field changes are this package's own arrangement of it | *Heroes Book* ch. 3 (Ancestries), ch. 8 (Complications) |
@@ -374,12 +374,12 @@ and highest characteristic are what those formulas give.
 Organization Modifier table has rows for minion, horde, platoon, leader, elite,
 and solo only. The `swarm` entry carries `"source": "custom"` and null modifiers.
 
-**`abilities.json` contains no custom content.** Every one of the 604 entries is
+**`abilities.json` contains no custom content.** Every one of the 634 entries is
 published rules text and carries its real provenance in its root `source`
 (ch. 5 for the nine Heroes book classes' abilities, the Beastheart and Summoner books for theirs, ch. 6 for kit signature abilities, ch. 10 for the
-common actions). As with `kits.json`, the only non-published thing about the file
+common actions, and the chapter of the perk, title, treasure, ancestry or complication that grants an ability for the granted ones). As with `kits.json`, the only non-published thing about the file
 is the *shape* of the data: field names such as `cost_resource` and
-`additional_power_rolls`, the `class`/`kit`/`common` split in `properties.category`,
+`additional_power_rolls`, the `class`/`kit`/`common`/`perk`/`title`/`treasure`/`ancestry`/`complication` split in `properties.category`,
 the `signature`/`heroic`/`free-strike`/`ability`/`common-ability` values in
 `properties.type` (derived from whether the published ability names itself a
 signature ability and whether it has a Heroic Resource cost), and the
