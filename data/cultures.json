@@ -14,7 +14,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Academic upbringing: one skill from the lore skill group.",
       "skill_options_quick_build": "Alertness, Persuade, History",
       "languages": "Caelian and Anjali",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -407,6 +407,22 @@
             }
           ],
           "short": "Academic"
+        },
+        {
+          "label": "Devil (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            }
+          ]
         }
       ]
     },
@@ -427,7 +443,7 @@
       "skill_options": "One skill from each aspect. Secluded environment: one skill from the interpersonal or lore skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Martial upbringing: one of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group.",
       "skill_options_quick_build": "Read Person, Persuade, Intimidate",
       "languages": "Caelian and Vastariax",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Secluded environment",
           "count": 1,
@@ -808,6 +824,22 @@
             }
           ],
           "short": "Martial"
+        },
+        {
+          "label": "Dragon knight (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            }
+          ]
         }
       ]
     },
@@ -828,7 +860,7 @@
       "skill_options": "One skill from each aspect. Secluded environment: one skill from the interpersonal or lore skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Creative upbringing: the Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
       "skill_options_quick_build": "Read Person, Persuade, Perform",
       "languages": "Caelian and Zaliac",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Secluded environment",
           "count": 1,
@@ -1221,6 +1253,22 @@
             }
           ],
           "short": "Creative"
+        },
+        {
+          "label": "Dwarf (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            }
+          ]
         }
       ]
     },
@@ -1241,7 +1289,7 @@
       "skill_options": "One skill from each aspect. Wilderness environment: one skill from the crafting or exploration skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Martial upbringing: one of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group.",
       "skill_options_quick_build": "Endurance, Persuade, Intimidate",
       "languages": "Caelian and Yllyric",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Wilderness environment",
           "count": 1,
@@ -1592,6 +1640,22 @@
             }
           ],
           "short": "Martial"
+        },
+        {
+          "label": "Wode elf (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            }
+          ]
         }
       ]
     },
@@ -1612,7 +1676,7 @@
       "skill_options": "One skill from each aspect. Secluded environment: one skill from the interpersonal or lore skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Martial upbringing: one of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group.",
       "skill_options_quick_build": "Read Person, Persuade, Intimidate",
       "languages": "Caelian and Hyrallic",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Secluded environment",
           "count": 1,
@@ -1993,6 +2057,22 @@
             }
           ],
           "short": "Martial"
+        },
+        {
+          "label": "High elf (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            }
+          ]
         }
       ]
     },
@@ -2013,7 +2093,7 @@
       "skill_options": "One skill from each aspect. Rural environment: one skill from the crafting or lore skill groups; Communal organization: one skill from the crafting or exploration skill groups; Labor upbringing: the Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
       "skill_options_quick_build": "Nature, Jump, Lift",
       "languages": "Caelian and Vhoric",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Rural environment",
           "count": 1,
@@ -2358,6 +2438,22 @@
             }
           ],
           "short": "Labor"
+        },
+        {
+          "label": "Hakaan (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            }
+          ]
         }
       ]
     },
@@ -2378,7 +2474,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Communal organization: one skill from the crafting or exploration skill groups; Labor upbringing: the Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
       "skill_options_quick_build": "Alertness, Jump, Lift",
       "languages": "Caelian and Vaslorian",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -2741,6 +2837,22 @@
             }
           ],
           "short": "Labor"
+        },
+        {
+          "label": "Human (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -2761,7 +2873,7 @@
       "skill_options": "One skill from each aspect. Nomadic environment: one skill from the exploration or interpersonal skill groups; Communal organization: one skill from the crafting or exploration skill groups; Academic upbringing: one skill from the lore skill group.",
       "skill_options_quick_build": "Navigate, Jump, History",
       "languages": "Caelian and Axiomatic",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -3112,6 +3224,22 @@
             }
           ],
           "short": "Academic"
+        },
+        {
+          "label": "Memonek (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            }
+          ]
         }
       ]
     },
@@ -3132,7 +3260,7 @@
       "skill_options": "One skill from each aspect. Wilderness environment: one skill from the crafting or exploration skill groups; Communal organization: one skill from the crafting or exploration skill groups; Creative upbringing: the Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
       "skill_options_quick_build": "Endurance, Jump, Perform",
       "languages": "Caelian and Kalliak",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Wilderness environment",
           "count": 1,
@@ -3465,6 +3593,22 @@
             }
           ],
           "short": "Creative"
+        },
+        {
+          "label": "Orc (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            }
+          ]
         }
       ]
     },
@@ -3485,7 +3629,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Communal organization: one skill from the crafting or exploration skill groups; Creative upbringing: the Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
       "skill_options_quick_build": "Alertness, Jump, Perform",
       "languages": "Caelian and Khoursirian",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -3848,6 +3992,22 @@
             }
           ],
           "short": "Creative"
+        },
+        {
+          "label": "Polder (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            }
+          ]
         }
       ]
     },
@@ -3868,7 +4028,7 @@
       "skill_options": "One skill from each aspect. Nomadic environment: one skill from the exploration or interpersonal skill groups; Communal organization: one skill from the crafting or exploration skill groups; Martial upbringing: one of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group.",
       "skill_options_quick_build": "Navigate, Jump, Intimidate",
       "languages": "Caelian and Voll",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -4207,6 +4367,22 @@
             }
           ],
           "short": "Martial"
+        },
+        {
+          "label": "Time raider (typical ancestry culture)",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            }
+          ]
         }
       ]
     },
@@ -4226,7 +4402,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Creative upbringing: the Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
       "skill_options_quick_build": "Alertness, Persuade, Perform",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -4619,6 +4795,180 @@
             }
           ],
           "short": "Creative"
+        },
+        {
+          "label": "Artisan guild",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Artisan guild",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -4638,7 +4988,7 @@
       "skill_options": "One skill from each aspect. Wilderness environment: one skill from the crafting or exploration skill groups; Communal organization: one skill from the crafting or exploration skill groups; Labor upbringing: the Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
       "skill_options_quick_build": "Endurance, Jump, Lift",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Wilderness environment",
           "count": 1,
@@ -4971,6 +5321,180 @@
             }
           ],
           "short": "Labor"
+        },
+        {
+          "label": "Borderland homestead",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Borderland homestead",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -4990,7 +5514,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Academic upbringing: one skill from the lore skill group.",
       "skill_options_quick_build": "Alertness, Persuade, History",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -5383,6 +5907,180 @@
             }
           ],
           "short": "Academic"
+        },
+        {
+          "label": "College conclave",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "College conclave",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -5402,7 +6100,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Communal organization: one skill from the crafting or exploration skill groups; Lawless upbringing: one skill from the intrigue skill group.",
       "skill_options_quick_build": "Alertness, Jump, Sneak",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -5765,6 +6463,180 @@
             }
           ],
           "short": "Lawless"
+        },
+        {
+          "label": "Criminal gang",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Criminal gang",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -5784,7 +6656,7 @@
       "skill_options": "One skill from each aspect. Rural environment: one skill from the crafting or lore skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Labor upbringing: the Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
       "skill_options_quick_build": "Nature, Persuade, Lift",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Rural environment",
           "count": 1,
@@ -6159,6 +7031,180 @@
             }
           ],
           "short": "Labor"
+        },
+        {
+          "label": "Farming village",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Farming village",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -6178,7 +7224,7 @@
       "skill_options": "One skill from each aspect. Nomadic environment: one skill from the exploration or interpersonal skill groups; Communal organization: one skill from the crafting or exploration skill groups; Labor upbringing: the Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
       "skill_options_quick_build": "Navigate, Jump, Lift",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -6529,6 +7575,180 @@
             }
           ],
           "short": "Labor"
+        },
+        {
+          "label": "Herding community",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Herding community",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -6548,7 +7768,7 @@
       "skill_options": "One skill from each aspect. Secluded environment: one skill from the interpersonal or lore skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Martial upbringing: one of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group.",
       "skill_options_quick_build": "Read Person, Persuade, Intimidate",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Secluded environment",
           "count": 1,
@@ -6929,6 +8149,180 @@
             }
           ],
           "short": "Martial"
+        },
+        {
+          "label": "Knightly order",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Knightly order",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -6948,7 +8342,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Communal organization: one skill from the crafting or exploration skill groups; Labor upbringing: the Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
       "skill_options_quick_build": "Alertness, Jump, Lift",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -7311,6 +8705,180 @@
             }
           ],
           "short": "Labor"
+        },
+        {
+          "label": "Laborer neighborhood",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Laborer neighborhood",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -7330,7 +8898,7 @@
       "skill_options": "One skill from each aspect. Nomadic environment: one skill from the exploration or interpersonal skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Martial upbringing: one of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group.",
       "skill_options_quick_build": "Navigate, Persuade, Intimidate",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -7699,6 +9267,180 @@
             }
           ],
           "short": "Martial"
+        },
+        {
+          "label": "Mercenary band",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Mercenary band",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -7718,7 +9460,7 @@
       "skill_options": "One skill from each aspect. Nomadic environment: one skill from the exploration or interpersonal skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Creative upbringing: the Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
       "skill_options_quick_build": "Navigate, Persuade, Perform",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -8099,6 +9841,180 @@
             }
           ],
           "short": "Creative"
+        },
+        {
+          "label": "Merchant caravan",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Merchant caravan",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -8118,7 +10034,7 @@
       "skill_options": "One skill from each aspect. Secluded environment: one skill from the interpersonal or lore skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Academic upbringing: one skill from the lore skill group.",
       "skill_options_quick_build": "Read Person, Persuade, History",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Secluded environment",
           "count": 1,
@@ -8511,6 +10427,180 @@
             }
           ],
           "short": "Academic"
+        },
+        {
+          "label": "Monastic order",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Monastic order",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -8530,7 +10620,7 @@
       "skill_options": "One skill from each aspect. Urban environment: one skill from the interpersonal or intrigue skill groups; Bureaucratic organization: one skill from the interpersonal or intrigue skill groups; Noble upbringing: one skill from the interpersonal skill group.",
       "skill_options_quick_build": "Alertness, Persuade, Lead",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -8929,6 +11019,180 @@
             }
           ],
           "short": "Noble"
+        },
+        {
+          "label": "Noble house",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Noble house",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -8948,7 +11212,7 @@
       "skill_options": "One skill from each aspect. Wilderness environment: one skill from the crafting or exploration skill groups; Communal organization: one skill from the crafting or exploration skill groups; Lawless upbringing: one skill from the intrigue skill group.",
       "skill_options_quick_build": "Endurance, Jump, Sneak",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Wilderness environment",
           "count": 1,
@@ -9281,6 +11545,180 @@
             }
           ],
           "short": "Lawless"
+        },
+        {
+          "label": "Outlaw band",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Outlaw band",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -9300,7 +11738,7 @@
       "skill_options": "One skill from each aspect. Nomadic environment: one skill from the exploration or interpersonal skill groups; Communal organization: one skill from the crafting or exploration skill groups; Lawless upbringing: one skill from the intrigue skill group.",
       "skill_options_quick_build": "Navigate, Jump, Sneak",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -9651,6 +12089,180 @@
             }
           ],
           "short": "Lawless"
+        },
+        {
+          "label": "Pirate crew",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Pirate crew",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -9670,7 +12282,7 @@
       "skill_options": "One skill from each aspect. Secluded environment: one skill from the interpersonal or lore skill groups; Communal organization: one skill from the crafting or exploration skill groups; Creative upbringing: the Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
       "skill_options_quick_build": "Read Person, Jump, Perform",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Secluded environment",
           "count": 1,
@@ -10033,6 +12645,180 @@
             }
           ],
           "short": "Creative"
+        },
+        {
+          "label": "Telepathic hive",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Telepathic hive",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -10052,7 +12838,7 @@
       "skill_options": "One skill from each aspect. Nomadic environment: one skill from the exploration or interpersonal skill groups; Communal organization: one skill from the crafting or exploration skill groups; Creative upbringing: the Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
       "skill_options_quick_build": "Navigate, Jump, Perform",
       "languages": "Caelian, plus one language that fits the culture",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -10403,6 +13189,180 @@
             }
           ],
           "short": "Creative"
+        },
+        {
+          "label": "Traveling entertainers",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Traveling entertainers",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
         }
       ]
     },
@@ -10421,7 +13381,7 @@
           "name": "Nomadic environment",
           "summary": "A nomadic culture travels from place to place to survive. Members of a nomadic culture might follow animal migrations or the weather, travel to sell their wares or services, or simply enjoy a restless lifestyle full of new experiences and peoples. Those who grow up in nomadic cultures learn to navigate the wilderness and work closely with others to survive.",
           "skill_options": "One skill from the exploration or interpersonal skill groups.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Nomadic environment",
               "count": 1,
@@ -10573,7 +13533,7 @@
           "name": "Rural environment",
           "summary": "A rural culture is one located in a town, village, or smaller settled enclave. People dwelling in such places often cultivate the land, trade goods or services with travelers passing through, harvest fish from the sea, or mine metals and gems from the earth.",
           "skill_options": "One skill from the crafting or lore skill groups.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Rural environment",
               "count": 1,
@@ -10719,7 +13679,7 @@
           "name": "Secluded environment",
           "summary": "A secluded culture is based in one relatively close-quarters structure—a building, a cavern, and so forth—and interacts with other cultures only rarely. Such places are often buildings or complexes such as monasteries, castles, or prisons. Folk in a secluded culture have little or no reason to leave their home or interact with other cultures on the outside, but might have an awareness of those cultures and of events happening beyond their enclave.",
           "skill_options": "One skill from the interpersonal or lore skill groups.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Secluded environment",
               "count": 1,
@@ -10883,7 +13843,7 @@
           "name": "Urban environment",
           "summary": "An urban culture is always centered in a city. Such a culture might arise within a network of caverns that hold an underground city, or in any other place where a large population lives relatively close together. The people of urban cultures often learn to effectively misdirect others in order to navigate the crowds and the political machinations that can come with city life.",
           "skill_options": "One skill from the interpersonal or intrigue skill groups.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Urban environment",
               "count": 1,
@@ -11047,7 +14007,7 @@
           "name": "Wilderness environment",
           "summary": "A wilderness culture doesn't try to tame the terrain in which its people live, whether desert, forest, swamp, tundra, ocean, or more exotic climes. Instead, the folk of such a culture thrive amid nature, taking their sustenance and shelter from the land. A wilderness culture might be a circle of druids protecting a remote wode, a band of brigands hiding out in desert caves, or a camp of orc mercenaries who call the trackless mountains home. People in a wilderness culture learn how to use the land for all they need to live, typically crafting their own tools, clothing, and more.",
           "skill_options": "One skill from the crafting or exploration skill groups.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Wilderness environment",
               "count": 1,
@@ -11183,7 +14143,7 @@
           "name": "Bureaucratic organization",
           "summary": "Bureaucratic cultures are steeped in official leadership and formally recorded laws. Members of such a culture are often ranked in power according to those laws, with a small group of people holding the power to rule according to birthright, popular vote, or some other official and measurable standard. Many bureaucratic communities",
           "skill_options": "One skill from the interpersonal or intrigue skill groups.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Bureaucratic organization",
               "count": 1,
@@ -11347,7 +14307,7 @@
           "name": "Communal organization",
           "summary": "A communal culture is a place where all members of the culture are considered equal. The community works together to make important decisions that affect the majority of the culture. While they elect leaders to carry out these decisions and organize their efforts, each person has a relatively equal say in how the culture operates, and everyone contributes to help their people survive and thrive. Individuals often share the burdens of governing, physical labor, childcare, and other duties. A collective of farmers who work together to cultivate and protect their land without a noble, a city of pirates where each person can do as they wish, and a traveling theatrical troupe whose members vote on every artistic and administrative decision are all communal cultures.",
           "skill_options": "One skill from the crafting or exploration skill groups.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Communal organization",
               "count": 1,
@@ -11483,7 +14443,7 @@
           "name": "Academic upbringing",
           "summary": "Your hero was raised by people who collect, study, and share books and other records. Some academics focus on one area of study, such as a college for wizards dedicated to the study of magic, or a church that teaches the word of one deity. People in an academic culture learn how to wield the power that is knowledge.",
           "skill_options": "One skill from the lore skill group.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Academic upbringing",
               "count": 1,
@@ -11569,7 +14529,7 @@
           "name": "Creative upbringing",
           "summary": "A hero with a creative upbringing was raised among folk who create art or other works valuable enough to trade. A creative culture might produce fine art such as dance, music, or sculpture, or more practical wares such as wagons, weapons, tools, or buildings. People in such cultures learn the value of quality crafting and attention to detail.",
           "skill_options": "The Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Creative upbringing",
               "count": 1,
@@ -11655,7 +14615,7 @@
           "name": "Labor upbringing",
           "summary": "Your hero came of age in a culture where people labored for a living. They might have been cultivators, typically raising crops or livestock on a farm. They might have harvested natural resources, whether by hunting, trapping, logging, or mining. Or they might have excelled at manual labor tied to settlement and trade, such as construction, carting, loading cargo, and so forth. People with a labor upbringing know the value of hard work.",
           "skill_options": "The Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Labor upbringing",
               "count": 1,
@@ -11741,7 +14701,7 @@
           "name": "Lawless upbringing",
           "summary": "Your hero grew up among folk who performed activities that other people—whether within or outside their culture—considered unlawful. A band of pirates, a guild of assassins, or an organization of spies all commit unlawful acts for money. And under tyranny, people engaged in rebellion are often considered lawless in their actions and activities. People brought up in a lawless culture typically don't mind breaking the rules when it suits them—and are good at making sure no one finds out they did.",
           "skill_options": "One skill from the intrigue skill group.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Lawless upbringing",
               "count": 1,
@@ -11827,7 +14787,7 @@
           "name": "Martial upbringing",
           "summary": "A hero with a martial upbringing was raised by warriors. These might have been the soldiers of an established army, a band of mercenaries, a guild of monster-slaying adventurers, or any other folk whose lives revolve around combat. Heroes with a martial upbringing are always ready for a fight—and they know how to finish that fight.",
           "skill_options": "One of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Martial upbringing",
               "count": 1,
@@ -11901,7 +14861,7 @@
           "name": "Noble upbringing",
           "summary": "Your hero grew up among leaders who rule over others and play the games of politics to maintain power. Many families are nobles by birthright, but some cultures have noble titles earned through deeds or popularity. Whatever the case, heroes with this background understand why the whispered words in the right ear can sometimes be more powerful than any army.",
           "skill_options": "One skill from the interpersonal skill group.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Noble upbringing",
               "count": 1,
@@ -11991,7 +14951,183 @@
         }
       ],
       "skill_options": "One skill from each aspect you pick.",
-      "skill_grants": []
+      "languages": "Caelian, plus one language that fits the culture",
+      "pick_grants": [
+        {
+          "label": "Build your own culture",
+          "kind": "language",
+          "gives": [
+            {
+              "name": "Caelian",
+              "value": "Caelian",
+              "description": "The common tongue, from the fallen Caelian Empire. Every hero knows it."
+            }
+          ]
+        },
+        {
+          "label": "Build your own culture",
+          "kind": "language",
+          "short": "Culture",
+          "count": 1,
+          "options": [
+            {
+              "name": "Anjali",
+              "value": "Anjali",
+              "description": "Spoken by devil, hobgoblin. The language of contract law."
+            },
+            {
+              "name": "Vastariax",
+              "value": "Vastariax",
+              "description": "Spoken by dragon knight, dragon."
+            },
+            {
+              "name": "Zaliac",
+              "value": "Zaliac",
+              "description": "Spoken by dwarf. The language of engineering."
+            },
+            {
+              "name": "Hyrallic",
+              "value": "Hyrallic",
+              "description": "Spoken by high elf. The language of diplomacy."
+            },
+            {
+              "name": "Yllyric",
+              "value": "Yllyric",
+              "description": "Spoken by wode elf. The language of druids."
+            },
+            {
+              "name": "Vhoric",
+              "value": "Vhoric",
+              "description": "Spoken by hakaan."
+            },
+            {
+              "name": "Axiomatic",
+              "value": "Axiomatic",
+              "description": "Spoken by memonek. Also the common trade language of the timescape."
+            },
+            {
+              "name": "Kalliak",
+              "value": "Kalliak",
+              "description": "Spoken by orc."
+            },
+            {
+              "name": "Khoursirian",
+              "value": "Khoursirian",
+              "description": "Spoken by polder and human."
+            },
+            {
+              "name": "Voll",
+              "value": "Voll",
+              "description": "Spoken by time raider."
+            },
+            {
+              "name": "Filliaric",
+              "value": "Filliaric",
+              "description": "Spoken by angulotl."
+            },
+            {
+              "name": "Illyvric",
+              "value": "Illyvric",
+              "description": "Spoken by shadow elf."
+            },
+            {
+              "name": "Kethaic",
+              "value": "Kethaic",
+              "description": "Spoken by kobold."
+            },
+            {
+              "name": "Khelt",
+              "value": "Khelt",
+              "description": "Spoken by bugbear, fey."
+            },
+            {
+              "name": "High Kuric",
+              "value": "High Kuric",
+              "description": "Spoken by bredbeddle, giant, ogre, troll."
+            },
+            {
+              "name": "Low Kuric",
+              "value": "Low Kuric",
+              "description": "Spoken by elemental."
+            },
+            {
+              "name": "Szetch",
+              "value": "Szetch",
+              "description": "Spoken by goblin, radenwight."
+            },
+            {
+              "name": "Tholl",
+              "value": "Tholl",
+              "description": "Spoken by higher demon, gnoll."
+            },
+            {
+              "name": "Proto-Ctholl",
+              "value": "Proto-Ctholl",
+              "description": "Spoken by lower demon."
+            },
+            {
+              "name": "Variac",
+              "value": "Variac",
+              "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below."
+            },
+            {
+              "name": "Mindspeech",
+              "value": "Mindspeech",
+              "description": "Spoken by voiceless talker. A symbolic language of telepaths."
+            },
+            {
+              "name": "The First Language",
+              "value": "The First Language",
+              "description": "Spoken by elder dragon. The language of magic."
+            },
+            {
+              "name": "Za'hariax",
+              "value": "Za'hariax",
+              "description": "Spoken by overmind."
+            },
+            {
+              "name": "Uvalic",
+              "value": "Uvalic",
+              "description": "Spoken in The Gol."
+            },
+            {
+              "name": "Higaran",
+              "value": "Higaran",
+              "description": "Spoken in Higara."
+            },
+            {
+              "name": "Oaxuatl",
+              "value": "Oaxuatl",
+              "description": "Spoken in Ix."
+            },
+            {
+              "name": "Khemharic",
+              "value": "Khemharic",
+              "description": "Spoken in Khemhara."
+            },
+            {
+              "name": "Phaedran",
+              "value": "Phaedran",
+              "description": "Spoken in Phaedros."
+            },
+            {
+              "name": "Riojan",
+              "value": "Riojan",
+              "description": "Spoken in Rioja."
+            },
+            {
+              "name": "Vaniric",
+              "value": "Vaniric",
+              "description": "Spoken in Vanigar."
+            },
+            {
+              "name": "Vaslorian",
+              "value": "Vaslorian",
+              "description": "Spoken in Vasloria."
+            }
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1), via Steel Compendium"
   }

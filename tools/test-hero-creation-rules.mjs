@@ -83,7 +83,7 @@ test('a culture can be built one aspect at a time, from every aspect', () => {
     const listed = own.properties[key].map((a) => a.name);
     assert.deepEqual(listed, aspects.filter((a) => a.properties.aspect === kind).map((a) => a.name), key);
     assert.equal(listed.length, n, key);
-    for (const a of own.properties[key]) assert.equal(a.skill_grants[0].count, 1, a.name + ' gives one skill');
+    for (const a of own.properties[key]) assert.equal(a.pick_grants[0].count, 1, a.name + ' gives one skill');
     const f = field('culture_' + kind);
     assert.deepEqual(f.creator.from, { step: 'culture', property: key });
     assert.equal(f.creator.needed, undefined, 'a ready-made culture leaves the aspect steps out');

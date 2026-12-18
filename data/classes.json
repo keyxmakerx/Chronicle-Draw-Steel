@@ -27,7 +27,7 @@
       "skills_quick_build": "Animal Handling, Navigate, Track",
       "skills": "You gain the Animal Handling skill. Then choose any two skills from the exploration or intrigue skill groups.",
       "kits": 1,
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Beastheart",
           "gives": [
@@ -212,7 +212,7 @@
           "name": "Exorcist",
           "summary": "An order of censors who hunt their order's hidden enemies.",
           "description": "You have the Read Person skill. Judgment order benefit: the first time on a turn you judge a creature, you can teleport up to twice your Presence score in squares, ending closer to it; you don't need line of effect. The order also shapes the censor features you gain at higher levels.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Exorcist",
               "gives": [
@@ -228,7 +228,7 @@
           "name": "Oracle",
           "summary": "An order of censors who uncover clandestine threats to their order.",
           "description": "You have the Magic skill. Judgment order benefit: the first time on a turn you judge a creature, you can deal it holy damage equal to twice your Presence score. The order also shapes the censor features you gain at higher levels.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Oracle",
               "gives": [
@@ -244,7 +244,7 @@
           "name": "Paragon",
           "summary": "An order of censors who set the example for their order.",
           "description": "You have the Lead skill. Judgment order benefit: the first time on a turn you judge a creature, you can vertical pull it up to twice your Presence score in squares. The order also shapes the censor features you gain at higher levels.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Paragon",
               "gives": [
@@ -259,7 +259,7 @@
       ],
       "kits": 1,
       "subclasses_text": "Exorcist, Oracle, Paragon",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Censor",
           "count": 2,
@@ -415,6 +415,227 @@
               "description": "Knowing about the many worlds of the timescape"
             }
           ]
+        },
+        {
+          "label": "Censor",
+          "kind": "ability",
+          "short": "signature",
+          "count": 1,
+          "options": [
+            {
+              "name": "Back Blasphemer!",
+              "value": "Back Blasphemer!",
+              "description": "You channel power through your weapon to repel foes.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Area, Magic, Melee, Weapon",
+                "distance": "2 cube within 1",
+                "target": "Each enemy in the area",
+                "power_roll": "Presence",
+                "tier1": "2 holy damage; push 1",
+                "tier2": "4 holy damage; push 2",
+                "tier3": "6 holy damage; push 3"
+              }
+            },
+            {
+              "name": "Every Step... Death!",
+              "value": "Every Step... Death!",
+              "description": "You show your foe a glimpse of their fate after death.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Presence",
+                "tier1": "5 + P psychic damage",
+                "tier2": "7 + P psychic damage",
+                "tier3": "10 + P psychic damage",
+                "effect": "Each time the target willingly moves before the end of your next turn, they take 1 psychic damage for each square they move."
+              }
+            },
+            {
+              "name": "Halt Miscreant!",
+              "value": "Halt Miscreant!",
+              "description": "You infuse your weapon with holy magic that makes it difficult for your foe to get away.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "2 + M holy damage; P < WEAK, slowed (save ends)",
+                "tier2": "5 + M holy damage; P < AVERAGE, slowed (save ends)",
+                "tier3": "7 + M holy damage; P < STRONG, slowed (save ends)"
+              }
+            },
+            {
+              "name": "Your Allies Cannot Save You!",
+              "value": "Your Allies Cannot Save You!",
+              "description": "Your magic strike turns your foe's guilt into a burst of holy power.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M holy damage",
+                "tier2": "5 + M holy damage",
+                "tier3": "8 + M holy damage",
+                "effect": "Each enemy adjacent to the target is pushed away from the target up to a number of squares equal to your Presence score."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Censor",
+          "kind": "ability",
+          "short": "3-Wrath",
+          "count": 1,
+          "options": [
+            {
+              "name": "Behold a Shield of Faith!",
+              "value": "Behold a Shield of Faith!",
+              "description": "A mighty blow turns your foe's vitality into a holy light that envelops you and an ally, discouraging enemies who might attack you.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Wrath",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M holy damage",
+                "tier2": "6 + M holy damage",
+                "tier3": "9 + M holy damage",
+                "effect": "Until the start of your next turn, enemies take a bane on ability rolls made against you or any ally adjacent to you."
+              }
+            },
+            {
+              "name": "Driving Assault",
+              "value": "Driving Assault",
+              "description": "As you force your enemy back with your weapon, you use your faith to stay close.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Wrath",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M damage; push 1",
+                "tier2": "6 + M damage; push 3",
+                "tier3": "9 + M damage; push 5",
+                "effect": "You can shift up to your speed in a straight line toward the target after pushing them."
+              }
+            },
+            {
+              "name": "Repent!",
+              "value": "Repent!",
+              "description": "You conjure memories of their sins to harry your foes.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Wrath",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Presence",
+                "tier1": "5 + P holy damage; I < WEAK, dazed (save ends)",
+                "tier2": "8 + P holy damage; I < AVERAGE, dazed (save ends)",
+                "tier3": "11 + P holy damage; I < STRONG, dazed (save ends)"
+              }
+            },
+            {
+              "name": "The Gods Punish and Defend",
+              "value": "The Gods Punish and Defend",
+              "description": "You channel holy energy to smite a foe and heal an ally.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Wrath",
+                "keywords": "Magic, Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "5 + M holy damage",
+                "tier2": "8 + M holy damage",
+                "tier3": "11 + M holy damage",
+                "effect": "You can spend a recovery to allow yourself or one ally within 10 squares to regain Stamina equal to your recovery value."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Censor",
+          "kind": "ability",
+          "short": "5-Wrath",
+          "count": 1,
+          "options": [
+            {
+              "name": "Arrest",
+              "value": "Arrest",
+              "description": "\"I got you, you son of a bitch.\"",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Wrath",
+                "keywords": "Magic, Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "6 + M holy damage; grabbed",
+                "tier2": "9 + M holy damage; grabbed",
+                "tier3": "13 + M holy damage; grabbed",
+                "effect": "If the target makes a strike against a creature while grabbed this way, you can spend 3 wrath to deal holy damage to them equal to your Presence score, then change the target of the strike to another target within the strike's distance."
+              }
+            },
+            {
+              "name": "Behold the Face of Justice!",
+              "value": "Behold the Face of Justice!",
+              "description": "You attack a foe and your enemies behold a vision of the true nature of your resolve.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Wrath",
+                "keywords": "Magic, Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "3 + M holy damage; if the target has P < WEAK, each enemy within 2 squares of them is frightened of you (save ends)",
+                "tier2": "5 + M holy damage; if the target has P < AVERAGE, each enemy within 2 squares of them is frightened of you (save ends)",
+                "tier3": "8 + M holy damage; if the target has P < STRONG, each enemy within 2 squares of them is frightened of you (save ends)",
+                "effect": "Each enemy frightened this way is pushed up to 2 squares away from the target and takes psychic damage equal to your Presence score."
+              }
+            },
+            {
+              "name": "Censored",
+              "value": "Censored",
+              "description": "Judged and sentenced.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Wrath",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "2 + M holy damage",
+                "tier2": "3 + M holy damage",
+                "tier3": "5 + M holy damage",
+                "effect": "When a target who is not a leader or solo creature is made winded by this ability, they are reduced to 0 Stamina."
+              }
+            },
+            {
+              "name": "Purifying Fire",
+              "value": "Purifying Fire",
+              "description": "The gods judge, fire cleanses.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Wrath",
+                "keywords": "Magic, Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "5 + M holy damage; M < WEAK, the target has fire weakness 3 (save ends)",
+                "tier2": "9 + M holy damage; M < AVERAGE, the target has fire weakness 5 (save ends)",
+                "tier3": "12 + M holy damage; M < STRONG, the target has fire weakness 7 (save ends)",
+                "effect": "While the target has fire weakness from this ability, you can choose to have your abilities deal fire damage to the target instead of holy damage."
+              }
+            }
+          ]
         }
       ]
     },
@@ -514,7 +735,7 @@
       "kits": 0,
       "kit_note": "Conduits don't use a kit. They choose a prayer and a ward instead.",
       "subclasses_text": "Creation, Death, Fate, Knowledge, Life, Love, Nature, Protection, Storm, Sun, Trickery, War",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Conduit",
           "count": 2,
@@ -670,6 +891,280 @@
               "description": "Knowing about the many worlds of the timescape"
             }
           ]
+        },
+        {
+          "label": "Conduit",
+          "kind": "ability",
+          "short": "signature",
+          "count": 2,
+          "options": [
+            {
+              "name": "Blessed Light",
+              "value": "Blessed Light",
+              "description": "Burning radiance falls upon your foe, transferring some of their energy to a nearby ally.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "3 + I holy damage",
+                "tier2": "5 + I holy damage",
+                "tier3": "8 + I holy damage",
+                "effect": "One ally within distance gains a number of surges equal to the tier outcome of your power roll."
+              }
+            },
+            {
+              "name": "Drain",
+              "value": "Drain",
+              "description": "You drain the energy from your target to revitalize yourself or an ally.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Melee, Strike",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Intuition",
+                "tier1": "2 + I corruption damage",
+                "tier2": "5 + I corruption damage",
+                "tier3": "7 + I corruption damage",
+                "effect": "You or one ally within distance can spend a recovery."
+              }
+            },
+            {
+              "name": "Holy Lash",
+              "value": "Holy Lash",
+              "description": "A tendril of divine energy shoots forth to draw in your foe.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "3 + I holy damage; vertical pull 2",
+                "tier2": "5 + I holy damage; vertical pull 3",
+                "tier3": "8 + I holy damage; vertical pull 4"
+              }
+            },
+            {
+              "name": "Lightfall",
+              "value": "Lightfall",
+              "description": "A rain of holy light scours your enemies and repositions your allies.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Area, Magic",
+                "distance": "2 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Intuition",
+                "tier1": "2 holy damage",
+                "tier2": "3 holy damage",
+                "tier3": "5 holy damage",
+                "effect": "You can teleport yourself and each ally in the area to unoccupied spaces in the area."
+              }
+            },
+            {
+              "name": "Sacrificial Offer",
+              "value": "Sacrificial Offer",
+              "description": "Divine magic tears at your foe and defends a nearby friend.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Intuition",
+                "tier1": "2 + I corruption damage",
+                "tier2": "4 + I corruption damage",
+                "tier3": "6 + I corruption damage",
+                "effect": "Choose yourself or one ally within distance. That character can impose a bane on one power roll made against them before the end of their next turn."
+              }
+            },
+            {
+              "name": "Staggering Curse",
+              "value": "Staggering Curse",
+              "description": "A blast of judgment disorients your foe.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Melee, Strike",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "3 + I holy damage; slide 1",
+                "tier2": "5 + I holy damage; slide 2",
+                "tier3": "8 + I holy damage; slide 3"
+              }
+            },
+            {
+              "name": "Warrior's Prayer",
+              "value": "Warrior's Prayer",
+              "description": "Your quickly uttered prayer lends aggressive divine energy to a friend engaged in melee.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Intuition",
+                "tier1": "3 + I holy damage",
+                "tier2": "6 + I holy damage",
+                "tier3": "9 + I holy damage",
+                "effect": "You or one ally within distance gains temporary Stamina equal to your Intuition score."
+              }
+            },
+            {
+              "name": "Wither",
+              "value": "Wither",
+              "description": "A bolt of holy energy saps the life from a foe.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "3 + I corruption damage; P < WEAK, the target takes a bane on their next power roll",
+                "tier2": "5 + I corruption damage; P < AVERAGE, the target takes a bane on their next power roll",
+                "tier3": "8 + I corruption damage; P < STRONG, the target takes a bane on their next power roll"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Conduit",
+          "kind": "ability",
+          "short": "3-Piety",
+          "count": 1,
+          "options": [
+            {
+              "name": "Call the Thunder Down",
+              "value": "Call the Thunder Down",
+              "description": "You ask your saint for thunder and your prayer is answered.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Piety",
+                "keywords": "Area, Magic, Ranged",
+                "distance": "3 cube within 10",
+                "target": "Each enemy in the area",
+                "power_roll": "Intuition",
+                "tier1": "2 sonic damage; push 1",
+                "tier2": "3 sonic damage; push 2",
+                "tier3": "5 sonic damage; push 3",
+                "effect": "You can push each willing ally in the area the same distance, ignoring stability."
+              }
+            },
+            {
+              "name": "Font of Wrath",
+              "value": "Font of Wrath",
+              "description": "A brilliant column of holy light appears on the battlefield, striking out at nearby enemies.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Piety",
+                "keywords": "Magic, Ranged",
+                "distance": "Ranged 10",
+                "target": "Special",
+                "effect": "You summon a spirit of size 2 who can't be harmed, and who appears in an unoccupied space within distance. The spirit lasts until the end of your next turn. You and your allies can move through the spirit's space, but enemies can't. Any enemy who moves within 2 squares of the spirit for the first time in a combat round or starts their turn there takes holy damage equal to your Intuition score."
+              }
+            },
+            {
+              "name": "Judgment's Hammer",
+              "value": "Judgment's Hammer",
+              "description": "Your divine fury is a hammer that crashes down upon the unrighteous.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Piety",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "3 + I holy damage; A < WEAK, prone",
+                "tier2": "6 + I holy damage; A < AVERAGE, prone",
+                "tier3": "9 + I holy damage; A < STRONG, prone and can't stand (save ends)"
+              }
+            },
+            {
+              "name": "Violence Will Not Aid Thee",
+              "value": "Violence Will Not Aid Thee",
+              "description": "After some holy lightning, your enemy will think twice about their next attack.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Piety",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Intuition",
+                "tier1": "3 + I lightning damage",
+                "tier2": "6 + I lightning damage",
+                "tier3": "9 + I lightning damage",
+                "effect": "The first time on a turn that the target deals damage to another creature, the target of this ability takes 1d10 lightning damage (save ends)."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Conduit",
+          "kind": "ability",
+          "short": "5-Piety",
+          "count": 1,
+          "options": [
+            {
+              "name": "Corruption's Curse",
+              "value": "Corruption's Curse",
+              "description": "Cursed by you, your enemy takes more damage from your allies.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Piety",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "3 + I corruption damage; M < WEAK, damage weakness 5 (save ends)",
+                "tier2": "6 + I corruption damage; M < AVERAGE, damage weakness 5 (save ends)",
+                "tier3": "9 + I corruption damage; M < STRONG, damage weakness 5 (save ends)"
+              }
+            },
+            {
+              "name": "Curse of Terror",
+              "value": "Curse of Terror",
+              "description": "Fear of divine judgment overwhelms your foe.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Piety",
+                "keywords": "Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Intuition",
+                "tier1": "6 + I holy damage; I < WEAK, frightened (save ends)",
+                "tier2": "9 + I holy damage; I < AVERAGE, frightened (save ends)",
+                "tier3": "13 + I holy damage; I < STRONG, frightened (save ends)"
+              }
+            },
+            {
+              "name": "Faith Is Our Armor",
+              "value": "Faith Is Our Armor",
+              "description": "The heroes' armor glows with golden light, granting divine protection.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Piety",
+                "keywords": "Magic, Ranged",
+                "distance": "Ranged 10",
+                "target": "Four allies",
+                "power_roll": "Intuition",
+                "tier1": "The target gains 5 temporary Stamina.",
+                "tier2": "The target gains 10 temporary Stamina.",
+                "tier3": "The target gains 15 temporary Stamina.",
+                "effect": "You can target yourself instead of one ally with this ability."
+              }
+            },
+            {
+              "name": "Sermon of Grace",
+              "value": "Sermon of Grace",
+              "description": "You inspire your allies with tales of your saint's great deeds.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Piety",
+                "keywords": "Area, Magic",
+                "distance": "4 burst",
+                "target": "Each ally in the area",
+                "effect": "Each target can spend a recovery. Additionally, each target can use a free triggered action to end one effect on them that is ended by a saving throw or that ends at the end of their turn, or to stand up if prone."
+              }
+            }
+          ]
         }
       ]
     },
@@ -728,7 +1223,7 @@
       "kits": 0,
       "kit_note": "Elementalists don't use a kit. They choose an enchantment and a ward instead.",
       "subclasses_text": "Earth, Fire, Green, Void",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Elementalist",
           "gives": [
@@ -875,6 +1370,283 @@
               "description": "Knowing about the many worlds of the timescape"
             }
           ]
+        },
+        {
+          "label": "Elementalist",
+          "kind": "ability",
+          "short": "signature",
+          "count": 2,
+          "options": [
+            {
+              "name": "Afflict a Bountiful Decay",
+              "value": "Afflict a Bountiful Decay",
+              "description": "Your curse causes your foe's flesh to rot off as spores that aid your allies.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Green, Magic, Ranged, Rot, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "2 + R corruption damage",
+                "tier2": "4 + R corruption damage",
+                "tier3": "6 + R corruption damage",
+                "effect": "Choose yourself or one ally within distance. That character can end one effect on them that is ended by a saving throw or that ends at the end of their turn."
+              }
+            },
+            {
+              "name": "Bifurcated Incineration",
+              "value": "Bifurcated Incineration",
+              "description": "Two jets of flame lance out at your command.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Fire, Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "Two creatures or objects",
+                "power_roll": "Reason",
+                "tier1": "2 fire damage",
+                "tier2": "4 fire damage",
+                "tier3": "6 fire damage"
+              }
+            },
+            {
+              "name": "Grasp of Beyond",
+              "value": "Grasp of Beyond",
+              "description": "You absorb the life energy of another creature and use it to teleport.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Melee, Strike, Void",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "3 + R corruption damage",
+                "tier2": "6 + R corruption damage",
+                "tier3": "9 + R corruption damage",
+                "effect": "You can teleport up to a number of squares equal to your Reason score."
+              }
+            },
+            {
+              "name": "Meteoric Introduction",
+              "value": "Meteoric Introduction",
+              "description": "You give your enemy a gentle tap-like an asteroid impact.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Earth, Magic, Melee, Strike",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Reason",
+                "tier1": "3 + R damage; push 2",
+                "tier2": "5 + R damage; push 3",
+                "tier3": "8 + R damage; push 4"
+              }
+            },
+            {
+              "name": "Ray of Agonizing Self-Reflection",
+              "value": "Ray of Agonizing Self-Reflection",
+              "description": "You inflict pain and doubt in equal measure.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike, Void",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Reason",
+                "tier1": "2 + R corruption damage; R < WEAK, slowed (save ends)",
+                "tier2": "4 + R corruption damage; R < AVERAGE, slowed (save ends)",
+                "tier3": "6 + R corruption damage; R < STRONG, slowed (save ends)"
+              }
+            },
+            {
+              "name": "The Green Within, the Green Without",
+              "value": "The Green Within, the Green Without",
+              "description": "Whipping vines erupt from a foe's body to grasp at another close by.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Green, Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "2 + R damage",
+                "tier2": "5 + R damage",
+                "tier3": "7 + R damage",
+                "effect": "You slide one creature within 10 squares of the target up to 2 squares."
+              }
+            },
+            {
+              "name": "Unquiet Ground",
+              "value": "Unquiet Ground",
+              "description": "A sudden storm of detritus assaults your foes and leaves them struggling to move.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Area, Earth, Magic, Ranged",
+                "distance": "2 cube within 10",
+                "target": "Each enemy in the area",
+                "power_roll": "Reason",
+                "tier1": "2 damage",
+                "tier2": "5 damage",
+                "tier3": "7 damage",
+                "effect": "The ground beneath the area is difficult terrain for enemies."
+              }
+            },
+            {
+              "name": "Viscous Fire",
+              "value": "Viscous Fire",
+              "description": "A jet of heavy fire erupts where you strike.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Fire, Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Reason",
+                "tier1": "2 + R fire damage; push 2",
+                "tier2": "5 + R fire damage; push 3",
+                "tier3": "7 + R fire damage; push 4"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Elementalist",
+          "kind": "ability",
+          "short": "3-Essence",
+          "count": 1,
+          "options": [
+            {
+              "name": "Behold the Mystery",
+              "value": "Behold the Mystery",
+              "description": "You open a rift into the void to harry your foes.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Essence",
+                "keywords": "Area, Magic, Ranged, Void",
+                "distance": "3 cube within 10",
+                "target": "Each enemy in the area",
+                "power_roll": "Reason",
+                "tier1": "2 psychic damage",
+                "tier2": "4 psychic damage",
+                "tier3": "6 psychic damage"
+              }
+            },
+            {
+              "name": "Invigorating Growth",
+              "value": "Invigorating Growth",
+              "description": "Mushrooms erupt from a foe, sapping their vitality to spread strengthening spores.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Essence",
+                "keywords": "Green, Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "4 + R poison damage",
+                "tier2": "7 + R poison damage",
+                "tier3": "11 + R poison damage",
+                "effect": "Mushrooms cover the target's body. While the mushrooms are on the target, you and any ally adjacent to the target gain 1 surge whenever the target takes damage. The mushrooms can be removed by the target or an adjacent creature as a main action."
+              }
+            },
+            {
+              "name": "Ripples in the Earth",
+              "value": "Ripples in the Earth",
+              "description": "Like a stone was dropped into a pond, waves in the earth radiate from you.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Essence",
+                "keywords": "Area, Earth, Magic",
+                "distance": "2 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Reason",
+                "tier1": "3 damage",
+                "tier2": "5 damage",
+                "tier3": "8 damage; M < STRONG, prone",
+                "effect": "You must be touching the ground to use this ability. Additionally, you can choose a square of ground in the area that is unoccupied or is occupied by you or any ally. A pillar of earth rises out of the ground in that square, with a height in squares up to your Reason score. The pillar can't collide with any creatures or objects, nor can it force creatures raised by it to collide with other creatures or objects."
+              }
+            },
+            {
+              "name": "The Flesh, a Crucible",
+              "value": "The Flesh, a Crucible",
+              "description": "Fire engulfs your target and continues to churn.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Essence",
+                "keywords": "Fire, Magic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Reason",
+                "tier1": "5 + R fire damage",
+                "tier2": "8 + R fire damage",
+                "tier3": "11 + R fire damage"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Elementalist",
+          "kind": "ability",
+          "short": "5-Essence",
+          "count": 1,
+          "options": [
+            {
+              "name": "Conflagration",
+              "value": "Conflagration",
+              "description": "A storm of fire descends upon your enemies.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Essence",
+                "keywords": "Area, Fire, Magic, Ranged",
+                "distance": "3 cube within 10",
+                "target": "Each enemy in the area",
+                "power_roll": "Reason",
+                "tier1": "4 fire damage",
+                "tier2": "6 fire damage",
+                "tier3": "10 fire damage"
+              }
+            },
+            {
+              "name": "Instantaneous Excavation",
+              "value": "Instantaneous Excavation",
+              "description": "The surface of the world around you opens up to swallow foes.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Essence",
+                "keywords": "Earth, Magic, Ranged",
+                "distance": "Ranged 10",
+                "target": "Special",
+                "power_roll": "Reason",
+                "tier1": "The target can shift 1 square from the edge of the hole to the nearest unoccupied space of their choice.",
+                "tier2": "The target falls into the hole.",
+                "tier3": "The target falls into the hole and can't reduce the height of the fall.",
+                "effect": "You open up two holes with 1-square openings that are 4 squares deep, which can be placed on any mundane surface within distance. You can place these holes next to each other to create fewer holes with wider openings. When the holes open, make a separate power roll for each creature on the ground above a hole and small enough to fall in. (You can't score a critical hit with this ability because it uses a maneuver.)"
+              }
+            },
+            {
+              "name": "No More Than a Breeze",
+              "value": "No More Than a Breeze",
+              "description": "The material substance of a creature shreds away at your command.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Essence",
+                "keywords": "Magic, Ranged, Void",
+                "distance": "Ranged 10",
+                "target": "Self or one ally",
+                "effect": "Until the start of your next turn, the target can move through solid matter, they ignore difficult terrain, and their movement can't provoke opportunity attacks. If the target ends their turn inside solid matter, they are forced out into the space where they entered it and this effect ends."
+              }
+            },
+            {
+              "name": "Test of Rain",
+              "value": "Test of Rain",
+              "description": "You call down a rain that burns your enemies and restores your allies.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Essence",
+                "keywords": "Area, Green, Magic, Ranged",
+                "distance": "3 cube within 10",
+                "target": "Each enemy in the area",
+                "power_roll": "Reason",
+                "tier1": "4 acid damage",
+                "tier2": "6 acid damage",
+                "tier3": "10 acid damage",
+                "effect": "You can end one effect on yourself that is ended by a saving throw or that ends at the end of your turn. Each ally in the area also gains this benefit."
+              }
+            }
+          ]
         }
       ]
     },
@@ -913,7 +1685,7 @@
           "name": "Berserker",
           "summary": "Berserkers turn ferocity into physical might.",
           "description": "You have the Lift skill. 1st-level features: a kit, and Primordial Strength, which adds your Might score to damage when a weapon strike hits an object or you push a creature into one. Growing Ferocity gives Might-based benefits as your ferocity rises. Triggered action: Lines of Force.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Berserker",
               "gives": [
@@ -929,7 +1701,7 @@
           "name": "Reaver",
           "summary": "Reavers turn ferocity into instinct and cunning.",
           "description": "You have the Hide skill. 1st-level features: a kit, and Primordial Cunning, which means you are never surprised and can slide a target instead of pushing it. Growing Ferocity gives Agility-based benefits as your ferocity rises. Triggered action: Unearthly Reflexes.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Reaver",
               "gives": [
@@ -947,7 +1719,7 @@
           "description": "You have the Track skill. 1st-level features: Beast Shape, which lets you use a stormwight kit, and Relentless Hunter, which gives you an edge on Track tests. Triggered action: Furious Change.",
           "kits": 0,
           "kit_note": "Stormwight furies use a stormwight kit (Boren, Corven, Raden or Vuken) instead of these kits. Chronicle doesn't list the stormwight kits yet.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Stormwight",
               "gives": [
@@ -963,7 +1735,7 @@
       "kits": 1,
       "kit_note": "Berserker and reaver furies use a kit. Stormwight furies use a stormwight kit instead.",
       "subclasses_text": "Berserker, Reaver, Stormwight",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Fury",
           "gives": [
@@ -1110,6 +1882,221 @@
               "description": "Follow a trail that another creature has left behind"
             }
           ]
+        },
+        {
+          "label": "Fury",
+          "kind": "ability",
+          "short": "signature",
+          "count": 1,
+          "options": [
+            {
+              "name": "Brutal Slam",
+              "value": "Brutal Slam",
+              "description": "The heavy impact of your weapon attacks drives your foes ever back.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M damage; push 1",
+                "tier2": "6 + M damage; push 2",
+                "tier3": "9 + M damage; push 4"
+              }
+            },
+            {
+              "name": "Hit and Run",
+              "value": "Hit and Run",
+              "description": "Staying in constant motion helps you slip out of reach after a brutal assault.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "2 + M damage",
+                "tier2": "5 + M damage",
+                "tier3": "7 + M damage; A < STRONG, slowed (save ends)",
+                "effect": "You can shift 1 square."
+              }
+            },
+            {
+              "name": "Impaled!",
+              "value": "Impaled!",
+              "description": "You skewer your enemy like a boar upon a spit.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature of your size or smaller",
+                "power_roll": "Might",
+                "tier1": "2 + M damage; M < WEAK, grabbed",
+                "tier2": "5 + M damage; M < AVERAGE, grabbed",
+                "tier3": "7 + M damage; M < STRONG, grabbed"
+              }
+            },
+            {
+              "name": "To the Death!",
+              "value": "To the Death!",
+              "description": "Your reckless assault leaves you tactically vulnerable.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M damage",
+                "tier2": "6 + M damage",
+                "tier3": "9 + M damage",
+                "effect": "You gain 2 surges, and the target can make an opportunity attack against you as a free triggered action."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Fury",
+          "kind": "ability",
+          "short": "3-Ferocity",
+          "count": 1,
+          "options": [
+            {
+              "name": "Back!",
+              "value": "Back!",
+              "description": "You hew about you with your mighty weapon, hurling enemies backward.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Area, Melee, Weapon",
+                "distance": "1 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Might",
+                "tier1": "5 damage",
+                "tier2": "8 damage; push 1",
+                "tier3": "11 damage; push 3"
+              }
+            },
+            {
+              "name": "Out of the Way!",
+              "value": "Out of the Way!",
+              "description": "Your enemies will clear your path—whether they want to or not.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "3 + M damage; slide 2",
+                "tier2": "5 + M damage; slide 3",
+                "tier3": "8 + M damage; slide 5",
+                "effect": "When you slide the target, you can move into any square they leave. If you take damage from an opportunity attack by moving this way, the target takes the same damage."
+              }
+            },
+            {
+              "name": "Tide of Death",
+              "value": "Tide of Death",
+              "description": "Teach them the folly of lining up for you.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Melee, Weapon",
+                "distance": "Self; see below",
+                "target": "Self",
+                "power_roll": "Might",
+                "tier1": "2 damage",
+                "tier2": "3 damage",
+                "tier3": "5 damage",
+                "effect": "You move up to your speed in a straight line, and enemy squares are not difficult terrain for this movement. You can end this movement in a creature's space and move them to an adjacent unoccupied space. You make one power roll that targets each enemy whose space you move through.\n\nThe last target you damage takes extra damage equal to your Might score for each opportunity attack you trigger during your move."
+              }
+            },
+            {
+              "name": "Your Entrails Are Your Extrails!",
+              "value": "Your Entrails Are Your Extrails!",
+              "description": "Hard for them to fight when they're busy holding in their giblets.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M damage; M < WEAK, bleeding (save ends)",
+                "tier2": "5 + M damage; M < AVERAGE, bleeding (save ends)",
+                "tier3": "8 + M damage; M < STRONG, bleeding (save ends)",
+                "effect": "While bleeding this way, the target takes damage equal to your Might score at the end of each of your turns."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Fury",
+          "kind": "ability",
+          "short": "5-Ferocity",
+          "count": 1,
+          "options": [
+            {
+              "name": "Blood for Blood!",
+              "value": "Blood for Blood!",
+              "description": "See how well they fight after you've bled them dry.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Ferocity",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "4 + M damage; M < WEAK, bleeding and weakened (save ends)",
+                "tier2": "6 + M damage; M < AVERAGE, bleeding and weakened (save ends)",
+                "tier3": "10 + M damage; M < STRONG, bleeding and weakened (save ends)",
+                "effect": "You can deal 1d6 damage to yourself to deal an extra 1d6 damage to the target."
+              }
+            },
+            {
+              "name": "Make Peace With Your God!",
+              "value": "Make Peace With Your God!",
+              "description": "Anger is your energy.",
+              "ability": {
+                "action_type": "Free maneuver",
+                "cost": "5 Ferocity",
+                "distance": "Self",
+                "target": "Self",
+                "effect": "You gain 1 surge, and the next ability roll you make this turn automatically obtains a tier 3 outcome."
+              }
+            },
+            {
+              "name": "Thunder Roar",
+              "value": "Thunder Roar",
+              "description": "You unleash a howl that hurls your enemies back.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Ferocity",
+                "keywords": "Area, Melee, Weapon",
+                "distance": "5 x 1 line within 1",
+                "target": "Each enemy in the area",
+                "power_roll": "Might",
+                "tier1": "6 damage; push 2",
+                "tier2": "9 damage; push 4",
+                "tier3": "13 damage; push 6",
+                "effect": "The targets are force moved one at a time, starting with the target nearest to you, and can be pushed into other targets in the same line."
+              }
+            },
+            {
+              "name": "To the Uttermost End",
+              "value": "To the Uttermost End",
+              "description": "You gut your life force to ensure a foe's demise.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Ferocity",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "7 + M damage",
+                "tier2": "11 + M damage",
+                "tier3": "16 + M damage"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1148,7 +2135,7 @@
           "name": "Chronokinetic",
           "summary": "Chronokinetic nulls move through the flow of time as another dimension.",
           "description": "You gain one skill from the lore group. 1st-level feature Chronokinetic Mastery: whenever you use Inertial Shield, you can use the Disengage move action as a free triggered action. As your discipline grows you gain more: at 2, Disengage before or after Knockback; at 4, 1 surge the first time on a turn you willingly move as part of an ability; at 6, an edge on Grab and Knockback.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Chronokinetic",
               "count": 1,
@@ -1233,7 +2220,7 @@
           "name": "Cryokinetic",
           "summary": "Cryokinetic nulls tap absolute cold and manifest it in their bodies.",
           "description": "You gain one skill from the crafting group. 1st-level feature Cryokinetic Mastery: whenever you use Inertial Shield, you can then use the Grab maneuver as a free triggered action. As your discipline grows you gain more: at 2, Knockback targets one more creature and your psionic untyped damage can be cold; at 4, 1 surge the first time on a turn you grab a creature or an enemy moves in your Null Field; at 6, an edge on Grab and Knockback.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Cryokinetic",
               "count": 1,
@@ -1306,7 +2293,7 @@
           "name": "Metakinetic",
           "summary": "Metakinetic nulls see through the universe's illusions to understand their bodies and psionic potential.",
           "description": "You gain one skill from the exploration group. 1st-level feature Metakinetic Mastery: whenever you use Inertial Shield, you can then use the Knockback maneuver as a free triggered action. As your discipline grows you gain more: at 2, Knockback moves the target extra squares equal to your Intuition score; at 4, 1 surge the first time in a round you take damage or are force moved; at 6, an edge on Grab and Knockback.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Metakinetic",
               "count": 1,
@@ -1379,7 +2366,7 @@
       "kits": 0,
       "kit_note": "Nulls don't use a kit. They choose a psionic augmentation instead.",
       "subclasses_text": "Chronokinetic, Cryokinetic, Metakinetic",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Null",
           "gives": [
@@ -1544,6 +2531,285 @@
               "description": "Knowing about the many worlds of the timescape"
             }
           ]
+        },
+        {
+          "label": "Null",
+          "kind": "ability",
+          "short": "signature",
+          "count": 2,
+          "options": [
+            {
+              "name": "Dance of Blows",
+              "value": "Dance of Blows",
+              "description": "You strike everywhere at once, tricking an enemy into moving out of position.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Area, Psionic, Weapon",
+                "distance": "1 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Agility",
+                "tier1": "3 damage",
+                "tier2": "4 damage",
+                "tier3": "5 damage",
+                "effect": "You can slide one adjacent enemy up to a number of squares equal to your Intuition score."
+              }
+            },
+            {
+              "name": "Faster Than the Eye",
+              "value": "Faster Than the Eye",
+              "description": "You strike so quickly that your hands become a blur.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "Two creatures or objects",
+                "power_roll": "Agility",
+                "tier1": "4 damage",
+                "tier2": "5 damage",
+                "tier3": "7 damage",
+                "effect": "You can deal damage equal to your Agility score to one creature or object adjacent to you."
+              }
+            },
+            {
+              "name": "Inertial Step",
+              "value": "Inertial Step",
+              "description": "You flit about the battlefield and take an opportunistic strike.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "5 + A damage",
+                "tier2": "7 + A damage",
+                "tier3": "10 + A damage",
+                "effect": "You can shift up to half your speed before or after you make this strike."
+              }
+            },
+            {
+              "name": "Joint Lock",
+              "value": "Joint Lock",
+              "description": "You contort your enemy's body into a stance they struggle to escape from.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "4 + A damage; A < WEAK, grabbed",
+                "tier2": "7 + A damage; A < AVERAGE, grabbed",
+                "tier3": "9 + A damage; A < STRONG, grabbed"
+              }
+            },
+            {
+              "name": "Kinetic Strike",
+              "value": "Kinetic Strike",
+              "description": "Your opponent staggers. They cannot ignore you.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "4 + A damage; taunted (eot)",
+                "tier2": "5 + A damage; taunted (eot), slide 1",
+                "tier3": "6 + A damage; taunted (eot), slide 2"
+              }
+            },
+            {
+              "name": "Magnetic Strike",
+              "value": "Magnetic Strike",
+              "description": "The force of your blow extends past the limits of your body, pulling your enemy closer.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 2",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "5 + A psychic damage; vertical pull 1",
+                "tier2": "8 + A psychic damage; vertical pull 2",
+                "tier3": "11 + A psychic damage; vertical pull 3"
+              }
+            },
+            {
+              "name": "Phase Inversion Strike",
+              "value": "Phase Inversion Strike",
+              "description": "You step momentarily out of phase as you pull an enemy through you.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "4 + A damage; push 2",
+                "tier2": "6 + A damage; push 4",
+                "tier3": "8 + A damage; push 6",
+                "effect": "Before the push is resolved, you teleport the target to a square adjacent to you and opposite the one they started in. If the target can't be teleported this way, you can't push them."
+              }
+            },
+            {
+              "name": "Pressure Points",
+              "value": "Pressure Points",
+              "description": "You strike at key nerve clusters to leave your foe staggered.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "4 + A damage; A < WEAK, weakened (save ends)",
+                "tier2": "7 + A damage; A < AVERAGE, weakened (save ends)",
+                "tier3": "9 + A damage; A < STRONG, weakened (save ends)"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Null",
+          "kind": "ability",
+          "short": "3-Discipline",
+          "count": 1,
+          "options": [
+            {
+              "name": "Chronal Spike",
+              "value": "Chronal Spike",
+              "description": "You foresee the best moment to strike, then exploit it.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Discipline",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "7 + A damage",
+                "tier2": "10 + A damage",
+                "tier3": "13 + A damage",
+                "effect": "You can shift up to half your speed before or after you make this strike. Additionally, whenever an effect lets you make a free strike or use a signature ability, you can use this ability instead, paying its discipline cost as usual."
+              }
+            },
+            {
+              "name": "Psychic Pulse",
+              "value": "Psychic Pulse",
+              "description": "A burst of psionic energy interferes with your enemy's synapses.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "3 Discipline",
+                "keywords": "Area, Psionic",
+                "distance": "2 burst",
+                "target": "Each enemy in the area",
+                "effect": "Each target takes psychic damage equal to twice your Intuition score. Until the start of your next turn, the size of your Null Field ability increases by 1. At the end of your current turn, each enemy in the area of your Null Field ability takes psychic damage equal to your Intuition score."
+              }
+            },
+            {
+              "name": "Relentless Nemesis",
+              "value": "Relentless Nemesis",
+              "description": "You strike, and for the next few moments, your enemy can't escape you.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Discipline",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "6 + A damage",
+                "tier2": "8 + A damage",
+                "tier3": "12 + A damage",
+                "effect": "Until the start of your next turn, whenever the target finishes moving or being force moved, you can use a free triggered action to shift up to your speed. You must end this shift adjacent to the target."
+              }
+            },
+            {
+              "name": "Stunning Blow",
+              "value": "Stunning Blow",
+              "description": "You focus your psionic technique into a concussive punch.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Discipline",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "4 + A damage; I < WEAK, dazed and slowed (save ends)",
+                "tier2": "5 + A damage; I < AVERAGE, dazed and slowed (save ends)",
+                "tier3": "7 + A damage; I < STRONG, dazed and slowed (save ends)"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Null",
+          "kind": "ability",
+          "short": "5-Discipline",
+          "count": 1,
+          "options": [
+            {
+              "name": "A Squad Unto Myself",
+              "value": "A Squad Unto Myself",
+              "description": "You move so quickly, it seems as though an army assaulted your foes.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Discipline",
+                "keywords": "Area, Psionic, Weapon",
+                "distance": "2 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Agility",
+                "tier1": "6 damage",
+                "tier2": "9 damage",
+                "tier3": "13 damage",
+                "effect": "You can take the disengage move action as a free maneuver before or after you use this ability."
+              }
+            },
+            {
+              "name": "Arcane Disruptor",
+              "value": "Arcane Disruptor",
+              "description": "Your blow reorders a foe's body, causing pain if they attempt to channel sorcery.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Discipline",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "8 + A psychic damage; M < WEAK, weakened (save ends)",
+                "tier2": "12 + A psychic damage; M < AVERAGE, weakened (save ends)",
+                "tier3": "16 + A psychic damage; M < STRONG, weakened (save ends)",
+                "effect": "While weakened this way, the target takes damage equal to your Intuition score whenever they use a supernatural ability that costs Malice."
+              }
+            },
+            {
+              "name": "Impart Force",
+              "value": "Impart Force",
+              "description": "A single touch from you, and your enemy flies backward.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Discipline",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "Push 3",
+                "tier2": "Push 5",
+                "tier3": "Push 7",
+                "effect": "An object you target must be your size or smaller. You gain an edge on this ability. Additionally, for each square you push the target, they take 1 psychic damage."
+              }
+            },
+            {
+              "name": "Phase Strike",
+              "value": "Phase Strike",
+              "description": "For a moment, your foe slips out of phase with this manifold.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Discipline",
+                "keywords": "Melee, Psionic, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "3 + A psychic damage; I < WEAK, the target goes out of phase (save ends)",
+                "tier2": "4 + A psychic damage; I < AVERAGE, the target goes out of phase (save ends)",
+                "tier3": "6 + A psychic damage; I < STRONG, the target goes out of phase (save ends)",
+                "effect": "A target who goes out of phase is slowed, has their stability reduced by 2, and can't obtain a tier 3 outcome on ability rolls."
+              }
+            }
+          ]
         }
       ]
     },
@@ -1582,7 +2848,7 @@
           "name": "College of Black Ash",
           "summary": "The college that founded the shadow art, known for teleportation, shadows and darkness.",
           "description": "You have the Magic skill. 1st-level feature Black Ash Teleport: a maneuver to teleport up to 5 squares, with a free Hide and 1 surge if it ends in cover or concealment, and 1 more square per insight spent. Triggered action: In All This Confusion.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "College of Black Ash",
               "gives": [
@@ -1598,7 +2864,7 @@
           "name": "College of Caustic Alchemy",
           "summary": "The college of acids, bombs and poisons for exceptional assassins.",
           "description": "You have the Alchemy skill. 1st-level features: Coat the Blade, a maneuver that gives you 2 surges which can deal poison damage, and Smoke Bomb, which lets you Hide while observed and shift your Agility score in squares first. Triggered action: Defensive Roll.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "College of Caustic Alchemy",
               "gives": [
@@ -1614,7 +2880,7 @@
           "name": "College of the Harlequin Mask",
           "summary": "The college of illusion magic for infiltration and orchestrated chaos.",
           "description": "You have the Lie skill. 1st-level feature I'm No Threat: a maneuver that makes you look harmless, giving your strikes an edge and +1 shift distance on Disengage until you harm or touch a creature. Triggered action: Clever Trick.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "College of the Harlequin Mask",
               "gives": [
@@ -1632,7 +2898,7 @@
       ],
       "kits": 1,
       "subclasses_text": "College of Black Ash, College of Caustic Alchemy, College of the Harlequin Mask",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Shadow",
           "gives": [
@@ -1867,6 +3133,222 @@
               "description": "Follow a trail that another creature has left behind"
             }
           ]
+        },
+        {
+          "label": "Shadow",
+          "kind": "ability",
+          "short": "signature",
+          "count": 1,
+          "options": [
+            {
+              "name": "Gasping in Pain",
+              "value": "Gasping in Pain",
+              "description": "Your precise strikes let your allies take advantage of a target's agony.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "3 + A damage",
+                "tier2": "5 + A damage",
+                "tier3": "8 + A damage; I < STRONG, prone",
+                "effect": "One ally within 5 squares of the target gains 1 surge."
+              }
+            },
+            {
+              "name": "I Work Better Alone",
+              "value": "I Work Better Alone",
+              "description": "\\\"It's better, just you and me. Isn't it?\\\"",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "3 + A damage",
+                "tier2": "6 + A damage",
+                "tier3": "9 + A damage",
+                "effect": "If the target has none of your allies adjacent to them, you gain 1 surge before making the power roll."
+              }
+            },
+            {
+              "name": "Teamwork Has Its Place",
+              "value": "Teamwork Has Its Place",
+              "description": "You attack an enemy as an ally exposes their weakness.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature or object",
+                "power_roll": "Agility",
+                "tier1": "3 + A damage",
+                "tier2": "6 + A damage",
+                "tier3": "9 + A damage",
+                "effect": "If any ally is adjacent to the target, you gain 1 surge before making the power roll."
+              }
+            },
+            {
+              "name": "You Were Watching the Wrong One",
+              "value": "You Were Watching the Wrong One",
+              "description": "They can't watch both of you at once.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "3 + A damage",
+                "tier2": "5 + A damage",
+                "tier3": "8 + A damage",
+                "effect": "As long as you have one or more allies within 5 squares of the target, you gain 1 surge. If you are flanking the target when you use this ability, choose one ally who is flanking with you. That ally also gains 1 surge."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Shadow",
+          "kind": "ability",
+          "short": "3-Insight",
+          "count": 1,
+          "options": [
+            {
+              "name": "Disorienting Strike",
+              "value": "Disorienting Strike",
+              "description": "Your attack leaves them reeling, allowing you to follow up.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Insight",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "4 + A damage; slide 2",
+                "tier2": "6 + A damage; slide 3",
+                "tier3": "10 + A damage; slide 5",
+                "effect": "You can shift into any square the target leaves when you slide them."
+              }
+            },
+            {
+              "name": "Eviscerate",
+              "value": "Eviscerate",
+              "description": "You leave your foe bleeding out after a devastating attack.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Insight",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "4 + A damage; A < WEAK, bleeding (save ends)",
+                "tier2": "6 + A damage; A < AVERAGE, bleeding (save ends)",
+                "tier3": "10 + A damage; A < STRONG, bleeding (save ends)"
+              }
+            },
+            {
+              "name": "Get In Get Out",
+              "value": "Get In Get Out",
+              "description": "Move unexpectedly, strike fast, and be gone!",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Insight",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "5 + A damage",
+                "tier2": "8 + A damage",
+                "tier3": "11 + A damage",
+                "effect": "You can shift up to your speed, dividing that movement before or after your strike as desired."
+              }
+            },
+            {
+              "name": "Two Throats at Once",
+              "value": "Two Throats at Once",
+              "description": "A bargain.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Insight",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "Two creatures or objects",
+                "power_roll": "Agility",
+                "tier1": "4 damage",
+                "tier2": "6 damage",
+                "tier3": "10 damage"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Shadow",
+          "kind": "ability",
+          "short": "5-Insight",
+          "count": 1,
+          "options": [
+            {
+              "name": "Coup de Grace",
+              "value": "Coup de Grace",
+              "description": "Your blade might be the last thing they see.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Insight",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "2d6 + 7 + A damage",
+                "tier2": "2d6 + 11 + A damage",
+                "tier3": "2d6 + 16 + A damage"
+              }
+            },
+            {
+              "name": "One Hundred Throats",
+              "value": "One Hundred Throats",
+              "description": "As you move across the battlefield, every foe within reach feels your wrath.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Insight",
+                "keywords": "Melee, Weapon",
+                "distance": "Self; see below",
+                "target": "Self",
+                "power_roll": "Agility",
+                "tier1": "3 damage",
+                "tier2": "6 damage",
+                "tier3": "9 damage",
+                "effect": "You shift up to your speed and make one power roll that targets up to three enemies who came adjacent to you during the move."
+              }
+            },
+            {
+              "name": "Setup",
+              "value": "Setup",
+              "description": "Your friends will thank you.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Insight",
+                "keywords": "Ranged, Strike, Weapon",
+                "distance": "Ranged 5",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "6 + A damage; R < WEAK, the target has damage weakness 5 (save ends)",
+                "tier2": "9 + A damage; R < AVERAGE, the target has damage weakness 5 (save ends)",
+                "tier3": "13 + A damage; R < STRONG, the target has damage weakness 5 (save ends)"
+              }
+            },
+            {
+              "name": "Shadowstrike",
+              "value": "Shadowstrike",
+              "description": "They have no idea what the college taught you.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Insight",
+                "keywords": "Magic, Melee, Ranged",
+                "distance": "Self; see below",
+                "target": "Self",
+                "effect": "You use a strike signature ability twice."
+              }
+            }
+          ]
         }
       ],
       "provenance_display": "omissions — The epigraph quotation and its attribution to a named institution are not reproduced; the class description is otherwise complete."
@@ -1918,7 +3400,7 @@
       "kits": 0,
       "kit_note": "Summoners don't use a kit at 1st level. They conjure their own kit at 3rd level.",
       "subclasses_text": "Blight, Graves, Spring, Storms",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Summoner",
           "gives": [
@@ -2119,7 +3601,7 @@
           "name": "Insurgent",
           "summary": "Insurgents do whatever it takes to keep their allies alive, fair play or not.",
           "description": "You gain a skill from the intrigue group. 1st-level feature Covert Operations: you and allies in your presence gain an edge on intrigue tests, and you can use Lead to assist intrigue tests. Triggered action: Advanced Tactics.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Insurgent",
               "count": 1,
@@ -2204,7 +3686,7 @@
           "name": "Mastermind",
           "summary": "Masterminds treat the battlefield as a game board and think steps ahead.",
           "description": "You gain a skill from the lore group. 1st-level feature Studied Commander: heroes with you treat war or battle Discover Lore projects as one category cheaper, and you can test Reason as a respite activity to learn about an upcoming encounter or negotiation. Triggered action: Overwatch.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Mastermind",
               "count": 1,
@@ -2289,7 +3771,7 @@
           "name": "Vanguard",
           "summary": "Vanguards lead from the front lines by force of will and personality.",
           "description": "You gain a skill from the interpersonal group. 1st-level feature Commanding Presence: heroes with you treat their Renown as 2 higher in negotiations and have a double edge on tests to stop combat and start a negotiation. Triggered action: Parry.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Vanguard",
               "count": 1,
@@ -2380,7 +3862,7 @@
       "kits": 2,
       "kit_note": "Tacticians carry two kits and use both signature abilities.",
       "subclasses_text": "Insurgent, Mastermind, Vanguard",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Tactician",
           "gives": [
@@ -2521,6 +4003,143 @@
               "description": "Move through deep liquid"
             }
           ]
+        },
+        {
+          "label": "Tactician",
+          "kind": "ability",
+          "short": "3-Focus",
+          "count": 1,
+          "options": [
+            {
+              "name": "Battle Cry",
+              "value": "Battle Cry",
+              "description": "You shout a phrase that galvanizes your team.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "3 Focus",
+                "keywords": "Ranged",
+                "distance": "Ranged 10",
+                "target": "Three allies",
+                "power_roll": "Reason",
+                "tier1": "Each target gains 1 surge.",
+                "tier2": "Each target gains 2 surges.",
+                "tier3": "Each target gains 3 surges."
+              }
+            },
+            {
+              "name": "Concussive Strike",
+              "value": "Concussive Strike",
+              "description": "Your precise strike leaves your foe struggling to respond.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Focus",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M damage; M < WEAK, dazed (save ends)",
+                "tier2": "5 + M damage; M < AVERAGE, dazed (save ends)",
+                "tier3": "8 + M damage; M < STRONG, dazed (save ends)"
+              }
+            },
+            {
+              "name": "Inspiring Strike",
+              "value": "Inspiring Strike",
+              "description": "Your attack gives an ally hope.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Focus",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "3 + M damage; you or one ally within 10 squares of you can spend a recovery",
+                "tier2": "5 + M damage; you or one ally within 10 squares of you can spend a recovery",
+                "tier3": "8 + M damage; you and one ally within 10 squares of you can spend a recovery, and each of you gains an edge on the next ability roll you make during the encounter"
+              }
+            },
+            {
+              "name": "Squad! Forward!",
+              "value": "Squad! Forward!",
+              "description": "On your command, you and your allies force back the enemy line.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "3 Focus",
+                "keywords": "Ranged",
+                "distance": "Ranged 10",
+                "target": "Self and two allies",
+                "effect": "Each target can move up to their speed."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tactician",
+          "kind": "ability",
+          "short": "5-Focus",
+          "count": 1,
+          "options": [
+            {
+              "name": "Hammer and Anvil",
+              "value": "Hammer and Anvil",
+              "description": "\\\"Let's not argue about who's the hammer and who's the anvil!\\\"",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Focus",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "5 + M damage; one ally within 10 squares of you can use a strike signature ability against the target as a free triggered action",
+                "tier2": "9 + M damage; one ally within 10 squares of you can use a strike signature ability that gains an edge against the target as a free triggered action",
+                "tier3": "12 + M damage; two allies within 10 squares of you can each use a strike signature ability that gains an edge against the target as a free triggered action",
+                "effect": "If the target is reduced to 0 Stamina before one or both chosen allies has made their strike, the ally or allies can pick a different target."
+              }
+            },
+            {
+              "name": "Mind Game",
+              "value": "Mind Game",
+              "description": "Your attack demoralizes your foe. Your allies begin to think you can win.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Focus",
+                "keywords": "Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "4 + M damage; R < WEAK, weakened (save ends)",
+                "tier2": "6 + M damage; R < AVERAGE, weakened (save ends)",
+                "tier3": "10 + M damage; R < STRONG, weakened (save ends)",
+                "effect": "You mark the target.\n\nBefore the start of your next turn, the first time any ally deals damage to any target marked by you, that ally can spend a recovery."
+              }
+            },
+            {
+              "name": "Now!",
+              "value": "Now!",
+              "description": "Your allies wait for your command—then unleash death!",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Focus",
+                "keywords": "Ranged",
+                "distance": "Ranged 10",
+                "target": "Three allies",
+                "effect": "Each target can make a free strike."
+              }
+            },
+            {
+              "name": "This Is What We Planned For",
+              "value": "This Is What We Planned For",
+              "description": "All those coordination drills you made them do finally pay off.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Focus",
+                "keywords": "Ranged",
+                "distance": "Ranged 10",
+                "target": "Two allies",
+                "effect": "Each target who hasn't acted yet this combat round can take their turn in any order immediately after yours."
+              }
+            }
+          ]
         }
       ]
     },
@@ -2574,7 +4193,7 @@
       "kits": 0,
       "kit_note": "Talents don't use a kit. They choose a psionic augmentation and a ward instead.",
       "subclasses_text": "Chronopathy, Telekinesis, Telepathy",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Talent",
           "gives": [
@@ -2743,6 +4362,255 @@
               "description": "Knowing about the many worlds of the timescape"
             }
           ]
+        },
+        {
+          "label": "Talent",
+          "kind": "ability",
+          "short": "signature",
+          "count": 2,
+          "options": [
+            {
+              "name": "Entropic Bolt",
+              "value": "Entropic Bolt",
+              "description": "You advance an enemy's age for a moment.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Chronopathy, Psionic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Presence",
+                "tier1": "2 + P corruption damage; P < WEAK, slowed (save ends)",
+                "tier2": "3 + P corruption damage; P < AVERAGE, slowed (save ends)",
+                "tier3": "5 + P corruption damage; P < STRONG, slowed (save ends)",
+                "effect": "The target takes an extra 1 corruption damage for each additional time they are targeted by this ability during the encounter."
+              }
+            },
+            {
+              "name": "Hoarfrost",
+              "value": "Hoarfrost",
+              "description": "You blast a foe with a pulse of cold energy.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Cryokinesis, Psionic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "2 + R cold damage; M < WEAK, slowed (eot)",
+                "tier2": "4 + R cold damage; M < AVERAGE, slowed (eot)",
+                "tier3": "6 + R cold damage; M < STRONG, slowed (eot)"
+              }
+            },
+            {
+              "name": "Incinerate",
+              "value": "Incinerate",
+              "description": "The air erupts into a column of smokeless flame.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Area, Fire, Psionic, Pyrokinesis, Ranged",
+                "distance": "3 cube within 10",
+                "target": "Each enemy in the area",
+                "power_roll": "Reason",
+                "tier1": "2 fire damage",
+                "tier2": "4 fire damage",
+                "tier3": "6 fire damage",
+                "effect": "A column of fire remains in the area until the start of your next turn. Each enemy who enters the area for the first time in a combat round or starts their turn there takes 2 fire damage."
+              }
+            },
+            {
+              "name": "Kinetic Grip",
+              "value": "Kinetic Grip",
+              "description": "You lift and hurl your foe away from you.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Psionic, Ranged, Telekinesis",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Reason",
+                "tier1": "Slide 2 + R",
+                "tier2": "Slide 4 + R",
+                "tier3": "Slide 6 + R; prone"
+              }
+            },
+            {
+              "name": "Kinetic Pulse",
+              "value": "Kinetic Pulse",
+              "description": "The force of your mind hurls enemies backward.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Area, Psionic, Telepathy",
+                "distance": "1 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Reason",
+                "tier1": "2 psychic damage",
+                "tier2": "5 psychic damage; push 1",
+                "tier3": "7 psychic damage; push 2"
+              }
+            },
+            {
+              "name": "Optic Blast",
+              "value": "Optic Blast",
+              "description": "Your eyes emit rays of powerful enervating force.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Metamorphosis, Psionic, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Reason",
+                "tier1": "2 + R damage; M < WEAK, prone",
+                "tier2": "4 + R damage; M < AVERAGE, prone",
+                "tier3": "6 + R damage; M < STRONG, prone",
+                "effect": "When targeting an object with a solid reflective surface or a creature carrying or wearing such an object (such as a mirror, an unpainted metal shield, or shiny metal plate armor), you can target one additional creature or object within 3 squares of the first target."
+              }
+            },
+            {
+              "name": "Spirit Sword",
+              "value": "Spirit Sword",
+              "description": "You form a blade of mind energy and stab your target, invigorating yourself.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Animapathy, Melee, Psionic, Strike",
+                "distance": "Melee 2",
+                "target": "One creature or object",
+                "power_roll": "Presence",
+                "tier1": "3 + P damage",
+                "tier2": "6 + P damage",
+                "tier3": "9 + P damage",
+                "effect": "You gain 1 surge."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Talent",
+          "kind": "ability",
+          "short": "3-Clarity",
+          "count": 1,
+          "options": [
+            {
+              "name": "Awe",
+              "value": "Awe",
+              "description": "You project psionic energy out to a creature and take on a new visage in their mind.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Clarity",
+                "keywords": "Psionic, Ranged, Strike, Telepathy",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Presence",
+                "tier1": "3 + P psychic damage; I < WEAK, frightened (save ends)",
+                "tier2": "6 + P psychic damage; I < AVERAGE, frightened (save ends)",
+                "tier3": "9 + P psychic damage; I < STRONG, frightened (save ends)",
+                "effect": "If you target an ally, they gain temporary Stamina equal to three times your Presence score, and they can end one effect on them that is ended by a saving throw or that ends at the end of their turn. If you target an enemy, you make a power roll."
+              }
+            },
+            {
+              "name": "Choke",
+              "value": "Choke",
+              "description": "You crush a foe in a telekinetic grip.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Clarity",
+                "keywords": "Psionic, Ranged, Strike, Telekinesis",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "3 + R damage; M < WEAK, slowed (save ends)",
+                "tier2": "5 + R damage; M < AVERAGE, slowed (save ends)",
+                "tier3": "8 + R damage; M < STRONG, restrained (save ends)",
+                "effect": "You can vertical pull the target up to 2 squares. If the target is made restrained by this ability, this forced movement ignores their stability."
+              }
+            },
+            {
+              "name": "Precognition",
+              "value": "Precognition",
+              "description": "You give a target a glimpse into the future so that they're ready for what comes next.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Clarity",
+                "keywords": "Chronopathy, Melee, Psionic",
+                "distance": "Melee 2",
+                "target": "Self or one ally",
+                "effect": "Ability rolls made against the target take a bane until the start of your next turn. Whenever the target takes damage while under this effect, they can use a triggered action to make a free strike against the source of the damage."
+              }
+            },
+            {
+              "name": "Smolder",
+              "value": "Smolder",
+              "description": "Smoke flows from your enemy like tears as their skin begins to blacken and flake.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Clarity",
+                "keywords": "Psionic, Pyrokinesis, Ranged, Strike",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "3 + R damage; R < WEAK, the target has weakness 5 (save ends)",
+                "tier2": "6 + R damage; R < AVERAGE, the target has weakness 5 (save ends)",
+                "tier3": "9 + R damage; R < STRONG, the target has weakness equal to 5 + your Reason score (save ends)",
+                "effect": "Choose the damage type and the weakness for this ability from one of the following: acid, corruption, or fire. The target takes damage before this ability imposes any weakness."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Talent",
+          "kind": "ability",
+          "short": "5-Clarity",
+          "count": 1,
+          "options": [
+            {
+              "name": "Flashback",
+              "value": "Flashback",
+              "description": "The target is thrown several seconds back through time and gets to do it all again.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Clarity",
+                "keywords": "Chronopathy, Psionic, Ranged",
+                "distance": "Ranged 10",
+                "target": "Self or one ally",
+                "effect": "The target uses an ability with a base Heroic Resource cost of 7 or lower that they've previously used this round, without needing to spend the base cost. Augmentations to the ability can be paid for as usual."
+              }
+            },
+            {
+              "name": "Inertia Soak",
+              "value": "Inertia Soak",
+              "description": "Your psionic energy surrounds the target and pushes everything else away from them.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Clarity",
+                "keywords": "Psionic, Ranged, Telekinesis",
+                "distance": "Ranged 10",
+                "target": "Self or one ally",
+                "effect": "The target ignores difficult terrain and takes no damage from forced movement until the start of your next turn. Whenever the target enters a square while under this effect, they can push one adjacent creature up to a number of squares equal to your Reason score. When pushing an ally, the target can ignore that ally's stability. A creature can only be force moved this way once a turn."
+              }
+            },
+            {
+              "name": "Iron",
+              "value": "Iron",
+              "description": "The target's skin turns to hard, dark metal, impenetrable and dense.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Clarity",
+                "keywords": "Metamorphosis, Psionic, Ranged",
+                "distance": "Ranged 10",
+                "target": "Self or one ally",
+                "effect": "The target's stability increases by an amount equal to your Reason score, and they gain 10 temporary Stamina and 2 surges. This stability increase lasts until the target no longer has temporary Stamina from this ability."
+              }
+            },
+            {
+              "name": "Perfect Clarity",
+              "value": "Perfect Clarity",
+              "description": "You clear the mind of nothing but the goal.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Clarity",
+                "keywords": "Psionic, Ranged, Telepathy",
+                "distance": "Ranged 10",
+                "target": "Self or one ally",
+                "effect": "Until the start of your next turn, the target gains a +3 bonus to speed, and they have a double edge on the next power roll they make. If the target obtains a tier 3 outcome on that roll, you gain 1 clarity."
+              }
+            }
+          ]
         }
       ]
     },
@@ -2781,7 +4649,7 @@
           "name": "Auteur",
           "summary": "Auteurs find drama in story and use magic to manipulate events.",
           "description": "You have the Brag skill. 1st-level features: Blocking, a performance that teleports creatures in a 2 aura, and Dramatic Monologue, a maneuver granting an ally an edge or a surge, or giving an enemy a bane.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Auteur",
               "gives": [
@@ -2797,7 +4665,7 @@
           "name": "Duelist",
           "summary": "Duelists find drama in movement done in tandem with another.",
           "description": "You have the Gymnastics skill. 1st-level features: Acrobatics, a 5 aura performance that lets you and allies get a tier 3 outcome on one jump, tumble or climb test, and Star Power, a maneuver giving +2 speed and a minimum tier 2 on your next power roll.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Duelist",
               "gives": [
@@ -2813,7 +4681,7 @@
           "name": "Virtuoso",
           "summary": "Virtuosos find drama in music and song.",
           "description": "You have the Music skill and can play an instrument. 1st-level features: Power Chord, a 2 burst maneuver that pushes enemies, and Virtuoso Performances, the performances Thunder Mother and Ballad of the Beast.",
-          "skill_grants": [
+          "pick_grants": [
             {
               "label": "Virtuoso",
               "gives": [
@@ -2831,7 +4699,7 @@
       ],
       "kits": 1,
       "subclasses_text": "Auteur, Duelist, Virtuoso",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Troubadour",
           "gives": [
@@ -3072,6 +4940,219 @@
               "value": "timescape",
               "group": "Lore",
               "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        },
+        {
+          "label": "Troubadour",
+          "kind": "ability",
+          "short": "signature",
+          "count": 1,
+          "options": [
+            {
+              "name": "Artful Flourish",
+              "value": "Artful Flourish",
+              "description": "And they said practicing fencing was a waste!",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "Two creatures or objects",
+                "power_roll": "Agility",
+                "tier1": "2 damage",
+                "tier2": "5 damage",
+                "tier3": "7 damage",
+                "effect": "You can shift up to 3 squares."
+              }
+            },
+            {
+              "name": "Cutting Sarcasm",
+              "value": "Cutting Sarcasm",
+              "description": "There you are, radiating your usual charisma.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Ranged, Strike, Weapon",
+                "distance": "Ranged 10",
+                "target": "One creature",
+                "power_roll": "Presence",
+                "tier1": "2 + P psychic damage; P < WEAK, bleeding (save ends)",
+                "tier2": "5 + P psychic damage; P < AVERAGE, bleeding (save ends)",
+                "tier3": "7 + P psychic damage; P < STRONG, bleeding (save ends)"
+              }
+            },
+            {
+              "name": "Instigator",
+              "value": "Instigator",
+              "description": "I didn't do it! What?",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Presence",
+                "tier1": "3 + P damage",
+                "tier2": "6 + P damage",
+                "tier3": "9 + P damage",
+                "effect": "The target is taunted by you or a willing ally adjacent to you until the end of the target's next turn."
+              }
+            },
+            {
+              "name": "Witty Banter",
+              "value": "Witty Banter",
+              "description": "A lyrical (and physical) jab insults an enemy and inspires an ally.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Magic, Melee, Ranged, Strike",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature",
+                "power_roll": "Presence",
+                "tier1": "4 + P psychic damage",
+                "tier2": "5 + P psychic damage",
+                "tier3": "7 + P psychic damage",
+                "effect": "One ally within 10 squares of you can end one effect on them that is ended by a saving throw or that ends at the end of their turn."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Troubadour",
+          "kind": "ability",
+          "short": "3-Drama",
+          "count": 1,
+          "options": [
+            {
+              "name": "Harsh Critic",
+              "value": "Harsh Critic",
+              "description": "Just one bad review will ruin their day.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Drama",
+                "keywords": "Magic, Melee, Ranged, Strike",
+                "distance": "Melee 1 or ranged 10",
+                "target": "One creature or object",
+                "power_roll": "Presence",
+                "tier1": "7 + P sonic damage",
+                "tier2": "10 + P sonic damage",
+                "tier3": "13 + P sonic damage",
+                "effect": "The first time the target uses an ability before the start of your next turn, any effects from the ability's tier outcomes other than damage are negated for all targets. Ability effects that always happen regardless of the power roll work as usual."
+              }
+            },
+            {
+              "name": "Hypnotic Overtones",
+              "value": "Hypnotic Overtones",
+              "description": "You produce an entrancing note that twists the senses in a spectacular fashion.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Drama",
+                "keywords": "Area, Magic",
+                "distance": "2 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Presence",
+                "tier1": "Slide 1; I < WEAK, dazed (save ends)",
+                "tier2": "Slide 1; I < AVERAGE, dazed (save ends)",
+                "tier3": "Slide 2; I < STRONG, dazed (save ends)"
+              }
+            },
+            {
+              "name": "Quick Rewrite",
+              "value": "Quick Rewrite",
+              "description": "You write something unexpected into the scene that hinders your enemy.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Drama",
+                "keywords": "Area, Magic, Ranged",
+                "distance": "3 cube within 10",
+                "target": "Each enemy in the area",
+                "power_roll": "Presence",
+                "tier1": "4 damage; P < WEAK, slowed (save ends)",
+                "tier2": "5 damage; P < AVERAGE, slowed (save ends)",
+                "tier3": "6 damage; P < STRONG, restrained (save ends)",
+                "effect": "The area is difficult terrain for enemies."
+              }
+            },
+            {
+              "name": "Upstage",
+              "value": "Upstage",
+              "description": "As you bob and weave through the crowd, you can't help but leave the audience wanting more.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "3 Drama",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Self; see below",
+                "target": "Self",
+                "power_roll": "Agility or Presence",
+                "tier1": "Taunted (eot); A < WEAK, prone",
+                "tier2": "Taunted (eot); A < AVERAGE, prone",
+                "tier3": "Taunted (eot); A < STRONG, prone and can't stand (eot)",
+                "effect": "You shift up to your speed. You make one power roll that targets each enemy you move adjacent to during this shift."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Troubadour",
+          "kind": "ability",
+          "short": "5-Drama",
+          "count": 1,
+          "options": [
+            {
+              "name": "Dramatic Reversal",
+              "value": "Dramatic Reversal",
+              "description": "Give the audience a surprise.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Drama",
+                "keywords": "Area, Magic",
+                "distance": "3 burst",
+                "target": "Self and each ally in the area",
+                "power_roll": "Presence",
+                "tier1": "The target can shift 1 square and make a free strike.",
+                "tier2": "The target can shift up to 2 squares and make a free strike that gains an edge.",
+                "tier3": "The target can shift up to 3 squares and make a free strike that gains an edge, then can spend a recovery."
+              }
+            },
+            {
+              "name": "Fake Your Death",
+              "value": "Fake Your Death",
+              "description": "O happy dagger, this is thy sheath!",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Drama",
+                "keywords": "Magic",
+                "distance": "Self",
+                "target": "Self",
+                "effect": "You turn invisible and create a magical illusion of your corpse falling in your space. While you are invisible, you gain a +3 bonus to speed and you ignore difficult terrain. The illusion and your invisibility last until the end of your next turn, or until the illusion is interacted with, you take damage, or you use a main action or a maneuver."
+              }
+            },
+            {
+              "name": "Flip the Script",
+              "value": "Flip the Script",
+              "description": "You try a different take on events, justifying the new locations everyone ended up in.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Drama",
+                "keywords": "Area, Magic",
+                "distance": "3 burst",
+                "target": "Self and each ally in the area",
+                "effect": "Each target can teleport up to 5 squares. Any teleported target who was slowed is no longer slowed."
+              }
+            },
+            {
+              "name": "Method Acting",
+              "value": "Method Acting",
+              "description": "They're so hurt by your performance, you start to believe it yourself.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Drama",
+                "keywords": "Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Agility",
+                "tier1": "6 + A damage; P < WEAK, weakened (save ends)",
+                "tier2": "10 + A damage; P < AVERAGE, weakened (save ends)",
+                "tier3": "14 + A damage; P < STRONG, weakened (save ends)",
+                "effect": "You can become bleeding (save ends) to deal an extra 5 corruption damage to the target."
+              }
             }
           ]
         }
