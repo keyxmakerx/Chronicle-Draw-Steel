@@ -6429,9 +6429,13 @@
         var given = n.getAttribute ? n.getAttribute('data-cs-given-skill') : null;
         return given || (n.checked ? n.value : null);
       }).filter(Boolean));
-      var langs = cleanList([].map.call(root.querySelectorAll('[data-cs-lang-chip]'), function (n) {
+      var langNames = [].map.call(root.querySelectorAll('[data-cs-lang-chip]'), function (n) {
         return n.getAttribute('data-cs-lang-chip');
-      }).filter(Boolean));
+      });
+      // A name still in the search box when Save is pressed is kept, as the old comma box kept it.
+      var typed = root.querySelector('[data-cs-lang-q]');
+      if (typed && typed.value && String(typed.value).trim()) langNames.push(languageSpelling(editRefs['languages.json'] || [], String(typed.value).trim()));
+      var langs = cleanList(langNames.filter(Boolean));
       var bad = listProblem(skills, 'skills') || listProblem(langs, 'languages');
       return bad ? { problem: bad } : { patch: { skills_json: JSON.stringify(skills), languages_json: JSON.stringify(langs) } };
     }
@@ -9253,7 +9257,7 @@
       '[data-sheet] .sh-lchip-x:focus-visible { outline:2px solid var(--paper-accent,#7c3aed);outline-offset:1px; }',
       '[data-sheet] .sh-lang { display:grid;gap:8px; }',
       '[data-sheet] .sh-lang-box { position:relative; }',
-      '[data-sheet] .sh-lang-list { list-style:none;margin:4px 0 0;padding:4px;position:absolute;left:0;right:0;z-index:5;background:var(--paper-bg,Canvas);border:1px solid var(--paper-edge,#d1d5db);border-radius:6px;font-family:var(--paper-ui-font,inherit); }',
+      '[data-sheet] .sh-lang-list { list-style:none;margin:4px 0 0;padding:4px;position:absolute;left:0;right:0;z-index:5;background:var(--paper-bg, var(--color-card-bg, #fff));color:var(--paper-ink, var(--color-text-body, #111827));box-shadow:0 6px 20px rgba(0,0,0,.18);border:1px solid var(--paper-edge,#d1d5db);border-radius:6px;font-family:var(--paper-ui-font,inherit); }',
       '[data-sheet] .sh-lang-list[hidden] { display:none; }',
       '[data-sheet] .sh-lang-o { display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 8px;border-radius:4px;cursor:pointer;color:var(--paper-ink,inherit); }',
       '[data-sheet] .sh-lang-o[aria-selected="true"] { background:rgb(var(--paper-hl,124 58 237) / .22); }',

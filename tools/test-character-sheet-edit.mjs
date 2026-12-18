@@ -37,6 +37,7 @@ const form = (opts) => ({
   },
   querySelector: (sel) => {
     if (/data-cs-ed-ta/.test(sel)) return { value: opts.text || '' };
+    if (/data-cs-lang-q/.test(sel)) return { value: opts.typed || '' };
     const about = (sel.match(/data-cs-ed-about="(\w+)"/) || [])[1];
     if (about) return opts.about && about in opts.about ? { value: opts.about[about] } : { value: '' };
     return null;
@@ -290,4 +291,12 @@ test('fetchChoiceRules reads the fields route and never errors the sheet', async
     globalThis.window.Chronicle.apiFetch = () => Promise.reject(new Error('down'));
     assert.deepEqual(await cs.fetchChoiceRules('c1', 'e1'), { breaks: [], waiting: [] });
   } finally { globalThis.window.Chronicle.apiFetch = was; }
+});
+
+test('a language still in the search box when Save is pressed is kept, in the list\'s spelling', () => {
+  const hero = HERO({});
+  const got = cs.collectEditor('skills', form({ chips: ['Caelian'], typed: '  anjali ' }), hero);
+  assert.deepEqual(JSON.parse(got.patch.languages_json), ['Caelian', 'Anjali']);
+  const own = cs.collectEditor('skills', form({ chips: ['Caelian'], typed: 'Old Szetch' }), hero);
+  assert.deepEqual(JSON.parse(own.patch.languages_json), ['Caelian', 'Old Szetch']);
 });
