@@ -1,0 +1,121 @@
+[
+  {
+    "slug": "victories-combat",
+    "name": "Victories: Combat Encounters",
+    "summary": "A successful combat encounter in which the party's objectives are achieved earns each hero 1 Victory.",
+    "description": "A successful combat encounter in which the party's objectives are achieved earns each hero 1 {@resource victories|Victory}. Particularly difficult encounters are worth 2 Victories when completed successfully. Increase these values as desired for notably difficult challenges.",
+    "properties": {
+      "rule_type": "victory-award",
+      "category": "director-rules",
+      "challenge": "combat encounter",
+      "victories": "1, or 2 if particularly difficult"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "victories-montage",
+    "name": "Victories: Montage Tests",
+    "summary": "Each hero earns 1 Victory when they achieve total success on an easy or moderate montage test, and 2 Victories for total success on a hard montage test.",
+    "description": "Each hero earns 1 {@resource victories|Victory} when they achieve total success on an easy or moderate {@action montage-test|montage test}, and 2 Victories for total success on a hard montage test. They earn 1 Victory if they achieve a partial success on a moderate or hard montage test.",
+    "properties": {
+      "rule_type": "victory-award",
+      "category": "director-rules",
+      "challenge": "montage test",
+      "victories": "1 or 2 for total success, 1 for partial success on moderate or hard"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "victories-negotiation",
+    "name": "Victories: Negotiation",
+    "summary": "Each hero earns 1 Victory if the party ends a negotiation with an NPC's interest at 3 or higher, with that interest 2 or more higher than it started, and with agreement on a deal.",
+    "description": "Each hero earns 1 {@resource victories|Victory} if the party ends a negotiation with an NPC's interest at 3 or higher, with that interest 2 or more higher than it started, and with agreement on a deal.",
+    "properties": {
+      "rule_type": "victory-award",
+      "category": "director-rules",
+      "challenge": "negotiation",
+      "victories": "1"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "victories-puzzles",
+    "name": "Victories: Puzzles",
+    "summary": "If the heroes solve a complicated puzzle that feels to you as if it would take most people at least 10 minutes to complete, each earns 1 Victory.",
+    "description": "If the heroes solve a complicated puzzle that feels to you as if it would take most people at least 10 minutes to complete, each earns 1 {@resource victories|Victory}.",
+    "properties": {
+      "rule_type": "victory-award",
+      "category": "director-rules",
+      "challenge": "puzzle",
+      "victories": "1"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "victories-story-goals",
+    "name": "Victories: Story Goals",
+    "summary": "If the heroes achieve a major story goal that accomplishes a quest, such as saving a prince trapped by an evil baron or stopping a necromancer from performing a world-ending…",
+    "description": "If the heroes achieve a major story goal that accomplishes a quest, such as saving a prince trapped by an evil baron or stopping a necromancer from performing a world-ending ritual, each earns 1 {@resource victories|Victory}.",
+    "properties": {
+      "rule_type": "victory-award",
+      "category": "director-rules",
+      "challenge": "story goal",
+      "victories": "1"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "victories-hazards-and-traps",
+    "name": "Victories: Hazards and Traps",
+    "summary": "If the heroes overcome a complicated hazard or trap that required multiple tests to detect and survive, each earns 1 Victory.",
+    "description": "If the heroes overcome a complicated hazard or trap that required multiple tests to detect and survive, each earns 1 {@resource victories|Victory}.",
+    "properties": {
+      "rule_type": "victory-award",
+      "category": "director-rules",
+      "challenge": "hazard or trap",
+      "victories": "1"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "victories-clever-thinking",
+    "name": "Victories: Clever Thinking",
+    "summary": "If the heroes use clever thinking to easily and surprisingly overcome or bypass a combat encounter, a negotiation, a montage test, a trap, a puzzle, or some other challenge that…",
+    "description": "If the heroes use clever thinking to easily and surprisingly overcome or bypass a combat encounter, a negotiation, a montage test, a trap, a puzzle, or some other challenge that would have awarded them 1 or more {@resource victories|Victories} in a more difficult fashion, award each character the Victories they would have earned had they faced and overcome the problem head on.",
+    "properties": {
+      "rule_type": "victory-award",
+      "category": "director-rules",
+      "challenge": "any, bypassed cleverly",
+      "victories": "what the full challenge would have earned"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "awarding-hero-tokens",
+    "name": "Awarding Hero Tokens",
+    "summary": "You can award hero tokens to the players for taking risks with their heroes beyond what the game typically expects of them.",
+    "description": "You can award {@resource hero-token|hero tokens} to the players for taking risks with their heroes beyond what the game typically expects of them. Battling a group of monsters is part of the game and doesn't earn a hero token. These activities might: a hero stands alone against a group of enemies to allow their comrades to escape; a hero willingly jumps into quicksand, into lava, off a cliff, or into similar peril to save another character; the group is presented with an easy way out of a difficult situation that involves lying, cheating, stealing, or the like, but they take the more arduous and honorable path; a hero gives away an important resource, such as a Healing Potion, to help another creature in need.",
+    "properties": {
+      "rule_type": "guidance",
+      "category": "director-rules",
+      "topic": "hero tokens",
+      "details_display": "topic — hero tokens"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "retainer-limits",
+    "name": "How Many Retainers?",
+    "summary": "You can set limits on the number of retainers the heroes can have in their service.",
+    "description": "You can set limits on the number of retainers the heroes can have in their service. For a large group of heroes, too many retainers can make combat complex, long, and unwieldy. Likewise, retainers are a great way to help a smaller group of heroes stand up to larger challenges. In general, use retainers to help the heroes get the size of their party up to four but no larger than seven.",
+    "properties": {
+      "rule_type": "guidance",
+      "category": "director-rules",
+      "topic": "retainers",
+      "party_size_min": 4,
+      "party_size_max": 7,
+      "details_display": "topic — retainers · party size min — 4 · party size max — 7"
+    },
+    "source": "Draw Steel Heroes Book, ch. 15 (For the Director), p. 398 (mcdm.heroes.v1)"
+  }
+]
