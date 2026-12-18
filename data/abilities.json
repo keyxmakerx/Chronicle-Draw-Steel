@@ -1547,6 +1547,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "move action",
+      "action_type": "Move",
       "details_display": "action category — move action"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1560,6 +1561,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "maneuver",
+      "action_type": "Maneuver",
       "details_display": "action category — maneuver"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1573,6 +1575,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "maneuver",
+      "action_type": "Maneuver",
       "details_display": "action category — maneuver"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1586,6 +1589,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "main action",
+      "action_type": "Main action",
       "details_display": "action category — main action"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1599,6 +1603,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "main action",
+      "action_type": "Main action",
       "details_display": "action category — main action"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1612,6 +1617,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "move action",
+      "action_type": "Move",
       "details_display": "action category — move action"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1651,6 +1657,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "main action",
+      "action_type": "Main action",
       "details_display": "action category — main action"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1694,6 +1701,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "main action",
+      "action_type": "Main action",
       "details_display": "action category — main action"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1707,6 +1715,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "maneuver",
+      "action_type": "Maneuver",
       "details_display": "action category — maneuver"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1750,6 +1759,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "maneuver",
+      "action_type": "Maneuver",
       "details_display": "action category — maneuver"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1763,6 +1773,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "move action",
+      "action_type": "Move",
       "details_display": "action category — move action"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1776,6 +1787,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "maneuver",
+      "action_type": "Maneuver",
       "details_display": "action category — maneuver"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1789,6 +1801,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "maneuver",
+      "action_type": "Maneuver",
       "details_display": "action category — maneuver"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
@@ -1802,6 +1815,7 @@
       "category": "common",
       "type": "common-ability",
       "action_category": "maneuver",
+      "action_type": "Maneuver",
       "details_display": "action category — maneuver"
     },
     "source": "Draw Steel Heroes Book, ch. 10 (mcdm.heroes.v1), via Steel Compendium"
