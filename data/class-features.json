@@ -1463,7 +1463,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1476,7 +1476,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1489,7 +1489,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1502,7 +1502,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1515,7 +1515,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1541,7 +1541,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1554,7 +1554,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1567,7 +1567,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1580,7 +1580,7 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3355,7 +3355,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3368,7 +3368,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3381,7 +3381,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3394,7 +3394,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3407,7 +3407,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3433,7 +3433,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3446,7 +3446,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3459,7 +3459,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3472,7 +3472,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4380,7 +4380,7 @@
       "class": "elementalist",
       "subclass": "",
       "level": 8,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5537,7 +5537,7 @@
     "description": "Your training unmoors you from temporal reality, allowing you to use the flow of time as another dimension that all things move through. You gain one skill from the lore group.",
     "properties": {
       "class": "null",
-      "subclass": "",
+      "subclass": "Chronokinetic",
       "level": 1,
       "kind": "feature"
     },
@@ -5550,7 +5550,7 @@
     "description": "You can tap into absolute cold, the most essential energy of myriad manifolds, and manifest its effects in your body. You gain one skill from the crafting group.",
     "properties": {
       "class": "null",
-      "subclass": "",
+      "subclass": "Cryokinetic",
       "level": 1,
       "kind": "feature"
     },
@@ -5563,7 +5563,7 @@
     "description": "You learn to see through the illusions of the universe to more fully understand your body and its psionic potential. You gain one skill from the exploration group.",
     "properties": {
       "class": "null",
-      "subclass": "",
+      "subclass": "Metakinetic",
       "level": 1,
       "kind": "feature"
     },
@@ -5664,7 +5664,7 @@
       "class": "null",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5677,7 +5677,7 @@
       "class": "null",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5690,7 +5690,7 @@
       "class": "null",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6214,7 +6214,7 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6227,7 +6227,7 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6240,7 +6240,7 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6253,7 +6253,7 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6266,7 +6266,7 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6279,7 +6279,7 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6292,7 +6292,7 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6572,7 +6572,7 @@
     "description": "The college founded the art of being a shadow. Its graduates are unmatched in mobility, using sorcery to teleport around the battlefield, manipulate shadows, and summon darkness. You have the Magic skill.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Black Ash",
       "level": 1,
       "kind": "feature"
     },
@@ -6585,7 +6585,7 @@
     "description": "The college teaches its students recipes for the acids, bombs, and poisons used in their grim work. Graduates of the college are exceptional assassins. You have the Alchemy skill.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Caustic Alchemy",
       "level": 1,
       "kind": "feature"
     },
@@ -6598,7 +6598,7 @@
     "description": "Graduates learn illusion magic, which they use to infiltrate enemy strongholds and create orchestrated chaos in combat. You have the Lie skill.\n\nYour shadow college is your subclass, and your choice of college determines many of the features you'll gain as you gain new levels.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of the Harlequin Mask",
       "level": 1,
       "kind": "feature"
     },
@@ -6606,12 +6606,12 @@
   },
   {
     "slug": "shadow-black-ash",
-    "name": "Black Ash",
+    "name": "Black Ash Teleport",
     "summary": "Black Ash Teleport, a maneuver: you teleport up to 5 squares, and can spend insight to teleport further.",
     "description": "Black Ash Teleport, a maneuver: you teleport up to 5 squares, and can spend insight to teleport further.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Black Ash",
       "level": 1,
       "kind": "feature",
       "grants_abilities": [
@@ -6623,12 +6623,12 @@
   },
   {
     "slug": "shadow-caustic-alchemy",
-    "name": "Caustic Alchemy",
+    "name": "Coat the Blade",
     "summary": "Coat the Blade, a maneuver: you gain 2 surges, and your surges can deal poison damage for the rest of the encounter.",
     "description": "Coat the Blade, a maneuver: you gain 2 surges, and your surges can deal poison damage for the rest of the encounter. Also Smoke Bomb: you always carry a supply of smoke bombs to use for distractions and easy getaways. You can use the Hide maneuver even if you are observed and don't initially have cover or concealment. When you do so, you can shift a number of squares equal to your Agility score. If you end this movement with cover or concealment, you are automatically hidden.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Caustic Alchemy",
       "level": 1,
       "kind": "feature",
       "grants_abilities": [
@@ -6640,12 +6640,12 @@
   },
   {
     "slug": "shadow-harlequin-mask",
-    "name": "Harlequin Mask",
+    "name": "I'm No Threat",
     "summary": "I'm No Threat, a maneuver: you envelop yourself in an illusion that makes you appear nonthreatening and harmless to your enemies.",
     "description": "I'm No Threat, a maneuver: you envelop yourself in an illusion that makes you appear nonthreatening and harmless to your enemies.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of the Harlequin Mask",
       "level": 1,
       "kind": "feature",
       "grants_abilities": [
@@ -6657,12 +6657,12 @@
   },
   {
     "slug": "shadow-black-ash-1",
-    "name": "Black Ash",
+    "name": "In All This Confusion",
     "summary": "In All This Confusion: when you take damage, you take half of it, then can teleport up to 4 squares.",
     "description": "In All This Confusion: when you take damage, you take half of it, then can teleport up to 4 squares.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Black Ash",
       "level": 1,
       "kind": "feature",
       "grants_abilities": [
@@ -6674,12 +6674,12 @@
   },
   {
     "slug": "shadow-caustic-alchemy-1",
-    "name": "Caustic Alchemy",
+    "name": "Defensive Roll",
     "summary": "Defensive Roll: when another creature damages you, you take half the damage, then can shift up to 2 squares.",
     "description": "Defensive Roll: when another creature damages you, you take half the damage, then can shift up to 2 squares.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Caustic Alchemy",
       "level": 1,
       "kind": "feature",
       "grants_abilities": [
@@ -6691,12 +6691,12 @@
   },
   {
     "slug": "shadow-harlequin-mask-1",
-    "name": "Harlequin Mask",
+    "name": "Clever Trick",
     "summary": "Clever Trick (1 insight): when an enemy targets you with a strike, you choose another enemy within distance of the strike, and the strike targets that enemy instead.",
     "description": "Clever Trick (1 insight): when an enemy targets you with a strike, you choose another enemy within distance of the strike, and the strike targets that enemy instead.",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of the Harlequin Mask",
       "level": 1,
       "kind": "feature",
       "grants_abilities": [
@@ -8494,7 +8494,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8507,7 +8507,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8520,7 +8520,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8533,7 +8533,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8546,7 +8546,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8572,7 +8572,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8585,7 +8585,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8598,7 +8598,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8611,7 +8611,7 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9170,7 +9170,7 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9183,7 +9183,7 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9196,7 +9196,7 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9209,7 +9209,7 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9222,7 +9222,7 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9235,7 +9235,7 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9248,7 +9248,7 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9694,7 +9694,7 @@
     "description": "You seek drama from story and recount, using your magic to manipulate the sequence of events unfolding before you. You have the Brag skill.",
     "properties": {
       "class": "troubadour",
-      "subclass": "",
+      "subclass": "Auteur",
       "level": 1,
       "kind": "feature"
     },
@@ -9707,7 +9707,7 @@
     "description": "Drama infuses your every movement done in tandem with another. You perform dances of death, putting trust in your opponent to return your passion in kind. You have the Gymnastics skill.",
     "properties": {
       "class": "troubadour",
-      "subclass": "",
+      "subclass": "Duelist",
       "level": 1,
       "kind": "feature"
     },
@@ -9720,7 +9720,7 @@
     "description": "You find drama in music and song, weaving magic between vibrations and filling the audience with your pathos. You have the Music skill and can play an instrument.",
     "properties": {
       "class": "troubadour",
-      "subclass": "",
+      "subclass": "Virtuoso",
       "level": 1,
       "kind": "feature"
     },
@@ -9792,7 +9792,7 @@
       "class": "troubadour",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9805,7 +9805,7 @@
       "class": "troubadour",
       "subclass": "",
       "level": 1,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10023,7 +10023,7 @@
       "class": "troubadour",
       "subclass": "",
       "level": 2,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10036,7 +10036,7 @@
       "class": "troubadour",
       "subclass": "",
       "level": 2,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10049,7 +10049,7 @@
       "class": "troubadour",
       "subclass": "",
       "level": 2,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10258,7 +10258,7 @@
       "class": "troubadour",
       "subclass": "",
       "level": 4,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10271,7 +10271,7 @@
       "class": "troubadour",
       "subclass": "",
       "level": 4,
-      "kind": "feature"
+      "kind": "option"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
