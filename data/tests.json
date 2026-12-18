@@ -1,0 +1,803 @@
+[
+  {
+    "slug": "what-is-a-test",
+    "name": "What Is a Test",
+    "summary": "A test is any power roll that has failure or consequences as an option.",
+    "description": "When you want your hero to rifle through a desk and locate a specific document, scale a castle wall, negotiate a treaty with a monarch, or undertake any other activity with a chance of failure, you'll need to make a test to determine how successful you are at the task. A test is any {@combat power-roll|power roll} that has failure or consequences as an option.",
+    "properties": {
+      "kind": "rule",
+      "topic": "tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "when-to-make-a-test",
+    "name": "When to Make a Test",
+    "summary": "The Director calls for a test only when failure is interesting or dramatic and won't halt the story.",
+    "description": "The Director should ask a player to make a test only when the player's hero attempts a task where the consequences of failure are interesting or dramatic, and where failure won't grind the story to a halt. For example, if a hero wants to leap over a waist-high wall while casually walking through a peaceful city neighborhood, the worst case for failure is probably that the hero falls on their butt, takes no damage, and can stand up to either try again or walk around the wall. As such, no test is required. But if the hero were being chased by enemies, failing to leap over the wall means the pursuers can catch them, so the Director might decide to call for a test to determine what happens.\n\nThe advancement of a story shouldn't be halted by failing a test. For instance, the heroes might need to know the color of a dwarf king's crown to solve a puzzle, with that puzzle opening the only entrance to a tomb they must enter to stop a world-ending ritual. It could be that a successful Reason test allows the heroes to recall that lore, but the test shouldn't be their only option to get the information. If the test fails, perhaps the heroes need to go to a flying library to do research, or they might be able to delve into a ruin to find the ancient monarch's portrait. A failed test should always result in a story becoming more interesting, not in the action coming to an end.",
+    "properties": {
+      "kind": "rule",
+      "topic": "when-to-test"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "it-just-works",
+    "name": "It Just Works!",
+    "summary": "A clever, outside-the-box solution can succeed automatically with no test.",
+    "description": "When a hero attempts to solve a task that typically requires a test with clever, outside-the-box thinking, the Director can instead decide that no test is required and the attempt automatically works! For example, if a hero who wants to climb a wall first covers their hands and feet in giant strands of sticky spider webs, the Director might decide that they can climb up the wall without needing to make a test.\n\nThat said, such clever ideas often work for free the first time, but the Director could decide they require tests if they are used again.",
+    "properties": {
+      "kind": "rule",
+      "topic": "when-to-test"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "how-to-make-a-test",
+    "name": "How to Make a Test",
+    "summary": "The Director picks a characteristic and difficulty, the player rolls, and the Director interprets the total.",
+    "description": "Each test has the following steps:\n\nThe Director decides that a hero's activities call for a test and asks the hero's player to make a power roll using an appropriate characteristic (see Characteristics and Tests). The Director then selects a difficulty for the power roll, either secretly or publicly (see Test Difficulty).\n\nThe player makes the power roll. If the character has a skill that applies to the test, they can ask the Director if the skill applies and justify the use of the skill. If the Director agrees the skill applies, the hero gains a +2 bonus to the roll.\n\nThe player reports the total of the roll, and the Director interprets its success or failure.",
+    "properties": {
+      "kind": "rule",
+      "topic": "how-to-test"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "characteristics-and-tests",
+    "name": "Characteristics and Tests",
+    "summary": "The Director chooses which characteristic a test uses based on the nature of the task.",
+    "description": "When you describe a task you want your hero to undertake and the Director determines that a test is necessary, they then determine which characteristic the test uses based on the nature of the task. For instance, if you're scaling a wall, the Director could ask for a Might test to determine how far and how quickly you're able to climb. If you're attempting to plead your innocence in court for a murder you didn't commit, the Director might ask for a Presence test if you're attempting to win over the jury with your personality, or a Reason test if you're laying out a logical argument to support your innocence.\n\nThough the Director can decide to call for tests in any circumstances, a number of tasks that heroes routinely undertake are commonly set up as tests.",
+    "properties": {
+      "kind": "rule",
+      "topic": "characteristics"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "might-tests",
+    "name": "Might Tests",
+    "summary": "Physical strength: breaking doors, hurling heavy objects, climbing, swimming against a current.",
+    "description": "You make a Might test whenever a risky task calls for the use of physical strength. Might tests are most often used for breaking down doors and other structures, hurling heavy objects, pulling your body up a sheer wall, swimming against a mighty current, and other feats of physical power.",
+    "properties": {
+      "kind": "characteristic",
+      "topic": "characteristics",
+      "characteristic": "might"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "agility-tests",
+    "name": "Agility Tests",
+    "summary": "Coordination and nimbleness: tumbling, sneaking, picking locks, sleight of hand.",
+    "description": "You make an Agility test whenever a risky task calls for the use of your physical coordination and nimbleness. Agility tests are most often used for tumbling, sneaking quietly, picking locks, and engaging in sleight of hand.",
+    "properties": {
+      "kind": "characteristic",
+      "topic": "characteristics",
+      "characteristic": "agility"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "reason-tests",
+    "name": "Reason Tests",
+    "summary": "Mental acumen and education: recalling lore, deducing from clues, puzzles, forgery, codes, estimates.",
+    "description": "You make a Reason test whenever you attempt a risky task that requires the use of your mental acumen and education, formal or otherwise. Reason tests are most often used to recall lore, deduce information based on clues, complete a puzzle, forge counterfeit items or documents, break a code, convince others of a logical argument, or make an estimation.",
+    "properties": {
+      "kind": "characteristic",
+      "topic": "characteristics",
+      "characteristic": "reason"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "intuition-tests",
+    "name": "Intuition Tests",
+    "summary": "Observation and instinct: noticing hidden things, reading honesty, calming others, training animals.",
+    "description": "You make an Intuition test whenever you attempt a risky task that requires the use of your powers of observation and instinct. Intuition tests are most often used to notice hidden creatures or details, discern another person's motivations or honesty, calm and reassure others, and train animals.",
+    "properties": {
+      "kind": "characteristic",
+      "topic": "characteristics",
+      "characteristic": "intuition"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "presence-tests",
+    "name": "Presence Tests",
+    "summary": "Force of personality: gaining trust, projecting confidence, influencing and leading others.",
+    "description": "You make a Presence test whenever you attempt a risky task that requires the use of your force of personality. Presence tests are most often used to gain trust, project confidence, and influence and lead other creatures.",
+    "properties": {
+      "kind": "characteristic",
+      "topic": "characteristics",
+      "characteristic": "presence"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "influencing-player-characters",
+    "name": "Influencing Player Characters With Tests",
+    "summary": "No creature can force a player character's actions with a test.",
+    "description": "The things player characters do can't be influenced by any creature making a test, whether a monster, an NPC, or another player character. Many players feel that their agency is taken away if they're compelled to jump into a pile of gold filled with hidden scorpions because an NPC convinced them to do so with a Presence test. For most players, it's not fun to be in control of a hero and lose some of that control.\n\nInstead, Directors should do their level best to have an NPC suggest that a character dive headlong into the gold like a billionaire duck, then let the player decide what their character does. Similarly, a Director might decide that one player character can't make an Intuition test to discern another PC's motivations or honesty.\n\nThat said, if everyone in your gaming group decides to lift one or more of these restrictions after talking about it, go for it! There's no wrong way to play as long as everyone is having fun. The MCDM Safety Toolkit (available for download at https://mcdm.gg/SafetyToolkit) discusses how to talk about potentially problematic topics such as limiting character agency at your table.",
+    "properties": {
+      "kind": "rule",
+      "topic": "characteristics"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "test-difficulty",
+    "name": "Test Difficulty",
+    "summary": "A task is easy, medium or hard; easier than easy just works and harder than hard may be impossible.",
+    "description": "The Director decides how difficult a task that requires a test is: easy, medium, or hard. If a task seems as though it's easier than easy, then no test is necessary. The hero simply accomplishes the task. If the task seems harder than hard, then the Director is free to decide that it's impossible to complete with a test.\n\nOn a test-by-test basis, the Director can share the difficulty of a task before the player makes the test, which makes interpreting the outcome faster at the table. The Director can also keep a test's difficulty secret until after the player rolls the test, for dramatic effect.\n\nThe Test Difficulty Outcomes table shows all the possible outcomes of the different difficulties of tests. The Director will keep this information handy so as to be able to compare the different difficulties and their outcomes during play.\n\nWhenever the rules talk about obtaining a success on a test, that includes a straight success, a success with a consequence, or a success with a reward. Whenever the rules talk about a failure on a test, that includes a straight failure or a failure with a consequence.",
+    "properties": {
+      "kind": "rule",
+      "topic": "difficulty"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "test-reroll",
+    "name": "Rerolling a Test",
+    "summary": "Spend a hero token to reroll a test whose outcome you dislike; you must use the new roll.",
+    "description": "Whenever you make a test whose outcome you don't like, you can spend a {@resource hero-token|hero token} to reroll the test. You must use the new roll.",
+    "properties": {
+      "kind": "rule",
+      "topic": "difficulty"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "test-difficulty-outcomes",
+    "name": "Test Difficulty Outcomes",
+    "summary": "Table of outcomes by power roll total and difficulty.",
+    "description": "Power roll 11 or lower (tier 1): easy test, success with a consequence; medium test, failure; hard test, failure with a consequence.\n\nPower roll 12-16 (tier 2): easy test, success; medium test, success with a consequence; hard test, failure.\n\nPower roll 17 or higher (tier 3): easy test, success with a reward; medium test, success; hard test, success.\n\nNatural 19 or 20: success with a reward on easy, medium and hard tests.",
+    "properties": {
+      "kind": "rule",
+      "topic": "difficulty"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "easy-test",
+    "name": "Easy Test",
+    "summary": "An easy test carries some risk of consequence, but most heroes will overcome it.",
+    "description": "An easy test has some risk of consequence, but most heroes will likely overcome it. The power roll you make for an easy test determines the outcome (see Test Outcomes):\n\nTier 1 (11 or lower): You succeed on the task and incur a consequence.\n\nTier 2 (12-16): You succeed on the task.\n\nTier 3 (17+): You succeed on the task with a reward.",
+    "properties": {
+      "kind": "difficulty",
+      "topic": "difficulty",
+      "difficulty": "easy",
+      "tier_1": "Success with a consequence",
+      "tier_2": "Success",
+      "tier_3": "Success with a reward"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "medium-test",
+    "name": "Medium Test",
+    "summary": "A medium test risks failure that most heroes overcome, but with a cost.",
+    "description": "A medium test has some risk of failure that most heroes will likely overcome, but with a cost. The power roll you make for a medium test determines the outcome:\n\nTier 1 (11 or lower): You fail the task.\n\nTier 2 (12-16): You succeed on the task and incur a consequence.\n\nTier 3 (17+): You succeed on the task.",
+    "properties": {
+      "kind": "difficulty",
+      "topic": "difficulty",
+      "difficulty": "medium",
+      "tier_1": "Failure",
+      "tier_2": "Success with a consequence",
+      "tier_3": "Success"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "hard-test",
+    "name": "Hard Test",
+    "summary": "A hard test has a greater risk of failure, and most heroes suffer some hardship trying.",
+    "description": "A hard test has a greater risk of failure, and most heroes are likely to suffer some hardship while trying to overcome the intended task. The power roll you make for a hard test determines the outcome:\n\nTier 1 (11 or lower): You fail the task and incur a consequence.\n\nTier 2 (12-16): You fail the task.\n\nTier 3 (17+): You succeed on the task.",
+    "properties": {
+      "kind": "difficulty",
+      "topic": "difficulty",
+      "difficulty": "hard",
+      "tier_1": "Failure with a consequence",
+      "tier_2": "Failure",
+      "tier_3": "Success"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "natural-19-or-20-test",
+    "name": "Natural 19 or 20: Success With a Reward",
+    "summary": "A natural 19 or 20 on a test is a critical success: success with a reward at any difficulty.",
+    "description": "Whenever you get a natural 19 or 20 on the power roll for a test (a total of 19 or 20 before adding your characteristic score or other modifiers) you score a critical success. This critical success automatically lets you succeed on the task with a reward, even if the test has a medium or hard difficulty.",
+    "properties": {
+      "kind": "rule",
+      "topic": "difficulty"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "test-outcomes",
+    "name": "Test Outcomes",
+    "summary": "A test ends in one of five outcomes depending on difficulty and the power roll.",
+    "description": "Depending on a test's difficulty and the power roll made to accomplish the task represented by the test, you can obtain one of the following outcomes: failure with a consequence, failure, success with a consequence, success, or success with a reward.",
+    "properties": {
+      "kind": "outcome",
+      "topic": "consequences-and-rewards"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "failure-with-a-consequence",
+    "name": "Failure With a Consequence",
+    "summary": "You don't do what you set out to do and you suffer an impactful setback.",
+    "description": "If you fail a hard test and incur a consequence, you don't do what you set out to do, in addition to which, you suffer an impactful setback. The Director determines the exact nature of the consequence, which is typically related to the specific task.\n\nFor instance, if a hero suffers a consequence while trying to climb a wall, they might make it halfway up the wall and then fall, taking damage and landing {@condition prone}. A hero trying to sneak by cultists might be spotted by those foes, who immediately attack. If a consequence strikes when a hero attempts to bribe a prison guard, the guard might decide to arrest the hero or lead them into a trap. If a hero suffers a consequence on a Reason test made to recall lore about the king's favorite meal, they might confuse it for a dish to which the monarch is deathly allergic.\n\nNot all consequences need to be immediate or apparent. For example, a hero might fail with a consequence on a test made to cheat at a high-stakes game of cards with a noble. The failure means the cheating is noticed, but the Director decides that the noble doesn't say anything. This consequence isn't made apparent until later in the evening, when the noble has guards surround the hero, intent on taking the cheater down to the dungeon for stacking the deck.\n\nCommon consequences for failing a test include the following:\n\n- Making an NPC so upset that they storm off, or betray, attack, or otherwise attempt to harm you\n- Drawing the attention of a group of foes\n- Triggering a trap or hazard that captures or significantly harms you or an ally\n- Breaking an important piece of equipment that is difficult to replace or repair\n- Thinking you know something that you don't\n- Getting stuck in a situation that must be resolved with a negotiation or a {@action montage-test|montage test} you didn't need to make before\n\nIn lieu of other consequences, the Director also has the option to gain 2 additional {@resource malice}, a resource that creatures run by the Director use in combat, at the start of the next combat encounter.",
+    "properties": {
+      "kind": "outcome",
+      "topic": "consequences-and-rewards"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "failure",
+    "name": "Failure",
+    "summary": "You don't do what you set out to do; the Director may add a small penalty or offer a success with a consequence.",
+    "description": "If you fail a test without incurring a consequence, you simply don't do what you set out to do. A hero attempting to climb a wall finds no purchase. A hero trying to recall lore can't remember the desired facts. If a hero attempts to bribe a guard, they don't take the bait.\n\nOn a failed test, the Director can decide that there might still be a small penalty for failure, depending on the circumstances of the test. This penalty shouldn't be as harsh as rolling a failure with a consequence, though. For instance, a hero who gets this outcome on an Agility test made to sneak by a group of cultists might draw the attention of one cultist with their failure. Now that cultist is coming to investigate, but they haven't raised the alarm ... yet.\n\nWhen a hero rolls a failure without a consequence, the Director can offer to let them succeed with a consequence instead. For instance, when a hero rolls a 10 on a medium Might test to break down a locked door, that's a failure and the door stays closed. But the Director could suggest to the player that instead of not breaking down the door, they can break down the door and lose 1d6 Stamina from being injured in the effort.",
+    "properties": {
+      "kind": "outcome",
+      "topic": "consequences-and-rewards"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "success-with-a-consequence",
+    "name": "Success With a Consequence",
+    "summary": "You do what you set out to do, but with an added cost.",
+    "description": "If you succeed on a test and incur a consequence, you do what you set out to do, but with an added cost. A hero might succeed in climbing up a wall, but the surface of the wall crumbles and becomes unstable as they do, making the climb more difficult for the ally ascending after them. When trying to sneak by a cultist, a hero successfully does so, but leaves footprints or other evidence of trespassing behind. If a hero bribes a guard to be allowed to sneak into a prison, the guard lets them in, but then demands a gemstone the hero needs for an important crafting project before they let the hero out.\n\nJust like failure with a consequence, the consequences accompanying success don't need to be immediately apparent. In lieu of other consequences, the Director has the option to gain 2 additional {@resource malice} at the start of the next combat encounter.\n\nWhen a hero rolls a success with a consequence, the Director might give them a chance to fail instead. For instance, when a hero rolls a 10 on an easy Agility test to pick the lock on a chest, that's a success with a consequence. The Director could suggest that the character has opened the lock but broken their lockpicks in the process (knowing the picks can't be replaced until the hero returns to town), but can also give them the option of failing to pick the lock but keeping their lockpicks intact.",
+    "properties": {
+      "kind": "outcome",
+      "topic": "consequences-and-rewards"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "success",
+    "name": "Success",
+    "summary": "You simply achieve whatever you set out to do.",
+    "description": "If you succeed on a test without consequence or reward, you simply achieve whatever you set out to do. A hero climbs that wall, sneaks by those cultists, or bribes that guard just as they planned. Smooth.",
+    "properties": {
+      "kind": "outcome",
+      "topic": "consequences-and-rewards"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "success-with-a-reward",
+    "name": "Success With a Reward",
+    "summary": "You succeed and gain a little extra: momentum or luck that eases the immediate future.",
+    "description": "If you succeed on a test with a reward, you accomplish whatever you set out to do. But you also gain a little something extra, in the form of momentum or luck that makes the immediate future easier for you or your friends.\n\nThe Director determines the reward for a success, which is most often related to the task at hand. For instance, if a hero succeeds with a reward while climbing a wall, they might find a ladder at the top they can lower so that any allies climbing up after them can do so without needing to make a test. A hero trying to sneak by cultists who succeeds with a reward might be able to dose the cultists' nearby water barrel with sleeping poison as they pass by unseen. Succeeding with a reward while bribing a prison guard could mean that the guard unlocks a door for the hero in addition to forgetting they were ever there.\n\nAs with consequences, the reward that comes with a success doesn't need to be immediate or apparent. For example, a hero succeeds with a reward on an easy test made to cheat at a high-stakes game of cards with a noble. Not only does the hero win the game, but the Director decides that their reward comes from a servant watching the game who's impressed with the character's performance. After the game, the servant approaches the hero, offering magic from the noble's private stash in congratulations and admiration.\n\nCommon rewards accompanying success on a test include the following:\n\n- Automatically accomplishing a related follow-up task that would typically require a test\n- Allowing an ally engaged in the same task to accomplish the task without needing to make the test as well\n- Obtaining a consumable treasure or useful piece of mundane equipment\n- Learning a piece of helpful information\n- Impressing or ingratiating yourself with someone who grants you a small favor\n- Noticing a hidden danger well before it strikes, giving you time to avoid or prepare for it\n\nIn lieu of other rewards, the Director can also decide that a hero who succeeds on a test with a reward earns the players a {@resource hero-token|hero token} (see Hero Tokens in Chapter 1: The Basics).",
+    "properties": {
+      "kind": "outcome",
+      "topic": "consequences-and-rewards"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "pitching-consequences-and-rewards",
+    "name": "Optional Rule: Pitching Consequences and Rewards",
+    "summary": "Players may pitch consequences and rewards instead of the default Malice and hero tokens.",
+    "description": "Coming up with consequences and rewards for tests can be a big part of the fun for many Directors, but even the best Directors occasionally run low on ideas. That's why the game gives the default option of consequences and rewards in the form of {@resource malice} and {@resource hero-token|hero tokens}. However, a Director who prefers narrative consequences and rewards can ask the players to pitch different consequences and rewards when they make a test. The Director can reject, add to, or modify the players' ideas as they choose, and will remind the players that they need to pitch real consequences, and not minor rewards disguised as consequences.",
+    "properties": {
+      "kind": "rule",
+      "topic": "consequences-and-rewards"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "test-time",
+    "name": "How Long Does It Take?",
+    "summary": "The Director decides how long a task takes, from no time to days.",
+    "description": "The amount of time required for a task involving a test is determined by the Director. A task such as recalling lore with a Reason test might take no time at all. Ducking behind a barrel to hide with an Agility test might require a {@action maneuver} or a {@action main-action|main action}, while tracking a band of voiceless talkers through the World Below could take hours or even days.",
+    "properties": {
+      "kind": "rule",
+      "topic": "how-to-test"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "tests-during-combat",
+    "name": "Tests During Combat",
+    "summary": "Many tests made in combat are maneuvers.",
+    "description": "Many (but not all) tests that a hero might make during combat are made as maneuvers. See Maneuvers in Chapter 10: Combat for more information.",
+    "properties": {
+      "kind": "rule",
+      "topic": "how-to-test"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "test-try-again",
+    "name": "Can I Try Again?",
+    "summary": "After a failure you usually can't retry until the circumstances change.",
+    "description": "In many cases when you fail a test, you can't attempt the test again unless the circumstances of the test change. For instance, if you attempt an Agility test to pick a lock and fail, you can't attempt to pick the lock again unless you get better lockpicks, oil the lock, have someone demonstrate how to pick a similar lock, and so on.\n\nThe Director decides when the circumstances have changed enough to allow a new attempt at a test.",
+    "properties": {
+      "kind": "rule",
+      "topic": "how-to-test"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "heroes-make-tests",
+    "name": "Heroes Make Tests",
+    "summary": "Heroes make tests and NPCs do not, except in a few scenarios.",
+    "description": "If a hero attempts to sneak by an enemy guard unnoticed, should the hero make an Agility test to sneak, or should the guard make an Intuition test to catch the hero in the act? If a cultist lies to a hero about the location of a secret temple, does the cultist roll a Presence test to conceal the truth, or does the hero roll an Intuition test to discern the cultist's honesty?\n\nExcept in certain scenarios (explored at NPCs Roll for Deceptive Tasks and Opposed Power Rolls below), heroes make tests and NPCs do not. Heroes are the stars of the story, and the consequences and rewards of tests have longer-lasting implications for them. There are exceptions to this rule, of course. If a hero travels with an NPC retainer or companion, that NPC will almost certainly make tests from time to time. But for the most part, NPCs and other creatures never need to make tests when what they do opposes what the heroes do.",
+    "properties": {
+      "kind": "rule",
+      "topic": "who-rolls"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "opposed-task-difficulty",
+    "name": "Difficulty of Opposed Tasks",
+    "summary": "Guidelines for rating a task opposed by creatures by comparing test bonuses.",
+    "description": "To quickly assess the difficulty of a task opposed by one or more creatures and the test made to attempt it, the Director can use the following guidelines (though these are not hard and fast rules):\n\nEasy Test: A test is easy if only one creature opposes the hero, and that opposed creature would have a lower bonus to their test roll for the task than the hero does. If a hero with an Agility score of 2 attempts to sneak by a guard with an Intuition score of 0, the test is easy.\n\nModerate Test: A test is moderate if multiple creatures oppose the hero and those creatures would have lower bonuses to their test rolls than the hero, or if only one creature opposes the hero and has the same test bonus as the hero.\n\nHard Test: A test is hard if an opposed creature would have a higher bonus to their test roll than the hero, or if multiple creatures with the same test bonus as the hero oppose the hero.\n\nThe failure consequences of opposed tasks are some of the easiest to create on the fly. Fail to hide from someone, and they notice you. Fail to lie to someone, and they catch your duplicity. Fail to arm wrestle someone for a free ale, and you're picking up the tab. The consequence is that the opposition bests the hero.",
+    "properties": {
+      "kind": "rule",
+      "topic": "who-rolls"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "npcs-roll-for-deceptive-tasks",
+    "name": "NPCs Roll for Deceptive Tasks",
+    "summary": "The Director may roll for an NPC doing something deceptive so as not to tip off the players.",
+    "description": "At times, the Director might choose for an NPC to make a test when engaged in a deceptive task, rather than having characters attempt to note the deception. By having the NPC roll in these scenarios, the Director doesn't tip their hand to the players that subterfuge is afoot.\n\nFor example, when an assassin attempts to ambush the heroes while they sit around a campfire, if any player says their hero is on the lookout for danger, that hero would make an Intuition test to notice the danger. But if no one is keeping watch, the assassin makes an Agility test to sneak up on the heroes unnoticed. If the assassin fails the test, the heroes notice immediately as their assailant loudly steps on a twig. If the assassin succeeds, the heroes don't notice until the assailant is right on top of them.\n\nAn NPC might also make a Presence test if they lie to the heroes, as long as the heroes have no reason to believe the character would be deceptive. The Director knows if the heroes are wary in that way because the players will ask if they can make a test to discern the NPC's honesty.\n\nAs an optional rule, the Director is also free to ask the heroes to make a reactive test to a deceptive NPC instead (see Reactive Tests) whenever they choose.",
+    "properties": {
+      "kind": "rule",
+      "topic": "who-rolls"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "opposed-power-rolls",
+    "name": "Opposed Power Rolls",
+    "summary": "In a dramatic struggle every creature tests and the highest power roll wins; there are no tiers or rewards.",
+    "description": "When two creatures are engaged in a particularly dramatic struggle that requires them both to make tests, the Director can have all the creatures involved make a test. The creature with the highest power roll wins. You can't earn a reward as part of these opposed power rolls, and they don't follow the typical difficulty structure or have three different tiers of possible outcomes.\n\nFor example, if your hero attempts to sneak by a demon lord, you make an Agility test to move stealthily while the demon makes an Intuition test to notice you. If your hero gets the higher power roll, you sneak by without the demon noticing. If the demon gets the higher roll, they catch you in the act of sneaking. If multiple sneaking heroes attempt to get by multiple demons, then each creature makes a test and all the totals are compared to determine which demons notice which heroes.\n\nIn the event of a tie in an opposed test, the state of the scene doesn't change. In the previous example, a tie means that if a demon on guard duty didn't know a sneaking hero was there, the demon remains oblivious. If the demon did know the hero was out there somewhere while trying to avoid being noticed, a tie means the demon still knows the hero is there but hasn't determined their location.\n\nSince opposed power rolls don't use tiers, when you make an opposed power roll, a double edge provides a +4 bonus to the roll, a double bane provides a -4 penalty to the roll, an automatic tier increase counts as a +4 bonus to the roll, and an automatic tier decrease counts as a -4 penalty to the roll.",
+    "properties": {
+      "kind": "rule",
+      "topic": "who-rolls"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "reactive-tests",
+    "name": "Reactive Tests",
+    "summary": "A reactive test is a test made without context, explained only after the roll.",
+    "description": "At certain times when a hero isn't engaged in overcoming a task, the Director might ask the player of the hero to make a test without context, explaining the test only after the power roll is made. This often happens when a hero has a chance of knowing or noticing something of significance that the player doesn't know to look for or ask about. Reactive tests are typically made in the following circumstances, though the Director can call for them in any appropriate scenario:\n\nHidden Environmental Features: The Director asks for an Intuition test to notice a secret door, a hidden trap, or some other disguised environmental feature.\n\nHidden Foes: The Director calls for an Intuition test to notice a hidden foe (or they could use the rules in NPCs Roll for Deceptive Tasks above).\n\nHidden Motives: The Director can ask for an Intuition test during a conversation to gauge how well a hero can read an NPC, judging whether they're lying, withholding information, or concealing an emotional response. (The Director could also use the rules in NPCs Roll for Deceptive Tasks.)\n\nRecall Lore: The Director might ask a hero to make a Reason test when dealing with a new object, a piece of information, or an event to determine what history or details the hero might already know about it.\n\nCreature and DTO Tests: Some creatures and dynamic terrain objects in Draw Steel: Monsters have features and abilities that require heroes to make reactive tests. These tests can't be modified by skills.",
+    "properties": {
+      "kind": "rule",
+      "topic": "who-rolls"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "secret-reactive-tests",
+    "name": "Optional Rule: Secret Reactive Tests",
+    "summary": "The Director may roll reactive tests for the heroes in secret.",
+    "description": "Some Directors prefer to make the power rolls for reactive tests for the heroes rather than asking the players to do so. This allows the Director to make the rolls when appropriate for hidden objects, creatures, motivations, and information without tipping off the players that there is information to be gained. Having the Director roll requires the Director to have everyone's characteristics and skills recorded (whether physically or digitally) for easy reference.",
+    "properties": {
+      "kind": "rule",
+      "topic": "who-rolls"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "skills-in-tests",
+    "name": "Skills",
+    "summary": "Skills are a hero's specializations outside fighting; a skill that fits a test improves your chance of success.",
+    "description": "Skills represent the different specializations a hero has outside of attacking, defending, and using their ancestry features, class features, and equipment. Whenever you make a test, having a particular skill associated with the test increases your chance of success.",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "applying-skills",
+    "name": "Applying Skills",
+    "summary": "A skill that applies to a test gives a +2 bonus, which is not an edge; only one skill per test.",
+    "description": "If you have a skill that applies to a test you make, you gain a +2 bonus to the test. For instance, if your hero has the Hide skill, you have a +2 bonus to any test you make that involves hiding yourself. This might include an Agility test to hide behind a barrel, or a Presence test to disappear into a crowd.\n\nThe +2 bonus gained for a skill isn't an {@combat edge}. A player can make a test that has both the +2 bonus for a skill and the +2 bonus for an edge. You can't apply more than one skill to a test.",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "justify-the-skill",
+    "name": "Justify the Skill",
+    "summary": "You say which skill applies and justify it; the Director's ruling is final.",
+    "description": "It's not the Director's job to know every task potentially covered by the skills in the game, or to know the specific skills your hero has. Instead, the Director asks you to make a test using a characteristic and you tell the Director if you think you have a skill that applies. If it's not obvious why the skill applies, tell the Director how your hero is approaching the task and justify why that approach uses the skill. The Director then decides if you get the +2 bonus the skill represents. If the Director disagrees with you, that's the final word.\n\nApproaching problems creatively while remaining reasonable can help you get the most out of your skills. For example, if you're making a Presence test to impress a noble at a party, using the Brag skill is an obvious choice. But what if you don't have that skill? Maybe you could instead try to impress the noble with a brief but exciting lecture about the nature of the elements, making a Presence test using the Magic skill that you do have!\n\nSometimes you won't have a skill that applies to a test. That's okay! If your characteristic score is decent, you likely have a good chance of success without a skill.",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "mixing-characteristics-and-skills",
+    "name": "Mixing Characteristics and Skills",
+    "summary": "A skill can apply to a test using any characteristic that makes sense; the Director picks the characteristic.",
+    "description": "Although certain skills are often paired with one characteristic more than others, a skill can apply to a test made using any characteristic that makes sense. The Director has the final say on which characteristic is used to complete a task, and can call for a different characteristic based on the circumstances.\n\nFor example, intimidating someone with a purely verbal threat is a Presence test. But if a player describes their character tearing a log in half with their bare hands to intimidate a foe, the Director is likely to call for a Might test instead. The Intimidate skill can apply to both tests. In the same way, scaling the side of a building is covered by a Might test, but if a hero does a series of leaps from one balcony to another to reach a roof, the Director could call for an Agility test instead. The Climb skill applies to both of these tests.",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "many-specific-skills",
+    "name": "Many Specific Skills",
+    "summary": "Skills are deliberately narrow, so no hero covers them all and a skill is never required.",
+    "description": "Draw Steel includes a big list of skills, and each is fairly specific. For example, instead of one Athletics skill that covers climbing, jumping, swimming, and lifting heavy objects, your character might use separate Climb, Jump, Lift, and Swim skills. Instead of a Thievery skill that covers picking locks, picking pockets, and disabling traps, the game has three skills: Pick Lock, Pick Pocket, and Sabotage.\n\nHaving a wide range of specific skills means you'll frequently make tests that don't use one of your character's skills, simply applying a characteristic. By not having a few broader skills, it means that having a character who covers the spread of every skill is actually impossible. Luckily, the math of the game doesn't require you to have a skill to have a decent chance of success on a test. That means heroes can attempt tasks without the help of a skill just because someone needs to do it, and that's pretty darn heroic!\n\nSince you don't need to worry about your character covering a wide spread of skills, you're free to choose the skills you think fit your hero best and are the most fun to work with. Maybe you're thinking about an elementalist who has a gymnastic background in jumping and tumbling, and who also studied religion and blacksmithing. Having that kind of specific backstory is a big part of cinematic storytelling.\n\nThe rules for skills allow for them to be flexibly applied to any test that is appropriate for the skill. This encourages clever thinking. A player can ask the Director, \"I want to impress the duke with a story about how I ascended the sheer Cliffs of Azgahnan. Can I use my Climb skill for a +2 bonus to my Presence test?\" Getting creative like that is a lot of fun. It paints a visual picture, and it's good tactical thinking! However, if the skills in a game are too broad in the kinds of activities they represent, players inevitably end up applying the same skill over and over again to as many tests as possible. This isn't fun for anyone, and doesn't make a very compelling story.",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "edges-on-tests-with-specific-skills",
+    "name": "Edges on Tests With Specific Skills",
+    "summary": "An edge tied to a skill applies to anyone making a test where that skill would apply, whether or not they have it.",
+    "description": "Certain features and abilities grant a creature an edge on tests made with a specific skill. A creature making a test where the specific skill would apply gains an edge on the test even if they don't have the skill. For example, the conduit's Blessing of Fortunate Weather can create foggy weather that grants creatures who make tests using the Hide skill an edge on those tests. Any creature who attempts to hide in the fog gains an edge on the test as long as the Hide skill would apply to that test, regardless of whether they have that skill or not.",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "are-all-skills-equal",
+    "name": "Are All Skills Equal?",
+    "summary": "Which skills are most useful depends on the campaign; you can trade a skill that doesn't work out.",
+    "description": "When choosing skills for your character, deciding which skills will be most useful depends a lot on the campaign. For instance, the Swim skill might be used constantly during a campaign that takes place on the ocean and has heroes exploring underwater ruins, but it won't come up as much in a campaign that takes place entirely in a vast desert. The Psionics skill might come up a lot in a campaign where voiceless talkers are the main foes, and Magic might be more useful in a game where the heroes take on a circle of evil wizards. If you're worried about whether a skill you'd like to take will be useful, discuss your skill list with the Director after you create a hero. And if a skill doesn't work out, you can always trade it for another skill as you wish (see Changing Character Options in Chapter 2: Making a Hero).",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "skill-groups",
+    "name": "Skill Groups",
+    "summary": "Skills fall into five groups: crafting, exploration, interpersonal, intrigue and lore.",
+    "description": "Skills are broken down into five skill groups: crafting, exploration, interpersonal, intrigue, and lore.\n\nCrafting: Skills from the crafting skill group are used in the creation and appraisal of goods and for jury-rigging contraptions. They are especially useful during rests and downtime. Rewards for tests made with crafting skills typically include having leftover rare material used in the creation process, knowing a buyer willing to pay extra for goods or items you're appraising, or making a jury-rigged device so amazing that it lasts for more uses than it should.\n\nExploration: Skills from the exploration skill group are used to physically explore the environment around the characters, and to overcome physical obstacles. Rewards for tests made with exploration skills typically include helping another creature engaging in the same task succeed without needing to also make a test, automatically succeeding on a follow-up test while engaged in the same task, reaching a destination faster than anticipated, and learning about or avoiding an upcoming hazard.\n\nInterpersonal: Skills from the interpersonal skill group are used to socially interact with other creatures, and are particularly useful during negotiations (see Chapter 11: Negotiation). Aside from the Handle Animals skill, you can generally only use interpersonal skills when you attempt to influence creatures who have emotions and who can understand you. Rewards for tests made with interpersonal skills typically include gaining an extra favor, item, or piece of information from the people or creatures you interact with.\n\nIntrigue: Skills from the intrigue skill group are used in tasks centered around investigation, thievery, and spycraft. Rewards for tests made with skills from this group typically include helping another creature engaging in the same task succeed without needing to also make a test, automatically succeeding on a follow-up test while engaged in the same task, discovering helpful information in addition to what you set out to learn, and performing an extra bit of clandestine activity in addition to what you set out to do.\n\nLore: Skills from the lore skill group are used to research and recall specific information. They are especially useful during rests and downtime. Rewards for tests made with lore skills typically include learning an extra piece of useful information. Consequences for tests made with lore skills typically include learning an incorrect piece of information that seems useful, but which actually works against your interests or wastes time. (It's fun to roleplay these kinds of moments, so lean in!) Alternatively, the Director can make medium and hard tests with lore group skills for each hero in secret, then let the players know the narrative outcome without revealing the outcome of the power roll (see the Optional Rule: Secret Reactive Tests sidebar).",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "make-your-own-skills",
+    "name": "For the Director: Make Your Own Skills",
+    "summary": "The Director may add campaign skills and let players swap a skill in the same group for them.",
+    "description": "Directors should feel free to make their own skills that they feel are relevant and useful to their campaigns and adventures. For instance, the game doesn't have a Brewing skill for brewing ale or a Painting skill for making art because those aren't tasks that typically come up in a game about fighting monsters and saving the world. However, a Director could decide that their campaign involves poisoned barrels of ale and large amounts of counterfeit art, and that adding these two new skills to the game would make it more fun for the players. The Director simply needs to pick a group for these new skills (in this case, crafting makes sense). They then let the players know that they can swap out any crafting skill they have for these new skills.",
+    "properties": {
+      "kind": "rule",
+      "topic": "skills"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "assist-a-test",
+    "name": "Assist a Test",
+    "summary": "With an applicable skill you can roll to give another creature a bane, an edge or a double edge on their test.",
+    "description": "You can attempt to assist another creature with a test they make, provided you have a skill that applies to the test, the other creature isn't using that same skill on the test, and you can describe how your character helps to the Director's satisfaction. In other words, your attempt to help has to make sense, and you have to bring some useful expertise to the table. Helping another creature sneak by shouting encouragement at them isn't going to make them stealthier.\n\nWhen you attempt to assist another creature, make a test using the skill you choose, and using a characteristic chosen by the Director based on the activity you use to help. The outcome of that test determines the bonus applied to the test you're assisting:\n\nTier 1 (11 or lower): You get in the way or make things worse. The creature takes a {@combat bane} on their test.\n\nTier 2 (12-16): Your help grants the other creature an {@combat edge} on their test.\n\nTier 3 (17+): Your help gives the other creature a double edge on their test.\n\nFor example, when an ally tries to pick a jailer's pocket, you might attempt to assist by using the Flirt skill to distract the jailer. The Director accepts this, and asks you to make a Presence test using Flirt. The outcome of that test determines the bonus you provide to the other hero's Agility test to pick the jailer's pocket, or whether you fumble the distraction and potentially draw attention to the attempt.",
+    "properties": {
+      "kind": "rule",
+      "topic": "assist"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "hide-and-sneak",
+    "name": "Hide and Sneak",
+    "summary": "Hiding and sneaking avoid another creature's notice to eavesdrop, steal, ambush or dodge a fight.",
+    "description": "Hiding and sneaking are important tools for heroes and their foes. You might want to avoid another creature's notice to eavesdrop on conversations, steal items, set up an ambush, or avoid a combat encounter.",
+    "properties": {
+      "kind": "rule",
+      "topic": "hiding"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "hiding",
+    "name": "Hiding",
+    "summary": "To hide you need cover or concealment from a creature who isn't observing you.",
+    "description": "To hide from a creature, you must have {@combat cover} or {@combat concealment} from that creature (see Chapter 10: Combat), who can't observe you attempting to hide. A creature is observing you if they're aware of your specific location before you attempt to hide. This means they can pinpoint you with their senses and point a finger (or paw or tentacle) at you as if to shout, \"There they are!\" If you duck behind a barrel to hide from a foe, your attempt to hide has a chance of succeeding only if your foe doesn't notice you doing so. If you're being chased by a hungry dragon, you can hide only if you first move to a location where the dragon can't observe you, for instance by turning a sharp corner into a tunnel full of giant stalagmites before the dragon does. You then make your hide attempt.\n\nWhen you use the Hide maneuver to hide during combat while you have cover or concealment from a creature who isn't observing you, you are automatically hidden from them unless the Director deems otherwise. If you hide outside of combat, the Director might ask you to make a test using the Hide skill to determine how well hidden you are.\n\nWhile you are {@condition hidden} from another creature, the creature can't target you with abilities that don't have the Area keyword. This benefit ends as soon as you are no longer hidden from that creature.\n\nAdditionally, while you are hidden from another creature, you gain an edge on ability rolls made against that creature. This benefit lasts until the end of the turn in which you are no longer hidden. This means you can be hidden from another creature at the start of your turn, move out of cover or concealment toward them and use an ability against them, and still gain an edge on ability rolls made against the creature as long as you use the ability before the end of that turn.\n\nYou are no longer hidden from a creature if you don't have cover or concealment from them. If you use an ability, interact with an enemy, move without sneaking, or otherwise make noise or reveal yourself while hidden, you are no longer hidden once the activity that reveals you resolves. For instance, if you are hidden and then make a strike, you resolve the strike first, then are no longer hidden.",
+    "properties": {
+      "kind": "rule",
+      "topic": "hiding"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "searching-for-hidden-creatures",
+    "name": "Searching for Hidden Creatures",
+    "summary": "A maneuver Intuition test with Search, opposed by each hidden creature within 10 squares.",
+    "description": "You can search for creatures who are hidden from you as long as those creatures are within 10 squares and you have line of effect to them. To do so, you use a maneuver to make an Intuition test using the Search skill, and any hidden creatures within 10 squares of you each make an opposed Agility test using the Hide skill (see Opposed Power Rolls). At the Director's discretion, different characteristics and skills can be used in this opposed test. For example, your foe might make a Presence test using the Handle Animals skill to hide among a flock of sheep without disturbing them, or you could make a Reason test using the Eavesdrop skill to pick out the breathing of a creature hidden in the dark.\n\nIf the total of your test is higher than that of a hidden creature, they are no longer hidden from you. Otherwise, they remain hidden from you.\n\nAs part of the maneuver used to search for hidden creatures, you can point out any creatures you notice to allies within 10 squares of you, making those creatures no longer hidden from those allies.\n\nIf a creature is hidden from your allies but not from you, you can use a maneuver without making a test to point that creature out to your allies.",
+    "properties": {
+      "kind": "rule",
+      "topic": "hiding"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "what-does-it-mean-to-be-observed",
+    "name": "What Does It Mean to Be Observed?",
+    "summary": "The Director decides who is observing whom, since line of effect alone doesn't settle it.",
+    "description": "Most of the time, if a creature has line of effect to you, they're able to observe you, especially if you're an active threat to them, such as in a combat encounter. However, the game leaves what it means to be observed open to interpretation, because there are circumstances where a creature might have line of effect to you but isn't observing you, giving you a chance to hide. For example, a guard in a crowded marketplace likely isn't able to observe every creature within their line of effect, so slipping away to hide in that situation is probably easier than hiding from them in an otherwise empty street. The Director has the final say on who is observing you, and who you are able to observe.",
+    "properties": {
+      "kind": "rule",
+      "topic": "hiding"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "sneaking",
+    "name": "Sneaking",
+    "summary": "While hidden and out of combat you can sneak at half speed with an Agility test using Sneak.",
+    "description": "While you are hidden from another creature and not in combat, you can attempt to sneak, avoiding the senses of other creatures as you move around them in the open, to remain hidden. While sneaking, your speed is halved. To sneak, you make an Agility test using the Sneak skill with a difficulty set by the Director. If you succeed, you remain hidden during your movement. This test can use another characteristic at the Director's discretion, such as using Presence to blend in with a crowd on a packed city street.",
+    "properties": {
+      "kind": "rule",
+      "topic": "hiding"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "group-tests",
+    "name": "Group Tests",
+    "summary": "When several heroes attempt the same simple task together, each tests and the group result is judged together.",
+    "description": "Whenever two or more heroes attempt to overcome a single, simple task together that calls for them to make the same test, the Director can call for a group test. For example, if several heroes are all attempting to climb the outside of a tower at the same time, giving each other assistance and advice, they could be asked to make a Might group test. If a group of heroes attempt to sneak by a sleeping ogre, they might make an Agility group test.",
+    "properties": {
+      "kind": "rule",
+      "topic": "group-tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "group-test-difficulty",
+    "name": "Group Test Difficulty",
+    "summary": "Group tests are easy, medium or hard, set the same way as individual tests.",
+    "description": "The Director determines the difficulty of a group test the same way they do for individual tests. Group tests can be easy, medium, or hard.",
+    "properties": {
+      "kind": "rule",
+      "topic": "group-tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "making-a-group-test",
+    "name": "Making a Group Test",
+    "summary": "Each hero tests individually; heroes in the group test can't assist each other.",
+    "description": "Each hero participating in the group test makes the test individually as usual, but the Director waits until all the tests have been made to interpret the outcome. A hero who is participating in the group test can't assist another hero participating in the test.",
+    "properties": {
+      "kind": "rule",
+      "topic": "group-tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "group-test-outcome",
+    "name": "Group Test Outcome",
+    "summary": "The group succeeds if half or more succeed; a collective reward or consequence needs half or more (reward) or more than half (consequence).",
+    "description": "When interpreting the outcome of a group test, the Director first determines if the task succeeded or not before figuring out rewards and consequences. If half or more of the heroes making the group test succeed, then the group test succeeds. Otherwise, the group test fails.\n\nIf the heroes succeeded and half or more of them obtained a reward from the test, the Director gives the group a collective reward and ignores any consequences incurred in the test. This collective reward should be equivalent to earning two individual rewards. In fact, it could be two consumable items, juicy pieces of information, or {@resource hero-token|hero tokens}. However, it could also be something more tailored to the task. For instance, if the heroes earn a collective reward while sneaking through the camp of an enemy army, the Director might allow them to sabotage a bunch of war engines or steal a few horses on their way out.\n\nIf the heroes failed the group test and more than half of them incurred a consequence as a result, the Director gives the group a collective consequence and ignores any earned rewards. This collective consequence should affect everyone. An easy option is for the stress of failing the test to cause each hero to take a {@combat bane} on their next power roll, or for the Director to gain 2 {@resource malice} per hero at the start of the next combat encounter. But the consequence could also be tailored to the task. For instance, if the heroes fail in their attempt to sneak through the camp of an enemy army, they're spotted and the camp immediately goes on alert as waves of enemies attack them.\n\nIf fewer than half the heroes incur a consequence or earn a reward on their individual tests, then the group test simply succeeds or fails.",
+    "properties": {
+      "kind": "rule",
+      "topic": "group-tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "example-test-hard-climb",
+    "name": "Example Test: Hard Climb (Jorn)",
+    "summary": "A tactician with Might 2 and the Climb skill rolls 13 + 4 = 17 on a hard test: tier 3, success.",
+    "description": "Three adventurers want to scale the 40-foot-high walls of the Star Chamber. The Director calls for a Might test and secretly sets it as hard, because the walls are smooth and designed to repel invaders. Alyssa (playing Jorn) goes first. She rolls 2d10 and gets a 13, then adds her Might score of 2 and her +2 bonus for the applicable Climb skill, for a total of 17. That is tier 3, and the Director checks the Test Difficulty Outcomes table to confirm a tier 3 outcome is a success on a hard test. Jorn reaches the top of the wall and notices a few guards patrolling the opposite side.",
+    "properties": {
+      "kind": "example",
+      "topic": "example-tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "example-test-easy-climb",
+    "name": "Example Test: Easy Climb With a Rope (Val)",
+    "summary": "With a rope dropped down, the same climb becomes easy; 11 + 2 = 13 is tier 2, success.",
+    "description": "Jorn tosses down a rope. Grace (playing Val) asks to use the Endurance skill, but the Director rules that it doesn't apply because the climb wouldn't take hours. The rope does make the climb an easier test. Grace rolls 2d10 and gets an 11; with her Might score of 2 the total is 13, a tier 2 outcome, which the Director confirms is a success on an easy test. Val makes it to the top of the wall.",
+    "properties": {
+      "kind": "example",
+      "topic": "example-tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "example-test-medium-lift",
+    "name": "Example Test: Medium Lift (Korvo)",
+    "summary": "Lifting a polder with Lift: 2 + 2 + 2 = 6 is tier 1, a failure on a medium test, so the Director offers a success with a consequence.",
+    "description": "James's hero Korvo has a Might of -1 and no skills, so Alyssa has Jorn lift him instead. Since Jorn is lifting a polder off the ground, the Lift skill applies, and the Director calls it a medium difficulty test. Alyssa rolls a 2 on 2d10; with her Might score and the Lift skill bonus of +2, the total is 6, which is tier 1. That is a failure with no consequence: Jorn can't lift Korvo without making a lot of noise. The Director then offers a choice: leave Korvo on the ground, or pull him up and suffer the consequence of making some noise. The players choose to pull him up, and as Jorn yanks Korvo to the top of the wall, a guard turns a bullseye lantern their way, calling out, \"Who goes there?\"",
+    "properties": {
+      "kind": "example",
+      "topic": "example-tests"
+    },
+    "tags": [
+      "tests"
+    ],
+    "source": "Draw Steel Heroes Book, ch. 9 (mcdm.heroes.v1)"
+  }
+]

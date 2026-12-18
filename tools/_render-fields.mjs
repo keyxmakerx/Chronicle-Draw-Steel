@@ -644,6 +644,37 @@ export const CATEGORIES = [
     ],
   },
   {
+    file: 'tests.json',
+    slug: 'tests',
+    name: 'Tests',
+    icon: 'fa-dice-d20',
+    columns: [
+      ['kind', 'Kind', 'string'],
+      ['topic', 'Topic', 'string'],
+    ],
+  },
+  {
+    file: 'montages.json',
+    slug: 'montages',
+    name: 'Montages',
+    icon: 'fa-film',
+    columns: [
+      ['kind', 'Kind', 'string'],
+      ['success_limit', 'Success Limit', 'number'],
+      ['failure_limit', 'Failure Limit', 'number'],
+    ],
+  },
+  {
+    file: 'downtime.json',
+    slug: 'downtime',
+    name: 'Downtime',
+    icon: 'fa-campground',
+    columns: [
+      ['kind', 'Kind', 'string'],
+      ['topic', 'Topic', 'string'],
+    ],
+  },
+  {
     file: 'rules-glossary.json',
     slug: 'rules-glossary',
     name: 'Rules Glossary',
