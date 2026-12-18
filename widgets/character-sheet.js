@@ -3207,14 +3207,15 @@
     return want && have < want ? have + ' of ' + want + ' skills' : '';
   }
   // The skills item for the to-choose lists: red, and it names where the
-  // picks are made, since a Foundry hero's skills are Foundry's to change.
+  // picks are made: under Skills, linked hero or not, unless this sheet has
+  // no editor (no campaign) and a linked world is the only place left.
   function skillsTodoHtml(data, tag) {
     var t = data.canEditIdentity ? skillsShort(data) : '';
     if (!t) return '';
-    var linked = foundryLinked(data);
-    var tip = linked ? 'Pick the rest on the hero in Foundry.' : 'Pick the rest under Skills.';
+    var inFoundry = !canEditSkills(data) && foundryLinked(data);
+    var tip = inFoundry ? 'Pick the rest on the hero in Foundry.' : 'Pick the rest under Skills.';
     // The place is written out too: a hover title never shows on a phone.
-    var where = ' <small class="sh-miss-where">· ' + (linked ? 'pick them in Foundry' : 'pick them under Skills') + '</small>';
+    var where = ' <small class="sh-miss-where">· ' + (inFoundry ? 'pick them in Foundry' : 'pick them under Skills') + '</small>';
     return tag === 'dl'
       ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + where + '</dd></div>'
       : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + where + '</span>';
@@ -5469,7 +5470,7 @@
         sl.langs.map(function (l) { return '<span class="sh-chip">' + esc(humanizeId(l)) + '</span>'; }).join('') + '</div></div>';
     }
     return (html || pEmpty('No trained skills.')) +
-      (canEditLists(data) ? '<div class="lf-grp">' + edOpen('skills', 'Choose skills and languages') + '</div>' : '');
+      (canEditSkills(data) ? '<div class="lf-grp">' + edOpen('skills', 'Choose skills and languages') + '</div>' : '');
   }
 
   // About is who the hero is in a line: pronouns, gender and what they look
@@ -5929,8 +5930,12 @@
   };
 
   // The viewer may change the hero's sheet choices; with a Foundry world
-  // linked, Foundry owns skills, languages and perks, so those stay read-only.
+  // linked, Foundry owns perks, so those stay read-only there.
   function canEditLists(data) { return !!data.canEditIdentity && !foundryLinked(data) && !!data.campaignId; }
+  // Skills and languages are picked in Chronicle even on a linked hero: the
+  // module writes them into the actor's sets, and Foundry sends them back only
+  // when they or an item change there, so a pick made here is not undone.
+  function canEditSkills(data) { return !!data.canEditIdentity && !!data.campaignId; }
 
   function ancestryOf(data) {
     return findEntry(editRefs['ancestries.json'], f(data, 'ancestry', ''));
@@ -10054,7 +10059,7 @@
       ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, classSkillRows: classSkillRows, skillSlug: skillSlug, cleanList: cleanList,
       fixedSkill: fixedSkill, grantedSkills: grantedSkills, grantSourceText: grantSourceText,
       listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
-      edSkillsHtml: edSkillsHtml, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists,
+      edSkillsHtml: edSkillsHtml, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists, canEditSkills: canEditSkills,
       wroteHere: wroteHere, fetchCarried: fetchCarried, syncDock: syncDock, dashTabs: dashTabs, dashEquipment: dashEquipment, cantPay: cantPay,
       loadOwnEntries: loadOwnEntries,
       setEditRefs: function (refs, perks) { editRefs = refs || {}; perkDefs = perks || null; }

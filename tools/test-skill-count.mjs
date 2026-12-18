@@ -38,9 +38,11 @@ test('short skills mark the hero unfinished, for its player and Directors only',
     const f = { class: 'Censor', subclass: 'Exorcist', ancestry: 'Devil', culture: 'Knightly order', career: 'Disciple', kit: 'Sword and Board', skills_json: JSON.stringify(['religion', 'readPerson']) };
     assert.equal(cs.skillsShort(hero(f)), '2 of 10 skills');
     assert.ok(/Unfinished/.test(cs.unfinishedTape(hero(f))), 'the tape shows');
-    const todo = cs.pIdentityTodo(hero(f), false);
-    assert.ok(/sh-miss[^>]*>2 of 10 skills </.test(todo) && /in Foundry/.test(todo), todo);
-    assert.ok(/sh-miss-where">· pick them in Foundry</.test(todo), 'the place is written out, not only a hover title');
+    const todo = cs.pIdentityTodo(hero(f, { campaignId: 'c1' }), false);
+    assert.ok(/sh-miss[^>]*>2 of 10 skills </.test(todo) && /under Skills/.test(todo), todo);
+    assert.ok(/sh-miss-where">· pick them under Skills</.test(todo), 'a linked hero picks skills in Chronicle, written out, not only a hover title');
+    const noEditor = cs.pIdentityTodo(hero(f), false);
+    assert.ok(/pick them in Foundry/.test(noEditor), 'with no campaign to save to, a linked hero is sent to Foundry');
     assert.equal(cs.unfinishedTape(hero(f, { canEditIdentity: false })), '', 'other readers see no tape');
     assert.ok(!/skills/.test(cs.pIdentityTodo(hero(f, { canEditIdentity: false }), false)), 'nor the count');
     const done = Object.assign({}, f, { skills_json: skills(10) });
