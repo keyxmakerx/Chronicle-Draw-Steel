@@ -169,8 +169,43 @@ test('a roll goes to the Table as the creature, as a plain power roll, and the p
   await new Promise((r) => setTimeout(r, 0));
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(calls[0].url, '/campaigns/c1/rolls');
-  assert.deepEqual(calls[0].opts.body, { formula: '2d10+2', label: 'Power roll', mode: 'public', characterId: 'e1' });
+  assert.deepEqual(calls[0].opts.body, { formula: '2d10+2', label: 'Power roll', mode: 'public', characterId: 'e1', critTags: ['main-action'] });
   assert.deepEqual(p.said.at(-1), ['Bite: Tier 2 · 15. In the Table’s log.', 'ok']);
+});
+
+const KINDS = {
+  stamina: 20, level: 1, organization: 'retainer', role: 'harrier', might: 2,
+  abilities_json: JSON.stringify([
+    { name: 'Bite', type: 'signature', power_roll: '+2', tier1: '3', tier2: '5', tier3: '7' },
+    { name: 'Slam', type: 'action', power_roll: '+2', tier1: '3', tier2: '5', tier3: '7' },
+    { name: 'Lunge', type: 'maneuver', power_roll: '+2', tier1: '3', tier2: '5', tier3: '7' },
+    { name: 'Riposte', type: 'triggered', power_roll: '+2', tier1: '3', tier2: '5', tier3: '7' },
+  ]),
+  villain_actions_json: JSON.stringify([{ name: 'Rend', power_roll: '+2', tier1: '3', tier2: '5', tier3: '7' }]),
+};
+
+test('only a main action sends the crit tag', async () => {
+  for (const [key, tagged] of [['a0', true], ['a1', true], ['a2', false], ['a3', false], ['v0', false]]) {
+    const calls = [];
+    globalThis.Chronicle.apiFetch = (url, opts) => { calls.push(opts.body); return Promise.resolve({ ok: true, json: () => Promise.resolve({}) }); };
+    const p = panel({ isOwner: true }, KINDS, 'u1');
+    p.rollAbility(key);
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(calls.length, 1, key);
+    assert.deepEqual(calls[0].critTags, tagged ? ['main-action'] : undefined, key);
+  }
+});
+
+test('a critical hit says the creature takes another main action', async () => {
+  const roll = (crit) => ({ total: 22, dice: [{ value: 10, sides: 10, crit }, { value: 10, sides: 10, crit }] });
+  for (const [crit, said] of [['succ', 'Bite: Tier 3 · 22. In the Table’s log. Critical hit: Bite takes another main action now.'], ['', 'Bite: Tier 3 · 22. In the Table’s log.']]) {
+    globalThis.Chronicle.apiFetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(roll(crit)) });
+    const p = panel({ isOwner: true }, WOLF, 'u1');
+    p.rollAbility('a0');
+    await new Promise((r) => setTimeout(r, 0));
+    await new Promise((r) => setTimeout(r, 0));
+    assert.deepEqual(p.said.at(-1), [said, 'ok']);
+  }
 });
 
 test('a refused roll says the server’s reason', async () => {
