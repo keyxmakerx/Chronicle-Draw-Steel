@@ -4,6 +4,12 @@ pages:
   - title: Culture
     blocks:
       - text: |
+          What makes a hero? Is the desire to stand up for the innocent
+          somehow innate? A hero's life experience and background make them
+          what they are. That background starts with the culture in which
+          they were raised, and is threaded through the career that led
+          them to a life of adventuring.
+      - text: |
           Your culture is the community that raised you: its beliefs,
           customs and way of life. It stands for **people, not a place**.
           You might have grown up in a great city, but your culture is the
@@ -37,6 +43,15 @@ pages:
             organization and upbringing lists.
           - You gain an [[edge]] on tests to recall lore about your culture,
             and on tests to influence or interact with people of it.
+      - type: callout
+        title: Why build a culture
+        text: |
+          Building a character is about more than adding up stats, skills
+          and abilities. You are building a hero, a main character in a
+          story, be it a one-shot or a heroic campaign. That is why the game
+          lets you build a culture rather than simply saying "pick three
+          skills and a bonus language": players should imagine their heroes
+          as complex and intricate characters.
       - type: flaps
         items:
           - title: Your culture need not match your ancestry
@@ -50,8 +65,17 @@ pages:
           - title: Build it your way
             text: |
               Build a culture one aspect at a time, start from a ready-made
-              one, or change a ready-made one. Work with the Director to find
-              its place in the world.
+              one, or change a ready-made one. Directors can use these rules
+              to build cultures for players to choose from. Players can build
+              a unique culture or modify an existing one, working with the
+              Director to find its place in the world.
+          - title: Get specific
+            text: |
+              Your culture is more specific than "the great city of Capital".
+              One hero's culture might be House Alvaro, a noble house in
+              Capital. Another's could be a band of pirates, or a secret order
+              of sorcerers sworn to protect books of fell magic. Working with
+              the four aspects helps you get specific.
           - title: But I really want Alertness
             text: |
               If your culture does not offer a skill you want, ask the Director
@@ -343,6 +367,13 @@ pages:
               no one speaks any more. These were not codes, just tongues that
               faded, and sages can reconstruct them from modern relatives.
               Reading them helps with crafting and research.
+
+              The writers mostly expected others to read their work. The lore
+              may have been kept secret from outsiders, but the writing was
+              never meant to be hard to read: it was not code, just a language
+              people stopped speaking long ago. Sages reconstruct these
+              languages by finding which modern languages descended from them
+              and comparing related languages of the same period.
               - **Ananjali** (old hobgoblin): Zodiakol, the bloodmetal
               - **High Rhyvian** (sun elf): Liannar, the sunmetal
               - **Khamish** (beast lord): beast magic
@@ -352,6 +383,22 @@ pages:
               - **Phorialtic** (old elemental): moving between manifolds
               - **Rallarian** (steel dwarf): Valiar, the truemetal
               - **Ullorvic** (star elf): Rovion, the starmetal
+
+              The modern languages related to each dead one:
+              - Ananjali: Anjali
+              - High Rhyvian: Hyrallic, Yllyric
+              - Khamish: Khoursirian
+              - Kheltivari: Yllyric, Khelt
+              - Low Rhyvian: Hyrallic
+              - Old Variac: Variac
+              - Phorialtic: Low and High Kuric
+              - Rallarian: Zaliac
+              - Ullorvic: Hyrallic, Yllyric
+
+              Khamish is still spoken by lizardfolk and other creatures
+              connected to the beast lords, but today's forms only vaguely
+              resemble the original and have been adapted for their speakers'
+              own circles.
           - title: Where you meet them
             text: |
               Hyrallic is a status language: most nobles of every ancestry
@@ -363,6 +410,58 @@ pages:
             text: |
               You can leave a language unchosen until you know which will
               help in the campaign (see Making a Hero).
+          - title: Languages are not locked to ancestry
+            text: |
+              Most languages are tied to an ancestry and its culture, but being
+              a member of an ancestry does not make you part of the culture the
+              language belongs to. If your orc hero was raised in a culture of
+              elves, you probably speak one of the elf languages and might
+              never have learned Kalliak.
+
+              Most languages have casual names. Many people in Orden call
+              Kalliak "Orcish" and Hyrallic "Elvish", but any sage knows there
+              are many orcish and elf languages, just as there are many human
+              ones.
+
+              Each living language has a spoken, a signed and a written
+              version. When you learn a language, you know how to speak, sign
+              and read it.
+          - title: Where the languages came from
+            text: |
+              Folk have been speaking, signing and writing in Orden for at
+              least thirty thousand years, but most ancient languages are now
+              dead. Some peoples never developed writing, so their languages
+              were not preserved. Others were written down but left no
+              descendants, so no one knows what sounds the writing stood for.
+
+              The Caelian Empire dominated five of the eight regions of Orden
+              3,000 years ago. At its height, all humans (including folk from
+              Vanigar in the far north, but not folks from the islands of Ix)
+              learned the Caelian tongue, and for many, especially the nobles
+              and well-to-do, it replaced their native language. Some 1,300
+              years after the empire fell, regional languages are enjoying a
+              resurgence, but most humans in most regions still speak some
+              Caelian.
+
+              Anyone trading with the empire or living near its borders
+              eventually learned it too, including dwarves, dragon knights,
+              elves, hakaan, orcs, polders, lizardfolk and goblins. In the
+              same way, the denizens of the World Below, the Dark Under All,
+              often speak Variac, the language of the voiceless talkers.
+          - title: Notes on related languages
+            text: |
+              - **Kalliak** is an offshoot of Zaliac.
+              - **Kethaic** is a patois of Vastariax and Caelian.
+              - **Khelt** is an offshoot of Kheltivari.
+              - **Khoursirian** is a distant offshoot of Khamish.
+              - **Vhoric** is an offshoot of the stone giant dialect of High
+                Kuric.
+              - **Proto-Ctholl** is an incomplete precursor of Tholl.
+              - **Urollialic** is the language of the olothec.
+              - **Hyrallic** is older than almost all other modern cultural
+                languages except those of the dwarves, and **Caelian** is
+                new from many cultures' point of view, so most nobles across
+                all ancestries make sure their children speak Hyrallic.
   - title: Careers
     blocks:
       - text: |
@@ -373,8 +472,11 @@ pages:
           A career does not describe the work in detail; you know the basics
           of what an artisan or a gladiator does. Each career has a list of
           **career questions** to help you fill in the specifics, such as
-          "What did you create?" You need not answer them, but telling the
-          Director the answers gives them details to work into the game.
+          "What did you create?" You need not answer them, but doing so helps
+          shape a more complete picture of your hero. Telling the Director
+          the answers gives them details to work into the game: Directors
+          have a lot to juggle, and cannot create dramatic moments from your
+          backstory if you never tell them what it is.
       - type: flaps
         title: Career benefits
         items:
@@ -397,7 +499,10 @@ pages:
               projects but cannot use them twice, and you still need a
               project's other prerequisites to start it. If the Director
               agrees, your career may also start you with the materials for
-              a project, so you can begin before the adventure starts.
+              a project, so you can begin before the adventure starts. This
+              is especially useful for characters going on only one
+              adventure. Otherwise, hold onto the points and spend them once
+              you do start a project.
           - title: Perk
             text: |
               Each career gives you one perk of a given type, focused outside

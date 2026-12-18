@@ -165,3 +165,72 @@ pages:
               Defends hand you a signature ability. Read it like any other
               ability (see Classes, Reading an ability). Signature abilities
               cost nothing and can be used at will.
+  - title: Names and measurements
+    blocks:
+      - text: |
+          Your hero's name is yours to invent, and your Director's setting may
+          use different cultures than Orden's. If you want an Orden-fitting
+          name, these notes help. The Ancestries category of the reference
+          browser carries the traits; the notes here are about the person.
+      - type: flaps
+        items:
+          - title: Names are cultural, not biological
+            text: |
+              Your hero most likely has a name from the culture they were born
+              into or grew up in. A human raised by hakaan would probably have
+              a hakaan name.
+          - title: Last names and bynames
+            text: |
+              Most people in Orden, especially in Vasloria, live in villages
+              and use no last or family name. Everyone knows who "William"
+              is, and people say "our William" for the one who belongs to
+              them. When that is not enough they add a **byname**: Much the
+              Miller's Son, or Alan from the Dale for someone who trades far
+              from home. A byname can be a profession (Clyde the Cartwright)
+              but is not a family name.
+
+              People in a very large city like Capital do use family names,
+              because almost no first name is unique there. Marissa the
+              Cartwright's Daughter soon becomes Marissa Cartwright. Nobles
+              add the area they rule: Lord Edmund Bedegar is Edmund, Lord of
+              Bedegar. Well-settled areas linked by roads also tend to use
+              surnames.
+          - title: Names and gender
+            text: |
+              Most cultures in Vasloria separate masculine and feminine names,
+              though not all do, and outsiders often cannot tell which is
+              which. Every such culture also has names that suit anyone, since
+              which names count as masculine or feminine shifts over time.
+
+              Your hero need not use a birth name, or even know it. Many
+              heroes, talents especially, take a moniker. Some cultures change
+              a name, or one part of it, at different stages of life: high
+              elves sometimes take a new name or a new component at a certain
+              age, so a young woman called Mist can become the master of a
+              tower called Embers.
+          - title: Authentic or comedic
+            text: |
+              An authentic name can ground your hero in the world and tells
+              the table you are serious about the game. A joke name tells the
+              table that you are here to have fun, and that is a fair thing to
+              be serious about. Either way, the choice says something about
+              how you see the game.
+          - title: Measurements
+            text: |
+              The averages for adult height, weight and life expectancy. Many
+              folk fall outside them, and so can your hero. Revenants are not
+              listed: they use their previous ancestry's height and weight,
+              and live until destroyed or until they move on after finishing
+              their unfinished business. Humans live a little longer on Orden
+              than in the real world because of magic.
+
+              - **Devil:** 5'0" to 6'0", 120 to 250 lb, 70 to 120 years.
+              - **Dragon knight:** 6'0" to 7'0", 200 to 350 lb, 50 to 90 years.
+              - **Dwarf:** 4'0" to 4'6", 500 to 1,000 lb, 700 to 1,500 years.
+              - **Wode elf and high elf:** 5'6" to 6'6", 100 to 150 lb, 1,200 to 3,000 years.
+              - **Hakaan:** 9'0" to 10'0", 1,000 to 2,000 lb, 300 to 500 years.
+              - **Human:** 5'0" to 6'0", 100 to 300 lb, 70 to 120 years.
+              - **Memonek:** 5'0" to 6'0", 50 to 100 lb, 70 to 120 years.
+              - **Orc:** 5'6" to 6'6", 150 to 300 lb, 50 to 90 years.
+              - **Polder:** 3'3" to 3'6", 20 to 50 lb, 50 to 90 years.
+              - **Time raider:** 5'0" to 6'0", 120 to 250 lb, 50 to 90 years.
