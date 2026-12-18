@@ -18880,5 +18880,834 @@
       "effect_display": "You can use this ability as if in the space of one of your minions within your Summoner's Range.\n\nYou can change the damage type to be a type that your champion deals on their stat block (see Portfolio Champion). For each enemy reduced to 0 Stamina by this ability, an ally within distance can move up to their speed."
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
+  },
+  {
+    "slug": "perk-arcane-trick-arcane-trick",
+    "name": "Arcane Trick",
+    "summary": "You cast an entertaining spell that creates a minor but impressive magical effect.",
+    "description": "You cast an entertaining spell that creates a minor but impressive magical effect.",
+    "properties": {
+      "category": "perk",
+      "type": "ability",
+      "granted_by": "arcane-trick",
+      "action_type": "Main action",
+      "keywords": [
+        "Magic"
+      ],
+      "keywords_display": "Magic",
+      "distance": "Self; see below",
+      "target": "Self",
+      "effect": "Choose one of the following effects:\n- You teleport a size 1S or smaller object adjacent to you into an unoccupied space adjacent to you.\n- Until the start of your next turn, a part of your body shoots a shower of harmless noisy sparks that light up each square adjacent to you.\n- You ignite or snuff out (your choice) every mundane light source of 1L or smaller adjacent to you.\n- You transform up to 1 pound of edible food you touch to make it taste delicious or disgusting.\n- Until the start of your next turn, you make your body exude a particular odor you've smelled before. This smell can be sensed by each creature within 5 squares of you, but can't impose any condition or other drawback on those creatures.\n- You place a small magical inscription on the surface of a mundane object you touch, or you can remove an inscription that was made by you or by another creature using Arcane Trick.\n- You touch a size 1T object to cover it with an illusion that makes it look like a different object. Any creature who handles the object becomes aware of the illusion. The illusion ends when you stop touching the object.",
+      "effect_display": "Choose one of the following effects:\n- You teleport a size 1S or smaller object adjacent to you into an unoccupied space adjacent to you.\n- Until the start of your next turn, a part of your body shoots a shower of harmless noisy sparks that light up each square adjacent to you.\n- You ignite or snuff out (your choice) every mundane light source of 1L or smaller adjacent to you.\n- You transform up to 1 pound of edible food you touch to make it taste delicious or disgusting.\n- Until the start of your next turn, you make your body exude a particular odor you've smelled before. This smell can be sensed by each creature within 5 squares of you, but can't impose any condition or other drawback on those creatures.\n- You place a small magical inscription on the surface of a mundane object you touch, or you can remove an inscription that was made by you or by another creature using Arcane Trick.\n- You touch a size 1T object to cover it with an illusion that makes it look like a different object. Any creature who handles the object becomes aware of the illusion. The illusion ends when you stop touching the object.",
+      "details_display": "granted by — arcane-trick"
+    },
+    "source": "Draw Steel Heroes Book, ch. 7 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "perk-invisible-force-invisible-force",
+    "name": "Invisible Force",
+    "summary": "You manipulate a tiny object with your mind.",
+    "description": "You manipulate a tiny object with your mind.",
+    "properties": {
+      "category": "perk",
+      "type": "ability",
+      "granted_by": "invisible-force",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Psionic",
+        "Ranged"
+      ],
+      "keywords_display": "Psionic, Ranged",
+      "distance": "Ranged 10",
+      "target": "One size 1T object",
+      "effect": "You can grab or manipulate the target object with your mind, moving the object up to a number of squares equal to your Reason, Intuition, or Presence score (your choice). You can use this ability to turn doorknobs, pull levers, and so forth. You can manipulate any small movable piece of a larger object as long as the piece is unattended and size 1T. You can't use this ability to break a smaller piece off a larger object.",
+      "effect_display": "You can grab or manipulate the target object with your mind, moving the object up to a number of squares equal to your Reason, Intuition, or Presence score (your choice). You can use this ability to turn doorknobs, pull levers, and so forth. You can manipulate any small movable piece of a larger object as long as the piece is unattended and size 1T. You can't use this ability to break a smaller piece off a larger object.",
+      "details_display": "granted by — invisible-force"
+    },
+    "source": "Draw Steel Heroes Book, ch. 7 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "perk-psychic-whisper-psychic-whisper",
+    "name": "Psychic Whisper",
+    "summary": "You send a one-way telepathic message to a friend.",
+    "description": "You send a one-way telepathic message to a friend.",
+    "properties": {
+      "category": "perk",
+      "type": "ability",
+      "granted_by": "psychic-whisper",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Psionic",
+        "Ranged"
+      ],
+      "keywords_display": "Psionic, Ranged",
+      "distance": "Ranged 10",
+      "target": "One ally",
+      "effect": "As long as the target understands one or more languages, you send a telepathic message to them that takes 10 seconds or less to speak. The target knows who the message is from and can decide to ignore it and subsequent messages.",
+      "effect_display": "As long as the target understands one or more languages, you send a telepathic message to them that takes 10 seconds or less to speak. The target knows who the message is from and can decide to ignore it and subsequent messages.",
+      "details_display": "granted by — psychic-whisper"
+    },
+    "source": "Draw Steel Heroes Book, ch. 7 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-arena-fighter-showstopper",
+    "name": "Showstopper (5 Heroic Resource)",
+    "summary": "If you kill a non-minion opponent using this ability, each enemy within 3 squares of you is frightened (save ends).",
+    "description": "If you kill a non-minion opponent using this ability, each enemy within 3 squares of you is frightened (save ends).",
+    "properties": {
+      "category": "title",
+      "type": "heroic",
+      "granted_by": "arena-fighter",
+      "action_type": "Main action",
+      "cost": "5 Heroic Resource",
+      "cost_amount": 5,
+      "cost_resource": "Heroic Resource",
+      "keywords": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "keywords_display": "Melee, Strike, Weapon",
+      "distance": "Melee 1",
+      "target": "One creature",
+      "power_roll": "Might or Agility",
+      "tier1": "6 damage; I < WEAK, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier1_display": "6 damage; I < WEAK, slowed (save ends)",
+      "tier2": "10 damage; I < AVERAGE, {@condition frightened} ({@duration save-ends|save ends})",
+      "tier2_display": "10 damage; I < AVERAGE, frightened (save ends)",
+      "tier3": "14 damage; I < STRONG, {@condition dazed} ({@duration save-ends|save ends})",
+      "tier3_display": "14 damage; I < STRONG, dazed (save ends)",
+      "effect": "If you kill a non-minion opponent using this ability, each enemy within 3 squares of you is {@condition frightened} ({@duration save-ends|save ends}).",
+      "effect_display": "If you kill a non-minion opponent using this ability, each enemy within 3 squares of you is frightened (save ends).",
+      "details_display": "granted by — arena-fighter"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-battlefield-commander-charge",
+    "name": "Charge! (9 Heroic Resource)",
+    "summary": "Follow me!",
+    "description": "Follow me!",
+    "properties": {
+      "category": "title",
+      "type": "heroic",
+      "granted_by": "battlefield-commander",
+      "action_type": "Main action",
+      "cost": "9 Heroic Resource",
+      "cost_amount": 9,
+      "cost_resource": "Heroic Resource",
+      "keywords": [
+        "Area"
+      ],
+      "keywords_display": "Area",
+      "distance": "3 burst",
+      "target": "Self and each ally in the area",
+      "effect": "Each target can use the Charge main action.",
+      "effect_display": "Each target can use the Charge main action.",
+      "details_display": "granted by — battlefield-commander"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-giant-slayer-the-harder-they-fall",
+    "name": "The Harder They Fall (7 Heroic Resource)",
+    "summary": "If the target is size 2 or larger, you gain an edge on this ability.",
+    "description": "If the target is size 2 or larger, you gain an edge on this ability.",
+    "properties": {
+      "category": "title",
+      "type": "heroic",
+      "granted_by": "giant-slayer",
+      "action_type": "Main action",
+      "cost": "7 Heroic Resource",
+      "cost_amount": 7,
+      "cost_resource": "Heroic Resource",
+      "keywords": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "keywords_display": "Melee, Strike, Weapon",
+      "distance": "Melee 1",
+      "target": "One creature",
+      "power_roll": "Might or Agility",
+      "tier1": "7 damage; M < WEAK, {@condition prone} and can't stand ({@duration save-ends|save ends})",
+      "tier1_display": "7 damage; M < WEAK, prone and can't stand (save ends)",
+      "tier2": "11 damage; M < AVERAGE, {@condition prone} and can't stand ({@duration save-ends|save ends})",
+      "tier2_display": "11 damage; M < AVERAGE, prone and can't stand (save ends)",
+      "tier3": "16 damage; M < STRONG, {@condition prone} and can't stand ({@duration save-ends|save ends})",
+      "tier3_display": "16 damage; M < STRONG, prone and can't stand (save ends)",
+      "special": "If the target is size 2 or larger, you gain an {@combat edge} on this ability.",
+      "details_display": "granted by — giant-slayer · special — If the target is size 2 or larger, you gain an edge on this ability."
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-heist-hero-timely-distraction",
+    "name": "Timely Distraction",
+    "summary": "Coming through with hot soup!  I better watch out for that banana peel!",
+    "description": "Coming through with hot soup!  I better watch out for that banana peel!",
+    "properties": {
+      "category": "title",
+      "type": "ability",
+      "granted_by": "heist-hero",
+      "action_type": "Triggered",
+      "keywords": [
+        "Ranged"
+      ],
+      "keywords_display": "Ranged",
+      "distance": "Ranged 10",
+      "target": "One creature",
+      "trigger": "An ally makes a test to lie to, pick the pocket of, hide from, or sneak by the target and doesn't like the outcome.",
+      "trigger_display": "An ally makes a test to lie to, pick the pocket of, hide from, or sneak by the target and doesn't like the outcome.",
+      "effect": "You momentarily attract the target's notice to let your ally reroll their test. Once you use this ability, you can't use it again against the same target for 1 hour.",
+      "effect_display": "You momentarily attract the target's notice to let your ally reroll their test. Once you use this ability, you can't use it again against the same target for 1 hour.",
+      "details_display": "granted by — heist-hero"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-knight-knightly-challenge",
+    "name": "Knightly Challenge (5 Heroic Resource)",
+    "summary": "Have at thee!",
+    "description": "Have at thee!",
+    "properties": {
+      "category": "title",
+      "type": "heroic",
+      "granted_by": "knight",
+      "action_type": "Main action",
+      "cost": "5 Heroic Resource",
+      "cost_amount": 5,
+      "cost_resource": "Heroic Resource",
+      "keywords": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "keywords_display": "Melee, Strike, Weapon",
+      "distance": "Melee 1",
+      "target": "One creature",
+      "power_roll": "Might or Agility",
+      "tier1": "7 damage; {@condition taunted} ({@duration save-ends|save ends})",
+      "tier1_display": "7 damage; taunted (save ends)",
+      "tier2": "11 damage; {@condition taunted} ({@duration save-ends|save ends})",
+      "tier2_display": "11 damage; taunted (save ends)",
+      "tier3": "16 damage; {@condition taunted} ({@duration save-ends|save ends})",
+      "tier3_display": "16 damage; taunted (save ends)",
+      "effect": "You can end the {@condition taunted} condition on the target as a free maneuver.",
+      "effect_display": "You can end the taunted condition on the target as a free maneuver.",
+      "special": "If you take this title, you might occasionally be called upon to perform duties for the person who knighted you.",
+      "details_display": "granted by — knight · special — If you take this title, you might occasionally be called upon to perform duties for the person who knighted you."
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-maestro-the-devils-chord",
+    "name": "The Devil's Chord (9 Heroic Resource)",
+    "summary": "Helloooo Orden!",
+    "description": "Helloooo Orden!",
+    "properties": {
+      "category": "title",
+      "type": "heroic",
+      "granted_by": "maestro",
+      "action_type": "Main action",
+      "cost": "9 Heroic Resource",
+      "cost_amount": 9,
+      "cost_resource": "Heroic Resource",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "keywords_display": "Area, Magic",
+      "distance": "5 burst",
+      "target": "Each creature in the area",
+      "power_roll": "Presence",
+      "tier1": "You take 4 sonic damage unless you have the Performance skill.",
+      "tier1_display": "You take 4 sonic damage unless you have the Performance skill.",
+      "tier2": "6 sonic damage; M < AVERAGE, {@condition weakened} ({@duration save-ends|save ends})",
+      "tier2_display": "6 sonic damage; M < AVERAGE, weakened (save ends)",
+      "tier3": "10 sonic damage; M < STRONG, {@condition weakened} and {@condition bleeding} ({@duration save-ends|save ends})",
+      "tier3_display": "10 sonic damage; M < STRONG, weakened and bleeding (save ends)",
+      "effect": "The soul of any creature killed by this ability is dragged to Hell.",
+      "effect_display": "The soul of any creature killed by this ability is dragged to Hell.",
+      "details_display": "granted by — maestro"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-ratcatcher-come-out-to-play",
+    "name": "Come Out to Play (1 Heroic Resource)",
+    "summary": "Come out to play—yay!",
+    "description": "Come out to play—yay!",
+    "properties": {
+      "category": "title",
+      "type": "heroic",
+      "granted_by": "ratcatcher",
+      "action_type": "Maneuver",
+      "cost": "1 Heroic Resource",
+      "cost_amount": 1,
+      "cost_resource": "Heroic Resource",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "keywords_display": "Area, Magic",
+      "distance": "5 burst",
+      "target": "Each enemy in the area hidden to you",
+      "effect": "Each target who has P < AVERAGE is {@condition taunted} by you until the end of their next turn, and you know the location of each creature {@condition taunted} in this way.",
+      "effect_display": "Each target who has P < AVERAGE is taunted by you until the end of their next turn, and you know the location of each creature taunted in this way.",
+      "details_display": "granted by — ratcatcher"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "title-zombie-slayer-holy-terror",
+    "name": "Holy Terror (3 Heroic Resource)",
+    "summary": "Return to your grave!",
+    "description": "Return to your grave!",
+    "properties": {
+      "category": "title",
+      "type": "heroic",
+      "granted_by": "zombie-slayer",
+      "action_type": "Maneuver",
+      "cost": "3 Heroic Resource",
+      "cost_amount": 3,
+      "cost_resource": "Heroic Resource",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "keywords_display": "Area, Magic",
+      "distance": "3 burst",
+      "target": "Each undead enemy in the area",
+      "effect": "Each target takes holy damage equal to your Reason, Intuition, or Presence score (your choice). Additionally, each target who has P < STRONG is {@condition frightened} ({@duration save-ends|save ends}).",
+      "effect_display": "Each target takes holy damage equal to your Reason, Intuition, or Presence score (your choice). Additionally, each target who has P < STRONG is frightened (save ends).",
+      "details_display": "granted by — zombie-slayer"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "treasure-mirage-band-hallucination-field",
+    "name": "Hallucination Field",
+    "summary": "A blanket of illusion twists around you and your allies, making you seem as if you belong wherever you are.",
+    "description": "A blanket of illusion twists around you and your allies, making you seem as if you belong wherever you are.",
+    "properties": {
+      "category": "treasure",
+      "type": "ability",
+      "granted_by": "mirage-band",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Psionic",
+        "Ranged"
+      ],
+      "keywords_display": "Psionic, Ranged",
+      "distance": "Ranged 10",
+      "target": "Self and any ally",
+      "effect": "Each target is covered by an illusion causing them to appear exactly as any creature (humanoid, animal, undead, and so forth) an observer most expects to see. The illusion ends for all targets if any creature under its effect harms or physically interacts with any creature not affected by the illusion, if you use this ability again, or if you choose to end the effect (no action required). The illusion also ends for any affected ally who moves more than the distance of this ability away from you.",
+      "effect_display": "Each target is covered by an illusion causing them to appear exactly as any creature (humanoid, animal, undead, and so forth) an observer most expects to see. The illusion ends for all targets if any creature under its effect harms or physically interacts with any creature not affected by the illusion, if you use this ability again, or if you choose to end the effect (no action required). The illusion also ends for any affected ally who moves more than the distance of this ability away from you.",
+      "details_display": "granted by — mirage-band"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "treasure-nullfield-resonator-ring-nullring-strike",
+    "name": "Nullring Strike",
+    "summary": "Your punch delivers a devastating burst of psionic energy.",
+    "description": "Your punch delivers a devastating burst of psionic energy.",
+    "properties": {
+      "category": "treasure",
+      "type": "ability",
+      "granted_by": "nullfield-resonator-ring",
+      "action_type": "Main action",
+      "keywords": [
+        "Melee",
+        "Psionic",
+        "Strike",
+        "Weapon"
+      ],
+      "keywords_display": "Melee, Psionic, Strike, Weapon",
+      "distance": "Melee 1",
+      "target": "One creature or object",
+      "power_roll": "Might or Agility",
+      "tier1": "3 psychic damage",
+      "tier1_display": "3 psychic damage",
+      "tier2": "5 psychic damage; I < AVERAGE, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier2_display": "5 psychic damage; I < AVERAGE, slowed (save ends)",
+      "tier3": "8 psychic damage; I < STRONG, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier3_display": "8 psychic damage; I < STRONG, slowed (save ends)",
+      "effect": "While {@condition slowed} in this way, the target takes a {@combat bane} on magic or psionic abilities.",
+      "effect_display": "While slowed in this way, the target takes a bane on magic or psionic abilities.",
+      "details_display": "granted by — nullfield-resonator-ring"
+    },
+    "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-corrupted-mentor-corrupt-spirit",
+    "name": "Corrupt Spirit",
+    "summary": "You unlock the sinister secrets of pain.",
+    "description": "You unlock the sinister secrets of pain.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "corrupted-mentor",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Magic"
+      ],
+      "keywords_display": "Magic",
+      "distance": "Self",
+      "target": "Self",
+      "effect": "Until the end of your turn, whenever you use a damage-dealing heroic ability against a single target, you can weaken that target's life force. The ability deals extra corruption damage equal to your highest characteristic score.",
+      "effect_display": "Until the end of your turn, whenever you use a damage-dealing heroic ability against a single target, you can weaken that target's life force. The ability deals extra corruption damage equal to your highest characteristic score.",
+      "details_display": "granted by — corrupted-mentor"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-lost-your-head-share-head",
+    "name": "Share Head",
+    "summary": "You don't have a head, but you can psionically borrow another.",
+    "description": "You don't have a head, but you can psionically borrow another.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "lost-your-head",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Psionic",
+        "Ranged"
+      ],
+      "keywords_display": "Psionic, Ranged",
+      "distance": "Ranged 10",
+      "target": "One willing creature",
+      "effect": "You can see, hear, and smell as if you were in the target's space. Additionally, you can borrow their mouth to speak when you wish to do so, speaking in your own voice. This effect ends when you use Share Head on a different target, when the target moves more than 10 squares away from you, or when the target is no longer willing to share their head with you.",
+      "effect_display": "You can see, hear, and smell as if you were in the target's space. Additionally, you can borrow their mouth to speak when you wish to do so, speaking in your own voice. This effect ends when you use Share Head on a different target, when the target moves more than 10 squares away from you, or when the target is no longer willing to share their head with you.",
+      "details_display": "granted by — lost-your-head"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-medium-contact-spirits",
+    "name": "Contact Spirits",
+    "summary": "The restless dead speak to you.",
+    "description": "The restless dead speak to you.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "medium",
+      "action_type": "Main action",
+      "keywords": [
+        "Magic"
+      ],
+      "keywords_display": "Magic",
+      "distance": "Self",
+      "target": "Self",
+      "power_roll": "Intuition or Presence",
+      "tier1": "You take corruption damage equal to 5 + your level.",
+      "tier1_display": "You take corruption damage equal to 5 + your level.",
+      "tier2": "The spirit of anyone you know of who has died speaks to you, provided they are on the same world as you. You learn how they died and can ask them one question, which they can answer truthfully or untruthfully. The spirit knows everything they knew in life, and is aware of events that took place in their immediate surroundings since their death.",
+      "tier2_display": "The spirit of anyone you know of who has died speaks to you, provided they are on the same world as you. You learn how they died and can ask them one question, which they can answer truthfully or untruthfully. The spirit knows everything they knew in life, and is aware of events that took place in their immediate surroundings since their death.",
+      "tier3": "As tier 2, but you can ask three questions.",
+      "tier3_display": "As tier 2, but you can ask three questions.",
+      "effect": "If any sapient creatures have died nearby within the last 24 hours, you have a double {@combat bane} on the {@combat power-roll|power roll} for this ability if any of those creatures were hostile to you, or a double {@combat edge} if any of them were friendly to you. When you use this ability, you can't do so again until you earn 1 or more Victories.",
+      "effect_display": "If any sapient creatures have died nearby within the last 24 hours, you have a double bane on the power roll for this ability if any of those creatures were hostile to you, or a double edge if any of them were friendly to you. When you use this ability, you can't do so again until you earn 1 or more Victories.",
+      "details_display": "granted by — medium"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-medusa-blood-stone-eyes",
+    "name": "Stone Eyes",
+    "summary": "Your looks don't kill—they petrify.",
+    "description": "Your looks don't kill—they petrify.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "medusa-blood",
+      "action_type": "Main action",
+      "keywords": [
+        "Magic",
+        "Ranged",
+        "Strike"
+      ],
+      "keywords_display": "Magic, Ranged, Strike",
+      "distance": "Ranged 10",
+      "target": "One creature",
+      "power_roll": "Might or Presence",
+      "tier1": "2 damage; M < WEAK, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier1_display": "2 damage; M < WEAK, slowed (save ends)",
+      "tier2": "4 damage; M < AVERAGE, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier2_display": "4 damage; M < AVERAGE, slowed (save ends)",
+      "tier3": "6 damage; M < STRONG, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier3_display": "6 damage; M < STRONG, slowed (save ends)",
+      "effect": "This ability has no effect on a creature who can't see you or who purposefully avoids looking at your eyes. A creature reduced to 0 Stamina by this ability is turned to inanimate stone.",
+      "effect_display": "This ability has no effect on a creature who can't see you or who purposefully avoids looking at your eyes. A creature reduced to 0 Stamina by this ability is turned to inanimate stone.",
+      "details_display": "granted by — medusa-blood"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-psychic-eruption-psychic-blast",
+    "name": "Psychic Blast",
+    "summary": "Psionic energy bursts from your body in an iridescent shimmer.",
+    "description": "Psionic energy bursts from your body in an iridescent shimmer.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "psychic-eruption",
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Psionic"
+      ],
+      "keywords_display": "Area, Psionic",
+      "distance": "3 burst",
+      "target": "Each creature in the area",
+      "power_roll": "Your Highest Characteristic Score",
+      "tier1": "1 psychic damage for each Heroic Resource you spend, to a maximum equal to your level",
+      "tier1_display": "1 psychic damage for each Heroic Resource you spend, to a maximum equal to your level",
+      "tier2": "1 psychic damage for each Heroic Resource you spend, to a maximum equal to your level + your highest characteristic",
+      "tier2_display": "1 psychic damage for each Heroic Resource you spend, to a maximum equal to your level + your highest characteristic",
+      "tier3": "1 psychic damage for each Heroic Resource you spend",
+      "tier3_display": "1 psychic damage for each Heroic Resource you spend",
+      "effect": "Using this ability costs all your Heroic Resource.",
+      "effect_display": "Using this ability costs all your Heroic Resource.",
+      "details_display": "granted by — psychic-eruption"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-rogue-talent-telekinetic-grasp",
+    "name": "Telekinetic Grasp",
+    "summary": "You reach out with your mind to move a creature or object.",
+    "description": "You reach out with your mind to move a creature or object.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "rogue-talent",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Psionic",
+        "Ranged",
+        "Strike"
+      ],
+      "keywords_display": "Psionic, Ranged, Strike",
+      "distance": "Ranged 10",
+      "target": "One creature or object",
+      "power_roll": "Might, Intuition, or Presence",
+      "tier1": "Push or {@movement pull} 1",
+      "tier1_display": "Push or pull 1",
+      "tier2": "Push or {@movement pull} 2",
+      "tier2_display": "Push or pull 2",
+      "tier3": "Push or {@movement pull} 3",
+      "tier3_display": "Push or pull 3",
+      "details_display": "granted by — rogue-talent"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-stripped-of-rank-issue-order",
+    "name": "Issue Order",
+    "summary": "\"Move or die, folks.\"",
+    "description": "\"Move or die, folks.\"",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "stripped-of-rank",
+      "action_type": "Main action",
+      "keywords": [
+        "Ranged"
+      ],
+      "keywords_display": "Ranged",
+      "distance": "Ranged 10",
+      "target": "One ally",
+      "effect": "The target can use a {@action triggered-action|triggered action} to take a main action, a maneuver, or a move action.",
+      "effect_display": "The target can use a triggered action to take a main action, a maneuver, or a move action.",
+      "special": "If you have the Strike Now tactician ability, the target can use a {@action free-triggered-action|free triggered action} instead of a {@action triggered-action|triggered action} to gain the benefit of this ability.",
+      "details_display": "granted by — stripped-of-rank · special — If you have the Strike Now tactician ability, the target can use a free triggered action instead of a triggered action to gain the benefit of this ability."
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-war-dog-collar-posthumous-retirement",
+    "name": "Posthumous Retirement",
+    "summary": "You make your modified collar explode.",
+    "description": "You make your modified collar explode.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "war-dog-collar",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "keywords_display": "Area, Magic",
+      "distance": "1 burst",
+      "target": "Each enemy in the area",
+      "effect": "Your loyalty collar detonates, dealing fire damage equal to 5 plus your level to each target. Once you use this ability, you can't use it again until you spend 1 uninterrupted minute out of combat resetting the collar.",
+      "effect_display": "Your loyalty collar detonates, dealing fire damage equal to 5 plus your level to each target. Once you use this ability, you can't use it again until you spend 1 uninterrupted minute out of combat resetting the collar.",
+      "details_display": "granted by — war-dog-collar"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "complication-waterborn-rogue-wave",
+    "name": "Rogue Wave",
+    "summary": "You summon a wave of water to batter your foe.",
+    "description": "You summon a wave of water to batter your foe.",
+    "properties": {
+      "category": "complication",
+      "type": "ability",
+      "granted_by": "waterborn",
+      "action_type": "Main action",
+      "keywords": [
+        "Magic",
+        "Ranged",
+        "Strike"
+      ],
+      "keywords_display": "Magic, Ranged, Strike",
+      "distance": "Ranged 10",
+      "target": "One creature or object",
+      "power_roll": "Your Highest Characteristic Score",
+      "tier1": "2 damage; {@movement push} or {@movement pull} 1",
+      "tier1_display": "2 damage; push or pull 1",
+      "tier2": "5 damage; {@movement push} or {@movement pull} 2",
+      "tier2_display": "5 damage; push or pull 2",
+      "tier3": "7 damage; {@movement push} or {@movement pull} 3",
+      "tier3_display": "7 damage; push or pull 3",
+      "effect": "You can forgo dealing damage with this ability.",
+      "effect_display": "You can forgo dealing damage with this ability.",
+      "details_display": "granted by — waterborn"
+    },
+    "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-dragon-knight-draconian-pride",
+    "name": "Draconian Pride",
+    "summary": "You let loose a mighty roar to shake your foes' spirits.",
+    "description": "You let loose a mighty roar to shake your foes' spirits.",
+    "properties": {
+      "category": "ancestry",
+      "type": "signature",
+      "granted_by": "dragon-knight",
+      "granted_via": "Draconian Pride",
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "keywords_display": "Area, Magic",
+      "distance": "1 burst",
+      "target": "Each enemy in the area",
+      "power_roll": "Might or Presence",
+      "tier1": "2 damage",
+      "tier1_display": "2 damage",
+      "tier2": "5 damage; {@movement push} 1",
+      "tier2_display": "5 damage; push 1",
+      "tier3": "7 damage; {@movement push} 2",
+      "tier3_display": "7 damage; push 2",
+      "details_display": "granted by — dragon-knight · granted via — Draconian Pride"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-dragon-knight-dragon-breath",
+    "name": "Dragon Breath",
+    "summary": "A furious exhalation of energy washes over your foes.",
+    "description": "A furious exhalation of energy washes over your foes.",
+    "properties": {
+      "category": "ancestry",
+      "type": "signature",
+      "granted_by": "dragon-knight",
+      "granted_via": "Dragon Breath",
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "keywords_display": "Area, Magic",
+      "distance": "3 cube within 1",
+      "target": "Each enemy in the area",
+      "power_roll": "Might or Presence",
+      "tier1": "2 damage",
+      "tier1_display": "2 damage",
+      "tier2": "4 damage",
+      "tier2_display": "4 damage",
+      "tier3": "6 damage",
+      "tier3_display": "6 damage",
+      "effect": "You choose the ability's damage type from acid, cold, corruption, fire, lightning, or poison.",
+      "effect_display": "You choose the ability's damage type from acid, cold, corruption, fire, lightning, or poison.",
+      "details_display": "granted by — dragon-knight · granted via — Dragon Breath"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-polder-shadowmeld",
+    "name": "Shadowmeld",
+    "summary": "You become an actual shadow.",
+    "description": "You become an actual shadow.",
+    "properties": {
+      "category": "ancestry",
+      "type": "ability",
+      "granted_by": "polder",
+      "granted_via": "Shadowmeld",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Magic"
+      ],
+      "keywords_display": "Magic",
+      "distance": "Self",
+      "target": "Self",
+      "effect": "You flatten yourself into a shadow against a wall or floor you are touching, and become {@condition hidden} from any creature you have {@combat cover} or {@combat concealment} from or who isn't observing you. While in shadow form, you have full awareness of your surroundings, and strikes made against you and tests made to search for you take a {@combat bane}. You can't move or be force moved, and you can't take main actions or maneuvers except to exit this form or to direct creatures under your control, such as one you summon using an ability. Any ability or effect that targets more than 1 square affects you in this form only if it explicitly affects the surface you are flattened against. You can exit this form as a maneuver. If the surface you are flattened against is destroyed, this ability ends and you take 1d6 damage that can't be reduced in any way.",
+      "effect_display": "You flatten yourself into a shadow against a wall or floor you are touching, and become hidden from any creature you have cover or concealment from or who isn't observing you. While in shadow form, you have full awareness of your surroundings, and strikes made against you and tests made to search for you take a bane. You can't move or be force moved, and you can't take main actions or maneuvers except to exit this form or to direct creatures under your control, such as one you summon using an ability. Any ability or effect that targets more than 1 square affects you in this form only if it explicitly affects the surface you are flattened against. You can exit this form as a maneuver. If the surface you are flattened against is destroyed, this ability ends and you take 1d6 damage that can't be reduced in any way.",
+      "details_display": "granted by — polder · granted via — Shadowmeld"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-revenant-detonate-sigil",
+    "name": "Detonate Sigil",
+    "summary": "A magic sigil you placed on a creature explodes with energy.",
+    "description": "A magic sigil you placed on a creature explodes with energy.",
+    "properties": {
+      "category": "ancestry",
+      "type": "signature",
+      "granted_by": "revenant",
+      "granted_via": "Vengeance Mark",
+      "action_type": "Main action",
+      "keywords": [
+        "Magic",
+        "Ranged",
+        "Strike"
+      ],
+      "keywords_display": "Magic, Ranged, Strike",
+      "distance": "Ranged 10",
+      "target": "One creature bearing your sigil",
+      "power_roll": "Reason, Intuition, or Presence",
+      "tier1": "3 + R, I, or P damage; {@movement slide} 1",
+      "tier1_display": "3 + R, I, or P damage; slide 1",
+      "tier2": "5 + R, I, or P damage; {@movement slide} 2",
+      "tier2_display": "5 + R, I, or P damage; slide 2",
+      "tier3": "7 + R, I, or P damage; {@movement slide} 3",
+      "tier3_display": "7 + R, I, or P damage; slide 3",
+      "effect": "The sigil disappears from the creature.",
+      "effect_display": "The sigil disappears from the creature.",
+      "details_display": "granted by — revenant · granted via — Vengeance Mark"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-time-raider-concussive-slam",
+    "name": "Concussive Slam",
+    "summary": "You slam an invisible force down upon the target.",
+    "description": "You slam an invisible force down upon the target.",
+    "properties": {
+      "category": "ancestry",
+      "type": "signature",
+      "granted_by": "time-raider",
+      "granted_via": "Psionic Gift (choose one)",
+      "action_type": "Main action",
+      "keywords": [
+        "Psionic",
+        "Ranged",
+        "Strike"
+      ],
+      "keywords_display": "Psionic, Ranged, Strike",
+      "distance": "Ranged 10",
+      "target": "One creature or object",
+      "power_roll": "Reason, Intuition, or Presence",
+      "tier1": "2 + R, I, or P damage",
+      "tier1_display": "2 + R, I, or P damage",
+      "tier2": "5 + R, I, or P damage; {@movement push} 1",
+      "tier2_display": "5 + R, I, or P damage; push 1",
+      "tier3": "7 + R, I, or P damage; {@movement push} 2; M < STRONG, {@condition prone}",
+      "tier3_display": "7 + R, I, or P damage; push 2; M < STRONG, prone",
+      "details_display": "granted by — time-raider · granted via — Psionic Gift (choose one)"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-time-raider-psionic-bolt",
+    "name": "Psionic Bolt",
+    "summary": "You shoot forth a purple beam of psychic force that moves your target.",
+    "description": "You shoot forth a purple beam of psychic force that moves your target.",
+    "properties": {
+      "category": "ancestry",
+      "type": "signature",
+      "granted_by": "time-raider",
+      "granted_via": "Psionic Gift (choose one)",
+      "action_type": "Main action",
+      "keywords": [
+        "Psionic",
+        "Ranged",
+        "Strike"
+      ],
+      "keywords_display": "Psionic, Ranged, Strike",
+      "distance": "Ranged 10",
+      "target": "One creature or object",
+      "power_roll": "Reason, Intuition, or Presence",
+      "tier1": "2 + R, I, or P psychic damage; {@movement slide} 1",
+      "tier1_display": "2 + R, I, or P psychic damage; slide 1",
+      "tier2": "5 + R, I, or P psychic damage; {@movement slide} 2",
+      "tier2_display": "5 + R, I, or P psychic damage; slide 2",
+      "tier3": "7 + R, I, or P psychic damage; {@movement slide} 3",
+      "tier3_display": "7 + R, I, or P psychic damage; slide 3",
+      "details_display": "granted by — time-raider · granted via — Psionic Gift (choose one)"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-time-raider-minor-acceleration",
+    "name": "Minor Acceleration",
+    "summary": "You fill yourself or an ally with a burst of speed.",
+    "description": "You fill yourself or an ally with a burst of speed.",
+    "properties": {
+      "category": "ancestry",
+      "type": "ability",
+      "granted_by": "time-raider",
+      "granted_via": "Psionic Gift (choose one)",
+      "action_type": "Maneuver",
+      "keywords": [
+        "Psionic",
+        "Melee"
+      ],
+      "keywords_display": "Psionic, Melee",
+      "distance": "Melee 1",
+      "target": "Self or one ally",
+      "effect": "The target gains a bonus to speed equal to your Reason, Intuition, or Presence score (your choice) until the start of your next turn.",
+      "effect_display": "The target gains a bonus to speed equal to your Reason, Intuition, or Presence score (your choice) until the start of your next turn.",
+      "details_display": "granted by — time-raider · granted via — Psionic Gift (choose one)"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ancestry-wode-elf-the-wode-defends",
+    "name": "The Wode Defends",
+    "summary": "Thorny vines erupt from every surface and attempt to bind your foe.",
+    "description": "Thorny vines erupt from every surface and attempt to bind your foe.",
+    "properties": {
+      "category": "ancestry",
+      "type": "signature",
+      "granted_by": "wode-elf",
+      "granted_via": "The Wode Defends",
+      "action_type": "Main action",
+      "keywords": [
+        "Magic",
+        "Ranged",
+        "Strike"
+      ],
+      "keywords_display": "Magic, Ranged, Strike",
+      "distance": "Ranged 10",
+      "target": "One creature",
+      "power_roll": "Might or Agility",
+      "tier1": "2 + M or A damage; A < WEAK, {@condition slowed} ({@duration save-ends})",
+      "tier1_display": "2 + M or A damage; A < WEAK, slowed (save-ends)",
+      "tier2": "3 + M or A damage; A < AVERAGE, {@condition slowed} ({@duration save-ends})",
+      "tier2_display": "3 + M or A damage; A < AVERAGE, slowed (save-ends)",
+      "tier3": "5 + M or A damage; A < STRONG, {@condition restrained} ({@duration save-ends})",
+      "tier3_display": "5 + M or A damage; A < STRONG, restrained (save-ends)",
+      "details_display": "granted by — wode-elf · granted via — The Wode Defends"
+    },
+    "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
   }
 ]

@@ -284,8 +284,16 @@ with the published damage for the creature they are added to
 ## abilities.json
 
 Hero-facing abilities: the eleven classes' abilities, the kit signature abilities,
-and the common actions every creature has. (Monster abilities live in
+the common actions every creature has, and the abilities that perks, titles,
+treasures, ancestry traits and complications grant. (Monster abilities live in
 `creature-abilities.json`, which uses a deliberately similar but smaller shape.)
+
+A granted ability has `properties.category` `perk`, `title`, `treasure`,
+`ancestry` or `complication`, no `class`, and `properties.granted_by`: the slug
+of the entry in the matching file that grants it (ancestries add `granted_via`,
+the trait). Its slug is `<category>-<source slug>-<ability name>`. The source
+entry lists the slugs in `properties.grants_abilities`, and the words stay in
+its own text too. `tools/test-granted-abilities.mjs` pins both directions.
 
 ```json
 {
