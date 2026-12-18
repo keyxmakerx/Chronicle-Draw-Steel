@@ -704,9 +704,69 @@
   function parseAbilities(data) {
     var arr = parseJson(f(data, 'abilities_json', ''), []);
     var hr = f(data, 'heroic_resource_name', '');
-    return Array.isArray(arr) ? arr.map(function (a) {
+    var own = Array.isArray(arr) ? arr.map(function (a) {
       return a && typeof a === 'object' ? fillFromPackage(fromEffectList(a, hr)) : a;
     }) : [];
+    return Array.isArray(arr) ? own.concat(grantedAbilities(data, own)) : own;
+  }
+
+  // The package's granted abilities (perk, title, treasure, ancestry and
+  // complication entries list them in grants_abilities) in the sheet's own
+  // ability shape. They are shown, never written into abilities_json, and an
+  // ability the hero's list already holds by name is not shown twice.
+  function grantedAbilities(data, have) {
+    var defs = editRefs['abilities.json'];
+    if (!Array.isArray(defs) || !defs.length) return [];
+    var bySlug = {};
+    defs.forEach(function (e) { if (e && e.slug) bySlug[e.slug] = e; });
+    var seen = {};
+    (have || []).forEach(function (a) { if (a && a.name) seen[abilityKey(a.name)] = true; });
+    var out = [];
+    function grant(src, entry) {
+      var slugs = entry && entry.properties && entry.properties.grants_abilities;
+      if (!Array.isArray(slugs)) return;
+      slugs.forEach(function (s) {
+        var e = bySlug[s];
+        if (!e || !e.properties) return;
+        var a = abilityFromEntry(e, src);
+        var k = abilityKey(a.name);
+        if (seen[k]) return;
+        seen[k] = true;
+        out.push(a);
+      });
+    }
+    [['perks_json', 'perks.json'], ['titles_json', 'titles.json'], ['treasures_json', 'treasures.json']].forEach(function (p) {
+      listNames(data, p[0]).forEach(function (n) { var e = findEntry(editRefs[p[1]], n); if (e) grant(e.name, e); });
+    });
+    var comp = originVal(data, 'complication');
+    if (comp) { var ce = findEntry(editRefs['complications.json'], comp); if (ce) grant(ce.name, ce); }
+    var anc = findEntry(editRefs['ancestries.json'], f(data, 'ancestry', ''));
+    if (anc && anc.properties && Array.isArray(anc.properties.grants_abilities)) {
+      var via = {};
+      (anc.properties.signature_traits || []).forEach(function (t) { if (t && t.name) via[String(t.name).toLowerCase()] = true; });
+      boughtTraits(data).forEach(function (n) { via[String(n).toLowerCase()] = true; });
+      anc.properties.grants_abilities.forEach(function (s) {
+        var e = bySlug[s], t = e && e.properties && e.properties.granted_via;
+        if (e && t && via[String(t).toLowerCase()]) grant(anc.name, { properties: { grants_abilities: [s] } });
+      });
+    }
+    return out;
+  }
+
+  // A reference ability entry as the sheet draws one: the cost leaves the name,
+  // the tiers become flat tier text and `grantedFrom` names the source.
+  function abilityFromEntry(e, source) {
+    var p = e.properties, act = String(p.action_type || '').toLowerCase();
+    var type = act.indexOf('trigger') !== -1 ? 'triggered' : act.indexOf('free maneuver') !== -1 ? 'freeManeuver'
+      : act.indexOf('maneuver') !== -1 ? 'maneuver' : act.indexOf('move') !== -1 ? 'move' : 'main';
+    var cost = Number(p.cost_amount) > 0 ? Number(p.cost_amount) : 0;
+    var tier = {};
+    [1, 2, 3].forEach(function (n) { var t = p['tier' + n + '_display'] || p['tier' + n]; if (t) tier['tier' + n] = t; });
+    return {
+      name: String(e.name || '').replace(/\s*\([^)]*\)\s*$/, ''), type: type, cost: cost, category: cost ? 'heroic' : '',
+      distance: p.distance || '', target: p.target || '', trigger: p.trigger_display || p.trigger || '',
+      effectAfter: p.effect_display || p.effect || '', tiers: Object.keys(tier).length ? [tier] : [], grantedFrom: source
+    };
   }
 
   // Draw Steel 1.1 and later keep an ability's rules text as a list of
@@ -3639,7 +3699,8 @@
     var meta = (result ? [dist, one] : [one]).filter(Boolean).join(' · ');
     var head = '<span class="sx-top"><b class="sx-name">' + star + esc(name) + tag + '</b>' +
       '<span class="sx-res num' + (tv ? ' sx-res-t' : '') + '">' + esc(result || dist) + '</span></span>' + tierBoxesHtml(tv) +
-      (meta ? '<span class="sx-meta">' + esc(meta) + '</span>' : '');
+      (meta ? '<span class="sx-meta">' + esc(meta) + '</span>' : '') +
+      (a.grantedFrom ? '<span class="sx-meta sx-from">from ' + esc(a.grantedFrom) + '</span>' : '');
     var tiers = tierLinesHtml(a, best);
     // The full card unfolds in the same line, in place of the short one, so it
     // appears where it was asked for. It is built when first asked for.
@@ -5928,6 +5989,8 @@
     skills: ['skills.json', 'classes.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
     perks: ['perks.json', 'careers.json', 'cultures.json', 'kits.json']
   };
+  // Read at mount: the granted abilities show on the face.
+  var GRANT_FILES = ['abilities.json', 'perks.json', 'titles.json', 'treasures.json'];
 
   // The viewer may change the hero's sheet choices; with a Foundry world
   // linked, Foundry owns perks, so those stay read-only there.
@@ -9712,6 +9775,7 @@
       '[data-sheet] .sx-name { min-width:0;overflow-wrap:anywhere;font:700 calc(14.5px * var(--ts)) var(--paper-head-font);color:var(--paper-ink); }',
       '[data-sheet] .sx-res { text-align:right;white-space:nowrap;font:700 calc(13px * var(--ts)) var(--paper-num-font);color:var(--paper-ink);font-variant-numeric:tabular-nums; }',
       '[data-sheet] .sx-meta { grid-column:1/-1;font:500 calc(11.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute); }',
+      '[data-sheet] .sx-from { font-style:italic;opacity:.85; }',
       '[data-sheet] .sx-star { margin-right:4px;color:var(--paper-accent); }',
       '[data-sheet] .sx-cost { margin-left:8px;border:1px solid var(--paper-edge);border-radius:999px;padding:0 7px;color:var(--paper-accent);font:700 calc(10.5px * var(--ts))/16px var(--paper-ui-font);white-space:nowrap; }',
       '[data-sheet] .sx-no .sx-name,[data-sheet] .sx-no .sx-res { color:var(--paper-mute); }',
@@ -9944,7 +10008,7 @@
           });
         });
         var editing = data.canEditIdentity ? ensureEditRefs(campaignId, EDIT_FILES.traits) : Promise.resolve();
-        var origins = ensureEditRefs(campaignId, Object.keys(ORIGIN_FILES).map(function (k) { return ORIGIN_FILES[k]; }));
+        var origins = ensureEditRefs(campaignId, Object.keys(ORIGIN_FILES).map(function (k) { return ORIGIN_FILES[k]; }).concat(GRANT_FILES));
         var rules = (data.isOwner || data.isGm) ? fetchChoiceRules(campaignId, entityId, refresh) : Promise.resolve({ breaks: [], waiting: [] });
         var carried = (!data.armoryItems && !data.children.length) ? fetchCarried(campaignId, entityId) : Promise.resolve(null);
         Promise.all([loadRef, loadSkillDefs(campaignId), layered, loadPerkDefs(campaignId), editing, rules, loadAbilityDefs(campaignId), origins, carried]).then(function (got) {
