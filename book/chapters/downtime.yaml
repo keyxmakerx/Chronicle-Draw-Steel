@@ -15,30 +15,9 @@ pages:
           Enemies keep scheming while you rest.
       - type: flaps
         items:
-          - title: What counts as a respite
-            text: |
-              A normal night's sleep does not. The rules assume every hero
-              sleeps and eats anyway. A respite is 24 hours with nothing
-              else in them but rest and one activity.
-          - title: If it is interrupted
-            text: |
-              Enemies attacking, an earth tremor, swarms of biting insects or
-              a similar serious distraction ends the respite early, and you
-              get none of the benefits for finishing it. Take a respite
-              somewhere safe.
-          - title: Respite activities
-            text: |
-              You choose one per respite. The ones this book describes:
-              - Make a project roll on your own project, or contribute one to
-                another hero's project.
-              - Study a guide for a project.
-              - Search for a common project source in a library or among
-                experts.
-              - Serve as another hero's project source.
-              - Change your [[kit]].
-              - Recruit followers, up to what your [[renown|Renown]] allows.
-              - Lay low, if a complication or title lets you.
-              - Cook a dish from a recipe you have perfected.
+          - entry: downtime/respite
+          - entry: downtime/respite-interruption
+          - entry: downtime/respite-activities
       - type: callout
         title: Projects are the main activity
         text: |
@@ -56,46 +35,12 @@ pages:
           goal**.
       - type: flaps
         items:
-          - title: Prerequisites
-            text: |
-              Every project has some. Many need an **item prerequisite**, a
-              special item you must hold before you start (an airship needs
-              a Wind Crystal of Quintessence). Others need certain activities
-              along the way.
-          - title: Project source
-            text: |
-              You also need a **project source**: lore on how the work is
-              done. It might be a book, scroll or schematic, a tutor, a
-              master artisan or a supernatural revelation. The Director
-              decides. You need access to the source each time you make a
-              project roll.
-              - Common sources can be found as a respite activity somewhere
-                with a library or experts. Ask your Director first.
-              - Another hero can be your source if the Director allows, but
-                they spend a respite activity each time you roll.
-          - title: Language
-            text: |
-              The Director chooses the language of a source. If you know it,
-              there is no issue. If you know only a related language, the
-              project roll takes a bane. If you know neither, it takes a
-              double bane.
-          - title: Skills
-            text: |
-              Skills from the crafting or lore groups apply to project rolls
-              that relate to the project. The Director can allow others when
-              they are directly related.
-          - title: Guides
-            text: |
-              A guide is a book, schematic, expert or recording that makes a
-              project far quicker. Each has a **knowledge value** and a
-              specific project. Studying it as a respite activity gives you
-              that many [[project points]]. A guide works once per project, but
-              can be used again for a different project of the same type.
-              A guide in a related language gives half its value, rounded down.
-          - title: Working together
-            text: |
-              Another hero can make a project roll to contribute to your
-              project as their respite activity.
+          - entry: downtime/project-prerequisites
+          - entry: downtime/project-source
+          - entry: downtime/project-roll-language
+          - entry: downtime/project-roll-skills
+          - entry: downtime/project-guides
+          - entry: downtime/project-working-together
   - title: The project roll
     blocks:
       - text: |
@@ -117,12 +62,7 @@ pages:
             text: A natural 19 or 20. Same points, and you roll again this respite.
       - type: flaps
         items:
-          - title: Edges and banes
-            text: |
-              Project rolls have no tiers, so edges and banes work as flat
-              numbers.
-              - Edge: add 2. Double edge: add 4.
-              - Bane: subtract 2. Double bane: subtract 4.
+          - entry: downtime/project-roll-edges-banes
           - title: Why not tiers
             text: |
               Because the total is the result, a big roll just means more
@@ -153,32 +93,9 @@ pages:
           crafting project you started.
       - type: flaps
         items:
-          - title: Craft treasure
-            text: |
-              You can craft any treasure in the Rewards chapter. Each one
-              lists its item prerequisite, project source, project roll
-              characteristic and project goal.
-          - title: Imbue treasure
-            text: |
-              You turn a mundane item (a sword, a shield) into a leveled
-              treasure by imbuing it with magic or psionic power. You need
-              the mundane item when you start.
-              - You can imbue an item **three times**: a 1st-level
-                enhancement, then a 5th-level, then a 9th-level.
-              - You only gain an enhancement's benefit if your level matches
-                it and, for armor or weapons, your kit includes that type.
-              - An enhancement with a Roman numeral above I needs all the
-                earlier ones first. Phasing III needs Phasing I and II.
-                Numbered effects are cumulative unless said otherwise.
-              - The item gains the Magic or Psionic keyword (your choice)
-                and counts toward the matching kit categories.
-          - title: Find a cure
-            text: |
-              Research a cure for a disease, curse or affliction whose text
-              allows it. The goal is 50 times the level of the creature that
-              caused it. If the cause was innate (a werewolf's bite), you need
-              the remains of a creature of that kind. You make one dose, and
-              further doses cost half the points.
+          - entry: downtime/craft-treasure-rule
+          - entry: downtime/imbue-treasure-rule
+          - entry: downtime/find-a-cure-rule
       - type: cards
         items:
           - title: Craft Treasure

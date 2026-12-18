@@ -9,65 +9,23 @@ pages:
           called for and which characteristic fits. Tap a heading below.
       - type: flaps
         items:
-          - title: When the Director calls for one
-            text: |
-              Only when the consequences of failure are interesting or
-              dramatic and failure will not stall the story. Hopping a
-              waist-high wall in a quiet street needs no test. Doing it
-              while chased does.
+          - entry: tests/when-to-make-a-test
           - title: Failure never stops the story
             text: |
               If the only way forward hangs on one roll, a failure should
               open another route, not end the scene. A botched lore check
               might send you to a library or a ruin instead.
-          - title: It just works
-            text: |
-              A clever idea can skip the test entirely. Smearing your hands
-              with sticky webbing to climb a wall may just work. It often
-              works free the first time, and the Director may ask for a test
-              if you repeat it.
-          - title: How long it takes
-            text: |
-              The Director sets it. Recalling lore may take no time, hiding
-              behind a barrel a maneuver or main action, tracking a band
-              across a wasteland days. Many tests in combat are maneuvers.
-          - title: Trying again
-            text: |
-              After a failure you usually cannot retry until something
-              changes: better lockpicks, oiled tumblers, a demonstration.
-              The Director decides when it has changed enough.
-          - title: Tests never steer a hero
-            text: |
-              No creature can force what your hero does by making a test
-              against you, whether a monster, NPC or another player. An NPC
-              can suggest, and you decide. A PC may not be able to read
-              another PC's honesty with a test either. A table can agree to
-              lift this together.
+          - entry: tests/it-just-works
+          - entry: tests/test-time
+          - entry: tests/test-try-again
+          - entry: tests/influencing-player-characters
       - type: cards
         items:
-          - title: Might tests
-            summary: Physical strength.
-            text: |
-              Breaking down doors, hurling heavy objects, pulling up a sheer
-              wall, swimming against a current.
-          - title: Agility tests
-            summary: Coordination and nimbleness.
-            text: |
-              Tumbling, sneaking quietly, picking locks, sleight of hand.
-          - title: Reason tests
-            summary: Mind and education.
-            text: |
-              Recalling lore, deducing from clues, puzzles, forging, breaking
-              codes, logical arguments, estimating.
-          - title: Intuition tests
-            summary: Observation and instinct.
-            text: |
-              Noticing hidden creatures or details, reading motives and
-              honesty, calming others, training animals.
-          - title: Presence tests
-            summary: Force of personality.
-            text: |
-              Gaining trust, projecting confidence, influencing and leading.
+          - entry: tests/might-tests
+          - entry: tests/agility-tests
+          - entry: tests/reason-tests
+          - entry: tests/intuition-tests
+          - entry: tests/presence-tests
   - title: Difficulty and outcomes
     blocks:
       - text: |
@@ -129,34 +87,11 @@ pages:
     blocks:
       - type: flaps
         items:
-          - title: Failure with a consequence
-            text: |
-              You do not do what you set out to, and you suffer an impactful
-              setback tied to the task: falling from the wall and landing
-              prone, being spotted by the cultists, a bribed guard who
-              arrests you. Consequences need not show at once; a cheat noticed
-              at cards may only bite later.
-          - title: Failure
-            text: |
-              You simply do not do it. The Director may add a small penalty,
-              lighter than a consequence, such as one cultist coming to
-              investigate. The Director can also offer to let you succeed
-              with a consequence instead: break the door down, but lose 1d6
-              Stamina doing so.
-          - title: Success with a consequence
-            text: |
-              You do it, with an added cost: the wall crumbles for the ally
-              behind you, you leave footprints, the guard lets you in but
-              wants a gem to let you out. The Director may offer you a plain
-              failure instead, such as keeping your lockpicks intact but not
-              opening the lock.
-          - title: Success
-            text: You do exactly what you set out to do.
-          - title: Success with a reward
-            text: |
-              You succeed and gain momentum or luck: a ladder at the top for
-              your allies, a barrel dosed as you slip past, a guard who
-              unlocks one more door.
+          - entry: tests/failure-with-a-consequence
+          - entry: tests/failure
+          - entry: tests/success-with-a-consequence
+          - entry: tests/success
+          - entry: tests/success-with-a-reward
           - title: Common consequences
             text: |
               - An NPC storms off or turns on you.
@@ -189,51 +124,11 @@ pages:
           rates the test instead. An NPC companion may still roll now and then.
       - type: flaps
         items:
-          - title: Rating an opposed task
-            text: |
-              Guidelines, not hard rules.
-
-              - **Easy:** one opponent with a lower test bonus than yours.
-              - **Medium:** several opponents who each have a lower bonus than
-                yours, or one opponent with the same bonus.
-              - **Hard:** an opponent with a higher bonus than yours, or
-                several with the same bonus.
-
-              The consequence of failing an opposed task is usually that the
-              opposition wins: you are noticed, caught lying, or buying the
-              ale.
-          - title: NPCs roll for deceptive tasks
-            text: |
-              To avoid tipping the table off, the Director may roll for an NPC
-              instead. An assassin sneaking up on a camp rolls Agility if no
-              one is keeping watch; a hero watching rolls Intuition. An NPC
-              lying to heroes who have no reason for doubt rolls Presence.
-              If you ask to read an NPC's honesty, you roll Intuition.
-          - title: Opposed power rolls
-            text: |
-              For a dramatic duel of tests, every creature rolls and the
-              highest total wins. No reward is earned, and there are no
-              tiers. A tie leaves the scene unchanged, so a hidden watcher
-              stays unaware, or an aware one still does not know where you are.
-              Double edge is +4 and double bane -4.
-          - title: Reactive tests
-            text: |
-              Sometimes the Director asks for a test without saying why,
-              because you might notice or know something you would not think
-              to ask about. Common cases:
-
-              - Intuition to spot a secret door, a hidden trap or another
-                disguised feature.
-              - Intuition to notice a hidden foe.
-              - Intuition to read whether someone is lying or hiding emotion.
-              - Reason to recall what you know about an object, fact or event.
-              - Reactive tests set by some monsters and terrain. Skills do not
-                modify these.
-          - title: Secret reactive tests
-            text: |
-              Optionally the Director rolls these for you in secret, so asking
-              does not give away that there is something to find. This needs
-              everyone's characteristics and skills to hand.
+          - entry: tests/opposed-task-difficulty
+          - entry: tests/npcs-roll-for-deceptive-tasks
+          - entry: tests/opposed-power-rolls
+          - entry: tests/reactive-tests
+          - entry: tests/secret-reactive-tests
   - title: How skills work
     blocks:
       - text: |
@@ -242,34 +137,11 @@ pages:
           **+2**.
       - type: flaps
         items:
-          - title: The +2 is a bonus, not an edge
-            text: |
-              You can have both a skill's +2 and an edge on the same test.
-              You cannot apply more than one skill to a test.
-          - title: Justify the skill
-            text: |
-              The Director names the characteristic and you say if a skill
-              applies. If it is not obvious, describe your approach and why it
-              uses that skill. The Director's ruling is final. Creative but
-              reasonable thinking pays: without Brag, a brief exciting lecture
-              on the elements might let your Magic skill apply to impressing
-              a noble.
-          - title: Skills mix with any characteristic
-            text: |
-              A skill applies to any characteristic that makes sense. Verbal
-              Intimidate is Presence, tearing a log in half to scare a foe is
-              Might, and Intimidate fits both. Climbing is Might, leaping
-              balcony to balcony is Agility, and Climb fits both.
-          - title: Many narrow skills
-            text: |
-              Skills are specific on purpose: Climb, Jump, Lift and Swim
-              rather than Athletics. No hero covers everything, and you do not
-              need a skill to have a decent chance, so take the ones that
-              suit your hero. Someone has to try it anyway.
-          - title: Making your own skills
-            text: |
-              The Director may add skills the campaign needs, such as
-              Brewing or Painting.
+          - entry: tests/applying-skills
+          - entry: tests/justify-the-skill
+          - entry: tests/mixing-characteristics-and-skills
+          - entry: tests/many-specific-skills
+          - entry: tests/make-your-own-skills
       - type: callout
         title: Five groups, fifty-seven skills
         text: |

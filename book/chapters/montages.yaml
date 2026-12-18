@@ -77,20 +77,9 @@ pages:
           skill.
       - type: cards
         items:
-          - title: Easy
-            summary: 5 successes, 5 failures.
-            text: |
-              For a party of five. Total success earns 1 Victory.
-          - title: Moderate
-            summary: 6 successes, 4 failures.
-            text: |
-              For a party of five. Total success or partial success earns
-              1 Victory.
-          - title: Hard
-            summary: 7 successes, 3 failures.
-            text: |
-              For a party of five. Total success earns 2 Victories. Partial
-              success earns 1.
+          - entry: montages/montage-difficulty-easy
+          - entry: montages/montage-difficulty-moderate
+          - entry: montages/montage-difficulty-hard
       - type: flaps
         items:
           - title: Smaller parties
@@ -104,25 +93,9 @@ pages:
               more than five.
       - type: cards
         items:
-          - title: Total success
-            summary: You reach the success limit first.
-            text: |
-              You do what you set out to do with no complication. Crossing the
-              desert, you reach the city with plenty of time to warn it.
-              Earns Victories as shown above.
-          - title: Partial success
-            summary: Limit or time reached with at least 2 more successes than failures.
-            text: |
-              You succeed, but with a complication or cost. You reach the
-              gates with the enemy right behind you, or arrive early but leave
-              a trail that tips off the tyrant. Earns 1 Victory on a moderate
-              or hard montage, none on an easy one.
-          - title: Total failure
-            summary: Failure limit or time reached without 2 more successes than failures.
-            text: |
-              You do not do what you set out to do, but the story moves on in
-              a more interesting and challenging way, such as reaching the
-              city to find it already besieged.
+          - entry: montages/montage-total-success
+          - entry: montages/montage-partial-success
+          - entry: montages/montage-total-failure
       - type: callout
         title: Reading the end
         text: |
