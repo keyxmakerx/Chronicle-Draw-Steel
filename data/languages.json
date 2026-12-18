@@ -1,0 +1,493 @@
+[
+  {
+    "slug": "caelian",
+    "name": "Caelian",
+    "summary": "Known by every hero. The language of the fallen Caelian Empire, now \"the common tongue\".",
+    "description": "Known by every hero. The language of the fallen Caelian Empire, now \"the common tongue\".",
+    "properties": {
+      "group": "Common tongue",
+      "spoken_by": "everyone",
+      "foundry_key": "caelian"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "anjali",
+    "name": "Anjali",
+    "summary": "Spoken by devil, hobgoblin. The language of contract law.",
+    "description": "Spoken by devil, hobgoblin. The language of contract law.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "devil, hobgoblin",
+      "foundry_key": "anjali"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "vastariax",
+    "name": "Vastariax",
+    "summary": "Spoken by dragon knight, dragon.",
+    "description": "Spoken by dragon knight, dragon.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "dragon knight, dragon",
+      "foundry_key": "vastariax"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "zaliac",
+    "name": "Zaliac",
+    "summary": "Spoken by dwarf. The language of engineering.",
+    "description": "Spoken by dwarf. The language of engineering.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "dwarf",
+      "foundry_key": "zaliac"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "hyrallic",
+    "name": "Hyrallic",
+    "summary": "Spoken by high elf. The language of diplomacy.",
+    "description": "Spoken by high elf. The language of diplomacy.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "high elf",
+      "foundry_key": "hyrallic"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "yllyric",
+    "name": "Yllyric",
+    "summary": "Spoken by wode elf. The language of druids.",
+    "description": "Spoken by wode elf. The language of druids.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "wode elf",
+      "foundry_key": "yllyric"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "vhoric",
+    "name": "Vhoric",
+    "summary": "Spoken by hakaan.",
+    "description": "Spoken by hakaan.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "hakaan",
+      "foundry_key": "vhoric"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "axiomatic",
+    "name": "Axiomatic",
+    "summary": "Spoken by memonek. Also the common trade language of the timescape.",
+    "description": "Spoken by memonek. Also the common trade language of the timescape.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "memonek",
+      "foundry_key": "axiomatic"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "kalliak",
+    "name": "Kalliak",
+    "summary": "Spoken by orc.",
+    "description": "Spoken by orc.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "orc",
+      "foundry_key": "kalliak"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "khoursirian",
+    "name": "Khoursirian",
+    "summary": "Spoken by polder, human.",
+    "description": "Spoken by polder, human.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "polder, human",
+      "foundry_key": "khoursirian"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "voll",
+    "name": "Voll",
+    "summary": "Spoken by time raider.",
+    "description": "Spoken by time raider.",
+    "properties": {
+      "group": "Playable peoples",
+      "spoken_by": "time raider",
+      "foundry_key": "voll"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "filliaric",
+    "name": "Filliaric",
+    "summary": "Spoken by angulotl.",
+    "description": "Spoken by angulotl.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "angulotl",
+      "foundry_key": "filliaric"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "illyvric",
+    "name": "Illyvric",
+    "summary": "Spoken by shadow elf.",
+    "description": "Spoken by shadow elf.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "shadow elf",
+      "foundry_key": "illyvric"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "kethaic",
+    "name": "Kethaic",
+    "summary": "Spoken by kobold.",
+    "description": "Spoken by kobold.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "kobold",
+      "foundry_key": "kethaic"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "khelt",
+    "name": "Khelt",
+    "summary": "Spoken by bugbear, fey.",
+    "description": "Spoken by bugbear, fey.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "bugbear, fey",
+      "foundry_key": "khelt"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "high-kuric",
+    "name": "High Kuric",
+    "summary": "Spoken by bredbeddle, giant, ogre, troll.",
+    "description": "Spoken by bredbeddle, giant, ogre, troll.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "bredbeddle, giant, ogre, troll",
+      "foundry_key": "highKuric"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "low-kuric",
+    "name": "Low Kuric",
+    "summary": "Spoken by elemental.",
+    "description": "Spoken by elemental.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "elemental",
+      "foundry_key": "lowKuric"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "szetch",
+    "name": "Szetch",
+    "summary": "Spoken by goblin, radenwight.",
+    "description": "Spoken by goblin, radenwight.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "goblin, radenwight",
+      "foundry_key": "szetch"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "tholl",
+    "name": "Tholl",
+    "summary": "Spoken by higher demon, gnoll.",
+    "description": "Spoken by higher demon, gnoll.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "higher demon, gnoll",
+      "foundry_key": "tholl"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "proto-ctholl",
+    "name": "Proto-Ctholl",
+    "summary": "Spoken by lower demon.",
+    "description": "Spoken by lower demon.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "lower demon",
+      "foundry_key": "protoCtholl"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "variac",
+    "name": "Variac",
+    "summary": "Spoken by olothec, troll, voiceless talker. The common language of the World Below.",
+    "description": "Spoken by olothec, troll, voiceless talker. The common language of the World Below.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "olothec, troll, voiceless talker",
+      "foundry_key": "variac"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "mindspeech",
+    "name": "Mindspeech",
+    "summary": "Spoken by voiceless talker. A symbolic language of telepaths.",
+    "description": "Spoken by voiceless talker. A symbolic language of telepaths.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "voiceless talker",
+      "foundry_key": "mindspeech"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "the-first-language",
+    "name": "The First Language",
+    "summary": "Spoken by elder dragon. The language of magic.",
+    "description": "Spoken by elder dragon. The language of magic.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "elder dragon",
+      "foundry_key": "theFirstLanguage"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "zahariax",
+    "name": "Za'hariax",
+    "summary": "Spoken by overmind.",
+    "description": "Spoken by overmind.",
+    "properties": {
+      "group": "Other speaking peoples",
+      "spoken_by": "overmind",
+      "foundry_key": "zahariax"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "uvalic",
+    "name": "Uvalic",
+    "summary": "Spoken in the Gol.",
+    "description": "Spoken in the Gol.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "the Gol",
+      "foundry_key": "uvalic"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "higaran",
+    "name": "Higaran",
+    "summary": "Spoken in Higara.",
+    "description": "Spoken in Higara.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "Higara",
+      "foundry_key": "higaran"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "oaxuatl",
+    "name": "Oaxuatl",
+    "summary": "Spoken in Ix.",
+    "description": "Spoken in Ix.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "Ix",
+      "foundry_key": "oaxuatl"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "khemharic",
+    "name": "Khemharic",
+    "summary": "Spoken in Khemhara.",
+    "description": "Spoken in Khemhara.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "Khemhara",
+      "foundry_key": "khemharic"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "phaedran",
+    "name": "Phaedran",
+    "summary": "Spoken in Phaedros.",
+    "description": "Spoken in Phaedros.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "Phaedros",
+      "foundry_key": "phaedran"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "riojan",
+    "name": "Riojan",
+    "summary": "Spoken in Rioja.",
+    "description": "Spoken in Rioja.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "Rioja",
+      "foundry_key": "riojan"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "vaniric",
+    "name": "Vaniric",
+    "summary": "Spoken in Vanigar.",
+    "description": "Spoken in Vanigar.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "Vanigar",
+      "foundry_key": "vaniric"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "vaslorian",
+    "name": "Vaslorian",
+    "summary": "Spoken in Vasloria.",
+    "description": "Spoken in Vasloria.",
+    "properties": {
+      "group": "Human languages",
+      "spoken_by": "Vasloria",
+      "foundry_key": "vasloria"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "ananjali",
+    "name": "Ananjali",
+    "summary": "A dead language (old hobgoblin). Lore of Zodiakol, the bloodmetal. Reading it helps with crafting and research.",
+    "description": "A dead language (old hobgoblin). Lore of Zodiakol, the bloodmetal. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "old hobgoblin"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "high-rhyvian",
+    "name": "High Rhyvian",
+    "summary": "A dead language (sun elf). Lore of Liannar, the sunmetal. Reading it helps with crafting and research.",
+    "description": "A dead language (sun elf). Lore of Liannar, the sunmetal. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "sun elf",
+      "foundry_key": "highRhyvian"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "khamish",
+    "name": "Khamish",
+    "summary": "A dead language (beast lord). Lore of beast magic. Reading it helps with crafting and research.",
+    "description": "A dead language (beast lord). Lore of beast magic. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "beast lord",
+      "foundry_key": "khamish"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "kheltivari",
+    "name": "Kheltivari",
+    "summary": "A dead language (old fae). Lore of using a wode to travel through time. Reading it helps with crafting and research.",
+    "description": "A dead language (old fae). Lore of using a wode to travel through time. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "old fae",
+      "foundry_key": "kheltivari"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "low-rhyvian",
+    "name": "Low Rhyvian",
+    "summary": "A dead language (sky elf). Lore of flying castles. Reading it helps with crafting and research.",
+    "description": "A dead language (sky elf). Lore of flying castles. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "sky elf",
+      "foundry_key": "lowRhivian"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "old-variac",
+    "name": "Old Variac",
+    "summary": "A dead language (olothec). Lore of Kollar, the sinmetal. Reading it helps with crafting and research.",
+    "description": "A dead language (olothec). Lore of Kollar, the sinmetal. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "olothec",
+      "foundry_key": "oldVariac"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "phorialtic",
+    "name": "Phorialtic",
+    "summary": "A dead language (old elemental). Lore of moving between manifolds. Reading it helps with crafting and research.",
+    "description": "A dead language (old elemental). Lore of moving between manifolds. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "old elemental",
+      "foundry_key": "phorialtic"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "rallarian",
+    "name": "Rallarian",
+    "summary": "A dead language (steel dwarf). Lore of Valiar, the truemetal. Reading it helps with crafting and research.",
+    "description": "A dead language (steel dwarf). Lore of Valiar, the truemetal. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "steel dwarf",
+      "foundry_key": "rallarian"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  },
+  {
+    "slug": "ullorvic",
+    "name": "Ullorvic",
+    "summary": "A dead language (star elf). Lore of Rovion, the starmetal. Reading it helps with crafting and research.",
+    "description": "A dead language (star elf). Lore of Rovion, the starmetal. Reading it helps with crafting and research.",
+    "properties": {
+      "group": "Dead languages",
+      "spoken_by": "star elf",
+      "foundry_key": "ullorvic"
+    },
+    "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
+  }
+]

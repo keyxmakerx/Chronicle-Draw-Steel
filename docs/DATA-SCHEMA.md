@@ -727,6 +727,20 @@ the root `description`; abilities stay in `abilities.json` and are referenced.
 
 `tools/test-class-features.mjs` pins the coverage and the slug references.
 
+## languages.json
+
+One entry per language the Heroes Book names: Caelian, the playable peoples'
+languages, other speaking peoples', the human languages of Vasloria and beyond,
+and the dead languages. A hero's `languages_json` holds these names.
+
+| Property | Type | Meaning |
+|---|---|---|
+| `group` | string | `Common tongue`, `Playable peoples`, `Other speaking peoples`, `Human languages` or `Dead languages` |
+| `spoken_by` | string | Who speaks it (or spoke it, for a dead language), as the book lists them |
+| `foundry_key` | string | The Draw Steel system's key for the language (`DRAW_STEEL.languages`), absent where the system has none (Ananjali) |
+
+`tools/test-languages.mjs` pins the groups and that the cultures' languages are all listed.
+
 ## Widget-only data files
 
 These files have no manifest category, so they are not in Chronicle's reference

@@ -461,6 +461,15 @@
       ]
     },
     {
+      "slug": "languages",
+      "name": "Languages",
+      "icon": "fa-language",
+      "fields": [
+        { "key": "group", "label": "Group", "type": "string" },
+        { "key": "spoken_by", "label": "Spoken by", "type": "string" }
+      ]
+    },
+    {
       "slug": "ability-keywords",
       "name": "Ability Keywords",
       "icon": "fa-tags",

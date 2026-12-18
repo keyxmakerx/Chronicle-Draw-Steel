@@ -686,6 +686,18 @@ export const CATEGORIES = [
     columns: [['group', 'Group', 'string']],
   },
   {
+    file: 'languages.json',
+    slug: 'languages',
+    name: 'Languages',
+    icon: 'fa-language',
+    // foundry_key is the Draw Steel system's language key, for sync; it is
+    // not a column.
+    columns: [
+      ['group', 'Group', 'string'],
+      ['spoken_by', 'Spoken by', 'string'],
+    ],
+  },
+  {
     file: 'ability-keywords.json',
     slug: 'ability-keywords',
     name: 'Ability Keywords',
