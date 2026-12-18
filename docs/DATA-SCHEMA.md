@@ -546,6 +546,35 @@ with `properties.kind`:
 Deltas are signed numbers, `0` meaning no change. The chapter's worked "Sample
 Negotiation" is not reproduced (see `data/NOTICE.md`).
 
+## malice-features.json
+
+The Director's Malice features: the basic ones every monster can use
+(`group: ""`) and each monster group's own "[Creature] Malice" block, one item
+per feature. Features whose cost is "N+" or a range keep the first number in
+`cost` and the printed wording in `cost_text`.
+
+```json
+{
+  "slug": "goblins-tiny-stabs",
+  "name": "Tiny Stabs",
+  "description": "Each enemy in the encounter takes 1 damage for each goblin adjacent to them.",
+  "properties": { "group": "Goblins", "cost": 5 },
+  "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Goblins) (mcdm.monsters.v1), via Steel Compendium"
+}
+```
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `group` | string | Matches `monsters.json`'s `group` exactly; `""` for a basic feature |
+| `cost` | number | Malice to spend (the lowest figure for `N+` and ranges) |
+| `cost_text` | string | The printed cost, only when it is not a plain "N Malice" |
+| `min_level` | number | Only for groups printed in level tiers (Demons, Undead, War Dogs, Rivals): the tier's level |
+| `applies_to` | string | Only for Dragons: which dragon's block the feature is from |
+| `action_type`, `keywords`, `distance`, `target`, `power_roll`, `tier1`-`tier3`, `trigger`, `effect` | | The ability fields `monsters.json` uses, present when the feature is printed as an ability |
+
+Director-only like the rest of the Monsters book datasets. The list columns are
+`group`, `cost` and `action_type`.
+
 ## animal-traits.json
 
 The published animal-trait menu — 35 traits an operator buys to build a custom

@@ -372,6 +372,17 @@
       "director": true
     },
     {
+      "slug": "malice-features",
+      "name": "Malice Features",
+      "icon": "fa-skull",
+      "fields": [
+        { "key": "group", "label": "Group", "type": "string" },
+        { "key": "cost", "label": "Malice", "type": "number" },
+        { "key": "action_type", "label": "Action", "type": "string" }
+      ],
+      "director": true
+    },
+    {
       "slug": "animal-traits",
       "name": "Animal Traits",
       "icon": "fa-hippo",
