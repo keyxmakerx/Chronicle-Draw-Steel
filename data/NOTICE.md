@@ -14,7 +14,7 @@ from the published Draw Steel 1.0 ruleset (the *Heroes Book*):
 | `careers.json` | The eighteen careers: description, skills, languages, perk, Renown, wealth and project points where a career grants them, the Quick Build picks, the career questions, and the six inciting incidents | *Heroes Book* ch. 4 (Background) |
 | `classes.json` | The eleven classes at class level (the Beastheart and Summoner rows come from their own books, see below): Heroic Resource, starting characteristics and primary characteristics, potency, starting Stamina, Stamina per level, Recoveries, skills, the subclass names, and whether the class uses a kit at 1st level (abilities live in `abilities.json`) | *Heroes Book* ch. 5 (Classes) |
 | `languages.json` | The languages the book names: Caelian, the playable and other speaking peoples' languages with who speaks them, the human languages of Vasloria and beyond, and the dead languages with the lore each holds | *Heroes Book* ch. 4 (Background) |
-| `class-features.json` | Class and subclass features by level, 1st to 10th, for the nine Heroes Book classes (the Beastheart and Summoner have no feature rows yet): what each level grants, each domain, order, aspect, college, tradition or doctrine feature, the characteristic increases, the perk and skill picks, and which abilities in `abilities.json` a feature grants or offers | *Heroes Book* ch. 5 (Classes) |
+| `class-features.json` | Class and subclass features by level, 1st to 10th, for the nine Heroes Book classes, and for the Beastheart and Summoner from their own books (see below): what each level grants, each domain, order, aspect, college, tradition or doctrine feature, the characteristic increases, the perk and skill picks, and which abilities in `abilities.json` a feature grants or offers | *Heroes Book* ch. 5 (Classes) |
 | `cultures.json` | The Typical Ancestry Cultures and Archetypical Cultures tables as sample cultures, each with the skill options of its three aspects and its languages (Caelian plus the culture's own) | *Heroes Book* ch. 4 (Background) |
 | `culture-aspects.json` | The thirteen culture aspects (five environments, two organizations, six upbringings) with their skill options | *Heroes Book* ch. 4 (Background) |
 | `complications.json` | The one hundred complications with their benefit and drawback text (including the abilities and projects a few of them grant) | *Heroes Book* ch. 8 (Complications) |
@@ -533,18 +533,19 @@ does not name *Encounters*, so nothing from that book is here.
 | `ability-keywords.json` (3 entries) | Beastheart, Companion (both from the Beastheart's companion rules) and Champion (from the Summoner's portfolio champion rules) | the two books |
 | `class-fights.json` (2 `class-resource-*` entries) | Ferocity and Essence: what each gains at the start of a fight and of a turn, and its own trigger | the two books' Ferocity and Essence features |
 | `companions.json` | The Beastheart's 14 companions: stat block, the companion's own abilities and traits, and the features they gain at levels 3, 6 and 10 | *The Beastheart for Draw Steel*, the companion stat blocks and advancement features |
+| `class-features.json` (154 entries) | The Beastheart's (73) and Summoner's (81) class and subclass features by level, 1st to 10th, in the same shape as the other classes' rows: the wild nature and circle choices and their features, ability picks, characteristic increases, perks and skills (the companions' and minions' own level features stay in `companions.json` and `summons.json`) | *The Beastheart for Draw Steel*, *The Summoner*: the class feature pages (`en/books/beastheart/md/feature/beastheart/level-N/`, `en/books/summoner/md/feature/summoner/level-N/`) and the class pages' advancement tables |
 | `summons.json` | The Summoner's 49 portfolio minions (12 Blight, 13 Storms, 12 Spring, 12 Graves) and four portfolio champions with their 10th-level features | *The Summoner*, the minion and champion stat blocks and advancement features |
 
 They were converted mechanically from the Steel Compendium's `data-unified`
 repository (`SteelCompendium/data-unified`, `en/unified/json/`: `class/`,
 `feature/ability/{beastheart,summoner}/`, `monster/companion/`,
 `monster/minion/summoner/`, `monster/champion/summoner/` and the matching
-`advancement-features/` folders), which publishes them under the same Creator
+`advancement-features/` folders; the class features also come from the
+Steel Compendium's markdown for each book, `en/books/{beastheart,summoner}/md/`), which publishes them under the same Creator
 License notice. `{@category term}` markers replace the source's links where a
 glossary entry exists and plain words where it does not.
 
-What is left out, so nobody mistakes a gap for an oversight: the class features
-text (as for the other classes), perks, titles, treasures, the Summoner's circle
+What is left out, so nobody mistakes a gap for an oversight: perks, titles, treasures, the Summoner's circle
 fixtures, retainers and rivals, and each book's chapters of advice and setting.
 
 Two things do not match the other classes, and both are in the data on purpose:
