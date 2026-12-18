@@ -29,7 +29,7 @@ from the published Draw Steel 1.0 ruleset (the *Heroes Book*):
 | `malice-features.json` | 188 Director's Malice features: the 2 every monster can use and each monster group's own "[Creature] Malice" block (45 groups), with cost, action type, keywords, distance, target and power-roll tiers where printed | *Monsters Book* ch. 1 (Monster Basics — Malice) and ch. 2 (Monsters), the group Malice features |
 | `animal-traits.json` | The thirty-five animal traits with their point costs, upgrades, and optional lines | *Monsters Book* ch. 2 (Monsters — Animals) |
 | `negotiation.json` | The negotiation rules: the six starting attitudes with their Interest and Patience, the twelve motivations and pitfalls, the argument outcomes, the offer at each Interest level, and the procedural rules (when to negotiate, stats, opening, uncovering motivations, making arguments, Renown and Impression, ending) | *Heroes Book* ch. 11 (Negotiation) |
-| `class-fights.json` | The class pop-up books' rules: for each of the eleven classes, its Heroic Resource, the quote and gain text from its class chapter, the start-of-fight and start-of-turn gains, the triggers with how often each pays and how much, the 3 and 5 costs of its 1st-level heroic abilities (the Beastheart's 3 and 5, the Summoner's 7), and its own rules (the conduit's prayer, the shadow's edge discount, the talent's strain, the troubadour's death and return); plus the power roll and the winded and dying thresholds the fights use | *Heroes Book* ch. 1 (The Basics), ch. 5 (Classes), ch. 10 (Combat) |
+| `class-fights.json` | The class pop-up books' rules: for each of the eleven classes, its Heroic Resource, the quote and gain text from its class chapter, the start-of-fight and start-of-turn gains, the triggers with how often each pays and how much, the 3 and 5 costs of its 1st-level heroic abilities (the Beastheart's 3 and 5; the Summoner's 7, because its example fight plays a 3rd-level hero), and its own rules (the conduit's prayer, the shadow's edge discount, the talent's strain, the troubadour's death and return); plus the power roll and the winded and dying thresholds the fights use | *Heroes Book* ch. 1 (The Basics), ch. 5 (Classes), ch. 10 (Combat) |
 | `perks.json` | The forty-seven perks with their full text, including the abilities a few of them grant | *Heroes Book* ch. 7 (Perks) |
 | `titles.json` | The fifty-nine titles: echelon, prerequisite, benefits and special lines | *Heroes Book* ch. 13 (Rewards) |
 | `treasures.json` | The ninety-eight treasures (consumables, trinkets, leveled treasures and artifacts): keywords, crafting-project lines, effects and the benefits at 1st, 5th and 9th level | *Heroes Book* ch. 13 (Rewards) |
@@ -528,7 +528,7 @@ does not name *Encounters*, so nothing from that book is here.
 
 | File | Content | Source |
 |------|---------|--------|
-| `classes.json` (2 entries) | The Beastheart and Summoner at class level: Heroic Resource, characteristics, potency, Stamina, Recoveries, skills, and the Summoner's four circles (Blight, Graves, Spring, Storms) as subclasses | *The Beastheart for Draw Steel*, *The Summoner*: the class chapters |
+| `classes.json` (2 entries) | The Beastheart and Summoner at class level: Heroic Resource, characteristics, potency, Stamina, Recoveries, skills, the Summoner's four circles (Blight, Graves, Spring, Storms) and the Beastheart's four wild natures (Guardian, Prowler, Punisher, Spark) as subclasses | *The Beastheart for Draw Steel*, *The Summoner*: the class chapters |
 | `abilities.json` (85 entries) | 59 Beastheart abilities and 26 Summoner abilities with keywords, distance, target, power-roll tiers, spend lines and effect text | each book's ability pages |
 | `ability-keywords.json` (3 entries) | Beastheart, Companion (both from the Beastheart's companion rules) and Champion (from the Summoner's portfolio champion rules) | the two books |
 | `class-fights.json` (2 `class-resource-*` entries) | Ferocity and Essence: what each gains at the start of a fight and of a turn, and its own trigger | the two books' Ferocity and Essence features |
@@ -552,10 +552,16 @@ Two things do not match the other classes, and both are in the data on purpose:
 - **Summoner heroic-ability costs.** The published data prints no cost on any
   Summoner ability. The class's own features state them: each ability offered at
   3rd, 6th and 9th level costs 7, 9 and 11 essence, and those are `heroic` entries
-  with that cost. The 14 abilities offered at 1st level carry no cost and no
-  signature mark, because the data does not say which of them are the 5-essence
-  heroic abilities and which are free; they stay `ability` entries until someone
-  with the book settles it.
+  with that cost. The class's 1st-level features say the summoner picks one
+  5-essence heroic ability but the Steel Compendium leaves out the list. The
+  Draw Steel system for Foundry (`MetaMorphic-Digital/draw-steel`, its
+  `abilities` compendium, folder "5 Essence") files six of the 14 1st-level
+  abilities there with a cost of 5: Distraction Tactics, Essence Transfer,
+  Explosive Parade, Rallying Cry, Shields of Essence and Summoner's Sword.
+  Those six are `heroic` entries costing 5 essence; the other eight (Call Forth,
+  the four quick commands, Minion Bridge, Strike for Me and Summoner Strike)
+  are features every summoner has or chooses, and stay `ability` entries. The
+  book itself has not been checked.
 - **Setting names.** The same rule as above. The Beastheart ability *Let's Take
   This Outside* named two planes of the setting; both are replaced by neutral
   phrases and the entry's `properties.omissions` says so. Creature names, circle

@@ -53,7 +53,7 @@ test('nothing is counted without the package list or for a class it does not cov
   cs.setAbilityDefs(ABILITIES);
   try {
     const h = censor(base);
-    h.fields = Object.assign({}, h.fields, { class: 'Summoner' });
+    h.fields = Object.assign({}, h.fields, { class: 'Homebrew Class' });
     assert.equal(cs.abilitiesShort(h), '');
     const none = censor(base);
     delete none.fields.abilities_json;
@@ -65,13 +65,15 @@ test('the counts match each class chapter, and each class offers that many', () 
   const src = readFileSync(new URL('../widgets/character-sheet.js', import.meta.url), 'utf8');
   assert.equal(firstLevel.length, 11, 'every class has its chapter');
   for (const [cls, line] of firstLevel) {
-    const row = src.match(new RegExp("'?" + cls.toLowerCase() + "'?: \\{ signature: (\\d), costs: \\[3, 5\\] \\}"));
+    const row = src.match(new RegExp("'?" + cls.toLowerCase() + "'?: \\{ signature: (\\d), costs: \\[([\\d, ]+)\\] \\}"));
     if (line === null) { assert.equal(row, null, cls + ' is not counted'); continue; }
     assert.ok(row, cls + ' has a row');
     const sig = /^two signature/i.test(line) ? 2 : /^signature/i.test(line) ? 1 : 0;
     assert.equal(Number(row[1]), sig, cls);
+    const costs = (line.match(/\b\d+\b/g) || []).map(Number);
+    assert.deepEqual(row[2].split(', ').map(Number), costs, cls + ' costs');
     const own = ABILITIES.filter((a) => a.properties.class === cls && a.properties.level === 1 && !a.properties.subclass);
     if (sig) assert.ok(own.filter((a) => a.properties.type === 'signature').length >= sig, cls + ' offers enough signatures');
-    for (const c of [3, 5]) assert.ok(own.some((a) => a.properties.type === 'heroic' && Number(a.properties.cost_amount) === c), cls + ' offers a ' + c);
+    for (const c of costs) assert.ok(own.some((a) => a.properties.type === 'heroic' && Number(a.properties.cost_amount) === c), cls + ' offers a ' + c);
   }
 });

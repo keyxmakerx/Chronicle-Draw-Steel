@@ -33,6 +33,25 @@ pages:
     title: Essence outside of combat
     text: |
       You can't gain essence, but you can use an ability that costs it without spending any, once until you earn a Victory or finish a respite.
+- title: Advancement
+  blocks:
+  - text: |
+      What a summoner gains at each level. **Abilities** are the class
+      heroic abilities you know by essence cost; **minions** are the essence
+      costs of the portfolio minions you can call forth.
+  - type: callout
+    title: Level by level
+    text: |
+      - **1st level:** Minions, Essence, Summoner Strike, Strike For Me, Minion Bridge, Formation, Quick Command, Summoner Abilities, Summoner Circle, Circle Features, Portfolio. *Abilities: 5.* *Minions: 1, 1, 3, 3.*
+      - **2nd level:** Perk, Summoner's Dominion, New Portfolio Minion. *Abilities: 5.* *Minions: 1, 1, 3, 3, 5.*
+      - **3rd level:** Summoner's Kit, 7-Essence Ability. *Abilities: 5, 7.* *Minions: 1, 1, 3, 3, 5.*
+      - **4th level:** Characteristic Increase, Minion Improvement, Essence Salvage, Minion Chain, Perk, Skill. *Abilities: 5, 7.* *Minions: 1, 1, 3, 3, 5.*
+      - **5th level:** Circle Feature, New Portfolio Minion. *Abilities: 5, 7.* *Minions: 1, 1, 3, 3, 5, 7.*
+      - **6th level:** Perk, Minion Machinations, Kit Improvement, 9-Essence Ability, Return to the Source. *Abilities: 5, 7, 9.* *Minions: 1, 1, 3, 3, 5, 7.*
+      - **7th level:** Characteristic Increase, Minion Improvement, Font of Creation, Their Life for Mine, Skill. *Abilities: 5, 7, 9.* *Minions: 1, 1, 3, 3, 5, 7.*
+      - **8th level:** Perk, Circle Feature, Portfolio Champion. *Abilities: 5, 7, 9.* *Minions: 1, 1, 3, 3, 5, 7, 9.*
+      - **9th level:** Kit Improvement, Steward of Two Worlds, 11-Essence Ability. *Abilities: 5, 7, 9, 11.* *Minions: 1, 1, 3, 3, 5, 7, 9.*
+      - **10th level:** Characteristic Increase, Minion Improvement, Eidos, No Matter the Cost, Among Our Ranks, Perk, Skill. *Abilities: 5, 7, 9, 11.* *Minions: 1, 1, 3, 3, 5, 7, 9.*
 - title: Abilities by level
   blocks:
   - text: |

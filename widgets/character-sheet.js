@@ -3220,11 +3220,12 @@
       ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + where + '</dd></div>'
       : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + where + '</span>';
   }
-  // The abilities a 1st-level hero picks, as the Classes chapter lists them:
+  // The abilities a 1st-level hero picks, as each class's chapter lists them:
   // signature abilities, then one heroic ability at each cost. A tactician's
-  // signatures come from its kits; the beastheart and summoner pick
-  // differently and are not counted.
+  // signatures come from its kits; a summoner picks no signature ability
+  // (every summoner has Summoner Strike) and one 5-essence ability.
   var FIRST_ABILITIES = {
+    beastheart: { signature: 1, costs: [3, 5] }, summoner: { signature: 0, costs: [5] },
     censor: { signature: 1, costs: [3, 5] }, conduit: { signature: 2, costs: [3, 5] },
     elementalist: { signature: 2, costs: [3, 5] }, fury: { signature: 1, costs: [3, 5] },
     'null': { signature: 2, costs: [3, 5] }, shadow: { signature: 1, costs: [3, 5] },

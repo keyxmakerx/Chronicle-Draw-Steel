@@ -190,13 +190,13 @@ test('the data: rules cite Draw Steel, examples are flagged custom, and the two 
     for (const a of sc.properties.acts.filter((x) => x.cost)) {
       assert.ok(a.b.includes(a.cost + '-' + p.resource.toLowerCase()), id + ': "' + a.b + '" does not name its cost');
     }
-    // A class whose heroic abilities start above 1st level (the summoner's
-    // start at 3rd) is checked against the level they are printed at.
+    // Each cost the example spends is a heroic ability its hero's level has
+    // (the summoner's example is a 3rd-level hero spending 7).
     const heroic = ABILITIES.filter((x) => x.properties.class === p.class_name && x.properties.type === 'heroic');
-    const startsAtOne = heroic.some((x) => (x.properties.levels || [x.properties.level]).includes(1));
+    const upTo = sc.properties.hero.level || 1;
     for (const cost of p.heroic_ability_costs) {
       const found = heroic.some((x) => x.properties.cost_amount === cost &&
-        (!startsAtOne || (x.properties.levels || [x.properties.level]).includes(1)));
+        (x.properties.levels || [x.properties.level]).some((lv) => lv <= upTo));
       assert.ok(found, id + ' has no heroic ability costing ' + cost);
     }
   }
