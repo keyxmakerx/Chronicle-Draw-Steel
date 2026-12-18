@@ -18,23 +18,12 @@ pages:
         items:
           - entry: rules-glossary/determine-surprise
           - entry: rules-glossary/determine-who-goes-first
-          - title: Taking turns
-            text: |
-              The side that goes first picks one creature to act. When that
-              turn ends, the other side picks one. Play passes back and forth.
-              A creature that has taken its turn cannot act again until the
-              next round, unless a rule says so. Flip a token or set a flag to
-              show who has gone.
+          - entry: rules-glossary/creatures-take-turns
 
               When one side has creatures left and the other has none, those
               creatures take their turns one after another in any order.
               The side that went first in round one goes first in every round.
-          - title: Who acts next (heroes)
-            text: |
-              The players choose which hero goes next. Usually one or two
-              players want it and say why. If the table argues in circles, the
-              Director gives a warning and 30 seconds. After that the Director
-              picks a hero.
+          - entry: rules-glossary/determining-who-acts-next
           - entry: rules-glossary/alternative-turn-order
           - entry: rules-glossary/enemies-act-in-groups
       - type: roll
@@ -66,52 +55,22 @@ pages:
           - 'Tier 3 starts at 17, so the bugbear takes the strongest result: 9 + Might damage (11) and is pushed 4 squares.'
       - type: flaps
         items:
-          - title: Main action
-            text: |
-              The heaviest part of your turn. Most class, kit and treasure
-              abilities are main actions. The baseline ones are Charge,
-              Defend, Free Strike and Heal (see Main actions below).
-          - title: Maneuver
-            text: |
-              Lighter than a main action. Your options are listed under
-              Maneuvers below. If you have nothing useful to do with it, that
-              is fine.
-          - title: Move action
-            text: |
-              Advance, Disengage or Ride. Choosing not to move is a tactical
-              choice too.
-          - title: Triggered action
-            text: |
-              Something you can do only when its stated trigger happens, on
-              your turn or anyone else's. You get **one triggered action per
-              round**. If several triggered actions answer one trigger, the
-              players decide among themselves which resolve first, then the
-              Director decides for the creatures they control.
-          - title: Free triggered action
-            text: |
-              Works like a triggered action but does not count against your
-              one per round. Anything that stops triggered actions also stops
-              free triggered actions.
+          - entry: rules-glossary/main-action
+          - entry: rules-glossary/maneuver
+          - entry: rules-glossary/move-action
+          - entry: rules-glossary/triggered-action
+          - entry: rules-glossary/free-triggered-action
           - entry: rules-glossary/free-maneuver
           - entry: rules-glossary/no-action-activities
       - type: cards
         items:
           - entry: rules-glossary/advance
-          - title: Disengage
-            summary: Shift 1 square.
-            text: |
-              [[Shift]] 1 square, which does not provoke opportunity attacks.
-              Some features let you shift farther. You can break that shift up
-              around your maneuver and main action.
+          - entry: rules-glossary/disengage
           - entry: rules-glossary/ride
       - type: cards
         items:
           - entry: rules-glossary/aid-attack
-          - title: Catch Breath
-            summary: Spend a recovery, regain Stamina.
-            text: |
-              Spend a Recovery and regain Stamina equal to your recovery
-              value. A dying creature cannot use it.
+          - entry: rules-glossary/catch-breath
           - entry: rules-glossary/dig-maneuver
           - title: Escape Grab
             summary: Try to get free.
@@ -201,14 +160,7 @@ pages:
               an improvised weapon's damage type, such as fire from a torch.
               Your class may add free strike options, and your kit can improve
               the standard ones.
-          - title: Opportunity attacks
-            text: |
-              When an enemy adjacent to you willingly moves to a space not
-              adjacent to you, without shifting, you can make a melee free
-              strike against it as a free triggered action. You cannot make
-              one if you have a bane or double bane on the power roll against
-              that enemy. Forced movement, teleporting and falling never
-              provoke them.
+          - entry: rules-glossary/opportunity-attack
           - entry: rules-glossary/granted-abilities
       - type: roll
         dice: 2d10
@@ -257,86 +209,24 @@ pages:
           - entry: rules-glossary/cant-exceed-speed
           - entry: rules-glossary/cant-cut-corners
           - entry: rules-glossary/shifting
-          - title: Difficult terrain
-            text: |
-              Underbrush, rubble, webs and the like. Entering a square costs 1
-              extra square of movement. Forced movement ignores it.
+          - entry: rules-glossary/difficult-terrain
           - entry: rules-glossary/damaging-terrain
-          - title: High ground
-            text: |
-              When you target a creature or object while standing on the ground
-              fully above its space (the bottom of your space is level with or
-              higher than the top of its), you gain an edge on the power roll.
-              Climbing counts only if you have a climb speed or climb
-              automatically at full speed. You cannot gain it against a
-              creature fully underground.
+          - entry: rules-glossary/high-ground
       - text: |
           **Movement types.** Creatures can walk, burrow, climb, swim, jump,
           crawl, fly and teleport.
       - type: flaps
         items:
-          - title: Walk
-            text: Rolling, slithering and walking all count. Everyone can cross solid level ground.
-          - title: Climb or swim
-            text: |
-              With "climb" or "swim" in your speed you move over vertical
-              surfaces or through liquid at full speed. Without it, each square
-              of climbing or swimming costs 2 squares of movement. For a sheer
-              cliff or raging river the Director can call for a Might test; on a
-              failure you cannot climb or swim, but you waste no movement.
-          - title: Climbing other creatures
-            text: |
-              You can climb a larger creature. A willing one gives no trouble;
-              an unwilling one needs the test below. While you climb or ride a
-              creature you gain an edge on melee abilities against it. It can
-              use a maneuver to try to knock you off with the second test. If
-              you are knocked prone while climbing, you fall into an adjacent
-              space of your choice and take falling damage.
-          - title: Jump
-            text: |
-              Whenever you move, you can long jump up to your Might or Agility
-              score squares (your choice, minimum 1), 1 square high, for free.
-              To go farther or higher, make a Might or Agility test (below). You
-              cannot jump farther than the move allows, or out of difficult or
-              damaging terrain.
-          - title: Crawl
-            text: |
-              If prone you can crawl, which costs 1 extra square for every
-              square. You can drop prone on purpose as a free maneuver, and
-              stand from voluntary prone as a free maneuver.
-          - title: Fly and hover
-            text: |
-              With "fly" you move through the air at full speed and stay
-              aloft. If you are knocked prone or your speed drops to 0, you
-              fall. With "hover" you can stay motionless in the air and do not
-              fall in those cases.
-          - title: Burrow
-            text: |
-              With "burrow" you move horizontally through dirt (not stone,
-              unless stated) and can breathe or do not need to. You leave no
-              tunnel unless a rule says so. See Dig above for vertical digging.
-          - title: Targeting burrowing creatures
-            text: |
-              From the ground, you have line of effect to a burrower in ground
-              that touches the surface if you have line of effect to one of
-              those squares, and it has cover from you. If you are fully
-              underground you have no line of effect to surface creatures,
-              but you do to an adjacent burrower, and you both have cover.
-              If you are on the ground next to a willing burrower you can use
-              a maneuver to pull it up 1 square. Forced movement that is not
-              vertical does not move a fully buried creature; it takes 1
-              damage per square instead.
+          - entry: rules-glossary/walk
+          - entry: rules-glossary/climb-or-swim
+          - entry: rules-glossary/climbing-other-creatures
+          - entry: rules-glossary/jump
+          - entry: rules-glossary/crawl
+          - entry: rules-glossary/fly
+          - entry: rules-glossary/burrow
+          - entry: rules-glossary/targeting-burrowing-creatures
           - entry: rules-glossary/non-burrowing-creatures
-          - title: Teleport
-            text: |
-              You move from one space to another instantly, bypassing what lies
-              between and never provoking opportunity attacks or movement
-              triggers. You need line of effect to your destination, which
-              must be empty and different from where you began. The distance
-              comes from the effect and can exceed your speed. If you can
-              teleport as part of your usual movement, Advance lets you teleport
-              up to your normal, unmodified speed. Teleporting ends grabbed and
-              restrained, and a prone creature can arrive standing if able.
+          - entry: rules-glossary/teleport
       - type: roll
         dice: 2d10
         label: Climb an unwilling creature (Might or Agility)
@@ -392,16 +282,8 @@ pages:
       - type: flaps
         items:
           - entry: rules-glossary/falling
-          - title: Falling onto another creature
-            text: |
-              The creature you land on takes the same fall damage. You land
-              prone in the nearest empty space of your choice. If your size is
-              greater than that creature's Might score, it is knocked prone.
-          - title: Falling far
-            text: |
-              A creature falling from a great height falls 100 squares in the
-              first round and another 100 at the end of each round it keeps
-              falling.
+          - entry: rules-glossary/falling-onto-another-creature
+          - entry: rules-glossary/falling-far
   - title: Forced movement
     blocks:
       - text: |
@@ -413,77 +295,25 @@ pages:
           "when a creature moves" effects unless they say otherwise.
       - type: flaps
         items:
-          - title: Push X
-            text: |
-              Move the target up to X squares away from you in a straight line,
-              not vertically. Every square must put it farther from you.
-          - title: Pull X
-            text: |
-              Move the target up to X squares toward you in a straight line, not
-              vertically. Every square must bring it closer.
-          - title: Slide X
-            text: |
-              Move the target up to X squares in any horizontal direction. It
-              need not be a straight line.
-          - title: Vertical
-            text: |
-              If an effect says "vertical push 5", the target can move up or
-              down as well, in a straight line. Forced movement against a flying
-              creature is always vertical. A creature that cannot fly and is
-              left in midair falls. Without "vertical" you can still move a
-              target along a slope where each square is no more than 1 higher or
-              lower than the last.
-          - title: Stability
-            text: |
-              When you are force moved you reduce the movement by up to your
-              stability, in squares. Heroes start at 0. It cannot drop below 0.
-          - title: Big versus little
-            text: |
-              A larger creature force moving a smaller target with a melee
-              weapon ability adds 1 to the distance. A smaller creature moving a
-              larger target changes nothing.
+          - entry: rules-glossary/push
+          - entry: rules-glossary/pull
+          - entry: rules-glossary/slide
+          - entry: rules-glossary/vertical
+          - entry: rules-glossary/stability
+          - entry: rules-glossary/big-versus-little
           - title: Several targets
             text: |
               Unless the ability says otherwise, the user picks the order and
               finishes each target's movement before starting the next.
-          - title: Forced into a fall
-            text: |
-              If you cannot fly and are moved across open space, such as over a
-              cliff edge, you go the whole distance first. If you are then
-              still unsupported, you fall.
-          - title: Death effects
-            text: |
-              If damage from an ability that also force moves a creature takes
-              it to 0 Stamina, the forced movement happens before any
-              "when it dies" effect.
+          - entry: rules-glossary/forced-into-a-fall
+          - entry: rules-glossary/death-effects-and-forced-movement
       - text: |
           **Slamming.** Moving something into something else hurts both.
       - type: flaps
         items:
-          - title: Slamming into creatures
-            text: |
-              The movement ends and both creatures take 1 damage for each
-              square of forced movement remaining. You can move an object into
-              a creature too. A larger creature slammed into several smaller
-              ones takes the damage only once. If a creature is killed by the
-              same effect that moved it, the second creature still takes
-              damage unless the Director rules otherwise. You can pull or
-              slide a creature into yourself.
-          - title: Slamming into objects
-            text: |
-              Moving a target into a stationary object its size or larger that
-              does not break ends the movement. The target takes 2 damage plus 1
-              for each square remaining. Forced down into an object (the ground
-              too), it also takes falling damage for that distance as if its
-              Agility were 0.
-          - title: Hurling through objects
-            text: |
-              Remaining forced movement can break a mundane object. The
-              creature takes the damage listed and then keeps moving with
-              whatever movement is left. Glass costs 1 square of movement to
-              break and deals 3 damage. Wood costs 3 and deals 5. Stone costs 6
-              and deals 8. Metal costs 9 and deals 11. Costs are per square
-              of the object.
+          - entry: rules-glossary/slamming-into-creatures
+          - entry: rules-glossary/slamming-into-objects
+          - entry: rules-glossary/hurling-through-objects
           - title: Objects that are force moved
             text: |
               At the Director's discretion, a mundane object slammed into
@@ -496,41 +326,12 @@ pages:
           Where you stand changes the dice. Tap a heading for the rule.
       - type: flaps
         items:
-          - title: Flanking
-            text: |
-              You and an ally are flanking an enemy when you are both adjacent
-              to it on opposite sides. You gain an edge on melee strikes against
-              it. Imagine a line from the center of your space to your ally's;
-              if it crosses opposite sides or corners of the enemy's space, you
-              flank. You must have line of effect to the enemy and be able to
-              take triggered actions to gain or grant the benefit.
-          - title: Cover
-            text: |
-              You have line of effect to the target, but at least half of its
-              form is blocked by a solid object such as a tree, wall or
-              overturned table. You take a bane on damage-dealing abilities used
-              against it.
-          - title: Concealment
-            text: |
-              Darkness, fog, invisibility magic and other effects that hide a
-              creature without shielding its body. If you cannot see or observe
-              a target you have line of effect to, it has concealment from you.
-              You can still strike it unless it is hidden, but strikes against
-              it take a bane.
+          - entry: rules-glossary/flanking
+          - entry: rules-glossary/cover
+          - entry: rules-glossary/concealment
           - entry: rules-glossary/invisible-creatures
-          - title: High ground
-            text: |
-              Standing fully above your target gives you an edge. See Movement
-              and terrain.
-          - title: Size and space
-            text: |
-              A creature's size is how many squares long, wide and high it
-              occupies. A horse is size 2, a 2 by 2 by 2 cube. Size 1 breaks
-              into 1T (tiny), 1S (small), 1M (medium) and 1L (large). A rule
-              that mentions size 1 applies to all four. Objects have sizes too;
-              an irregular size means mass and weight relative to a creature of
-              that size. A square is 5 feet by default, but the Director can
-              change it as long as it stays the same.
+          - entry: rules-glossary/high-ground
+          - entry: rules-glossary/creature-size
       - type: cards
         title: Example sizes
         items:
@@ -657,30 +458,11 @@ pages:
           pass through solid barriers or spread around corners.
       - type: cards
         items:
-          - title: X aura
-            summary: Moves with you.
-            text: |
-              Radius X squares around you for as long as the ability lasts.
-              Targets must be within X squares of you.
-          - title: X burst
-            summary: Around you, once.
-            text: |
-              Radius X squares around you, lasting only as long as it takes to
-              affect its targets.
-          - title: X cube
-            summary: A block of squares.
-            text: Each side is X squares long. Targets must be inside it.
-          - title: A x B line
-            summary: A straight run.
-            text: |
-              A squares long, B wide and high, all in one direction without
-              bending back. Targets must be inside it.
-          - title: X wall
-            summary: Built from squares.
-            text: |
-              X squares, each sharing a full side (not only a corner) with
-              another. You can stack squares to make it higher. It cannot be
-              placed in occupied squares and blocks line of effect.
+          - entry: rules-glossary/aura
+          - entry: rules-glossary/burst
+          - entry: rules-glossary/cube
+          - entry: rules-glossary/line
+          - entry: rules-glossary/wall
       - type: flaps
         items:
           - title: Straight lines
@@ -688,14 +470,7 @@ pages:
               A straight line does not have to run along rows or columns. Pick
               each square in turn heading one way without ever bending back.
               The same holds for Charge and for pushes and pulls.
-          - title: Line of effect
-            text: |
-              You need line of effect to target a creature or object, or to
-              create an effect in a place. A solid object that completely blocks
-              the target from you cuts it off. If a straight line from any
-              corner of your space to any corner of the target's has no
-              obstruction, you have it. The Director may rule that glass or
-              linen does not block it and can be broken.
+          - entry: rules-glossary/line-of-effect
           - title: Adjacent
             text: Within 1 square of a creature.
       - text: |
@@ -729,14 +504,7 @@ pages:
               with Malice.
       - type: flaps
         items:
-          - title: Critical hit
-            text: |
-              If you make an ability roll as a **main action** and the dice
-              total 19 or 20 before any modifiers, it is a critical hit. You
-              immediately take an extra main action after resolving the roll,
-              even off your turn and even if dazed. It cannot come from a
-              maneuver or any other action type. An opportunity attack, or a
-              signature ability used as a free triggered action, can crit.
+          - entry: rules-glossary/critical-hit
           - title: Surges
             text: |
               Surges are tracked on your sheet and are lost as you spend them
@@ -766,13 +534,7 @@ pages:
           - entry: rules-glossary/surprised
           - entry: rules-glossary/taunted
           - entry: rules-glossary/weakened
-          - title: Unconscious
-            text: |
-              You cannot take main actions, maneuvers, triggered actions, free
-              triggered actions or free maneuvers. Your speed is 0, you are
-              unaware of your surroundings and you are prone. Ability rolls
-              against you have a double edge. When you wake you can stand as a
-              free maneuver.
+          - entry: rules-glossary/unconscious
       - text: |
           **How long an effect lasts.** Whatever imposes an effect says when it
           ends. Tap a heading for the common ones.
@@ -782,11 +544,7 @@ pages:
             text: |
               Lasts until the end of the target's next turn, or the end of its
               current turn if it was imposed on that turn.
-          - title: Save ends
-            text: |
-              At the end of each of your turns, make a saving throw: roll a d10.
-              On a 6 or higher the effect ends. Otherwise it continues. A
-              Heal action, or other effects, can give a save at another time.
+          - entry: rules-glossary/save-ends
           - title: End of encounter
             text: |
               Lasts until combat ends. Used outside combat, it lasts 5 minutes.
@@ -820,46 +578,12 @@ pages:
           regain.
       - type: flaps
         items:
-          - title: Damage types
-            text: |
-              Ordinary damage from weapons, falls, traps and claws has no type.
-              Elemental and supernatural damage is typed: acid, cold,
-              corruption, fire, holy, lightning, poison, psychic or sonic.
-          - title: Damage immunity
-            text: |
-              "Fire immunity 5" lowers fire damage by 5, to a minimum of 0.
-              "Damage immunity 5" with no type applies to all damage. An
-              immunity of "all" ignores that damage entirely. Apply immunity
-              last, after halving and similar effects. If several immunities
-              apply, only the highest counts. Example: fire immunity 5 against
-              8 fire damage leaves 3; if an ally halved it to 4 first, the
-              immunity brings it to 0.
-          - title: Damage weakness
-            text: |
-              Works like immunity but adds damage. Fire weakness 5 turns 10 fire
-              damage into 15. "Damage weakness X" with no type applies to every
-              type. If both apply, weakness goes first, then immunity. Only the
-              highest weakness counts.
-          - title: Temporary Stamina
-            text: |
-              Taken first when you are damaged; leftover damage hits your
-              Stamina. (10 temporary and 16 damage loses all 10 and 6 Stamina.)
-              It does not count toward your recovery or winded value, and does
-              not change winded, dying or dead. Healing cannot restore it. A new
-              amount replaces yours only if it is larger; they never add. It
-              ends with the encounter unless stated.
-          - title: Winded
-            text: |
-              Your winded value is half your Stamina maximum. At or below it
-              you are winded. That does nothing by itself, but many abilities
-              care. Creatures can tell when others are winded.
-          - title: Recoveries and recovery value
-            text: |
-              Your class sets how many Recoveries you have. Your recovery value
-              is one third of your Stamina maximum, rounded down. Catch Breath
-              in combat spends one Recovery to regain that much. Out of combat
-              you can spend as many as you have left. Some effects let you spend
-              one for extra, or regain Stamina without spending one.
+          - entry: rules-glossary/damage-type
+          - entry: rules-glossary/damage-immunity
+          - entry: rules-glossary/damage-weakness
+          - entry: rules-glossary/temporary-stamina
+          - entry: rules-glossary/winded
+          - entry: rules-glossary/recoveries-and-recovery-value
           - title: Dying and death
             text: |
               At 0 Stamina or lower you are dying. You cannot use Catch Breath
@@ -870,11 +594,7 @@ pages:
               value, you die and can be returned only by something like a Scroll
               of Resurrection.
           - entry: rules-glossary/knocking-creatures-out
-          - title: Director-controlled creatures
-            text: |
-              Usually die or are destroyed at 0 Stamina. They have no Recoveries.
-              If a hero's ability lets one spend a Recovery, it regains one third
-              of its Stamina maximum.
+          - entry: rules-glossary/director-controlled-creature-recoveries
           - entry: rules-glossary/object-stamina
       - type: callout
         title: Healing, in short

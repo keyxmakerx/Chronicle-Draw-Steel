@@ -1675,7 +1675,7 @@
     "slug": "determine-surprise",
     "name": "Determine Surprise",
     "summary": "Creatures not ready for combat are surprised until the end of round one: no triggered actions, and rolls against them gain an edge.",
-    "description": "When battle starts, the Director determines which creatures, if any, are caught off guard. Any creature who isn't ready for combat at the start of an encounter is surprised until the end of the first combat round. A surprised creature can't take triggered actions or free triggered actions, and ability rolls made against them gain an edge.\n\nFor example, if the heroes sneak up unnoticed on a camp of marauders and attack, each marauder is surprised. Likewise, if the heroes fail to notice that all the cloaked figures in a tavern are actually brain-devouring zombies, then the heroes are surprised. If one of the heroes notices the disguised undead before the zombies attack but has no opportunity to warn their allies, that hero isn't surprised but the rest of the characters are.",
+    "description": "When battle starts, the Director determines which creatures, if any, are caught off guard. Any creature who isn't ready for combat at the start of an encounter is {@condition surprised|surprised} until the end of the first combat round. A surprised creature can't take {@action triggered-action|triggered actions} or free triggered actions, and ability rolls made against them gain an {@combat edge|edge}.\n\nFor example, if the heroes sneak up unnoticed on a camp of marauders and attack, each marauder is surprised. Likewise, if the heroes fail to notice that all the cloaked figures in a tavern are actually brain-devouring zombies, then the heroes are surprised. If one of the heroes notices the disguised undead before the zombies attack but has no opportunity to warn their allies, that hero isn't surprised but the rest of the characters are.",
     "properties": {
       "category": "combat"
     },
@@ -1685,7 +1685,7 @@
     "slug": "determine-who-goes-first",
     "name": "Determine Who Goes First",
     "summary": "If both sides have unsurprised creatures, roll a d10: 6 or higher and the players pick the first side, otherwise the Director does.",
-    "description": "Sometimes figuring out who gets to take the first turn in combat is automatic. If all the creatures on one side are surprised, then a creature on the other side gets to act first. But if both sides have creatures who aren't surprised, the Director or a player they choose rolls a d10. On a 6 or higher, the players determine who goes first—the heroes' side or the other side. Otherwise, the Director decides which side goes first.",
+    "description": "Sometimes figuring out who gets to take the first turn in combat is automatic. If all the creatures on one side are {@condition surprised|surprised}, then a creature on the other side gets to act first. But if both sides have creatures who aren't surprised, the Director or a player they choose rolls a d10. On a 6 or higher, the players determine who goes first—the heroes' side or the other side. Otherwise, the Director decides which side goes first.",
     "properties": {
       "category": "combat"
     },
@@ -1735,7 +1735,7 @@
     "slug": "taking-a-turn",
     "name": "Taking a Turn",
     "summary": "On a turn a creature gets a main action, a maneuver and a move action, in any order; a main action can become a move action or maneuver.",
-    "description": "Each creature in combat—whether hero, adversary, or something in between—gets to take a main action, a maneuver, and a move action on their turn (explained later in this chapter). Each combatant can perform their maneuver and main action in any order, and can break up the movement granted by their move action before, after, or between their maneuver and main action however they like. You can also turn your main action into a move action or a maneuver, so that your turn can alternatively consist of two move actions and a maneuver, or two maneuvers and a move action.\n\nThe Movement section below breaks down how your move action works, while the Maneuvers and Main Actions sections break down the baseline maneuvers and main actions your character can undertake. For any activities not specifically covered in those rules, such as cutting down a chandelier to drop on enemies, the Director decides whether such an activity is a maneuver or a main action.",
+    "description": "Each creature in combat—whether hero, adversary, or something in between—gets to take a {@action main-action|main action}, a {@action maneuver|maneuver}, and a {@action move-action|move action} on their turn (explained later in this chapter). Each combatant can perform their maneuver and main action in any order, and can break up the movement granted by their move action before, after, or between their maneuver and main action however they like. You can also turn your main action into a move action or a maneuver, so that your turn can alternatively consist of two move actions and a maneuver, or two maneuvers and a move action.\n\nThe Movement section below breaks down how your move action works, while the Maneuvers and Main Actions sections break down the baseline maneuvers and main actions your character can undertake. For any activities not specifically covered in those rules, such as cutting down a chandelier to drop on enemies, the Director decides whether such an activity is a maneuver or a main action.",
     "properties": {
       "category": "action"
     },
@@ -1745,7 +1745,7 @@
     "slug": "triggered-action-limits",
     "name": "Triggered Actions and Free Triggered Actions",
     "summary": "You can use one triggered action per round, only when its trigger occurs; free triggered actions don't count against that limit.",
-    "description": "Your hero might have one or more unique triggered actions, each of which has a specified trigger that allows the action to be used. You can use one triggered action per round, either on your turn or another creature's turn, but only when the action's trigger occurs. For instance, a fury hero can use the Lines of Force triggered action to force move a target, but only after an enemy has first tried to force move the fury or another nearby creature.\n\nA free triggered action follows the same rules as a triggered action, but it doesn't count against your limit of one triggered action per round. For instance, a shadow hero can use their Hesitation Is Weakness ability to take their turn in response to the trigger of another hero ending their turn. But because that ability is a free triggered action, the shadow can still use their In All This Confusion triggered action later in the round.\n\nIf multiple triggered actions occur in response to the same trigger, any heroes and other player-controlled creatures taking a triggered action or a free triggered action decide among themselves which of those triggered actions are resolved first. Then the Director decides the same for creatures they control.\n\nAny effect that prevents you from using triggered actions also prevents you from using free triggered actions.",
+    "description": "Your hero might have one or more unique {@action triggered-action|triggered actions}, each of which has a specified trigger that allows the action to be used. You can use one triggered action per round, either on your turn or another creature's turn, but only when the action's trigger occurs. For instance, a fury hero can use the Lines of Force triggered action to force move a target, but only after an enemy has first tried to force move the fury or another nearby creature.\n\nA free triggered action follows the same rules as a triggered action, but it doesn't count against your limit of one triggered action per round. For instance, a shadow hero can use their Hesitation Is Weakness ability to take their turn in response to the trigger of another hero ending their turn. But because that ability is a free triggered action, the shadow can still use their In All This Confusion triggered action later in the round.\n\nIf multiple triggered actions occur in response to the same trigger, any heroes and other player-controlled creatures taking a triggered action or a free triggered action decide among themselves which of those triggered actions are resolved first. Then the Director decides the same for creatures they control.\n\nAny effect that prevents you from using triggered actions also prevents you from using free triggered actions.",
     "properties": {
       "category": "action"
     },
@@ -1755,7 +1755,7 @@
     "slug": "free-maneuver",
     "name": "Free Maneuvers",
     "summary": "Simple activities like opening a door or drawing a weapon are free maneuvers on your turn, usually in unlimited number.",
-    "description": "Boring stuff like opening an unlocked door, picking up an arrow from the ground, giving an object to an adjacent ally, or drawing a weapon doesn't require a maneuver or a main action. Rather, you can undertake such straightforward activities as free maneuvers on your turn. A free maneuver follows the same rules as a regular maneuver, but you can typically take as many free maneuvers as you like.\n\nAt the Director's discretion, circumstances could make something that is typically boring more impactful and exciting. For instance, if you need to pick a magic arrow up off the ground during a violent earthquake, what would otherwise be a free maneuver could require a maneuver or a main action to accomplish.\n\nLikewise, the nature of an activity might make it too complicated for a free maneuver. For example, picking up the body of an unconscious talent ally to carry them to safety can probably be done as a free maneuver. But if your Might is lacking and you need to pick up a tactician ally decked out in the Shining Armor kit, the Director might determine that you need to use a regular maneuver to hoist their armored form over your shoulders.\n\nAny effect that prevents you from using maneuvers also prevents you from using free maneuvers.",
+    "description": "Boring stuff like opening an unlocked door, picking up an arrow from the ground, giving an object to an adjacent ally, or drawing a weapon doesn't require a {@action maneuver|maneuver} or a {@action main-action|main action}. Rather, you can undertake such straightforward activities as free maneuvers on your turn. A free maneuver follows the same rules as a regular maneuver, but you can typically take as many free maneuvers as you like.\n\nAt the Director's discretion, circumstances could make something that is typically boring more impactful and exciting. For instance, if you need to pick a magic arrow up off the ground during a violent earthquake, what would otherwise be a free maneuver could require a maneuver or a main action to accomplish.\n\nLikewise, the nature of an activity might make it too complicated for a free maneuver. For example, picking up the body of an {@combat unconscious|unconscious} talent ally to carry them to safety can probably be done as a free maneuver. But if your Might is lacking and you need to pick up a tactician ally decked out in the Shining Armor kit, the Director might determine that you need to use a regular maneuver to hoist their armored form over your shoulders.\n\nAny effect that prevents you from using maneuvers also prevents you from using free maneuvers.",
     "properties": {
       "category": "action"
     },
@@ -1765,7 +1765,7 @@
     "slug": "no-action-activities",
     "name": "No-Action Activities",
     "summary": "Off your turn, even simpler activities like shouting a warning require no action, with the Director's approval.",
-    "description": "Free maneuvers cover most of the simple activities you might want to undertake on your turn. When it isn't your turn, you can typically undertake even simpler activities requiring no action with the Director's approval. For instance, shouting out a warning to an ally or dropping an item so another creature can pick it up require no action.\n\nThe Director can limit what kinds of no-action activities you can attempt when it isn't your turn. For instance, shouting out a warning about an unseen foe to an ally on the ally's or the foe's turn requires no action. But the Director might stop you from giving that ally complex tactical advice when it isn't your turn, saying that doing so instead requires a free maneuver on your turn.",
+    "description": "{@action free-maneuver|free maneuver} {@combat cover|cover} most of the simple activities you might want to undertake on your turn. When it isn't your turn, you can typically undertake even simpler activities requiring no action with the Director's approval. For instance, shouting out a warning to an ally or dropping an item so another creature can pick it up require no action.\n\nThe Director can limit what kinds of no-action activities you can attempt when it isn't your turn. For instance, shouting out a warning about an unseen foe to an ally on the ally's or the foe's turn requires no action. But the Director might stop you from giving that ally complex tactical advice when it isn't your turn, saying that doing so instead requires a free {@action maneuver|maneuver} on your turn.",
     "properties": {
       "category": "action"
     },
@@ -1775,7 +1775,7 @@
     "slug": "movement-basics",
     "name": "Movement",
     "summary": "Speed caps squares moved per move; adjacent squares cost 1, allies are passable, and you can't stop in another creature's space.",
-    "description": "During combat, creatures can employ multiple mechanics that allow them to move around the battlefield. The most common of those mechanics is the Advance or Disengage move action (detailed under Move Actions below), but abilities granted by your class, equipment, ancestry, title, or other options might allow you other ways to move.\n\nYour hero starts with a speed granted by their ancestry—usually 5. This represents the maximum number of squares you can move when you take the Advance move action or when another effect allows you to move. Your speed can be increased by your kit and other game options.\n\nAll squares adjacent to your character cost 1 movement to move into. No, there's no Pythagorean theorem on the grid. It's a game, don't overthink it.\n\nYour hero can move freely through an ally's space. You can move through an enemy's space, but that space is difficult terrain (see below). You can't stop moving in any other creature's space, including to make a strike or use a main action or maneuver while in that space and then continuing your move, unless that creature's size is two or more sizes greater or smaller than your own.\n\nAt the Director's discretion, you can be forced into the same space as another creature whose size is within 1 of yours, such as by falling down a narrow shaft with such a creature already at the bottom. When you are squeezed into the same space as another creature whose size is within 1 of yours, your ability rolls and tests take a bane.",
+    "description": "During combat, creatures can employ multiple mechanics that allow them to move around the battlefield. The most common of those mechanics is the Advance or Disengage {@action move-action|move action} (detailed under Move Actions below), but abilities granted by your class, equipment, ancestry, title, or other options might allow you other ways to move.\n\nYour hero starts with a speed granted by their ancestry—usually 5. This represents the maximum number of squares you can move when you take the Advance move action or when another effect allows you to move. Your speed can be increased by your kit and other game options.\n\nAll squares adjacent to your character cost 1 movement to move into. No, there's no Pythagorean theorem on the grid. It's a game, don't overthink it.\n\nYour hero can move freely through an ally's space. You can move through an enemy's space, but that space is {@combat difficult-terrain|difficult terrain} (see below). You can't stop moving in any other creature's space, including to make a strike or use a {@action main-action|main action} or {@action maneuver|maneuver} while in that space and then continuing your move, unless that creature's size is two or more sizes greater or smaller than your own.\n\nAt the Director's discretion, you can be forced into the same space as another creature whose size is within 1 of yours, such as by falling down a narrow shaft with such a creature already at the bottom. When you are squeezed into the same space as another creature whose size is within 1 of yours, your ability rolls and tests take a {@combat bane|bane}.",
     "properties": {
       "category": "movement"
     },
@@ -1785,7 +1785,7 @@
     "slug": "cant-exceed-speed",
     "name": "Can't Exceed Speed",
     "summary": "A single move or effect can never move a creature more squares than its speed unless the effect says otherwise.",
-    "description": "A single move or other effect can never allow a creature to move more squares than their speed, unless the effect states otherwise. For example, a creature with speed 5 might have that speed reduced to 2 by the slowed condition (see Conditions in Chapter 5: Classes). If an ally then targets them with an effect that allows them to move up to 3 squares, the creature can move only 2 squares because that's their current speed.",
+    "description": "A single move or other effect can never allow a creature to move more squares than their speed, unless the effect states otherwise. For example, a creature with speed 5 might have that speed reduced to 2 by the {@condition slowed|slowed} condition (see Conditions in Chapter 5: Classes). If an ally then targets them with an effect that allows them to move up to 3 squares, the creature can move only 2 squares because that's their current speed.",
     "properties": {
       "category": "movement"
     },
@@ -1805,7 +1805,7 @@
     "slug": "shifting",
     "name": "Shifting",
     "summary": "Shifting is careful movement that provokes no opportunity attacks; you can't shift into or within difficult or damaging terrain.",
-    "description": "Shifting is a careful form of movement that allows a creature to move safely past dangerous foes. Certain abilities, features, and other rules allow you to shift a specific number of squares, sometimes up to your speed. Whenever you shift, creatures can't make opportunity attacks against you triggered by that movement (see Line later in this chapter). You can't shift into or while within difficult terrain or damaging terrain (see below). If a rule allows you to shift, you can choose to instead move up to the number of squares you would have shifted (for example, to get out of difficult terrain). However, you can't combine moving and shifting within that movement.",
+    "description": "{@movement shift|Shifting} is a careful form of movement that allows a creature to move safely past dangerous foes. Certain abilities, features, and other rules allow you to shift a specific number of squares, sometimes up to your speed. Whenever you shift, creatures can't make {@action opportunity-attack|opportunity attacks} against you triggered by that movement (see Line later in this chapter). You can't shift into or while within {@combat difficult-terrain|difficult terrain} or damaging terrain (see below). If a rule allows you to shift, you can choose to instead move up to the number of squares you would have shifted (for example, to get out of difficult terrain). However, you can't combine moving and shifting within that movement.",
     "properties": {
       "category": "movement"
     },
@@ -1825,7 +1825,7 @@
     "slug": "dig",
     "name": "Dig",
     "summary": "Maneuver letting a burrowing creature move vertically through ground up to a number of squares equal to its size.",
-    "description": "It takes extra effort to dig vertically through the ground as opposed to tunneling horizontally, requiring a creature to use a special maneuver. To use the Dig maneuver, a creature must have \"burrow\" in their speed entry, they must have a speed that is equal to or greater than their size, and they must be touching terrain that can be burrowed through.\n\nWhen a creature uses the Dig maneuver, they can move vertically up to a number of squares equal to their size. If a burrowing creature has a creature who is not unconscious grabbed, they can't willingly move deeper into the ground. It's too difficult to dig with a flailing enemy in your claws.",
+    "description": "It takes extra effort to dig vertically through the ground as opposed to tunneling horizontally, requiring a creature to use a special {@action maneuver|maneuver}. To use the Dig maneuver, a creature must have \"burrow\" in their speed entry, they must have a speed that is equal to or greater than their size, and they must be touching terrain that can be burrowed through.\n\nWhen a creature uses the Dig maneuver, they can move vertically up to a number of squares equal to their size. If a burrowing creature has a creature who is not {@combat unconscious|unconscious} {@condition grabbed|grabbed}, they can't willingly move deeper into the ground. It's too difficult to dig with a flailing enemy in your claws.",
     "properties": {
       "category": "action"
     },
@@ -1835,7 +1835,7 @@
     "slug": "pulling-a-burrowing-creature-up",
     "name": "Pulling a Burrowing Creature Up",
     "summary": "A creature on the ground adjacent to a burrowing creature can use a maneuver to pull a willing one up 1 square.",
-    "description": "If you are on the ground and adjacent to a creature who is beneath the ground while burrowing, you can use a maneuver to pull that creature up 1 square out of the ground, provided the creature is willing.",
+    "description": "If you are on the ground and adjacent to a creature who is beneath the ground while burrowing, you can use a {@action maneuver|maneuver} to pull that creature up 1 square out of the ground, provided the creature is willing.",
     "properties": {
       "category": "action"
     },
@@ -1845,7 +1845,7 @@
     "slug": "claw-dirt",
     "name": "Claw Dirt",
     "summary": "Maneuver letting a non-burrowing creature with speed 2 or more dig 1 square into, out of, or through ground.",
-    "description": "If a creature who can't burrow wants to dig into the ground, they can use the following ability provided their speed is 2 or more.\n\nClaw Dirt. Maneuver. Self. Target: Self.\n\nPower Roll + Might:\n\n11 or lower: You can move 1 square into, out of, or through ground you are touching that can be burrowed through, and you are slowed and weakened (EoT).\n\n12-16: You can use your main action this turn to move 1 square into, out of, or through ground you are touching that can be burrowed through, and you are slowed (EoT).\n\n17+: You can move 1 square into, out of, or through ground you are touching that can be burrowed through.",
+    "description": "If a creature who can't burrow wants to dig into the ground, they can use the following ability provided their speed is 2 or more.\n\nClaw Dirt. {@action maneuver|maneuver}. Self. Target: Self.\n\n{@combat power-roll|power roll} + Might:\n\n11 or lower: You can move 1 square into, out of, or through ground you are touching that can be burrowed through, and you are {@condition slowed|slowed} and {@condition weakened|weakened} (EoT).\n\n12-16: You can use your {@action main-action|main action} this turn to move 1 square into, out of, or through ground you are touching that can be burrowed through, and you are slowed (EoT).\n\n17+: You can move 1 square into, out of, or through ground you are touching that can be burrowed through.",
     "properties": {
       "category": "action"
     },
@@ -1855,7 +1855,7 @@
     "slug": "falling",
     "name": "Falling",
     "summary": "Falling 2 or more squares onto ground deals 2 damage per square (max 50) and lands you prone; Agility and liquid reduce the height.",
-    "description": "When a creature falls 2 or more squares and lands on the ground, they take 2 damage for each square they fall (to a maximum of 50 damage) and land prone. A creature who falls can reduce the effective height of the fall by a number of squares equal to their Agility score (to a minimum of 0). Falling into liquid that is 1 square or more deep reduces the effective height of a fall by 4 squares (to a minimum of 0).\n\nFalling is not forced movement, but being force moved downward is considered falling. Movement from falling doesn't provoke opportunity attacks.",
+    "description": "When a creature falls 2 or more squares and lands on the ground, they take 2 damage for each square they fall (to a maximum of 50 damage) and land {@condition prone|prone}. A creature who falls can reduce the effective height of the fall by a number of squares equal to their Agility score (to a minimum of 0). Falling into liquid that is 1 square or more deep reduces the effective height of a fall by 4 squares (to a minimum of 0).\n\nFalling is not forced movement, but being {@combat forced-movement|force moved} downward is considered falling. Movement from falling doesn't provoke {@action opportunity-attack|opportunity attacks}.",
     "properties": {
       "category": "movement"
     },
@@ -1875,7 +1875,7 @@
     "slug": "multitarget-abilities-and-forced-movement",
     "name": "Multitarget Abilities and Forced Movement",
     "summary": "The user of a multitarget forced-movement ability picks the order, finishing each target's movement before the next.",
-    "description": "Some creatures can force move multiple creatures or objects with a single ability. Unless the ability specifies otherwise, the creature using the ability determines the order in which the targets are force moved. The creature should select each target individually and complete their forced movement before force moving the next target affected.",
+    "description": "Some creatures can force move multiple creatures or objects with a single ability. Unless the ability specifies otherwise, the creature using the ability determines the order in which the targets are {@combat forced-movement|force moved}. The creature should select each target individually and complete their forced movement before force moving the next target affected.",
     "properties": {
       "category": "movement"
     },
@@ -1885,7 +1885,7 @@
     "slug": "vertical-forced-movement",
     "name": "Vertical Forced Movement",
     "summary": "Vertical forced movement can move a target up or down in a straight line; flying targets are always moved vertically; slopes allow 1-square steps.",
-    "description": "If a forced movement effect has the word \"vertical\" in front of it, then the forced movement can move a target up or down in addition to horizontally. For example, if a forced movement effect says \"vertical push 5,\" then a creature targeted by the effect can be pushed up to 5 squares in any direction, as long as the forced movement is a straight line.\n\nIf a creature who can't fly is left in midair at the end of a vertical forced move, they fall. Forced movement made against a creature who is flying is always a vertical forced move, whether or not the effect specifies it.\n\nThough you can't freely push, pull, or slide a target up and down unless that forced movement specifies \"vertical,\" you can move them along a physical slope such as a hill or staircase. For a target to be force moved along a slope, each square of the slope can be no more than 1 square higher or lower than the previous square.",
+    "description": "If a forced movement effect has the word \"vertical\" in front of it, then the forced movement can move a target up or down in addition to horizontally. For example, if a forced movement effect says \"vertical push 5,\" then a creature targeted by the effect can be pushed up to 5 squares in any direction, as long as the forced movement is a straight line.\n\nIf a creature who can't fly is left in midair at the end of a vertical forced move, they fall. Forced movement made against a creature who is flying is always a vertical forced move, whether or not the effect specifies it.\n\nThough you can't freely push, pull, or slide a target up and down unless that forced movement specifies \"vertical,\" you can move them along a physical slope such as a hill or staircase. For a target to be {@combat forced-movement|force moved} along a slope, each square of the slope can be no more than 1 square higher or lower than the previous square.",
     "properties": {
       "category": "movement"
     },
@@ -1895,7 +1895,7 @@
     "slug": "tracking-object-forced-movement-damage",
     "name": "Tracking Object Forced-Movement Damage",
     "summary": "At the Director's discretion, force-moved mundane objects take damage like creatures; wood, stone and metal have set durability.",
-    "description": "At the Director's discretion, mundane objects that are force moved into creatures or other objects take damage as if they were creatures. Sturdy objects can take damage as follows before they are destroyed:\n\nWood object: 3 damage for each square it occupies\n\nStone object: 6 damage for each square it occupies\n\nMetal object: 9 damage for each square it occupies\n\nMore fragile objects are destroyed after taking any damage.",
+    "description": "At the Director's discretion, mundane objects that are {@combat forced-movement|force moved} into creatures or other objects take damage as if they were creatures. Sturdy objects can take damage as follows before they are destroyed:\n\nWood object: 3 damage for each square it occupies\n\nStone object: 6 damage for each square it occupies\n\nMetal object: 9 damage for each square it occupies\n\nMore fragile objects are destroyed after taking any damage.",
     "properties": {
       "category": "movement"
     },
@@ -1905,7 +1905,7 @@
     "slug": "advance",
     "name": "Advance",
     "summary": "Move action: move up to your speed in squares, breaking the movement up around your maneuver and main action.",
-    "description": "A move action allows a creature to move around the battlefield. Sometimes you'll already be exactly where you want to be so that you don't need to use a move action on your turn. That's okay! The decision to not move is just as tactical as the decision to move.\n\nWhen a creature takes the Advance move action, they move a number of squares up to their speed. They can break up this movement with their maneuver and main action however they wish.",
+    "description": "A {@action move-action|move action} allows a creature to move around the battlefield. Sometimes you'll already be exactly where you want to be so that you don't need to use a move action on your turn. That's okay! The decision to not move is just as tactical as the decision to move.\n\nWhen a creature takes the Advance move action, they move a number of squares up to their speed. They can break up this movement with their {@action maneuver|maneuver} and {@action main-action|main action} however they wish.",
     "properties": {
       "category": "action"
     },
@@ -1915,7 +1915,7 @@
     "slug": "ride",
     "name": "Ride",
     "summary": "Move action for a mounted creature: the mount moves up to its speed with the rider, or disengages as a free triggered action.",
-    "description": "A creature can take the Ride move action only while mounted on another creature (see Mounted Combat below). When a creature takes the Ride move action, they cause their mount to move up to the mount's speed, taking the rider with them. Alternatively, a creature can use the Ride move action to have their mount use the Disengage move action as a free triggered action. A creature can use the Ride move action only once per round. A mounted creature can only have this move action applied to them once per round. This movement can be broken up with the rider's maneuver and main action however they wish.",
+    "description": "A creature can take the Ride {@action move-action|move action} only while mounted on another creature (see Mounted Combat below). When a creature takes the Ride move action, they cause their mount to move up to the mount's speed, taking the rider with them. Alternatively, a creature can use the Ride move action to have their mount use the Disengage move action as a free {@action triggered-action|triggered action}. A creature can use the Ride move action only once per round. A mounted creature can only have this move action applied to them once per round. This movement can be broken up with the rider's {@action maneuver|maneuver} and {@action main-action|main action} however they wish.",
     "properties": {
       "category": "action"
     },
@@ -1925,7 +1925,7 @@
     "slug": "hide-maneuver",
     "name": "Hide",
     "summary": "Attempt to hide from creatures not observing you while you have cover or concealment.",
-    "description": "Using the Hide maneuver, a creature attempts to hide from other creatures who aren't observing them while they have cover or concealment. See Hide and Sneak in Chapter 9: Tests for full details.\n\nTo become hidden, the shadow can't be observed by the war dog crucibite, so they must get out of the crucibite's line of effect. In this situation, the shadow could do this by moving to put a wall between them and the crucibite or moving up onto a roof.",
+    "description": "Using the Hide {@action maneuver|maneuver}, a creature attempts to hide from other creatures who aren't observing them while they have {@combat cover|cover} or {@combat concealment|concealment}. See Hide and Sneak in Chapter 9: Tests for full details.\n\nTo become {@condition hidden|hidden}, the shadow can't be observed by the war dog crucibite, so they must get out of the crucibite's {@combat line-of-effect|line of effect}. In this situation, the shadow could do this by moving to put a wall between them and the crucibite or moving up onto a roof.",
     "properties": {
       "category": "action"
     },
@@ -1935,7 +1935,7 @@
     "slug": "aid-attack",
     "name": "Aid Attack",
     "summary": "Choose an adjacent enemy; an ally's next ability roll against it before your next turn gains an edge.",
-    "description": "A creature who uses the Aid Attack maneuver chooses an enemy adjacent to them. The next ability roll an ally makes against that enemy before the start of the aiding creature's next turn gains an edge.",
+    "description": "A creature who uses the Aid Attack {@action maneuver|maneuver} chooses an enemy adjacent to them. The next ability roll an ally makes against that enemy before the start of the aiding creature's next turn gains an {@combat edge|edge}.",
     "properties": {
       "category": "action"
     },
@@ -1945,7 +1945,7 @@
     "slug": "make-or-assist-a-test",
     "name": "Make or Assist a Test",
     "summary": "Many tests are maneuvers in combat; complex ones may need a main action. The Director decides.",
-    "description": "Many tests are maneuvers if made in combat. Searching a chest with a Reason test, picking a door's lock with an Agility test, or lifting a portcullis with a Might test would all be maneuvers. Assisting a test is also a maneuver in combat (see Assist a Test in Chapter 9: Tests).\n\nComplex or time-consuming tests might require a main action if made in combat, or could take so long that they can't be made during combat at all. Other tests that take no time at all, such as a Reason test to recall lore about mummies, are usually free maneuvers in combat.\n\nThe Director has the final say regarding which tests can be made as maneuvers.",
+    "description": "Many tests are {@action maneuver|maneuvers} if made in combat. Searching a chest with a Reason test, picking a door's lock with an Agility test, or lifting a portcullis with a Might test would all be maneuvers. Assisting a test is also a maneuver in combat (see Assist a Test in Chapter 9: Tests).\n\nComplex or time-consuming tests might require a {@action main-action|main action} if made in combat, or could take so long that they can't be made during combat at all. Other tests that take no time at all, such as a Reason test to recall lore about mummies, are usually {@action free-maneuver|free maneuver} in combat.\n\nThe Director has the final say regarding which tests can be made as maneuvers.",
     "properties": {
       "category": "action"
     },
@@ -1955,7 +1955,7 @@
     "slug": "search-for-hidden-creatures",
     "name": "Search for Hidden Creatures",
     "summary": "A maneuver to attempt to locate creatures hidden from you.",
-    "description": "The Search for Hidden Creatures maneuver allows a creature to attempt to locate creatures hidden from them (see Hide and Sneak in Chapter 9: Tests).",
+    "description": "The Search for {@condition hidden|hidden} Creatures {@action maneuver|maneuver} allows a creature to attempt to locate creatures hidden from them (see Hide and Sneak in Chapter 9: Tests).",
     "properties": {
       "category": "action"
     },
@@ -1965,7 +1965,7 @@
     "slug": "stand-up",
     "name": "Stand Up",
     "summary": "A maneuver to end your prone condition, or stand a willing adjacent prone creature up.",
-    "description": "A creature can use the Stand Up maneuver to stand up if they are prone, ending that condition. Alternatively, they can use this maneuver to make a willing adjacent prone creature stand up.",
+    "description": "A creature can use the Stand Up {@action maneuver|maneuver} to stand up if they are {@condition prone|prone}, ending that condition. Alternatively, they can use this maneuver to make a willing adjacent prone creature stand up.",
     "properties": {
       "category": "action"
     },
@@ -1975,7 +1975,7 @@
     "slug": "use-consumable",
     "name": "Use Consumable",
     "summary": "A maneuver to activate a consumable treasure, or give one to yourself or a willing adjacent creature.",
-    "description": "Unless otherwise noted in its description, a creature can activate a consumable treasure such as a potion with the Use Consumable maneuver. A creature can use this maneuver to administer a consumable treasure that benefits the user either to themself or to a willing adjacent creature. See Consumables in Chapter 13: Rewards.",
+    "description": "Unless otherwise noted in its description, a creature can activate a consumable treasure such as a potion with the Use Consumable {@action maneuver|maneuver}. A creature can use this maneuver to administer a consumable treasure that benefits the user either to themself or to a willing adjacent creature. See Consumables in Chapter 13: Rewards.",
     "properties": {
       "category": "action"
     },
@@ -1985,7 +1985,7 @@
     "slug": "defend",
     "name": "Defend",
     "summary": "Ability rolls against you have a double bane until your next turn; double edge on resisting tests.",
-    "description": "When a creature takes the Defend main action, ability rolls made against them have a double bane until the start of their next turn. Additionally, you have a double edge on tests when called for to resist environmental effects or a creature's traits or abilities. A creature gains no benefit from this action while another creature is taunted by them (see Conditions in Chapter 5: Classes).",
+    "description": "When a creature takes the Defend {@action main-action|main action}, ability rolls made against them have a double {@combat bane|bane} until the start of their next turn. Additionally, you have a double {@combat edge|edge} on tests when called for to resist environmental effects or a creature's traits or abilities. A creature gains no benefit from this action while another creature is {@condition taunted|taunted} by them (see Conditions in Chapter 5: Classes).",
     "properties": {
       "category": "action"
     },
@@ -1995,7 +1995,7 @@
     "slug": "heal",
     "name": "Heal",
     "summary": "Main action: an adjacent creature spends a Recovery or makes a saving throw against one effect.",
-    "description": "A creature who uses the Heal main action employs medicine or inspiring words to make an adjacent creature feel better and stay in the fight. The target creature can spend a Recovery to regain Stamina, or can make a saving throw against one effect they are suffering that is ended by a saving throw.",
+    "description": "A creature who uses the Heal {@action main-action|main action} employs medicine or inspiring words to make an adjacent creature feel better and stay in the fight. The target creature can spend a {@resource recovery|recovery} to regain Stamina, or can make a saving throw against one effect they are suffering that is ended by a saving throw.",
     "properties": {
       "category": "action"
     },
@@ -2005,7 +2005,7 @@
     "slug": "granted-abilities",
     "name": "Granted Abilities",
     "summary": "When an ability lets another creature act off-turn, they can use a free strike instead of a granted ability.",
-    "description": "Some abilities, such as the tactician's Strike Now or I'll Open and You'll Close abilities, allow another creature to use a signature ability or heroic ability when it isn't their turn. Unless otherwise stated, a creature can always use a free strike instead of a granted signature ability or heroic ability.",
+    "description": "Some abilities, such as the tactician's Strike Now or I'll Open and You'll Close abilities, allow another creature to use a signature ability or heroic ability when it isn't their turn. Unless otherwise stated, a creature can always use a {@action free-strike|free strike} instead of a granted signature ability or heroic ability.",
     "properties": {
       "category": "action"
     },
@@ -2015,7 +2015,7 @@
     "slug": "standard-free-strikes",
     "name": "Standard Free Strikes",
     "summary": "Every hero has a Melee Weapon Free Strike and a Ranged Weapon Free Strike using improvised weapons.",
-    "description": "Every hero has two standard free strike abilities available to them. Your class might give you additional free strike options, and your kit can improve the standard options (see Chapter 6: Kits).\n\nA melee weapon free strike is a melee strike made with an unarmed strike or an improvised weapon. A ranged weapon free strike is a ranged strike made with an improvised weapon. At the Director's discretion, the damage type of an improvised weapon can change based on the object used. For example, if you use a burning torch as an improvised weapon, it could deal fire damage when used for a free strike.\n\nMelee Weapon Free Strike. Keywords: Charge, Melee, Strike, Weapon. Distance: Melee 1. Main action. Target: One creature or object. Power Roll + Might or Agility: 11 or lower: 2 + M or A damage; 12-16: 5 + M or A damage; 17+: 7 + M or A damage.\n\nRanged Weapon Free Strike. Keywords: Ranged, Strike, Weapon. Distance: Ranged 5. Main action. Target: One creature or object. Power Roll + Might or Agility: 11 or lower: 2 + M or A damage; 12-16: 4 + M or A damage; 17+: 6 + M or A damage.",
+    "description": "Every hero has two standard {@action free-strike|free strike} abilities available to them. Your class might give you additional free strike options, and your kit can improve the standard options (see Chapter 6: Kits).\n\nA melee weapon free strike is a melee strike made with an unarmed strike or an improvised weapon. A ranged weapon free strike is a ranged strike made with an improvised weapon. At the Director's discretion, the damage type of an improvised weapon can change based on the object used. For example, if you use a {@condition burning|burning} torch as an improvised weapon, it could deal fire damage when used for a free strike.\n\nMelee Weapon Free Strike. Keywords: Charge, Melee, Strike, Weapon. Distance: Melee 1. {@action main-action|main action}. Target: One creature or object. {@combat power-roll|power roll} + Might or Agility: 11 or lower: 2 + M or A damage; 12-16: 5 + M or A damage; 17+: 7 + M or A damage.\n\nRanged Weapon Free Strike. Keywords: Ranged, Strike, Weapon. Distance: Ranged 5. Main action. Target: One creature or object. Power Roll + Might or Agility: 11 or lower: 2 + M or A damage; 12-16: 4 + M or A damage; 17+: 6 + M or A damage.",
     "properties": {
       "category": "combat"
     },
@@ -2025,7 +2025,7 @@
     "slug": "invisible-creatures",
     "name": "Invisible Creatures",
     "summary": "Invisible creatures always have concealment; finding one who is hidden takes a bane.",
-    "description": "Invisible creatures always have concealment from other creatures. If an invisible creature isn't hidden, they can still be targeted by abilities. The test made to find a hidden creature who is invisible takes a bane.",
+    "description": "Invisible creatures always have {@combat concealment|concealment} from other creatures. If an invisible creature isn't {@condition hidden|hidden}, they can still be targeted by abilities. The test made to find a hidden creature who is invisible takes a {@combat bane|bane}.",
     "properties": {
       "category": "combat"
     },
@@ -2055,7 +2055,7 @@
     "slug": "stamina",
     "name": "Stamina",
     "summary": "Stamina represents vitality and energy for resisting harm; damage reduces it after immunity and other effects.",
-    "description": "Your hero's survivability is represented by your Stamina. Think of Stamina as a combination of a creature's physical vitality and their overall energy for dodging and resisting incoming blows, spells, and other violence. It's not that every instance of damage deals a bleeding wound to you, but that each one chips away at your ability to fight effectively. One attack might make you sweat as you leap back to avoid an arrow, while another might graze your elbow with a dagger nick, leaving a dull, distracting pain. Eventually, this draining of energy leaves you open for bigger blows that can truly harm your body, or possibly kill you.\n\nAfter any damage you take is reduced by damage immunity or other effects, your Stamina is reduced by an amount equal to the remaining damage. Some effects can also reduce your Stamina maximum, limiting the amount of Stamina you can regain.",
+    "description": "Your hero's survivability is represented by your Stamina. Think of Stamina as a combination of a creature's physical vitality and their overall energy for dodging and resisting incoming blows, spells, and other violence. It's not that every instance of damage deals a {@condition bleeding|bleeding} wound to you, but that each one chips away at your ability to fight effectively. One attack might make you sweat as you leap back to avoid an arrow, while another might graze your elbow with a dagger nick, leaving a dull, distracting pain. Eventually, this draining of energy leaves you open for bigger blows that can truly harm your body, or possibly kill you.\n\nAfter any damage you take is reduced by damage immunity or other effects, your Stamina is reduced by an amount equal to the remaining damage. Some effects can also reduce your Stamina maximum, limiting the amount of Stamina you can regain.",
     "properties": {
       "category": "combat"
     },
@@ -2065,7 +2065,7 @@
     "slug": "recoveries-and-recovery-value",
     "name": "Recoveries and Recovery Value",
     "summary": "Recovery value is one-third of Stamina maximum, rounded down; spend a Recovery to regain that much Stamina.",
-    "description": "Each hero has a number of Recoveries determined by their class. A hero also has a recovery value that equals one-third of their Stamina maximum, rounded down. When you use the Catch Breath maneuver in combat (see Maneuvers above), you spend a Recovery and regain Stamina equal to your recovery value. Outside of combat, you can spend as many Recoveries as you have remaining. Some abilities, items, and other effects allow you to spend a Recovery to regain Stamina equal to your recovery value plus a little extra (as described by the effect), or to regain Stamina without spending a Recovery.",
+    "description": "Each hero has a number of {@resource recovery|Recoveries} determined by their class. A hero also has a recovery value that equals one-third of their Stamina maximum, rounded down. When you use the Catch Breath {@action maneuver|maneuver} in combat (see Maneuvers above), you spend a Recovery and regain Stamina equal to your recovery value. Outside of combat, you can spend as many Recoveries as you have remaining. Some abilities, items, and other effects allow you to spend a Recovery to regain Stamina equal to your recovery value plus a little extra (as described by the effect), or to regain Stamina without spending a Recovery.",
     "properties": {
       "category": "combat"
     },
@@ -2075,7 +2075,7 @@
     "slug": "death",
     "name": "Death",
     "summary": "You die when your negative Stamina reaches the negative of your winded value; Director creatures usually die at 0 Stamina.",
-    "description": "While your Stamina is lower than 0, if it reaches the negative of your winded value, you die. When you die, you can't be brought back to life without the use of a special powerful item, such as a Scroll of Resurrection.\n\nIn most circumstances, Director-controlled creatures die or are destroyed when their Stamina drops to 0.",
+    "description": "While your Stamina is lower than 0, if it reaches the negative of your {@combat winded|winded} value, you die. When you die, you can't be brought back to life without the use of a special powerful item, such as a Scroll of Resurrection.\n\nIn most circumstances, Director-controlled creatures die or are destroyed when their Stamina drops to 0.",
     "properties": {
       "category": "combat"
     },
@@ -2095,7 +2095,7 @@
     "slug": "knocking-creatures-out",
     "name": "Knocking Creatures Out",
     "summary": "You can knock a creature unconscious instead of killing it; further damage while unconscious kills it.",
-    "description": "If you damage a creature with an ability that would kill them, you can choose to instead knock them unconscious. If a creature takes damage while unconscious in this way, they die.\n\nDirector-controlled creatures remain unconscious for 1 hour if no one does anything to wake them. They then gain 1 Stamina and are no longer unconscious.\n\nHeroes remain unconscious for 1 hour if no one does anything to wake them. After 1 hour, they can spend a Recovery and are no longer unconscious. If the hero has no Recoveries left, they can't wake up until they finish a respite.",
+    "description": "If you damage a creature with an ability that would kill them, you can choose to instead knock them {@combat unconscious|unconscious}. If a creature takes damage while unconscious in this way, they die.\n\nDirector-controlled creatures remain unconscious for 1 hour if no one does anything to wake them. They then gain 1 Stamina and are no longer unconscious.\n\nHeroes remain unconscious for 1 hour if no one does anything to wake them. After 1 hour, they can spend a {@resource recovery|recovery} and are no longer unconscious. If the hero has no Recoveries left, they can't wake up until they finish a respite.",
     "properties": {
       "category": "combat"
     },
@@ -2105,7 +2105,7 @@
     "slug": "director-controlled-creature-recoveries",
     "name": "Director-Controlled Creatures and Recoveries",
     "summary": "Director creatures have no Recoveries; if one is healed via a Recovery effect it regains one-third of its Stamina maximum.",
-    "description": "Director-controlled creatures don't have Recoveries or a recovery value. Any such creatures who regain Stamina during a battle do so by way of a special item or an ability in their stat block. However, there are times when a hero might wish to use an ability that allows another creature to spend a Recovery or to regain Stamina equal to their recovery value on an injured NPC. In such cases, a Director-controlled creature regains Stamina equal to one-third of their Stamina maximum.",
+    "description": "Director-controlled creatures don't have {@resource recovery|Recoveries} or a recovery value. Any such creatures who regain Stamina during a battle do so by way of a special item or an ability in their stat block. However, there are times when a hero might wish to use an ability that allows another creature to spend a Recovery or to regain Stamina equal to their recovery value on an injured NPC. In such cases, a Director-controlled creature regains Stamina equal to one-third of their Stamina maximum.",
     "properties": {
       "category": "combat"
     },
@@ -2115,7 +2115,7 @@
     "slug": "underwater-combat",
     "name": "Underwater Combat",
     "summary": "Fully submerged creatures have fire immunity 5 and lightning weakness 5; non-swimmers take a bane on power rolls.",
-    "description": "If a creature is fully submerged in water, they have fire immunity 5 and lightning weakness 5. If they can't automatically swim at full speed while moving, their power rolls take a bane.",
+    "description": "If a creature is fully submerged in water, they have fire immunity 5 and lightning weakness 5. If they can't automatically swim at full speed while moving, their {@combat power-roll|power rolls} take a {@combat bane|bane}.",
     "properties": {
       "category": "combat"
     },
@@ -2135,7 +2135,7 @@
     "slug": "mounted-combat",
     "name": "Mounted Combat",
     "summary": "A willing Mount-role creature larger than you can serve as your mount; both mount and rider take a turn.",
-    "description": "A willing creature with the Mount role (see Creature Roles in Draw Steel: Monsters) can serve as your mount as long as their size is greater than yours. You can climb onto your mount freely (see Climbing Other Creatures above). You determine which space you occupy. While mounted, you can take the Ride move action, but a mount can only be ridden this way once per round. Both mount and rider each take a turn during combat.\n\nIf a creature riding a mount is force moved, they are knocked off the mount and must make a test to determine how they land (see Climbing Other Creatures). If a mount is force moved, they carry any riders with them. Riders and mounts teleport separately.\n\nIf your mount dies, they fall prone, and you fall off them and land prone in the nearest unoccupied space of your choice.",
+    "description": "A willing creature with the Mount role (see Creature Roles in Draw Steel: Monsters) can serve as your mount as long as their size is greater than yours. You can climb onto your mount freely (see Climbing Other Creatures above). You determine which space you occupy. While mounted, you can take the Ride {@action move-action|move action}, but a mount can only be ridden this way once per round. Both mount and rider each take a turn during combat.\n\nIf a creature riding a mount is {@combat forced-movement|force moved}, they are knocked off the mount and must make a test to determine how they land (see Climbing Other Creatures). If a mount is force moved, they carry any riders with them. Riders and mounts teleport separately.\n\nIf your mount dies, they fall {@condition prone|prone}, and you fall off them and land prone in the nearest unoccupied space of your choice.",
     "properties": {
       "category": "movement"
     },
@@ -2175,7 +2175,7 @@
     "slug": "objective-destroy-the-thing",
     "name": "Objective: Destroy the Thing!",
     "summary": "The heroes destroy the enemy's stuff, such as a ship, portal or trap, making the fight no longer worth it.",
-    "description": "Combat doesn't always have to be about destroying your enemies. Sometimes it's about destroying their stuff! Burning a pirate captain's vessel, closing a portal to the Abyssal Wasteland before it lets in an army of demons, or shutting down a massive kobold trap made of spinning blades could so hamper the heroes' foes that the battle is no longer worth fighting once the damage is done.",
+    "description": "Combat doesn't always have to be about destroying your enemies. Sometimes it's about destroying their stuff! {@condition burning|burning} a pirate captain's vessel, closing a portal to the Abyssal Wasteland before it lets in an army of demons, or shutting down a massive kobold trap made of spinning blades could so hamper the heroes' foes that the battle is no longer worth fighting once the damage is done.",
     "properties": {
       "category": "combat"
     },
@@ -2255,7 +2255,7 @@
     "slug": "event-ending",
     "name": "Event Ending",
     "summary": "When a specific objective is achieved, the Director narrates a big narrative finish with a positive outcome for the players.",
-    "description": "If the Director calls the end of combat when a specific objective in an encounter is achieved, the event ending creates a big narrative finish. The Director can pick a narrative trigger for an event ending before an encounter begins, or can come up with one on the fly if that makes more sense.\n\nEvent endings can cover big scenarios such as the characters destroying a dam to unleash a river upon their enemies, or completing a ritual that causes all the demons they've been battling to be sent back to the Abyssal Wasteland, accompanied by visual details. For example, if the heroes are battling a necromancer who controls a horde of zombies, the undead might all crumble to dust when the necromancer is defeated. If the heroes destroy an eldritch machine sapping the land of its natural energy, the shockwave from the device's destruction could vaporize the cultists attempting to protect it.",
+    "description": "If the Director calls the end of combat when a specific objective in an encounter is achieved, the event ending creates a big narrative finish. The Director can pick a narrative trigger for an event ending before an encounter begins, or can come up with one on the fly if that makes more sense.\n\nEvent endings can {@combat cover|cover} big scenarios such as the characters destroying a dam to unleash a river upon their enemies, or completing a ritual that causes all the demons they've been battling to be sent back to the Abyssal Wasteland, accompanied by visual details. For example, if the heroes are battling a necromancer who controls a horde of zombies, the undead might all crumble to dust when the necromancer is defeated. If the heroes destroy an eldritch machine sapping the land of its natural energy, the shockwave from the device's destruction could vaporize the cultists attempting to protect it.",
     "properties": {
       "category": "combat"
     },
@@ -2265,7 +2265,7 @@
     "slug": "fleeing-foes",
     "name": "Fleeing Foes",
     "summary": "Fleeing foes are not a trap: if one is going for help, the players should get some sense of that.",
-    "description": "If you've played a fantasy RPG before, odds are you've had an encounter where you didn't chase down every last fleeing foe--and then one such foe grabbed another bunch of evil buddies and came back to ambush you. It takes only one experience like this to create players who promise, \"No survivors. No mercy!\" whenever foes break ranks. Chasing down every last foe can be fun once in a while, but it can easily turn a tactical encounter into a slog.\n\nLuckily, this is a heroic game. Although the Director can surprise the players with dramatic reveals and twisty-turny stories, \"Gotcha!\" moments that make players suspicious of every fleeing bandit shouldn't be part of those stories. If a bandit is fleeing an encounter, they're running away to rethink their life. If they're going for help, the players should get some sense of that--for example, the bandit screaming at the top of their lungs for help as they run toward their leader's tent. That way, the players can process what's happening, and will understand that stopping that fleeing bandit is part of the challenge of the encounter.",
+    "description": "If you've played a fantasy RPG before, odds are you've had an encounter where you didn't chase down every last fleeing foe--and then one such foe {@condition grabbed|grabbed} another bunch of evil buddies and came back to ambush you. It takes only one experience like this to create players who promise, \"No survivors. No mercy!\" whenever foes break ranks. Chasing down every last foe can be fun once in a while, but it can easily turn a tactical encounter into a slog.\n\nLuckily, this is a heroic game. Although the Director can surprise the players with dramatic reveals and twisty-turny stories, \"Gotcha!\" moments that make players suspicious of every fleeing bandit shouldn't be part of those stories. If a bandit is fleeing an encounter, they're running away to rethink their life. If they're going for help, the players should get some sense of that--for example, the bandit screaming at the top of their lungs for help as they run toward their leader's tent. That way, the players can process what's happening, and will understand that stopping that fleeing bandit is part of the challenge of the encounter.",
     "properties": {
       "category": "combat"
     },
