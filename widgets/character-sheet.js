@@ -2627,6 +2627,87 @@
     };
     el.addEventListener('change', inst._onEdChange);
 
+    // The language search: typing lists matches, arrows move the highlight,
+    // Enter or a click adds a chip, Escape or leaving the box closes the list.
+    function langBox(t) { return t && t.closest ? t.closest('[data-cs-lang]') : null; }
+    function langHave(box) {
+      return [].map.call(box.querySelectorAll('[data-cs-lang-chip]'), function (n) { return n.getAttribute('data-cs-lang-chip'); });
+    }
+    function langOpts(box) { return box.querySelectorAll('[data-cs-lang-add]'); }
+    function langActive(box, i) {
+      var q = box.querySelector('[data-cs-lang-q]'), opts = langOpts(box);
+      [].forEach.call(opts, function (o, k) { o.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      if (!q) return;
+      if (i >= 0 && opts[i]) { q.setAttribute('aria-activedescendant', opts[i].id); if (opts[i].scrollIntoView) opts[i].scrollIntoView({ block: 'nearest' }); }
+      else q.removeAttribute('aria-activedescendant');
+    }
+    function langClose(box) {
+      var q = box.querySelector('[data-cs-lang-q]'), ul = box.querySelector('.sh-lang-list');
+      if (ul) { ul.hidden = true; ul.innerHTML = ''; }
+      if (q) { q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+    }
+    function langOpen(box) {
+      var q = box.querySelector('[data-cs-lang-q]'), ul = box.querySelector('.sh-lang-list');
+      if (!q || !ul) return;
+      var rows = languageMatches(editRefs['languages.json'] || [], langHave(box), q.value);
+      ul.innerHTML = langRowsHtml(rows, rows.length ? 0 : -1);
+      ul.hidden = !rows.length;
+      q.setAttribute('aria-expanded', rows.length ? 'true' : 'false');
+      langActive(box, rows.length ? 0 : -1);
+    }
+    function langAdd(box, raw) {
+      var name = String(raw || '').trim();
+      var ul = box.querySelector('[data-cs-lang-chips]'), q = box.querySelector('[data-cs-lang-q]');
+      if (name && ul) {
+        name = languageSpelling(editRefs['languages.json'] || [], name);
+        var dupe = langHave(box).some(function (n) { return n.toLowerCase() === name.toLowerCase(); });
+        if (!dupe) ul.insertAdjacentHTML('beforeend', langChipHtml(name));
+      }
+      if (q) { q.value = ''; if (q.focus) q.focus({ preventScroll: true }); }
+      langClose(box);
+    }
+    inst._onLangEv = function (e) {
+      var t = e.target, box = langBox(t);
+      if (!box || !t.matches || !t.matches('[data-cs-lang-q]')) {
+        // A press on a row keeps the focus in the box so the click still lands.
+        if (e.type === 'mousedown' && box && t.closest && t.closest('.sh-lang-list')) e.preventDefault();
+        return;
+      }
+      if (e.type === 'input') { langOpen(box); return; }
+      if (e.type === 'focusout') {
+        if (!e.relatedTarget || !box.contains(e.relatedTarget)) langClose(box);
+        return;
+      }
+      if (e.type !== 'keydown') return;
+      var opts = langOpts(box), cur = -1;
+      [].forEach.call(opts, function (o, k) { if (o.getAttribute('aria-selected') === 'true') cur = k; });
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!opts.length) { langOpen(box); return; }
+        var n = opts.length;
+        langActive(box, e.key === 'ArrowDown' ? (cur + 1) % n : (cur - 1 + n) % n);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (cur >= 0 && opts[cur]) langAdd(box, opts[cur].getAttribute('data-cs-lang-add'));
+      } else if ((e.key === 'Escape' || e.key === 'Esc') && opts.length) {
+        e.preventDefault(); e.stopImmediatePropagation(); langClose(box);
+      }
+    };
+    ['input', 'keydown', 'focusout', 'mousedown'].forEach(function (ev) { el.addEventListener(ev, inst._onLangEv, ev === 'keydown'); });
+    inst._onLangClick = function (e) {
+      var t = e.target, box = langBox(t);
+      if (!box || !t.closest) return;
+      var add = t.closest('[data-cs-lang-add]'), rm = t.closest('[data-cs-lang-rm]');
+      if (add) { e.preventDefault(); langAdd(box, add.getAttribute('data-cs-lang-add')); }
+      else if (rm) {
+        e.preventDefault();
+        var chip = rm.closest('[data-cs-lang-chip]'), q = box.querySelector('[data-cs-lang-q]');
+        if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+        if (q && q.focus) q.focus({ preventScroll: true });
+      }
+    };
+    el.addEventListener('click', inst._onLangClick);
+
     // A name in "Every hero can" opens that move's card under the paragraph;
     // the same name again, or another one, closes it.
     function toggleEvery(btn) {
@@ -6228,30 +6309,64 @@
       '<p class="sh-k">Languages</p>' + grantsHtml(data, 'languages') + languageBoxes(data) + edBar('Save') + '</div>';
   }
 
-  // The language pick list, grouped as languages.json groups them with
-  // Caelian's group first. A language the hero has that the list lacks
-  // prefills the Other box, so saving never drops it.
-  var LANG_GROUPS = ['Common tongue', 'Playable peoples', 'Other speaking peoples', 'Human languages', 'Dead languages'];
+  // Languages are chips plus one search box. A name from languages.json keeps
+  // the list's spelling; a name the list lacks (or any, when the list did not
+  // load) stays as typed, so saving never drops one.
+  var LANG_SHOWN = 6;
+  function langName(e) { return e && e.name ? String(e.name) : ''; }
+  function langGroup(e) { return String((e && e.properties && e.properties.group) || ''); }
+
+  // The list's own spelling of a name, or the name unchanged.
+  function languageSpelling(list, name) {
+    var low = String(name).toLowerCase(), found = null;
+    (list || []).some(function (e) { if (langName(e).toLowerCase() === low) { found = langName(e); return true; } return false; });
+    return found || String(name);
+  }
+
+  // Rows the search offers for typed text: up to LANG_SHOWN listed languages
+  // not yet chosen (names starting with the text first), then an "add your
+  // own" row unless the text is already a listed or chosen name.
+  function languageMatches(list, have, typed) {
+    var text = String(typed == null ? '' : typed).trim();
+    if (!text) return [];
+    var needle = text.toLowerCase(), chosen = {}, listed = {};
+    (have || []).forEach(function (n) { chosen[String(n).toLowerCase()] = true; });
+    var hits = [], starts = [];
+    (list || []).forEach(function (e) {
+      var n = langName(e), low = n.toLowerCase();
+      if (!n) return;
+      listed[low] = true;
+      if (chosen[low] || low.indexOf(needle) === -1) return;
+      (low.indexOf(needle) === 0 ? starts : hits).push({ name: n, group: langGroup(e), own: false });
+    });
+    var rows = starts.concat(hits).slice(0, LANG_SHOWN);
+    if (!listed[needle] && !chosen[needle]) rows.push({ name: text, group: '', own: true });
+    return rows;
+  }
+
+  function langChipHtml(name) {
+    return '<li class="sh-lchip" data-cs-lang-chip="' + escAttr(name) + '"><span>' + esc(name) + '</span>' +
+      '<button type="button" class="sh-lchip-x" data-cs-lang-rm aria-label="' + escAttr('Remove ' + name) + '">\u2715</button></li>';
+  }
+
+  function langRowsHtml(rows, active) {
+    return rows.map(function (r, i) {
+      return '<li role="option" id="cs-lang-o-' + i + '" class="sh-lang-o" data-cs-lang-add="' + escAttr(r.name) + '" aria-selected="' + (i === active ? 'true' : 'false') + '">' +
+        (r.own ? 'Add \u201c' + esc(r.name) + '\u201d as your own language' : esc(r.name) + (r.group ? '<span class="sh-lang-g">' + esc(r.group) + '</span>' : '')) + '</li>';
+    }).join('');
+  }
+
   function languageBoxes(data) {
     var cat = editRefs['languages.json'] || [];
-    var have = {}, known = {}, order = LANG_GROUPS.slice(), by = {};
-    listNames(data, 'languages_json').forEach(function (n) { have[n.toLowerCase()] = n; });
-    cat.forEach(function (e) {
-      if (!e || !e.name) return;
-      var g = String((e.properties && e.properties.group) || 'Other');
-      if (order.indexOf(g) === -1) order.push(g);
-      (by[g] = by[g] || []).push(e.name);
-      known[String(e.name).toLowerCase()] = true;
+    var chips = [], seen = {};
+    listNames(data, 'languages_json').forEach(function (n) {
+      var name = languageSpelling(cat, n);
+      if (!seen[name.toLowerCase()]) { seen[name.toLowerCase()] = true; chips.push(name); }
     });
-    var n = 0;
-    var html = order.filter(function (g) { return by[g]; }).map(function (g) {
-      return '<fieldset class="sh-edset"><legend class="sh-k">' + esc(g) + '</legend><div class="sh-edcols">' + by[g].map(function (name) {
-        return optBox('languages', 'cs-ed-lg-' + (n++), name, name, !!have[name.toLowerCase()], '');
-      }).join('') + '</div></fieldset>';
-    }).join('');
-    var extra = Object.keys(have).filter(function (k) { return !known[k]; }).map(function (k) { return have[k]; });
-    return html + '<label class="sh-k" for="cs-ed-lang">' + (html ? 'Other languages' : 'Languages') + ', separated by commas</label>' +
-      '<input type="text" id="cs-ed-lang" class="sh-edin" data-cs-ed-lang value="' + escAttr(extra.join(', ')) + '" autocomplete="off">';
+    return '<div class="sh-lang" data-cs-lang><ul class="sh-chips" data-cs-lang-chips aria-label="Your languages">' + chips.map(langChipHtml).join('') + '</ul>' +
+      '<div class="sh-lang-box"><input type="text" id="cs-ed-lang" class="sh-edin" data-cs-lang-q role="combobox" aria-label="Add a language" aria-autocomplete="list" ' +
+      'aria-expanded="false" aria-controls="cs-lang-list" placeholder="Add a language" maxlength="64" autocomplete="off">' +
+      '<ul id="cs-lang-list" class="sh-lang-list" role="listbox" aria-label="Matching languages" hidden></ul></div></div>';
   }
 
   function edPerksHtml(data) {
@@ -6314,8 +6429,9 @@
         var given = n.getAttribute ? n.getAttribute('data-cs-given-skill') : null;
         return given || (n.checked ? n.value : null);
       }).filter(Boolean));
-      var li = root.querySelector('[data-cs-ed-lang]');
-      var langs = cleanList(checked('languages').concat((li ? li.value : '').split(/[,;\n]/)));
+      var langs = cleanList([].map.call(root.querySelectorAll('[data-cs-lang-chip]'), function (n) {
+        return n.getAttribute('data-cs-lang-chip');
+      }).filter(Boolean));
       var bad = listProblem(skills, 'skills') || listProblem(langs, 'languages');
       return bad ? { problem: bad } : { patch: { skills_json: JSON.stringify(skills), languages_json: JSON.stringify(langs) } };
     }
@@ -7922,12 +8038,13 @@
   function detachListeners(inst, el) {
     [['click', '_onAbilityClick'], ['keydown', '_onAbilityKey'], ['input', '_onAbilityInput'],
       ['mouseover', '_onTipShow'], ['focusin', '_onTipShow'], ['mouseout', '_onTipHide'], ['focusout', '_onTipHide'],
-      ['click', '_onTfClick'], ['change', '_onTfChange'], ['change', '_onEdChange'], ['input', '_onTfInput'], ['focusout', '_onTfLeave'], ['keydown', '_onTfKey'],
+      ['click', '_onTfClick'], ['change', '_onTfChange'], ['change', '_onEdChange'], ['click', '_onLangClick'], ['input', '_onLangEv'], ['focusout', '_onLangEv'], ['mousedown', '_onLangEv'], ['input', '_onTfInput'], ['focusout', '_onTfLeave'], ['keydown', '_onTfKey'],
       ['chronicle:sheet-dock-open', '_onDockOpen'],
       ['click', '_onPgClick'], ['input', '_onPgInput'], ['focusout', '_onPgLeave'], ['click', '_onVtClick']].forEach(function (p) {
       if (inst[p[1]]) el.removeEventListener(p[0], inst[p[1]]);
     });
     if (inst._onPaperKey) el.removeEventListener('keydown', inst._onPaperKey, true);
+    if (inst._onLangEv) el.removeEventListener('keydown', inst._onLangEv, true);
     if (inst._onTipTap) el.removeEventListener('click', inst._onTipTap, true);
     dropTips(inst);
     if (inst._onPgKey) el.removeEventListener('keydown', inst._onPgKey, true);
@@ -7957,7 +8074,7 @@
       document.removeEventListener('pointercancel', inst._onTfUp, true);
     }
     ['_onAbilityClick', '_onAbilityKey', '_onAbilityInput', '_onTipShow', '_onTipHide', '_onTipTap', '_tipReset', '_onTipScroll', '_onTipOutside', '_onTfClick', '_onTfChange', '_onEdChange', '_onTfInput',
-      '_onTfLeave', '_onTfKey', '_onTfDown', '_onTfUp', '_onDockOpen',
+      '_onLangEv', '_onLangClick', '_onTfLeave', '_onTfKey', '_onTfDown', '_onTfUp', '_onDockOpen',
       '_onPaperKey', '_onPanelReady', '_onPanelClose', '_panelBody', '_panelId', '_closeEditor', '_dashIo', '_dashRo', '_dashMo',
       '_onPgClick', '_onPgKey', '_onPgInput', '_onPgLeave', '_onPgDown', '_onPgStepDown', '_onPgUp', '_onVtClick', '_onVtKey', '_onVtInput', '_onVtFocus', '_onVtUp', '_onVtOutside', '_vt', '_pmenu', '_closePortraitMenu'].forEach(function (k) { inst[k] = null; });
   }
@@ -9129,6 +9246,18 @@
       '[data-sheet] .sh-edta:focus-visible,[data-sheet] .sh-edin:focus-visible { outline:2px solid var(--paper-accent,#7c3aed);outline-offset:1px; }',
       '[data-sheet] .sh-edlist { max-height:280px;overflow:auto;display:grid;gap:8px; }',
       '[data-sheet] .sh-edset { border:0;padding:0;margin:0;min-width:0; }',
+      '[data-sheet] .sh-chips { list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px; }',
+      '[data-sheet] .sh-lchip { display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--paper-ink,inherit);border:1px solid var(--paper-edge,#d1d5db);border-radius:999px;padding:2px 4px 2px 10px; }',
+      '[data-sheet] .sh-lchip-x { font:inherit;font-size:12px;line-height:1;color:var(--paper-mute,#6b7280);background:transparent;border:0;border-radius:999px;padding:4px 6px;cursor:pointer; }',
+      '[data-sheet] .sh-lchip-x:hover { color:var(--paper-ink,inherit); }',
+      '[data-sheet] .sh-lchip-x:focus-visible { outline:2px solid var(--paper-accent,#7c3aed);outline-offset:1px; }',
+      '[data-sheet] .sh-lang { display:grid;gap:8px; }',
+      '[data-sheet] .sh-lang-box { position:relative; }',
+      '[data-sheet] .sh-lang-list { list-style:none;margin:4px 0 0;padding:4px;position:absolute;left:0;right:0;z-index:5;background:var(--paper-bg,Canvas);border:1px solid var(--paper-edge,#d1d5db);border-radius:6px;font-family:var(--paper-ui-font,inherit); }',
+      '[data-sheet] .sh-lang-list[hidden] { display:none; }',
+      '[data-sheet] .sh-lang-o { display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 8px;border-radius:4px;cursor:pointer;color:var(--paper-ink,inherit); }',
+      '[data-sheet] .sh-lang-o[aria-selected="true"] { background:rgb(var(--paper-hl,124 58 237) / .22); }',
+      '[data-sheet] .sh-lang-g { font-size:12px;color:var(--paper-mute,#6b7280); }',
       '[data-sheet] .sh-edcols { display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 12px; }',
       '[data-sheet] .sh-opt { display:flex;gap:8px;align-items:flex-start; }',
       '[data-sheet] .sh-opt input { margin-top:4px;accent-color:var(--paper-accent,#7c3aed); }',
@@ -10148,7 +10277,7 @@
       loadOwnPresets: loadOwnPresets, choiceNotesHtml: choiceNotesHtml, fetchChoiceRules: fetchChoiceRules,
       ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, classSkillRows: classSkillRows, skillSlug: skillSlug, cleanList: cleanList,
       fixedSkill: fixedSkill, grantedSkills: grantedSkills, grantSourceText: grantSourceText,
-      listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
+      listProblem: listProblem, languageMatches: languageMatches, languageSpelling: languageSpelling, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
       edSkillsHtml: edSkillsHtml, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists, canEditSkills: canEditSkills,
       wroteHere: wroteHere, fetchCarried: fetchCarried, syncDock: syncDock, dashTabs: dashTabs, dashEquipment: dashEquipment, cantPay: cantPay,
       loadOwnEntries: loadOwnEntries,
