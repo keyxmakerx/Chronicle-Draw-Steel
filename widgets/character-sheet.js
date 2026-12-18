@@ -2224,8 +2224,10 @@
       var C = window.Chronicle;
       var stage = C && C.heroStage && typeof C.heroStage.open === 'function';
       if (C && (stage || (C.tokenMaker && typeof C.tokenMaker.open === 'function')) && data.campaignId && data.entityId) {
-        rows.push({ label: 'Make token', note: 'What stands on the map', act: function () {
-          var o = { campaignId: data.campaignId, entityId: data.entityId, name: data.name || '', art: src, from: node, save: 'field' };
+        rows.push({ label: stage ? 'Editor' : 'Make token', note: stage ? 'Token, picture and effects' : 'What stands on the map', act: function () {
+          // A hero sheet's page is a hero's: the stage then offers only the
+          // effect looks the Director lets heroes pick, which Foundry honours.
+          var o = { campaignId: data.campaignId, entityId: data.entityId, name: data.name || '', art: src, from: node, save: 'field', hero: true };
           var cls = f(data, 'class', '');
           o.subtitle = (cls ? cls + ' · ' : '') + 'Level ' + num(data, 'level', 1);
           if (stage) C.heroStage.open(o); else C.tokenMaker.open(o);
