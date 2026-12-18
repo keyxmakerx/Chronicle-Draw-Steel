@@ -567,6 +567,18 @@ export const CATEGORIES = [
     ],
   },
   {
+    file: 'malice-features.json',
+    slug: 'malice-features',
+    name: 'Malice Features',
+    icon: 'fa-skull',
+    director: true,
+    columns: [
+      ['group', 'Group', 'string'],
+      ['cost', 'Malice', 'number'],
+      ['action_type', 'Action', 'string'],
+    ],
+  },
+  {
     file: 'animal-traits.json',
     slug: 'animal-traits',
     name: 'Animal Traits',
