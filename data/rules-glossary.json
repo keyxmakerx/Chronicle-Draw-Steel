@@ -1919,7 +1919,7 @@
     "properties": {
       "category": "action"
     },
-    "source": "Draw Steel Heroes Book, p. 273 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 272 (mcdm.heroes.v1)"
   },
   {
     "slug": "hide-maneuver",
@@ -1989,7 +1989,7 @@
     "properties": {
       "category": "action"
     },
-    "source": "Draw Steel Heroes Book, p. 275 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 274 (mcdm.heroes.v1)"
   },
   {
     "slug": "heal",
@@ -1999,7 +1999,7 @@
     "properties": {
       "category": "action"
     },
-    "source": "Draw Steel Heroes Book, p. 275 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 274 (mcdm.heroes.v1)"
   },
   {
     "slug": "granted-abilities",
@@ -2029,7 +2029,7 @@
     "properties": {
       "category": "combat"
     },
-    "source": "Draw Steel Heroes Book, p. 277 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 276 (mcdm.heroes.v1)"
   },
   {
     "slug": "damage",
@@ -2074,7 +2074,7 @@
   {
     "slug": "death",
     "name": "Death",
-    "summary": "You die when your negative Stamina reaches the negative of your winded value; Director creatures die at 0 Stamina.",
+    "summary": "You die when your negative Stamina reaches the negative of your winded value; Director creatures usually die at 0 Stamina.",
     "description": "While your Stamina is lower than 0, if it reaches the negative of your winded value, you die. When you die, you can't be brought back to life without the use of a special powerful item, such as a Scroll of Resurrection.\n\nIn most circumstances, Director-controlled creatures die or are destroyed when their Stamina drops to 0.",
     "properties": {
       "category": "combat"
@@ -2119,7 +2119,7 @@
     "properties": {
       "category": "combat"
     },
-    "source": "Draw Steel Heroes Book, p. 279 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 278 (mcdm.heroes.v1)"
   },
   {
     "slug": "suffocating",
@@ -2129,7 +2129,7 @@
     "properties": {
       "category": "combat"
     },
-    "source": "Draw Steel Heroes Book, p. 279 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 278 (mcdm.heroes.v1)"
   },
   {
     "slug": "mounted-combat",
@@ -2249,7 +2249,7 @@
     "properties": {
       "category": "combat"
     },
-    "source": "Draw Steel Heroes Book, p. 281 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 280 (mcdm.heroes.v1)"
   },
   {
     "slug": "event-ending",
@@ -2259,7 +2259,7 @@
     "properties": {
       "category": "combat"
     },
-    "source": "Draw Steel Heroes Book, p. 281 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 280 (mcdm.heroes.v1)"
   },
   {
     "slug": "fleeing-foes",
@@ -2269,6 +2269,6 @@
     "properties": {
       "category": "combat"
     },
-    "source": "Draw Steel Heroes Book, p. 281 (mcdm.heroes.v1)"
+    "source": "Draw Steel Heroes Book, p. 280 (mcdm.heroes.v1)"
   }
 ]
