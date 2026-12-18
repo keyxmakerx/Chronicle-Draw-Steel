@@ -2650,7 +2650,7 @@
       var q = box.querySelector('[data-cs-lang-q]'), ul = box.querySelector('.sh-lang-list');
       if (!q || !ul) return;
       var rows = languageMatches(editRefs['languages.json'] || [], langHave(box), q.value);
-      ul.innerHTML = langRowsHtml(rows, rows.length ? 0 : -1);
+      ul.innerHTML = langRowsHtml(rows, rows.length ? 0 : -1, ul.id);
       ul.hidden = !rows.length;
       q.setAttribute('aria-expanded', rows.length ? 'true' : 'false');
       langActive(box, rows.length ? 0 : -1);
@@ -6349,14 +6349,17 @@
       '<button type="button" class="sh-lchip-x" data-cs-lang-rm aria-label="' + escAttr('Remove ' + name) + '">\u2715</button></li>';
   }
 
-  function langRowsHtml(rows, active) {
+  // Ids carry the list's own id so two open sheets never share one.
+  function langRowsHtml(rows, active, listId) {
     return rows.map(function (r, i) {
-      return '<li role="option" id="cs-lang-o-' + i + '" class="sh-lang-o" data-cs-lang-add="' + escAttr(r.name) + '" aria-selected="' + (i === active ? 'true' : 'false') + '">' +
+      return '<li role="option" id="' + escAttr((listId || 'cs-lang-list') + '-o-' + i) + '" class="sh-lang-o" data-cs-lang-add="' + escAttr(r.name) + '" aria-selected="' + (i === active ? 'true' : 'false') + '">' +
         (r.own ? 'Add \u201c' + esc(r.name) + '\u201d as your own language' : esc(r.name) + (r.group ? '<span class="sh-lang-g">' + esc(r.group) + '</span>' : '')) + '</li>';
     }).join('');
   }
 
+  var langSeq = 0;
   function languageBoxes(data) {
+    var lid = 'cs-lang-' + (++langSeq);
     var cat = editRefs['languages.json'] || [];
     var chips = [], seen = {};
     listNames(data, 'languages_json').forEach(function (n) {
@@ -6364,9 +6367,9 @@
       if (!seen[name.toLowerCase()]) { seen[name.toLowerCase()] = true; chips.push(name); }
     });
     return '<div class="sh-lang" data-cs-lang><ul class="sh-chips" data-cs-lang-chips aria-label="Your languages">' + chips.map(langChipHtml).join('') + '</ul>' +
-      '<div class="sh-lang-box"><input type="text" id="cs-ed-lang" class="sh-edin" data-cs-lang-q role="combobox" aria-label="Add a language" aria-autocomplete="list" ' +
-      'aria-expanded="false" aria-controls="cs-lang-list" placeholder="Add a language" maxlength="64" autocomplete="off">' +
-      '<ul id="cs-lang-list" class="sh-lang-list" role="listbox" aria-label="Matching languages" hidden></ul></div></div>';
+      '<div class="sh-lang-box"><input type="text" id="' + lid + '-q" class="sh-edin" data-cs-lang-q role="combobox" aria-label="Add a language" aria-autocomplete="list" ' +
+      'aria-expanded="false" aria-controls="' + lid + '-list" placeholder="Add a language" maxlength="64" autocomplete="off">' +
+      '<ul id="' + lid + '-list" class="sh-lang-list" role="listbox" aria-label="Matching languages" hidden></ul></div></div>';
   }
 
   function edPerksHtml(data) {
