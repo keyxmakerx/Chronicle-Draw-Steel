@@ -70,7 +70,8 @@
       "succ": [
         19,
         20
-      ]
+      ],
+      "when": "main-action"
     }
   ],
   "goods": [

@@ -694,6 +694,15 @@ var DrawSteelStatblock = (function () {
     return t ? { name: t.name, type: 'trait', label: 'Trait', description: t.description } : null;
   }
 
+  // isMainAction says whether an ability is used as a main action, the only
+  // kind of ability roll that can be a critical hit. Signature abilities and
+  // plain main actions (Malice-cost ones included) are; maneuvers, triggered,
+  // free and villain actions are not.
+  function isMainAction(a) {
+    var t = slug(a && a.type);
+    return t === 'signature' || t === 'action';
+  }
+
   // rollTier is the tier a power roll lands: a natural 19 or 20 is always tier
   // 3, otherwise 11 or less is tier 1, 12 to 16 tier 2, 17 or more tier 3.
   function rollTier(d1, d2, bonus) {
@@ -1561,6 +1570,7 @@ var DrawSteelStatblock = (function () {
     compareHtml: compareHtml,
     abilityHtml: abilityHtml,
     abilityByKey: abilityByKey,
+    isMainAction: isMainAction,
     maliceGroup: maliceGroup,
     maliceFeatures: maliceFeatures,
     maliceBodyHtml: maliceBodyHtml,
@@ -3462,6 +3472,9 @@ StatblockPanel.prototype.rollAbility = function (key) {
   p.rolling = true;
   var name = a.name || 'Ability';
   var body = { formula: '2d10' + (bonus < 0 ? '-' + Math.abs(bonus) : '+' + bonus), label: 'Power roll', mode: 'public', characterId: this.eid };
+  // Only a main action can crit; the server judges the dice, this just says
+  // what kind of roll it is.
+  if (S.isMainAction(a)) body.critTags = ['main-action'];
   Chronicle.apiFetch('/campaigns/' + encodeURIComponent(this.cid) + '/rolls', { method: 'POST', body: body })
     .then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, d: d || {} }; });
@@ -3475,7 +3488,8 @@ StatblockPanel.prototype.rollAbility = function (key) {
         var nat = (Number(dice[0].value) || 0) + (Number(dice[1].value) || 0);
         line = name + ': Tier ' + S.rollTier(Number(dice[0].value) || 0, Number(dice[1].value) || 0, total - nat) + ' · ' + total;
       }
-      self.say(line + '. In the Table’s log.', 'ok');
+      var crit = dice.some(function (x) { return x && x.crit === 'succ'; });
+      self.say(line + '. In the Table’s log.' + (crit ? ' Critical hit: ' + name + ' takes another main action now.' : ''), 'ok');
     })
     .catch(function (err) {
       self.say(err && err.server ? err.server : 'The roll didn’t go through. Check your connection and try again.', 'error');
