@@ -730,9 +730,9 @@ the root `description`; abilities stay in `abilities.json` and are referenced.
 |---|---|---|
 | `class` | string | Class slug, as in `classes.json` |
 | `subclass` | string | A subclass name from `classes.json`, or `""` for a class-wide feature |
-| `domain` | string | Only on censor domain features: the domain, which is not a censor subclass |
+| `domain` | string | Only on censor domain features (kind `domain feature`): the domain, which is not a censor subclass, so the hero builder leaves them for the player to add |
 | `level` | number | Level the feature is gained, 1 to 10 |
-| `kind` | string | `feature`, `choice`, `ability choice`, `characteristic increase` or `perk or skill` |
+| `kind` | string | `feature`, `domain feature`, `choice`, `ability choice`, `characteristic increase` or `perk or skill` |
 | `grants_abilities` | array of strings | `abilities.json` slugs the feature grants or offers a pick from; `grants_abilities_display` is its table twin |
 
 `tools/test-class-features.mjs` pins the coverage and the slug references.
