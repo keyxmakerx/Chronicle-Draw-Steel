@@ -409,6 +409,17 @@
       "director": true
     },
     {
+      "slug": "director-rules",
+      "name": "Director Rules",
+      "icon": "fa-scroll",
+      "fields": [
+        { "key": "rule_type", "label": "Rule Type", "type": "string" },
+        { "key": "challenge", "label": "Challenge", "type": "string" },
+        { "key": "victories", "label": "Victories", "type": "string" },
+        { "key": "details_display", "label": "Details", "type": "string" }
+      ]
+    },
+    {
       "slug": "negotiation",
       "name": "Negotiation",
       "icon": "fa-handshake",

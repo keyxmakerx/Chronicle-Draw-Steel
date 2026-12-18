@@ -627,6 +627,21 @@ export const CATEGORIES = [
     ],
   },
   {
+    file: 'director-rules.json',
+    slug: 'director-rules',
+    name: 'Director Rules',
+    icon: 'fa-scroll',
+    fold: true,
+    // `category` is a constant marker on every entry of the file and just
+    // repeats the category name the page is already under.
+    foldExclude: ['category'],
+    columns: [
+      ['rule_type', 'Rule Type', 'string'],
+      ['challenge', 'Challenge', 'string'],
+      ['victories', 'Victories', 'string'],
+    ],
+  },
+  {
     file: 'negotiation.json',
     slug: 'negotiation',
     name: 'Negotiation',

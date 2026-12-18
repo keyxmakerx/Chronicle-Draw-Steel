@@ -10,55 +10,26 @@ pages:
           they are good at.
       - type: cards
         items:
-          - title: Minion
-            summary: Weak alone, dangerous in a squad.
-            text: |
-              A [[minion]] squad shares one Stamina pool and loses a creature
-              each time damage empties one creature's worth of it.
-          - title: Horde
-            summary: Fights in pairs.
-            text: Two hordes fill one hero slot in quick building.
-          - title: Platoon
-            summary: One for one.
-            text: A single standard creature.
-          - title: Elite
-            summary: A tougher single creature.
-            text: Fills two hero slots in quick building.
-          - title: Leader
-            summary: Commands a group.
-            text: |
-              Fills two hero slots like an elite, with actions of its own. A
-              [[captain]] is a creature that leads a squad of minions.
-          - title: Solo
-            summary: A fight on its own.
-            text: |
-              A [[solo creature]] stands in for a whole encounter, with a big
-              Stamina pool and extra actions each round.
-          - title: Swarm
-            summary: A cloud of small animals.
-            text: Swarms should favor area abilities and take up more space.
+          - entry: monster-building/organization-minion
+          - entry: monster-building/organization-horde
+          - entry: monster-building/organization-platoon
+          - entry: monster-building/organization-elite
+          - entry: monster-building/organization-leader
+          - entry: monster-building/organization-solo
+          - entry: monster-building/organization-swarm
   - title: Roles
     blocks:
       - type: flaps
         items:
-          - title: Ambusher
-            text: Strikes from concealment with devastating opening attacks.
-          - title: Artillery
-            text: Heavy ranged damage, but vulnerable up close.
-          - title: Brute
-            text: High damage and tough, but slow or predictable.
-          - title: Controller
-            text: Shapes the battlefield with conditions and forced movement.
-          - title: Defender
-            text: A tanky front-liner that protects allies and holds space.
-          - title: Harrier
-            text: Fast and mobile, darting in and out.
-          - title: Hexer
-            text: Debuffs and conditions, often at range or with magic.
-          - title: Mount
-            text: Built to carry a rider and boost their mobility.
-          - title: Support
-            text: Heals, buffs or repositions allies instead of dealing damage.
+          - entry: monster-building/role-ambusher
+          - entry: monster-building/role-artillery
+          - entry: monster-building/role-brute
+          - entry: monster-building/role-controller
+          - entry: monster-building/role-defender
+          - entry: monster-building/role-harrier
+          - entry: monster-building/role-hexer
+          - entry: monster-building/role-mount
+          - entry: monster-building/role-support
   - title: Reading the numbers
     blocks:
       - text: |
