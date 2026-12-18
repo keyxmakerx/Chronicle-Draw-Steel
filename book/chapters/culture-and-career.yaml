@@ -93,94 +93,37 @@ pages:
       - type: flaps
         items:
           - title: Nomadic
-            text: |
-              Travels from place to place to survive.
-              - **Skill options:** One skill from the exploration or
-                interpersonal groups.
-              - **Quick build:** Navigate.
+            entry: culture-aspects/nomadic-environment
           - title: Rural
-            text: |
-              A town, village or smaller settled enclave, where most folk
-              learn a trade.
-              - **Skill options:** One skill from the crafting or lore groups.
-              - **Quick build:** Nature.
+            entry: culture-aspects/rural-environment
           - title: Secluded
-            text: |
-              One close-quarters structure, such as a monastery, castle or
-              prison, with little contact outside.
-              - **Skill options:** One skill from the interpersonal or lore
-                groups.
-              - **Quick build:** Read Person.
+            entry: culture-aspects/secluded-environment
           - title: Urban
-            text: |
-              Centered in a city of any kind, aboveground or below.
-              - **Skill options:** One skill from the interpersonal or
-                intrigue groups.
-              - **Quick build:** Alertness.
+            entry: culture-aspects/urban-environment
           - title: Wilderness
-            text: |
-              Thrives in untamed land, taking everything from it.
-              - **Skill options:** One skill from the crafting or exploration
-                groups.
-              - **Quick build:** Endurance.
+            entry: culture-aspects/wilderness-environment
       - text: '**Organization**'
       - type: flaps
         items:
           - title: Bureaucratic
-            text: |
-              Official leaders and recorded laws, from a guildmaster to a
-              feudal lord to a military. Members learn to use the rules to
-              their advantage.
-              - **Skill options:** One skill from the interpersonal or
-                intrigue groups.
-              - **Quick build:** Persuade.
+            entry: culture-aspects/bureaucratic-organization
           - title: Communal
-            text: |
-              Everyone is equal and decisions are shared. Leaders carry out
-              what the community decides. Communal cultures often live in
-              the wilds or hidden corners and look after themselves.
-              - **Skill options:** One skill from the crafting or exploration
-                groups.
-              - **Quick build:** Jump.
+            entry: culture-aspects/communal-organization
       - text: '**Upbringing**'
       - type: flaps
         items:
           - title: Academic
-            text: |
-              Raised among people who collect, study and share knowledge.
-              - **Skill options:** One skill from the lore group.
-              - **Quick build:** History.
+            entry: culture-aspects/academic-upbringing
           - title: Creative
-            text: |
-              Raised among makers of art and valuable wares.
-              - **Skill options:** Music or Perform, or one skill from the
-                crafting group.
-              - **Quick build:** Perform.
+            entry: culture-aspects/creative-upbringing
           - title: Labor
-            text: |
-              Raised among workers: farmers, hunters, miners, builders.
-              - **Skill options:** Blacksmithing (crafting), Handle Animals
-                (interpersonal), or a skill from the exploration group.
-              - **Quick build:** Lift.
+            entry: culture-aspects/labor-upbringing
           - title: Lawless
-            text: |
-              Raised among folk whose activities others call unlawful:
-              pirates, assassins, spies, rebels.
-              - **Skill options:** One skill from the intrigue group.
-              - **Quick build:** Sneak.
+            entry: culture-aspects/lawless-upbringing
           - title: Martial
-            text: |
-              Raised by warriors: soldiers, mercenaries, monster-slayers.
-              - **Skill options:** Blacksmithing or Fletching (crafting);
-                Climb, Endurance or Ride (exploration); Intimidate
-                (interpersonal); Alertness or Track (intrigue); or Monsters
-                or Strategy (lore).
-              - **Quick build:** Intimidate.
+            entry: culture-aspects/martial-upbringing
           - title: Noble
-            text: |
-              Raised among rulers who play politics to keep power.
-              - **Skill options:** One skill from the interpersonal group.
-              - **Quick build:** Lead.
+            entry: culture-aspects/noble-upbringing
   - title: Ready-made cultures
     blocks:
       - text: |
