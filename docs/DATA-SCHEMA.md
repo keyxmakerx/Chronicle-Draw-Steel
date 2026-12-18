@@ -63,6 +63,16 @@ Chronicle renders this package through `internal/systems`, so data has to be sha
    in the manifest's top-level `director_data` list instead, which keeps the
    raw file from players the same way.
 
+### Manifest root keys that are not categories
+
+`creator_features` tells Chronicle where to fill a hero's `features_json` from
+at creation and level-up: `file` is the data file, `field` the hero field it
+fills, `class_field` and `subclass_field` the `properties` keys that tie an
+entry to the hero's class and subclass, and `kinds` the `properties.kind`
+values taken (`feature`; a `choice` is the player's to make, so it is left out).
+`tools/build-render-fields.mjs` rewrites only `categories`, so the key is
+hand-edited and survives a rebuild.
+
 ### Generated fields
 
 Because of (3), a `properties` value that is an object or an array cannot be a

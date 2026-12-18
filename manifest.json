@@ -56,6 +56,13 @@
       "source": "Project source"
     }
   },
+  "creator_features": {
+    "file": "class-features.json",
+    "field": "features_json",
+    "class_field": "class",
+    "subclass_field": "subclass",
+    "kinds": ["feature"]
+  },
   "crits": [
     {
       "dice": "2d10",
