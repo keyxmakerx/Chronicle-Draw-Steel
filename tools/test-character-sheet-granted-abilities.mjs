@@ -72,3 +72,12 @@ test('granted abilities are shown, not saved: abilities_json is untouched', () =
   cs.parseAbilities(data);
   assert.equal(data.fields.abilities_json, undefined);
 });
+
+test('the dashboard ability line says where a granted ability comes from', () => {
+  const data = HERO({ perks_json: JSON.stringify(['Arcane Trick']) });
+  const a = cs.parseAbilities(data)[0];
+  const html = cs.dashAbRow(a, data, 'main', 0, 'u1');
+  assert.match(html, /sh-dafrom">from Arcane Trick</);
+  const own = cs.dashAbRow({ name: 'Strike' }, data, 'main', 1, 'u1');
+  assert.doesNotMatch(own, /sh-dafrom/);
+});

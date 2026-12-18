@@ -4995,6 +4995,7 @@
       var one = firstSentence(abilityEffectText(a));
       if (one) note = '<span class="sh-danote">' + esc(one) + '</span>';
     }
+    if (a.grantedFrom) note += '<span class="sh-danote sh-dafrom">from ' + esc(a.grantedFrom) + '</span>';
     var id = 'cs-da-' + uid + '-' + idx;
     return '<div class="sh-dai' + (short ? ' is-short' : '') + '">' +
       '<button type="button" class="sh-dar" aria-expanded="false" aria-controls="' + id + '" data-cs-dar="' + idx + '">' +
@@ -8995,6 +8996,7 @@
       '  Q .sh-dachev { justify-self:end;display:grid;color:var(--paper-mute);transition:transform var(--dur-standard,200ms) var(--ease-out); }',
       '  Q .sh-danote { grid-column:1 / 6;font-size:calc(13px * var(--ts));line-height:1.45;color:var(--paper-ink-soft); }',
       '  Q .sh-danote b { font-weight:600; }',
+      '  Q .sh-dafrom { font-size:calc(12px * var(--ts));color:var(--paper-mute); }',
       '  Q .sh-dai.is-open > .sh-dar { border-left-color:var(--paper-accent);border-radius:0 var(--shape-r-ctl,8px) 0 0;background:color-mix(in srgb,var(--paper-accent) 7%,transparent); }',
       '  Q .sh-dai.is-open .sh-dachev { transform:rotate(180deg); }',
       // Costs more than the hero has: still readable, plainly second.
@@ -10116,7 +10118,7 @@
   // (no CommonJS `module`), so the widget's runtime behavior is unchanged.
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-      setRefRenderer: function (r) { refRenderer = r; }, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
+      setRefRenderer: function (r) { refRenderer = r; }, dashAbRow: dashAbRow, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
       statCardHtml: statCardHtml, statSources: statSources, saveSources: saveSources, saveText: saveText, saveRollText: saveRollText, formulaText: formulaText, canRollStats: canRollStats,
       loadAbilityDefs: loadAbilityDefs, setAbilityDefs: function (arr) { abilityDefs = null; if (arr) { var m = {}; arr.forEach(function (e) { if (e && e.name && !m[abilityKey(e.name)]) m[abilityKey(e.name)] = e; }); abilityDefs = m; } }, abilitiesShort: abilitiesShort, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
       jumpTop: jumpTop, groupOf: groupOf, charLabel: charLabel, firstName: firstName, slugify: slugify,
