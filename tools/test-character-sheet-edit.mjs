@@ -19,6 +19,7 @@ const cs = require('../widgets/character-sheet.js');
 const load = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
 
 const REFS = {
+  'languages.json': load('languages.json'),
   'ancestries.json': load('ancestries.json'), 'skills.json': load('skills.json'), 'perks.json': load('perks.json'),
   'careers.json': load('careers.json'), 'cultures.json': load('cultures.json'), 'kits.json': load('kits.json'),
   'culture-aspects.json': load('culture-aspects.json')
@@ -123,6 +124,34 @@ test('skills and languages: stored as JSON arrays of strings, skills by id', () 
   const many = Array.from({ length: 41 }, (_, i) => ({ kind: 'skills', value: 's' + i }));
   assert.ok(cs.collectEditor('skills', form({ boxes: many }), hero).problem);
   assert.ok(cs.collectEditor('skills', form({ lang: 'x'.repeat(65) }), hero).problem);
+});
+
+test('languages are a grouped pick list, Caelian first, the hero\'s own ticked, unknown ones kept in Other', () => {
+  const hero = HERO({ languages_json: JSON.stringify(['Caelian', 'Anjali', 'Zorbish']) });
+  const ed = cs.edSkillsHtml(hero);
+  const legends = [...ed.matchAll(/<legend class="sh-k">([^<]+)<\/legend>/g)].map((m) => m[1]);
+  const langLegends = legends.slice(legends.indexOf('Common tongue'));
+  assert.deepEqual(langLegends, ['Common tongue', 'Playable peoples', 'Other speaking peoples', 'Human languages', 'Dead languages']);
+  assert.match(ed, /data-cs-opt="languages" value="Caelian" checked/);
+  assert.match(ed, /data-cs-opt="languages" value="Anjali" checked/);
+  assert.doesNotMatch(ed, /data-cs-opt="languages" value="Zorbish"/);
+  assert.match(ed, /data-cs-ed-lang value="Zorbish"/);
+  const total = REFS['languages.json'].length;
+  assert.equal((ed.match(/data-cs-opt="languages"/g) || []).length, total);
+});
+
+test('collecting languages merges ticked boxes with the Other box, deduped and keeping unknown names', () => {
+  const hero = HERO({});
+  const got = cs.collectEditor('skills', form({ boxes: [{ kind: 'languages', value: 'Caelian' }, { kind: 'languages', value: 'Anjali' }, { kind: 'languages', value: 'Skipped', checked: false }], lang: 'caelian, Zorbish; ZORBISH' }), hero);
+  assert.equal(got.patch.languages_json, '["Caelian","Anjali","Zorbish"]');
+  assert.ok(cs.collectEditor('skills', form({ boxes: [{ kind: 'languages', value: 'x'.repeat(65) }] }), hero).problem);
+});
+
+test('with no language list loaded the editor still offers the comma box', () => {
+  cs.setEditRefs(Object.assign({}, REFS, { 'languages.json': [] }), null);
+  const ed = cs.edSkillsHtml(HERO({ languages_json: '["Caelian"]' }));
+  assert.doesNotMatch(ed, /data-cs-opt="languages"/);
+  assert.match(ed, /data-cs-ed-lang value="Caelian"/);
 });
 
 test('skills and languages stay pickable on a Foundry-linked hero; perks are Foundry\'s there', () => {

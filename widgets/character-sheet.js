@@ -5986,7 +5986,7 @@
   // identity band shows the bought traits on first paint.
   var EDIT_FILES = {
     traits: ['ancestries.json'],
-    skills: ['skills.json', 'classes.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
+    skills: ['skills.json', 'languages.json', 'classes.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
     perks: ['perks.json', 'careers.json', 'cultures.json', 'kits.json']
   };
   // Read at mount: the granted abilities show on the face.
@@ -6224,9 +6224,33 @@
       }).join('') + '</div></fieldset>';
     }
     return '<div class="sh-ed" data-cs-ed-form="skills">' + grantsHtml(data, 'skills') + groups + givenNote(given, labelOf) +
-      '<label class="sh-k" for="cs-ed-lang">Languages, separated by commas</label>' + grantsHtml(data, 'languages') +
-      '<input type="text" id="cs-ed-lang" class="sh-edin" data-cs-ed-lang value="' + escAttr(listNames(data, 'languages_json').join(', ')) + '" autocomplete="off">' +
-      edBar('Save') + '</div>';
+      '<p class="sh-k">Languages</p>' + grantsHtml(data, 'languages') + languageBoxes(data) + edBar('Save') + '</div>';
+  }
+
+  // The language pick list, grouped as languages.json groups them with
+  // Caelian's group first. A language the hero has that the list lacks
+  // prefills the Other box, so saving never drops it.
+  var LANG_GROUPS = ['Common tongue', 'Playable peoples', 'Other speaking peoples', 'Human languages', 'Dead languages'];
+  function languageBoxes(data) {
+    var cat = editRefs['languages.json'] || [];
+    var have = {}, known = {}, order = LANG_GROUPS.slice(), by = {};
+    listNames(data, 'languages_json').forEach(function (n) { have[n.toLowerCase()] = n; });
+    cat.forEach(function (e) {
+      if (!e || !e.name) return;
+      var g = String((e.properties && e.properties.group) || 'Other');
+      if (order.indexOf(g) === -1) order.push(g);
+      (by[g] = by[g] || []).push(e.name);
+      known[String(e.name).toLowerCase()] = true;
+    });
+    var n = 0;
+    var html = order.filter(function (g) { return by[g]; }).map(function (g) {
+      return '<fieldset class="sh-edset"><legend class="sh-k">' + esc(g) + '</legend><div class="sh-edcols">' + by[g].map(function (name) {
+        return optBox('languages', 'cs-ed-lg-' + (n++), name, name, !!have[name.toLowerCase()], '');
+      }).join('') + '</div></fieldset>';
+    }).join('');
+    var extra = Object.keys(have).filter(function (k) { return !known[k]; }).map(function (k) { return have[k]; });
+    return html + '<label class="sh-k" for="cs-ed-lang">' + (html ? 'Other languages' : 'Languages') + ', separated by commas</label>' +
+      '<input type="text" id="cs-ed-lang" class="sh-edin" data-cs-ed-lang value="' + escAttr(extra.join(', ')) + '" autocomplete="off">';
   }
 
   function edPerksHtml(data) {
@@ -6290,7 +6314,7 @@
         return given || (n.checked ? n.value : null);
       }).filter(Boolean));
       var li = root.querySelector('[data-cs-ed-lang]');
-      var langs = cleanList((li ? li.value : '').split(/[,;\n]/));
+      var langs = cleanList(checked('languages').concat((li ? li.value : '').split(/[,;\n]/)));
       var bad = listProblem(skills, 'skills') || listProblem(langs, 'languages');
       return bad ? { problem: bad } : { patch: { skills_json: JSON.stringify(skills), languages_json: JSON.stringify(langs) } };
     }
