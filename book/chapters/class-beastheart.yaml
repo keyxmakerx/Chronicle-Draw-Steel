@@ -30,6 +30,25 @@ pages:
     title: Ferocity outside of combat
     text: |
       You can't gain ferocity, but you can use an ability that costs it without spending any, once until you earn a Victory or finish a respite.
+- title: Advancement
+  blocks:
+  - text: |
+      What a beastheart gains at each level. **Abilities** are the class
+      heroic abilities you know by ferocity cost; **wild nature abilities**
+      come from your wild nature.
+  - type: callout
+    title: Level by level
+    text: |
+      - **1st level:** Wild Nature, Companion, Heart of the Beast, Feral Strike, Ferocity, Rampage, Wild Nature Maneuver, Wild Nature Triggered Action, Kit, Beastheart Abilities. *Abilities: signature, 3, 5.*
+      - **2nd level:** Perk, Everyone's Best Friend, Wild Nature Feature, Wild Nature Ability. *Abilities: signature, 3, 5. Wild nature abilities: 5.*
+      - **3rd level:** Companion Advancement Feature, 7-Ferocity Ability. *Abilities: signature, 3, 5, 7. Wild nature abilities: 5.*
+      - **4th level:** Characteristic Increase, Perk, Rampage Improvement, Skill, Unleash the Beast. *Abilities: signature, 3, 5, 7. Wild nature abilities: 5.*
+      - **5th level:** Wild Nature Feature, 9-Ferocity Ability. *Abilities: signature, 3, 5, 7, 9. Wild nature abilities: 5.*
+      - **6th level:** Perk, Become the Beast, Wild Nature Ability. *Abilities: signature, 3, 5, 7, 9. Wild nature abilities: 5, 9.*
+      - **7th level:** Characteristic Increase, Feral Heart, Rampage Improvement, Skill. *Abilities: signature, 3, 5, 7, 9. Wild nature abilities: 5, 9.*
+      - **8th level:** Wild Nature Feature, Perk, 11-Ferocity Ability. *Abilities: signature, 3, 5, 7, 9, 11. Wild nature abilities: 5, 9.*
+      - **9th level:** Avatar of the Green, Wild Nature Ability. *Abilities: signature, 3, 5, 7, 9, 11. Wild nature abilities: 5, 9, 11.*
+      - **10th level:** Characteristic Increase, Companion Advancement Feature, Final Evolution, Perk, Ferox, Rampage Improvement, Skill. *Abilities: signature, 3, 5, 7, 9, 11. Wild nature abilities: 5, 9, 11.*
 - title: Abilities by level
   blocks:
   - text: |
@@ -117,4 +136,4 @@ pages:
   - type: callout
     title: Features by level
     text: |
-      The beastheart's full level-by-level features are in *The Beastheart for Draw Steel*, which this Handbook doesn't reproduce yet. Its abilities are all listed above.
+      The beastheart's features by level are in the Advancement page above and on each hero's sheet. Its abilities are all listed above.

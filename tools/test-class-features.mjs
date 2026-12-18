@@ -12,8 +12,7 @@ const features = load('class-features.json');
 const classes = new Map(load('classes.json').map((c) => [c.slug, c]));
 const abilities = new Set(load('abilities.json').map((a) => a.slug));
 const KINDS = new Set(['feature', 'domain feature', 'option', 'choice', 'ability choice', 'characteristic increase', 'perk or skill']);
-// Beastheart and Summoner chapters carry no feature text yet.
-const CLASSES = ['censor', 'conduit', 'elementalist', 'fury', 'null', 'shadow', 'tactician', 'talent', 'troubadour'];
+const CLASSES = ['beastheart', 'censor', 'conduit', 'elementalist', 'fury', 'null', 'shadow', 'summoner', 'tactician', 'talent', 'troubadour'];
 
 test('required root fields and unique slugs', () => {
   const seen = new Set();

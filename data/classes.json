@@ -26,7 +26,75 @@
       "recoveries": 12,
       "skills_quick_build": "Animal Handling, Navigate, Track",
       "skills": "You gain the Animal Handling skill. Then choose any two skills from the exploration or intrigue skill groups.",
+      "subclass_type": "Wild nature",
+      "subclasses": [
+        {
+          "name": "Guardian",
+          "summary": "You are the fearless defender of your pack; anyone who harms them must go through you.",
+          "description": "You have the Read Person skill. You are the fearless defender of your pack, and anyone who harms them must go through you. Your wild nature is your subclass, and it decides many of the features you gain at higher levels.",
+          "pick_grants": [
+            {
+              "label": "Guardian",
+              "gives": [
+                {
+                  "name": "Read Person",
+                  "value": "readPerson"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Prowler",
+          "summary": "You are an unseen ambusher that strikes from the shadows.",
+          "description": "You have the Hide skill. You are an unseen ambusher that strikes from the shadows; your prey is dead before they even know you're there. Your wild nature is your subclass, and it decides many of the features you gain at higher levels.",
+          "pick_grants": [
+            {
+              "label": "Prowler",
+              "gives": [
+                {
+                  "name": "Hide",
+                  "value": "hide"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Punisher",
+          "summary": "Using brute force, you overwhelm anyone unwise enough to earn your wrath.",
+          "description": "You have the Endurance skill. Using brute force, you overwhelm anyone unwise enough to earn your wrath. Your wild nature is your subclass, and it decides many of the features you gain at higher levels.",
+          "pick_grants": [
+            {
+              "label": "Punisher",
+              "gives": [
+                {
+                  "name": "Endurance",
+                  "value": "endurance"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Spark",
+          "summary": "The raging magic of an elemental storm fills you and your companion.",
+          "description": "You have the Magic skill. Your connection to nature has imbued you and your companion with the raging magic of an elemental storm: flame, frost and lightning crackle from your hands and their claws. Your wild nature is your subclass, and it decides many of the features you gain at higher levels.",
+          "pick_grants": [
+            {
+              "label": "Spark",
+              "gives": [
+                {
+                  "name": "Magic",
+                  "value": "magic"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "kits": 1,
+      "subclasses_text": "Guardian, Prowler, Punisher, Spark",
       "pick_grants": [
         {
           "label": "Beastheart",
@@ -172,6 +240,240 @@
               "value": "track",
               "group": "Intrigue",
               "description": "Follow a trail that another creature has left behind"
+            }
+          ]
+        },
+        {
+          "label": "Beastheart",
+          "kind": "ability",
+          "short": "signature",
+          "count": 1,
+          "options": [
+            {
+              "name": "Bodyswap",
+              "value": "Bodyswap",
+              "description": "You and your ally morph into each other, magically switching places.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Beastheart, Magic, Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Intuition",
+                "tier1": "3 + I damage",
+                "tier2": "5 + I damage",
+                "tier3": "7 + I damage",
+                "effect": "If you and a willing ally are standing on the ground within 10 squares of each other, you can teleport to swap places. If you do, you gain an edge on this ability."
+              }
+            },
+            {
+              "name": "Come On!",
+              "value": "Come On!",
+              "description": "You launch a flurry of attacks to cover your movement.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Beastheart, Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "2 + M damage",
+                "tier2": "3 + M damage",
+                "tier3": "4 + M damage",
+                "effect": "Your companion can make a melee free strike. You both shift up to a number of squares equal to your Intuition score."
+              }
+            },
+            {
+              "name": "Covering Fire",
+              "value": "Covering Fire",
+              "description": "Keep your head down, or I'll shoot it off!",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Beastheart, Ranged, Strike, Weapon",
+                "distance": "Ranged 5",
+                "target": "One creature",
+                "power_roll": "Intuition",
+                "tier1": "2 + I damage",
+                "tier2": "4 + I damage",
+                "tier3": "6 + I damage",
+                "effect": "If the target is not prone, they must use a free triggered action to fall prone or take extra damage equal to twice your Intuition score. Your companion can shift up to a number of squares equal to their Intuition score."
+              }
+            },
+            {
+              "name": "Feral Strike",
+              "value": "Feral Strike",
+              "description": "Relying on their instincts, your companion launches toward the nearest threat. Your companion lunges into the fray, attacking wildly with teeth, claws, or other weapons.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Area, Companion, Melee, Strike, Weapon",
+                "distance": "1 burst",
+                "target": "Each creature in the area",
+                "power_roll": "Might",
+                "tier1": "1 + M damage",
+                "tier2": "3 + M damage",
+                "tier3": "4 + M damage",
+                "effect": "Your companion moves up to a number of squares equal to their Intuition score straight toward the closest enemy they are aware of, avoiding damaging terrain and ending the movement when they are adjacent to that enemy.\n\nYour companion then makes the following power roll:"
+              }
+            },
+            {
+              "name": "Stormrage",
+              "value": "Stormrage",
+              "description": "Lances of primordial energy leap from you and your companion to sear, crush, or freeze your foe.",
+              "ability": {
+                "action_type": "Main action",
+                "keywords": "Beastheart, Magic, Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "2 + M cold, fire, lightning, or sonic damage",
+                "tier2": "4 + M cold, fire, lightning, or sonic damage",
+                "tier3": "6 + M cold, fire, lightning, or sonic damage",
+                "effect": "You can spend 1 surge without gaining its benefits. If you do, your companion can use this ability as a free triggered action, targeting a different creature or object with the same power roll, but they don't trigger this effect."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Beastheart",
+          "kind": "ability",
+          "short": "3-Ferocity",
+          "count": 1,
+          "options": [
+            {
+              "name": "Bring the Thunder",
+              "value": "Bring the Thunder",
+              "description": "Your companion unleashes a shattering roar, screech, or howl that terrifies your foes—or at least gets their attention.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Area, Companion, Magic",
+                "distance": "2 burst",
+                "target": "Each enemy in the area",
+                "power_roll": "Intuition",
+                "tier1": "3 sonic damage; push 1; P < WEAK taunted (save ends)",
+                "tier2": "5 sonic damage; push 2; P < AVERAGE taunted (save ends)",
+                "tier3": "7 sonic damage; push 3; P < STRONG frightened (save ends)"
+              }
+            },
+            {
+              "name": "Herd the Sheep",
+              "value": "Herd the Sheep",
+              "description": "Your companion circles your foe, luring them out of position with fake openings and unpredictable attacks.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Companion, Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "5 + M damage; slide 1; I < WEAK weakened (save ends)",
+                "tier2": "8 + M damage; slide 2; I < AVERAGE weakened (save ends)",
+                "tier3": "11 + M damage; slide 4; I < STRONG weakened (save ends)",
+                "effect": "You and your companion can shift up to a number of squares equal to the number of squares the target was force moved."
+              }
+            },
+            {
+              "name": "Hungry Like the Wolf",
+              "value": "Hungry Like the Wolf",
+              "description": "The enemy's blood flows like wine, invigorating your companion.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Companion, Magic, Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "4 + M damage; your companion can spend a Recovery",
+                "tier2": "7 + M damage; you and your companion can each spend a Recovery",
+                "tier3": "11 + M damage; A < STRONG bleeding (eot); you and your companion can each spend a Recovery and shift up to 2 squares"
+              }
+            },
+            {
+              "name": "Pushover",
+              "value": "Pushover",
+              "description": "You and your companion surround your foe in order to bring them down.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "3 Ferocity",
+                "keywords": "Companion, Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature or object",
+                "power_roll": "Might",
+                "tier1": "5 + M damage; push 2",
+                "tier2": "8 + M damage; push 4",
+                "tier3": "11 + M damage; push 6",
+                "effect": "This forced movement can pass through your space but not end there. If the target passes through your space, they fall prone and take extra damage equal to your Intuition score."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Beastheart",
+          "kind": "ability",
+          "short": "5-Ferocity",
+          "count": 1,
+          "options": [
+            {
+              "name": "All of You Versus All of Me",
+              "value": "All of You Versus All of Me",
+              "description": "Let all of them come forward and shatter themselves against your might!",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Ferocity",
+                "keywords": "Area, Beastheart",
+                "distance": "3 burst",
+                "target": "Each enemy in the area",
+                "effect": "You can spend a Recovery and gain 3 temporary Stamina for each target. Each target is taunted by you until the end of their next turn."
+              }
+            },
+            {
+              "name": "I Feed On Your Pain!",
+              "value": "I Feed On Your Pain!",
+              "description": "Invigorated by the smell of blood, you strike a savage blow.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Ferocity",
+                "keywords": "Beastheart, Melee, Ranged, Strike, Weapon",
+                "distance": "Melee 1 or ranged 5",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "8 + M damage",
+                "tier2": "12 + M damage",
+                "tier3": "16 + M damage; M < STRONG bleeding (save ends)",
+                "effect": "If the target is killed by this damage, or is winded or bleeding after taking this damage, you gain 2 surges."
+              }
+            },
+            {
+              "name": "Rain of Fire",
+              "value": "Rain of Fire",
+              "description": "As your arrows rain down on your foes, flames spiral around your companion, setting the arrows ablaze.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Ferocity",
+                "keywords": "Area, Beastheart, Weapon",
+                "distance": "3 cube within 5",
+                "target": "Each enemy in the area",
+                "power_roll": "Might",
+                "tier1": "3 fire damage",
+                "tier2": "5 fire damage",
+                "tier3": "8 fire damage",
+                "effect": "If your companion is in the area, they deal fire damage equal to their Intuition score to each target."
+              }
+            },
+            {
+              "name": "You Let Me Get Too Close",
+              "value": "You Let Me Get Too Close",
+              "description": "The wilderness has no concept of fair play.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Ferocity",
+                "keywords": "Beastheart, Charge, Melee, Strike, Weapon",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Might",
+                "tier1": "8 + M damage; M < WEAK grabbed",
+                "tier2": "12 + M damage; M < AVERAGE grabbed",
+                "tier3": "16 + M damage; M < STRONG grabbed",
+                "effect": "If you grab the target while your companion is adjacent to them, your companion can make a melee free strike against the target."
+              }
             }
           ]
         }
@@ -3385,16 +3687,24 @@
       "subclass_type": "Summoner circle",
       "subclasses": [
         {
-          "name": "Blight"
+          "name": "Blight",
+          "summary": "You are a demonologist who calls forth demons from the Abyssal Waste.",
+          "description": "You are a demonologist who calls forth demons from the Abyssal Waste. Your portfolio includes shapechanging demons that grow in hunger and power over time. You can communicate with creatures that have the Abyssal keyword even if you don't share a language. Your circle is your subclass: it decides the portfolio you summon from and many of the features you gain at higher levels."
         },
         {
-          "name": "Graves"
+          "name": "Graves",
+          "summary": "You are a necromancer who raises undead creatures from the Necropolitan Ruin.",
+          "description": "You are a necromancer who raises undead creatures from the Necropolitan Ruin. The corporeal and incorporeal creatures under your command are hardy and many. You can communicate with creatures that have the Undead keyword even if you don't share a language. Your circle is your subclass: it decides the portfolio you summon from and many of the features you gain at higher levels."
         },
         {
-          "name": "Spring"
+          "name": "Spring",
+          "summary": "You are a feybright who beckons pixies, nixies and sprites from Arcadia.",
+          "description": "You are a feybright who beckons pixies, nixies and sprites from Arcadia. Your portfolio features ephemeral fey spirits surrounded by weird and powerful magic. You can communicate with creatures that have the Fey keyword even if you don't share a language. Your circle is your subclass: it decides the portfolio you summon from and many of the features you gain at higher levels."
         },
         {
-          "name": "Storms"
+          "name": "Storms",
+          "summary": "You are a storm caster who summons elementals from Quintessence.",
+          "description": "You are a storm caster who summons elementals from Quintessence. This portfolio contains forces of nature that leave a big impact on the environment. You can communicate with creatures that have the Elemental keyword even if you don't share a language. Your circle is your subclass: it decides the portfolio you summon from and many of the features you gain at higher levels."
         }
       ],
       "kits": 0,
@@ -3561,6 +3871,108 @@
               "value": "timescape",
               "group": "Lore",
               "description": "Knowing about the many worlds of the timescape"
+            }
+          ]
+        },
+        {
+          "label": "Summoner",
+          "kind": "ability",
+          "short": "5-Essence",
+          "count": 1,
+          "options": [
+            {
+              "name": "Distraction Tactics",
+              "value": "Distraction Tactics",
+              "description": "Your minions do the work to draw the heat away from your allies.",
+              "ability": {
+                "action_type": "Free maneuver",
+                "cost": "5 Essence",
+                "keywords": "Magic",
+                "distance": "Self",
+                "target": "Special",
+                "effect": "Until the end of the encounter or until you are dying, each minion under your control during the encounter is the target of the following effect:\n\nThe target's strikes can inflict I < WEAK taunted (eot) to enemies. The potency increases by 1 for each minion that joined the strike."
+              }
+            },
+            {
+              "name": "Essence Transfer",
+              "value": "Essence Transfer",
+              "description": "You pierce your foe and repurpose some of that 'fiber of their being' they weren't using.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Essence",
+                "keywords": "Magic, Melee, Strike",
+                "distance": "Melee 1",
+                "target": "One creature",
+                "power_roll": "Reason",
+                "tier1": "5 + R corruption damage; 2 charges (see below)",
+                "tier2": "8 + R corruption damage; 3 charges",
+                "tier3": "11 + R corruption damage; 4 charges",
+                "effect": "You can spend charges to activate one of the following effects. You can activate an effect multiple times. All charges disappear after using this ability.\n\n- 1 charge: You or an ally within your Summoner's Range can spend a recovery.\n- 1 charge: You or an ally within your Summoner's Range gain a surge.\n- 2 charges: You call forth a signature minion into an unoccupied space within your Summoner's Range."
+              }
+            },
+            {
+              "name": "Explosive Parade",
+              "value": "Explosive Parade",
+              "description": "Your minions swell with energy until they can no longer exist in this realm.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Essence",
+                "keywords": "Magic, Ranged",
+                "distance": "Summoner's Range",
+                "target": "Special",
+                "power_roll": "Reason",
+                "tier1": "You summon four signature minions.",
+                "tier2": "You summon five signature minions.",
+                "tier3": "You summon six signature minions.",
+                "effect": "The minions are summoned within distance regardless of your minion maximum and without organizing them into squads. Each newly summoned minion immediately moves up to their speed toward a creature or object.\n\nIf they move adjacent to their target, become targeted by an opportunity attack, or stop moving, they explode, dealing 2 damage to one adjacent creature or object and pushing them 1 square. If a target is affected by two or more minions' explosions, the effects stack. These minions activate no effects upon death, and you gain no essence from their deaths."
+              }
+            },
+            {
+              "name": "Rallying Cry",
+              "value": "Rallying Cry",
+              "description": "Show them what you're made of!",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Essence",
+                "keywords": "Magic, Ranged",
+                "distance": "3 burst",
+                "target": "All Allies",
+                "effect": "Each target chooses between gaining 2 surges or dealing additional damage equal to your Reason on their next strike."
+              }
+            },
+            {
+              "name": "Shields of Essence",
+              "value": "Shields of Essence",
+              "description": "You call forth protective forces to keep you all from harm.",
+              "ability": {
+                "action_type": "Maneuver",
+                "cost": "5 Essence",
+                "keywords": "Magic, Ranged",
+                "distance": "Summoner's Range",
+                "target": "Special",
+                "power_roll": "Reason",
+                "tier1": "Three creatures",
+                "tier2": "Four creatures",
+                "tier3": "Five creatures",
+                "effect": "Until the end of the encounter, each target can use a free triggered action whenever they take damage to reduce the incoming damage by half and then lose this effect."
+              }
+            },
+            {
+              "name": "Summoner's Sword",
+              "value": "Summoner's Sword",
+              "description": "You draw your strength from the army you surround yourself with and summon a hot blade of energy and fervor.",
+              "ability": {
+                "action_type": "Main action",
+                "cost": "5 Essence",
+                "keywords": "Magic, Melee, Strike",
+                "distance": "Melee 3",
+                "target": "One creature or object",
+                "power_roll": "Reason",
+                "tier1": "R damage",
+                "tier2": "2 + R damage",
+                "tier3": "4 + R damage",
+                "effect": "This strike deals an additional 2 damage for each ally adjacent to you."
+              }
             }
           ]
         }

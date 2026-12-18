@@ -71,7 +71,8 @@ test('languages, perks and abilities are asked where the book gives them', () =>
   assert.deepEqual(abil('Censor'), [['signature', 1], ['3-Wrath', 1], ['5-Wrath', 1]]);
   assert.deepEqual(abil('Conduit'), [['signature', 2], ['3-Piety', 1], ['5-Piety', 1]]);
   assert.deepEqual(abil('Tactician'), [['3-Focus', 1], ['5-Focus', 1]], 'signatures come from kits');
-  assert.deepEqual(abil('Summoner'), [], 'no chapter line, nothing asked');
+  assert.deepEqual(abil('Summoner'), [['5-Essence', 1]], 'no signature pick: every summoner has Summoner Strike');
+  assert.deepEqual(abil('Beastheart'), [['signature', 1], ['3-Ferocity', 1], ['5-Ferocity', 1]]);
   const censorSig = kind(classes.find((c) => c.name === 'Censor'), 'ability')[0].options.map((o) => o.name).sort();
   assert.deepEqual(censorSig, ['Back Blasphemer!', 'Every Step... Death!', 'Halt Miscreant!', 'Your Allies Cannot Save You!']);
 });

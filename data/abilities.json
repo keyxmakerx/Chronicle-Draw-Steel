@@ -18185,10 +18185,13 @@
     "description": "Your minions do the work to draw the heat away from your allies.",
     "properties": {
       "category": "class",
-      "type": "ability",
+      "type": "heroic",
       "class": "Summoner",
       "level": 1,
       "action_type": "Free maneuver",
+      "cost": "5 Essence",
+      "cost_amount": 5,
+      "cost_resource": "Essence",
       "keywords": [
         "Magic"
       ],
@@ -18207,10 +18210,13 @@
     "description": "You pierce your foe and repurpose some of that 'fiber of their being' they weren't using.",
     "properties": {
       "category": "class",
-      "type": "ability",
+      "type": "heroic",
       "class": "Summoner",
       "level": 1,
       "action_type": "Main action",
+      "cost": "5 Essence",
+      "cost_amount": 5,
+      "cost_resource": "Essence",
       "keywords": [
         "Magic",
         "Melee",
@@ -18238,10 +18244,13 @@
     "description": "Your minions swell with energy until they can no longer exist in this realm.",
     "properties": {
       "category": "class",
-      "type": "ability",
+      "type": "heroic",
       "class": "Summoner",
       "level": 1,
       "action_type": "Main action",
+      "cost": "5 Essence",
+      "cost_amount": 5,
+      "cost_resource": "Essence",
       "keywords": [
         "Magic",
         "Ranged"
@@ -18363,10 +18372,13 @@
     "description": "Show them what you're made of!",
     "properties": {
       "category": "class",
-      "type": "ability",
+      "type": "heroic",
       "class": "Summoner",
       "level": 1,
       "action_type": "Maneuver",
+      "cost": "5 Essence",
+      "cost_amount": 5,
+      "cost_resource": "Essence",
       "keywords": [
         "Magic",
         "Ranged"
@@ -18413,10 +18425,13 @@
     "description": "You call forth protective forces to keep you all from harm.",
     "properties": {
       "category": "class",
-      "type": "ability",
+      "type": "heroic",
       "class": "Summoner",
       "level": 1,
       "action_type": "Maneuver",
+      "cost": "5 Essence",
+      "cost_amount": 5,
+      "cost_resource": "Essence",
       "keywords": [
         "Magic",
         "Ranged"
@@ -18504,10 +18519,13 @@
     "description": "You draw your strength from the army you surround yourself with and summon a hot blade of energy and fervor.",
     "properties": {
       "category": "class",
-      "type": "ability",
+      "type": "heroic",
       "class": "Summoner",
       "level": 1,
       "action_type": "Main action",
+      "cost": "5 Essence",
+      "cost_amount": 5,
+      "cost_resource": "Essence",
       "keywords": [
         "Magic",
         "Melee",
