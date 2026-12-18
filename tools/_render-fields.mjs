@@ -371,6 +371,19 @@ export const CATEGORIES = [
     ],
   },
   {
+    file: 'class-features.json',
+    slug: 'class-features',
+    name: 'Class Features',
+    icon: 'fa-stairs',
+    columns: [
+      ['class', 'Class', 'string'],
+      ['subclass', 'Subclass', 'string'],
+      ['level', 'Level', 'number'],
+      ['kind', 'Kind', 'string'],
+      ['grants_abilities', 'Grants Abilities', 'string'],
+    ],
+  },
+  {
     file: 'cultures.json',
     slug: 'cultures',
     name: 'Cultures',

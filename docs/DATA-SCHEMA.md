@@ -673,6 +673,23 @@ language that fits). The aspects themselves are in `culture-aspects.json`, for
 reading and for building a campaign's own culture.
 `tools/test-hero-creation-rules.mjs` pins all of this.
 
+## class-features.json
+
+One entry per class or subclass feature, levels 1 to 10, for the nine Heroes Book
+classes. The Beastheart and Summoner have none yet. The feature's rules text is
+the root `description`; abilities stay in `abilities.json` and are referenced.
+
+| Property | Type | Meaning |
+|---|---|---|
+| `class` | string | Class slug, as in `classes.json` |
+| `subclass` | string | A subclass name from `classes.json`, or `""` for a class-wide feature |
+| `domain` | string | Only on censor domain features: the domain, which is not a censor subclass |
+| `level` | number | Level the feature is gained, 1 to 10 |
+| `kind` | string | `feature`, `choice`, `ability choice`, `characteristic increase` or `perk or skill` |
+| `grants_abilities` | array of strings | `abilities.json` slugs the feature grants or offers a pick from; `grants_abilities_display` is its table twin |
+
+`tools/test-class-features.mjs` pins the coverage and the slug references.
+
 ## Widget-only data files
 
 These files have no manifest category, so they are not in Chronicle's reference

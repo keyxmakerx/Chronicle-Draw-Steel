@@ -172,6 +172,18 @@
       ]
     },
     {
+      "slug": "class-features",
+      "name": "Class Features",
+      "icon": "fa-stairs",
+      "fields": [
+        { "key": "class", "label": "Class", "type": "string" },
+        { "key": "subclass", "label": "Subclass", "type": "string" },
+        { "key": "level", "label": "Level", "type": "number" },
+        { "key": "kind", "label": "Kind", "type": "string" },
+        { "key": "grants_abilities_display", "label": "Grants Abilities", "type": "string" }
+      ]
+    },
+    {
       "slug": "cultures",
       "name": "Cultures",
       "icon": "fa-people-roof",
