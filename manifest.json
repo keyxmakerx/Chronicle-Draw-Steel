@@ -56,6 +56,13 @@
       "source": "Project source"
     }
   },
+  "creator_features": {
+    "file": "class-features.json",
+    "field": "features_json",
+    "class_field": "class",
+    "subclass_field": "subclass",
+    "kinds": ["feature"]
+  },
   "crits": [
     {
       "dice": "2d10",
@@ -169,6 +176,18 @@
         { "key": "subclasses_text", "label": "Subclasses", "type": "string" },
         { "key": "kits", "label": "Kits", "type": "number" },
         { "key": "provenance_display", "label": "Provenance Notes", "type": "string" }
+      ]
+    },
+    {
+      "slug": "class-features",
+      "name": "Class Features",
+      "icon": "fa-stairs",
+      "fields": [
+        { "key": "class", "label": "Class", "type": "string" },
+        { "key": "subclass", "label": "Subclass", "type": "string" },
+        { "key": "level", "label": "Level", "type": "number" },
+        { "key": "kind", "label": "Kind", "type": "string" },
+        { "key": "grants_abilities_display", "label": "Grants Abilities", "type": "string" }
       ]
     },
     {
@@ -360,6 +379,17 @@
       "director": true
     },
     {
+      "slug": "malice-features",
+      "name": "Malice Features",
+      "icon": "fa-skull",
+      "fields": [
+        { "key": "group", "label": "Group", "type": "string" },
+        { "key": "cost", "label": "Malice", "type": "number" },
+        { "key": "action_type", "label": "Action", "type": "string" }
+      ],
+      "director": true
+    },
+    {
       "slug": "animal-traits",
       "name": "Animal Traits",
       "icon": "fa-hippo",
@@ -435,6 +465,15 @@
       "icon": "fa-graduation-cap",
       "fields": [
         { "key": "group", "label": "Group", "type": "string" }
+      ]
+    },
+    {
+      "slug": "languages",
+      "name": "Languages",
+      "icon": "fa-language",
+      "fields": [
+        { "key": "group", "label": "Group", "type": "string" },
+        { "key": "spoken_by", "label": "Spoken by", "type": "string" }
       ]
     },
     {

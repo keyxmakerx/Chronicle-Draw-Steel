@@ -1,0 +1,3225 @@
+[
+  {
+    "slug": "angulotls-leapfrog",
+    "name": "Leapfrog",
+    "summary": "Until the end of the round, when an angulotl moves through an inactive angulotl's space, the inactive angulotl can use a free triggered action to jump 3 squares.",
+    "description": "Until the end of the round, when an angulotl moves through an inactive angulotl's space, the inactive angulotl can use a free triggered action to jump 3 squares.",
+    "properties": {
+      "group": "Angulotls",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "angulotls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Angulotls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "angulotls-resonating-croak",
+    "name": "Resonating Croak",
+    "summary": "Each angulotl in the encounter puffs out their throat and starts loudly droning. Any non-angulotl adjacent to an angulotl makes an Intuition test.",
+    "description": "Each angulotl in the encounter puffs out their throat and starts loudly droning. Any non-angulotl adjacent to an angulotl makes an Intuition test.",
+    "properties": {
+      "group": "Angulotls",
+      "cost": 5,
+      "tier1": "5 sonic damage; slowed (EoT)",
+      "tier2": "4 sonic damage",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "angulotls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Angulotls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "angulotls-rainfall",
+    "name": "Rainfall",
+    "summary": "An angulotl calls clouds to cover the encounter map and unleash rain until the end of the round.",
+    "description": "An angulotl calls clouds to cover the encounter map and unleash rain until the end of the round. Any creature or object that is exposed to the sky is wet until the end of the encounter.",
+    "properties": {
+      "group": "Angulotls",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "angulotls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Angulotls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "arixx-burning-maw",
+    "name": "Burning Maw",
+    "summary": "The arixx dribbles acid over their mandibles, causing the next strike they make to gain an edge and deal an extra 3 acid damage.",
+    "description": "The arixx dribbles acid over their mandibles, causing the next strike they make to gain an edge and deal an extra 3 acid damage.",
+    "properties": {
+      "group": "Arixx",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "arixx"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Arixx) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "arixx-geyser",
+    "name": "Geyser",
+    "summary": "The arixx's underground tunnels swell with pressure, causing a sudden influx of hot gas to burst from a 3-square-by-3-square area anywhere on the surface.",
+    "description": "The arixx's underground tunnels swell with pressure, causing a sudden influx of hot gas to burst from a 3-square-by-3-square area anywhere on the surface. Each enemy in the area makes an Agility test.",
+    "properties": {
+      "group": "Arixx",
+      "cost": 5,
+      "tier1": "4 damage; vertical push 5",
+      "tier2": "4 damage; vertical push 3",
+      "tier3": "The target shifts to the nearest unoccupied space outside the area."
+    },
+    "tags": [
+      "malice",
+      "arixx"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Arixx) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "arixx-solo-action",
+    "name": "Solo Action",
+    "summary": "The arixx takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The arixx takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Arixx",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "arixx"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Arixx) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "arixx-earth-sink",
+    "name": "Earth Sink",
+    "summary": "The encounter map suddenly quakes, then begins to sink.",
+    "description": "The encounter map suddenly quakes, then begins to sink. Each creature on the ground who has A < 1 is knocked prone. Until the end of the encounter, each creature who starts their turn on the ground and can't burrow must spend 1 additional square of movement to leave their starting position, or 2 squares if they start their turn prone or underground. A creature who starts and ends their turn in the same space on the ground and can't burrow sinks 1 square into the ground.",
+    "properties": {
+      "group": "Arixx",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "arixx"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Arixx) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ashen-hoarder-relentless-strikes",
+    "name": "Relentless Strikes",
+    "summary": "The ashen hoarder moves up to their speed and can make a free strike against two targets.",
+    "description": "The ashen hoarder moves up to their speed and can make a free strike against two targets.",
+    "properties": {
+      "group": "Ashen Hoarder",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "ashen-hoarder"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Ashen Hoarder) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ashen-hoarder-blade-wall",
+    "name": "Blade Wall",
+    "summary": "The ashen hoarder summons a 10 wall of bones and blades into unoccupied squares within 5 squares of them.",
+    "description": "The ashen hoarder summons a 10 wall of bones and blades into unoccupied squares within 5 squares of them. Each square of the wall has 5 Stamina. An enemy who comes adjacent to the wall for the first time in a round or starts their turn there takes 3 damage.",
+    "properties": {
+      "group": "Ashen Hoarder",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "ashen-hoarder"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Ashen Hoarder) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ashen-hoarder-solo-action",
+    "name": "Solo Action",
+    "summary": "The ashen hoarder takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The ashen hoarder takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Ashen Hoarder",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "ashen-hoarder"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Ashen Hoarder) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ashen-hoarder-bone-storm",
+    "name": "Bone Storm",
+    "summary": "The ashen hoarder launches bone lances into the air, raining them down on enemies and impaling those unlucky enough to be on the receiving end.",
+    "description": "The ashen hoarder launches bone lances into the air, raining them down on enemies and impaling those unlucky enough to be on the receiving end. Each enemy within 20 squares of the ashen hoarder makes an Agility test.",
+    "properties": {
+      "group": "Ashen Hoarder",
+      "cost": 7,
+      "tier1": "14 damage; restrained and bleeding (save ends)",
+      "tier2": "11 damage; bleeding (EoT)",
+      "tier3": "6 damage"
+    },
+    "tags": [
+      "malice",
+      "ashen-hoarder"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Ashen Hoarder) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "basilisks-stone-swim",
+    "name": "Stone Swim",
+    "summary": "A basilisk acting this turn can burrow until the start of their next turn, and moves up to their speed.",
+    "description": "A basilisk acting this turn can burrow until the start of their next turn, and moves up to their speed. They have damage immunity 2 while underground. The basilisk can burrow through stone, but can't drag other creatures underground when they do so. At the start of each of the basilisk's turns, the Director can spend 1 Malice to let the basilisk continue burrowing.",
+    "properties": {
+      "group": "Basilisks",
+      "cost": 3,
+      "cost_text": "3+ Malice"
+    },
+    "tags": [
+      "malice",
+      "basilisks"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Basilisks) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "basilisks-upchuck",
+    "name": "Upchuck",
+    "summary": "The basilisk spits up a chunk of partly digested stone.",
+    "description": "The basilisk spits up a chunk of partly digested stone.",
+    "properties": {
+      "group": "Basilisks",
+      "cost": 5,
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Weapon"
+      ],
+      "distance": "3 cube within 10",
+      "target": "Each enemy in the area",
+      "power_roll": "2d10 + 2",
+      "tier1": "4 damage",
+      "tier2": "4 damage; A < 1 2 damage, prone",
+      "tier3": "4 damage; A < 2 5 damage, prone and can't stand (save ends)",
+      "effect": "The basilisk spits up a chunk of partly digested stone."
+    },
+    "tags": [
+      "malice",
+      "basilisks"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Basilisks) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "basilisks-walleye",
+    "name": "Walleye",
+    "summary": "A basilisk spews reflective spittle across an adjacent vertical surface in a 3-square-by-3-square area.",
+    "description": "A basilisk spews reflective spittle across an adjacent vertical surface in a 3-square-by-3-square area. The basilisk can use their Petrifying Eye Beams ability to target a square in the area, causing the area and distance of that ability to become a 20 x 3 line within 1 square of the wall.",
+    "properties": {
+      "group": "Basilisks",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "basilisks"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Basilisks) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bredbeddle-engreen",
+    "name": "Engreen",
+    "summary": "The bredbeddle's axe lengthens and turns a ghastly green, granting a +1 bonus to the distance of the bredbeddle's melee strikes and the dimensions of their burst area abilities…",
+    "description": "The bredbeddle's axe lengthens and turns a ghastly green, granting a +1 bonus to the distance of the bredbeddle's melee strikes and the dimensions of their burst area abilities until the end of their turn.",
+    "properties": {
+      "group": "Bredbeddle",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "bredbeddle"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bredbeddle) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bredbeddle-shadow-stockade",
+    "name": "Shadow Stockade",
+    "summary": "A ghostly size 1L stockade seeps out from under the bredbeddle's feet to fill an unoccupied square within 10 squares.",
+    "description": "A ghostly size 1L stockade seeps out from under the bredbeddle's feet to fill an unoccupied square within 10 squares. When a size 1L or smaller enemy enters the stockade's square, they are restrained (save ends). When a restrained creature is no longer restrained, the stockade fades away. At the start of each of the bredbeddle's turns, they can slide an active stockade and any creature in it up to 5 squares.",
+    "properties": {
+      "group": "Bredbeddle",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "bredbeddle"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bredbeddle) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bredbeddle-solo-action",
+    "name": "Solo Action",
+    "summary": "The bredbeddle takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The bredbeddle takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Bredbeddle",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "bredbeddle"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bredbeddle) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bredbeddle-green-phantom",
+    "name": "Green Phantom",
+    "summary": "A phantom second bredbeddle phases into view, appearing in an unoccupied space anywhere on the encounter map, then vanishing at the end of the round.",
+    "description": "A phantom second bredbeddle phases into view, appearing in an unoccupied space anywhere on the encounter map, then vanishing at the end of the round. The phantom bredbeddle shares the original bredbeddle's statistics but has 24 Stamina, corruption immunity 10, and can fly. The phantom bredbeddle can take one turn and use any of the bredbeddle's abilities except for villain actions. Only one phantom bredbeddle can be active at a time.",
+    "properties": {
+      "group": "Bredbeddle",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "bredbeddle"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bredbeddle) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bugbears-goblin-malice-features",
+    "name": "Goblin Malice Features",
+    "summary": "The bugbear activates a Malice Feature available to goblins.",
+    "description": "The bugbear activates a Malice Feature available to goblins.",
+    "properties": {
+      "group": "Bugbears",
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "bugbears"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bugbears) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bugbears-grab-iron-ball",
+    "name": "Grab Iron Ball",
+    "summary": "For every 3 Malice spent, one non-minion bugbear acting this turn grabs an iron ball and can use a maneuver to throw it at a creature within 5 squares of them.",
+    "description": "For every 3 Malice spent, one non-minion bugbear acting this turn grabs an iron ball and can use a maneuver to throw it at a creature within 5 squares of them. The creature takes damage equal to 8 - the number of squares the iron ball was thrown, and if they have M < 1, they are slowed (save ends).",
+    "properties": {
+      "group": "Bugbears",
+      "cost": 3,
+      "cost_text": "3+ Malice"
+    },
+    "tags": [
+      "malice",
+      "bugbears"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bugbears) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bugbears-grab-javelin",
+    "name": "Grab Javelin",
+    "summary": "For every 5 Malice spent, one non-minion bugbear acting this turn grabs a javelin and can use a maneuver to throw it at a creature within 5 squares of them.",
+    "description": "For every 5 Malice spent, one non-minion bugbear acting this turn grabs a javelin and can use a maneuver to throw it at a creature within 5 squares of them. The creature takes damage equal to 12 - the number of squares the javelin was thrown, and if they have M < 1, they are bleeding (save ends). While a creature is bleeding this way, any ally of the bugbear within 2 squares of them can use a free maneuver to pull the bleeding creature up to 2 squares.",
+    "properties": {
+      "group": "Bugbears",
+      "cost": 5,
+      "cost_text": "5+ Malice"
+    },
+    "tags": [
+      "malice",
+      "bugbears"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bugbears) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "bugbears-show-them-the-great-fear",
+    "name": "Show Them the Great Fear",
+    "summary": "A bugbear infuses the encounter map with bu'gathic magic.",
+    "description": "A bugbear infuses the encounter map with bu'gathic magic. Until the end of the encounter, all bugbears and allies have their speed doubled and can automatically climb at full speed while moving. Additionally, if the target of any bugbear or ally's strike has I < 1, the target is also frightened (save ends) and must move their speed in a straight line away from the creature who made the strike.",
+    "properties": {
+      "group": "Bugbears",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "bugbears"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Bugbears) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "chimera-defensive-snapping",
+    "name": "Defensive Snapping",
+    "summary": "The chimera takes up a defensive stance. Until the start of their next turn, the chimera can make a free strike against each enemy who comes within 2 squares of them.",
+    "description": "The chimera takes up a defensive stance. Until the start of their next turn, the chimera can make a free strike against each enemy who comes within 2 squares of them.",
+    "properties": {
+      "group": "Chimera",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "chimera"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Chimera) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "chimera-solo-action",
+    "name": "Solo Action",
+    "summary": "The chimera takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The chimera takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Chimera",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "chimera"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Chimera) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "chimera-unstable-terrain",
+    "name": "Unstable Terrain",
+    "summary": "The chimera shakes the ground, causing an eruption of loose rocks and debris that creates three size 2 stone objects anywhere on the encounter map.",
+    "description": "The chimera shakes the ground, causing an eruption of loose rocks and debris that creates three size 2 stone objects anywhere on the encounter map. Each creature adjacent to one or more objects when they appear who has A < 2 takes 5 damage.",
+    "properties": {
+      "group": "Chimera",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "chimera"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Chimera) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "chimera-ashen-clouds",
+    "name": "Ashen Clouds",
+    "summary": "Until the start of the chimera's next turn, all areas of the encounter map are shrouded in a thick cloud of ash.",
+    "description": "Until the start of the chimera's next turn, all areas of the encounter map are shrouded in a thick cloud of ash. All creatures and objects on the map have concealment that the chimera ignores. Additionally, each enemy in the cloud who has I < 1 has line of effect only within 3 squares. The potency of this feature increases by 1 each time it's used.",
+    "properties": {
+      "group": "Chimera",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "chimera"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Chimera) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-soulburn-lvl1",
+    "name": "Soulburn",
+    "summary": "Each demon acting this turn has a double edge on abilities.",
+    "description": "Each demon acting this turn has a double edge on abilities.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 1,
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-abyssal-evolution-lvl1",
+    "name": "Abyssal Evolution",
+    "summary": "A demon minion of your choice transforms into a non-minion horde demon of the same level.",
+    "description": "A demon minion of your choice transforms into a non-minion horde demon of the same level.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 1,
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-abyssal-rift-lvl1",
+    "name": "Abyssal Rift",
+    "summary": "Two size 2 rifts to the Abyssal Wasteland appear at locations of your choice.",
+    "description": "Two size 2 rifts to the Abyssal Wasteland appear at locations of your choice. Any demon can use an abyssal rift as a portal to another abyssal rift in the encounter, moving into any space in one rift and appearing immediately in any unoccupied space in the other rift. A non-demon who enters a rift for the first time in a round or starts their turn there takes corruption damage equal to the level of the highest-level demon on the encounter map. An abyssal rift is an immovable object that has 25 Stamina, damage immunity 2, and holy weakness 5. The rift closes when there are no demons remaining on the encounter map. Additionally, a creature who has the Magic or Psionics skill can make a Reason test or Intuition test as a maneuver while adjacent to a rift to destabilize and close it.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 1,
+      "cost": 7,
+      "tier1": "The rift remains open and regains 5 Stamina.",
+      "tier2": "The rift remains open.",
+      "tier3": "The rift closes."
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-prior-malice-features-lvl10",
+    "name": "Prior Malice Features",
+    "summary": "The demon activates a Malice feature available to demons of level 9 or lower.",
+    "description": "The demon activates a Malice feature available to demons of level 9 or lower.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 10,
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-soul-flense-lvl10",
+    "name": "Soul Flense",
+    "summary": "One demon acting this turn unleashes their pent-up agony and pain on every non-demon in a 5 burst.",
+    "description": "One demon acting this turn unleashes their pent-up agony and pain on every non-demon in a 5 burst. Each target makes a Presence test.\n\nThe demon removes all conditions and effects on themself that can be ended by a saving throw, and transfers all those effects to each creature soul flensed this way.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 10,
+      "cost": 7,
+      "tier1": "10 corruption damage; the target is soul flensed",
+      "tier2": "The target is soul flensed",
+      "tier3": "No effect.",
+      "effect": "The demon removes all conditions and effects on themself that can be ended by a saving throw, and transfers all those effects to each creature soul flensed this way."
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-prior-malice-features-lvl4",
+    "name": "Prior Malice Features",
+    "summary": "The demon activates a Malice feature available to demons of level or lower.",
+    "description": "The demon activates a Malice feature available to demons of level or lower.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 4,
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-abyssal-jaunt-lvl4",
+    "name": "Abyssal Jaunt",
+    "summary": "One demon acting this turn folds space around them, temporarily slipping in and out of the Abyssal Wasteland.",
+    "description": "One demon acting this turn folds space around them, temporarily slipping in and out of the Abyssal Wasteland. Until the start of the demon's next turn, they ignore difficult terrain, can move through solid matter, and don't provoke opportunity attacks by moving. If the demon ends their turn inside solid matter, they are shunted out into the space from which they entered it.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 4,
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-prior-malice-features-lvl7",
+    "name": "Prior Malice Features",
+    "summary": "The demon activates a Malice feature available to demons of level 6 or lower.",
+    "description": "The demon activates a Malice feature available to demons of level 6 or lower.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 7,
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "demons-seeping-blight-lvl7",
+    "name": "Seeping Blight",
+    "summary": "One demon acting this turn expels blight—digested soul juice—onto the ground around them in a 3 burst that lingers until the start of their next turn.",
+    "description": "One demon acting this turn expels blight—digested soul juice—onto the ground around them in a 3 burst that lingers until the start of their next turn. Any enemy who enters the area or starts their turn there takes 6 corruption damage, and has a double bane on power rolls until the start of their next turn.",
+    "properties": {
+      "group": "Demons",
+      "min_level": 7,
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "demons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Demons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "devils-bureaucratic-tape",
+    "name": "Bureaucratic Tape",
+    "summary": "One devil acting this turn uses a signature ability against an adjacent creature. On a tier 3 outcome, the target of the ability has a double bane on strikes (save ends).",
+    "description": "One devil acting this turn uses a signature ability against an adjacent creature. On a tier 3 outcome, the target of the ability has a double bane on strikes (save ends).",
+    "properties": {
+      "group": "Devils",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "devils"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Devils) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "devils-underhanded-tactics",
+    "name": "Underhanded Tactics",
+    "summary": "One or two devils can teleport to a space adjacent to one or more creatures who aren't hidden and make a free strike.",
+    "description": "One or two devils can teleport to a space adjacent to one or more creatures who aren't hidden and make a free strike. For each 2 additional Malice spent on this feature, one additional devil can teleport.",
+    "properties": {
+      "group": "Devils",
+      "cost": 5,
+      "cost_text": "5+ Malice"
+    },
+    "tags": [
+      "malice",
+      "devils"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Devils) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "devils-read-the-small-print",
+    "name": "Read the Small Print",
+    "summary": "Each enemy in the encounter is subject to a bad deal proposed by the devils.",
+    "description": "Each enemy in the encounter is subject to a bad deal proposed by the devils. An enemy must choose between having damage weakness 5 or taking a bane on power rolls. The bad deal lasts until the end of the encounter.",
+    "properties": {
+      "group": "Devils",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "devils"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Devils) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "crucible-dragon-swordfall",
+    "name": "Swordfall",
+    "summary": "While the dragon is flying, they shape themself into a blade and fall.",
+    "description": "While the dragon is flying, they shape themself into a blade and fall. Each creature and object in the dragon's space when they hit the ground and in a 6 x 4 line within 1 square of the dragon takes 7 damage. A creature who takes this damage and has A < 4 takes 4 extra damage per square the dragon fell and is restrained (save ends). A creature not restrained this way can move into the nearest unoccupied space.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Crucible Dragon",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "crucible-dragon-shower-of-blades",
+    "name": "Shower of Blades",
+    "summary": "The dragon shakes loose a cloud of shattered weapons in a 6 x 4 line within 1 square of them. Each creature and object in the area makes an Agility test.",
+    "description": "The dragon shakes loose a cloud of shattered weapons in a 6 x 4 line within 1 square of them. Each creature and object in the area makes an Agility test.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Crucible Dragon",
+      "cost": 5,
+      "tier1": "16 damage; bleeding (save ends)",
+      "tier2": "13 damage; bleeding (EoT)",
+      "tier3": "7 damage"
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "crucible-dragon-solo-action",
+    "name": "Solo Action",
+    "summary": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Crucible Dragon",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "crucible-dragon-meltdown",
+    "name": "Meltdown",
+    "summary": "The dragon superheats the ground across the encounter map until the end of the round.",
+    "description": "The dragon superheats the ground across the encounter map until the end of the round. Any enemy who starts their turn on the ground is slagged as if affected by the dragon's Slag Spew ability.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Crucible Dragon",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "gloom-dragon-dread-and-terror",
+    "name": "Dread and Terror",
+    "summary": "The dragon thickens the fog of their Gloaming Wyrmscale Aura trait and the horrors within it.",
+    "description": "The dragon thickens the fog of their Gloaming Wyrmscale Aura trait and the horrors within it. Each creature in the area takes a bane on strikes made against the dragon until the start of the dragon's next turn.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Gloom Dragon",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "gloom-dragon-doleful-visions",
+    "name": "Doleful Visions",
+    "summary": "The dragon manifests four 2 cubes of nightmarish apparitions anywhere on the encounter map. Each creature in the area when it appears makes an Intuition test.",
+    "description": "The dragon manifests four 2 cubes of nightmarish apparitions anywhere on the encounter map. Each creature in the area when it appears makes an Intuition test.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Gloom Dragon",
+      "cost": 5,
+      "tier1": "14 damage; dazed (save ends)",
+      "tier2": "11 damage; dazed (EoT)",
+      "tier3": "6 damage"
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "gloom-dragon-solo-action",
+    "name": "Solo Action",
+    "summary": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Gloom Dragon",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "gloom-dragon-phantasmagoria",
+    "name": "Phantasmagoria!",
+    "summary": "The dragon summons macabre, disquieting phantasms in a 10 cube within 1 square that lasts until the end of the encounter.",
+    "description": "The dragon summons macabre, disquieting phantasms in a 10 cube within 1 square that lasts until the end of the encounter. Any enemy who enters the area for the first time in a round or starts their turn there takes 6 psychic damage, or 8 psychic damage if they are dragonsealed by the gloom dragon. Additionally, the enemy's Intuition score is treated as 1 lower for the purpose of resisting potencies until the end of the encounter.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Gloom Dragon",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "meteor-dragon-liftoff",
+    "name": "Liftoff",
+    "summary": "The next time the dragon uses their Crescent Claws ability, they can also slide the target up to 5 squares.",
+    "description": "The next time the dragon uses their Crescent Claws ability, they can also slide the target up to 5 squares. If the target is dragonsealed, the dragon can vertical slide them instead.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Meteor Dragon",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "meteor-dragon-solo-action",
+    "name": "Solo Action",
+    "summary": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Meteor Dragon",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "meteor-dragon-starfall",
+    "name": "Starfall",
+    "summary": "The dragon drops stars into five 2 cubes anywhere on the encounter map.",
+    "description": "The dragon drops stars into five 2 cubes anywhere on the encounter map. The area is difficult terrain, and each creature and object in the area when it appears makes an Agility test.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Meteor Dragon",
+      "cost": 5,
+      "tier1": "20 holy damage; slowed (save ends), prone",
+      "tier2": "16 holy damage; slowed (save ends)",
+      "tier3": "10 holy damage"
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "meteor-dragon-event-horizon",
+    "name": "Event Horizon",
+    "summary": "A black hole manifests as a 1 cube within 20 squares of the dragon in an unoccupied space.",
+    "description": "A black hole manifests as a 1 cube within 20 squares of the dragon in an unoccupied space. Each creature who has M < 5 and each object of size 3 or smaller is vertical pulled 2 squares toward the area at the start of each round, ignoring stability. Any creature who starts their turn in the area or any object in the area at the end of the round suffers the effect of the dragon's Voidlight Breath ability, and the black hole disappears.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Meteor Dragon",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "omen-dragon-black-skies",
+    "name": "Black Skies",
+    "summary": "The dragon expands their wings to create a shroud of shadow. Until the start of the dragon's next turn, any strike made against them takes a bane.",
+    "description": "The dragon expands their wings to create a shroud of shadow. Until the start of the dragon's next turn, any strike made against them takes a bane.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Omen Dragon",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "omen-dragon-rise-and-fall",
+    "name": "Rise and Fall",
+    "summary": "The dragon flies up to 10 squares and carries fated souls with them. Each creature in the area of the dragon's Stagnant Wyrmscale Aura trait makes a Presence test.",
+    "description": "The dragon flies up to 10 squares and carries fated souls with them. Each creature in the area of the dragon's Stagnant Wyrmscale Aura trait makes a Presence test.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Omen Dragon",
+      "cost": 5,
+      "tier1": "Vertical pull 10",
+      "tier2": "Vertical pull 6",
+      "tier3": "Vertical pull 4"
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "omen-dragon-solo-action",
+    "name": "Solo Action",
+    "summary": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Omen Dragon",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "omen-dragon-burn-it-right-down",
+    "name": "Burn It Right Down",
+    "summary": "Each edge of the encounter map burns with intangible purple flames until the end of the encounter.",
+    "description": "Each edge of the encounter map burns with intangible purple flames until the end of the encounter. The flames expand by 1 square at the end of every turn. Any enemy takes 5 corruption damage for each square of flames they enter.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Omen Dragon",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "thorn-dragon-cage-of-thorns",
+    "name": "Cage of Thorns",
+    "summary": "A cage of thorns grows around one dragonsealed enemy on the encounter map, making that enemy restrained until the end of their next turn.",
+    "description": "A cage of thorns grows around one dragonsealed enemy on the encounter map, making that enemy restrained until the end of their next turn.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Thorn Dragon",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "thorn-dragon-bramble-barricade",
+    "name": "Bramble Barricade",
+    "summary": "The dragon grows a 10 wall of briars in unoccupied spaces on the encounter map.",
+    "description": "The dragon grows a 10 wall of briars in unoccupied spaces on the encounter map. The wall blocks line of effect for all creatures except the dragon. Each square of the wall has 5 Stamina and fire weakness 5. The area can be moved through but is difficult terrain. Any creature who is force moved into or within the area takes 1 damage for each square of the area entered and is bleeding until the end of their next turn.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Thorn Dragon",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "thorn-dragon-solo-action",
+    "name": "Solo Action",
+    "summary": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The dragon takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Thorn Dragon",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "thorn-dragon-afflictive-overgrowth",
+    "name": "Afflictive Overgrowth",
+    "summary": "The dragon summons poisonous, biting thorns around their foes. Each enemy on the encounter map makes an Agility test.",
+    "description": "The dragon summons poisonous, biting thorns around their foes. Each enemy on the encounter map makes an Agility test.",
+    "properties": {
+      "group": "Dragons",
+      "applies_to": "Thorn Dragon",
+      "cost": 7,
+      "tier1": "12 poison damage; restrained (save ends)",
+      "tier2": "9 poison damage; bleeding (save ends)",
+      "tier3": "5 poison damage; bleeding (EoT)"
+    },
+    "tags": [
+      "malice",
+      "dragons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dragons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "dwarves-breaching-charge",
+    "name": "Breaching Charge",
+    "summary": "A dwarf can destroy one adjacent object or square of wall for each 3 Malice spent.",
+    "description": "A dwarf can destroy one adjacent object or square of wall for each 3 Malice spent. Each enemy adjacent to the destroyed object or square takes the object's Stamina in damage (3 for wood, 6 for stone, or 9 for metal).",
+    "properties": {
+      "group": "Dwarves",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "dwarves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dwarves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "dwarves-rappelling-barrage",
+    "name": "Rappelling Barrage",
+    "summary": "Each dwarf acting this turn can automatically climb at full speed while moving. At any point during this movement, they can make a free strike.",
+    "description": "Each dwarf acting this turn can automatically climb at full speed while moving. At any point during this movement, they can make a free strike.",
+    "properties": {
+      "group": "Dwarves",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "dwarves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dwarves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "dwarves-snaring-line",
+    "name": "Snaring Line",
+    "summary": "Each target makes an Agility test. The snaring line remains until the end of the encounter. Any enemy who moves into the area for the first time in a round or starts their turn…",
+    "description": "Each target makes an Agility test.\n\nThe snaring line remains until the end of the encounter. Any enemy who moves into the area for the first time in a round or starts their turn there must make the test.\n\nSpecial: This ability can't be used by a minion.",
+    "properties": {
+      "group": "Dwarves",
+      "cost": 7,
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Magic",
+        "Ranged"
+      ],
+      "distance": "10 x 1 line within 10",
+      "target": "Each enemy in the area",
+      "tier1": "8 damage; restrained (EoT)",
+      "tier2": "6 damage; slowed (EoT)",
+      "tier3": "No effect.",
+      "effect": "Each target makes an Agility test."
+    },
+    "tags": [
+      "malice",
+      "dwarves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Dwarves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "elementals-elemental-swap",
+    "name": "Elemental Swap",
+    "summary": "Two elementals on the encounter map teleport to swap places, and each has damage immunity 2 until the end of the round.",
+    "description": "Two elementals on the encounter map teleport to swap places, and each has damage immunity 2 until the end of the round.",
+    "properties": {
+      "group": "Elementals",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "elementals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Elementals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "elementals-split",
+    "name": "Split",
+    "summary": "An elemental acting this turn cleaves themself into two separate elementals.",
+    "description": "An elemental acting this turn cleaves themself into two separate elementals. Each elemental has the same statistics as the original, except that each has half the original's current Stamina and is one size smaller. Both elementals can then shift up to their speed.",
+    "properties": {
+      "group": "Elementals",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "elementals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Elementals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "elementals-convocation-of-chaos",
+    "name": "Convocation of Chaos",
+    "summary": "Until the end of the encounter, the target has a +5 bonus to speed and a +5 damage bonus to strikes.",
+    "description": "Until the end of the encounter, the target has a +5 bonus to speed and a +5 damage bonus to strikes. Additionally, whenever an elemental within the target's line of effect uses an ability with \"Convocation\" in the name, the target also gains the effects of that ability.",
+    "properties": {
+      "group": "Elementals",
+      "cost": 7,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Magic",
+        "Ranged"
+      ],
+      "distance": "Ranged 8",
+      "target": "Self or one elemental",
+      "effect": "Until the end of the encounter, the target has a +5 bonus to speed and a +5 damage bonus to strikes. Additionally, whenever an elemental within the target's line of effect uses an ability with \"Convocation\" in the name, the target also gains the effects of that ability."
+    },
+    "tags": [
+      "malice",
+      "elementals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Elementals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "high-elves-chaincast",
+    "name": "Chaincast",
+    "summary": "Until the end of the round, whenever a high elf uses a magic ability, they can use it as if they were occupying the square of another high elf on the encounter map to whom they…",
+    "description": "Until the end of the round, whenever a high elf uses a magic ability, they can use it as if they were occupying the square of another high elf on the encounter map to whom they have line of effect.",
+    "properties": {
+      "group": "High Elves",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "high-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — High Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "high-elves-gift-from-an-accursed-tome",
+    "name": "Gift From an Accursed Tome",
+    "summary": "The high elf chooses a damage type and condition from one of the following combinations: cold damage and slowed, poison damage and weakened, or corruption damage and frightened.",
+    "description": "The high elf chooses a damage type and condition from one of the following combinations: cold damage and slowed, poison damage and weakened, or corruption damage and frightened.\n\nSpecial: This ability can't be used by a minion.",
+    "properties": {
+      "group": "High Elves",
+      "cost": 5,
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "distance": "5 x 1 line within 1",
+      "target": "Each enemy in the area",
+      "power_roll": "2d10 + 2",
+      "tier1": "5 damage; R < 1 chosen condition (save ends)",
+      "tier2": "9 damage; R < 2 chosen condition (save ends)",
+      "tier3": "12 damage; R < 3 chosen condition (save ends)",
+      "effect": "The high elf chooses a damage type and condition from one of the following combinations: cold damage and slowed, poison damage and weakened, or corruption damage and frightened."
+    },
+    "tags": [
+      "malice",
+      "high-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — High Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "high-elves-in-defiance-of-time",
+    "name": "In Defiance of Time",
+    "summary": "Until the end of the round, each high elf in the encounter gains a +4 bonus to speed, and whenever a high elf uses an ability against an enemy, each high elf adjacent to that…",
+    "description": "Until the end of the round, each high elf in the encounter gains a +4 bonus to speed, and whenever a high elf uses an ability against an enemy, each high elf adjacent to that enemy can make a free strike against them.",
+    "properties": {
+      "group": "High Elves",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "high-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — High Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "shadow-elves-watch-me-disappear",
+    "name": "Watch Me Disappear",
+    "summary": "Each shadow elf acting this turn can attempt to hide as a free maneuver if they have concealment.",
+    "description": "Each shadow elf acting this turn can attempt to hide as a free maneuver if they have concealment.",
+    "properties": {
+      "group": "Shadow Elves",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "shadow-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Shadow Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "shadow-elves-extra-dimension",
+    "name": "Extra Dimension",
+    "summary": "When any shadow elf acting this turn makes a strike against a target who has I < 2 in addition to the strike's regular effects, the target is bleeding (save ends) or slowed (save…",
+    "description": "When any shadow elf acting this turn makes a strike against a target who has I < 2 in addition to the strike's regular effects, the target is bleeding (save ends) or slowed (save ends).",
+    "properties": {
+      "group": "Shadow Elves",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "shadow-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Shadow Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "shadow-elves-home-is-where-the-hurt-is",
+    "name": "Home Is Where the Hurt Is",
+    "summary": "The shadow elves synthesize a concentrated pocket manifold reminiscent of Equinox and graft it onto the encounter map.",
+    "description": "The shadow elves synthesize a concentrated pocket manifold reminiscent of Equinox and graft it onto the encounter map. Until the end of the encounter, all creatures can see shadow elves in full color, and shadow elves no longer benefit from their Of the Umbra trait. Additionally, the potency of all shadow elf abilities increases by 2, and any enemy making a saving throw against an effect imposed by a shadow elf ability must roll an 8 or higher as they feel the effect across two worlds.",
+    "properties": {
+      "group": "Shadow Elves",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "shadow-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Shadow Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "wode-elves-forest-network",
+    "name": "Forest Network",
+    "summary": "Each wode elf who ends this turn hidden can shift up to their speed while remaining hidden.",
+    "description": "Each wode elf who ends this turn hidden can shift up to their speed while remaining hidden.",
+    "properties": {
+      "group": "Wode Elves",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "wode-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Wode Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "wode-elves-punishing-regrowth",
+    "name": "Punishing Regrowth",
+    "summary": "Until the end of the round, each wode elf gains an edge on abilities, and their strikes can slide a target up to 2 squares in addition to their usual effects.",
+    "description": "Until the end of the round, each wode elf gains an edge on abilities, and their strikes can slide a target up to 2 squares in addition to their usual effects. If a strike already imposes forced movement, this slide happens after that forced movement. A creature force moved by a wode elf's strike who ends this forced movement in difficult terrain is restrained until the end of their next turn.",
+    "properties": {
+      "group": "Wode Elves",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "wode-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Wode Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "wode-elves-vines-everywhere",
+    "name": "Vines Everywhere",
+    "summary": "Vines rapidly grow across the entire encounter map. Each enemy in the encounter makes an Agility test.",
+    "description": "Vines rapidly grow across the entire encounter map. Each enemy in the encounter makes an Agility test.",
+    "properties": {
+      "group": "Wode Elves",
+      "cost": 7,
+      "tier1": "8 damage; restrained (save ends)",
+      "tier2": "Restrained (EoT)",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "wode-elves"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Wode Elves) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "fossil-cryptic-floor-mosaic",
+    "name": "Floor Mosaic",
+    "summary": "The fossil cryptic slides one creature on the ground up to 5 squares. If the creature is prone, this forced movement ignores stability.",
+    "description": "The fossil cryptic slides one creature on the ground up to 5 squares. If the creature is prone, this forced movement ignores stability.",
+    "properties": {
+      "group": "Fossil Cryptic",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "fossil-cryptic"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Fossil Cryptic) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "fossil-cryptic-solo-action",
+    "name": "Solo Action",
+    "summary": "The fossil cryptic takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The fossil cryptic takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Fossil Cryptic",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "fossil-cryptic"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Fossil Cryptic) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "fossil-cryptic-stone-pillars",
+    "name": "Stone Pillars",
+    "summary": "Two pillars of stone 1 square wide either thrust up out of the ground or jut down from the ceiling anywhere on the encounter map, to a height of up to 5 squares.",
+    "description": "Two pillars of stone 1 square wide either thrust up out of the ground or jut down from the ceiling anywhere on the encounter map, to a height of up to 5 squares. A creature in the area of a pillar before it appears is knocked prone on its surface. If the creature comes into contact with the ceiling above or the floor beneath the pillar and has M < 2 they are restrained (save ends).",
+    "properties": {
+      "group": "Fossil Cryptic",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "fossil-cryptic"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Fossil Cryptic) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "fossil-cryptic-choking-dust",
+    "name": "Choking Dust",
+    "summary": "The air across the encounter map is thick with dust until the end of the encounter.",
+    "description": "The air across the encounter map is thick with dust until the end of the encounter. Each enemy in the dust is suffocating. Additionally, at the end of each round, each enemy in the dust makes a Might test.",
+    "properties": {
+      "group": "Fossil Cryptic",
+      "cost": 10,
+      "tier1": "Until the end of the enemy's next turn, their stability is reduced to 0, and any forced movement effects targeting them gain a +2 bonus to the distance moved.",
+      "tier2": "The enemy's stability is halved (EoT).",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "fossil-cryptic"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Fossil Cryptic) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "giants-hurl-landscape",
+    "name": "Hurl Landscape",
+    "summary": "A giant unearths a structure, hazard, or chunk of the encounter map and launches it to fill the area. Each target makes an Agility test.",
+    "description": "A giant unearths a structure, hazard, or chunk of the encounter map and launches it to fill the area. Each target makes an Agility test.",
+    "properties": {
+      "group": "Giants",
+      "cost": 3,
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Ranged",
+        "Weapon"
+      ],
+      "distance": "4 cube within 10",
+      "target": "Each enemy in the area",
+      "tier1": "18 damage; prone and can't stand (save ends)",
+      "tier2": "14 damage; prone",
+      "tier3": "9 damage",
+      "effect": "A giant unearths a structure, hazard, or chunk of the encounter map and launches it to fill the area. Each target makes an Agility test."
+    },
+    "tags": [
+      "malice",
+      "giants"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Giants) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "giants-bellow",
+    "name": "Bellow",
+    "summary": "Each giant in the encounter takes a deep breath and yells, pushing each creature within 3 squares of them up to 10 squares.",
+    "description": "Each giant in the encounter takes a deep breath and yells, pushing each creature within 3 squares of them up to 10 squares. A creature who can be pushed by more than one giant is pushed by one giant of your choice.",
+    "properties": {
+      "group": "Giants",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "giants"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Giants) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "giants-titanic-tear",
+    "name": "Titanic Tear",
+    "summary": "A giant creates a fissure along the ground, either in a 15 x 2 line within 1 or a 10 x 3 line within 2, and that opens up to a depth of 6 squares.",
+    "description": "A giant creates a fissure along the ground, either in a 15 x 2 line within 1 or a 10 x 3 line within 2, and that opens up to a depth of 6 squares. Each giant in the area can shift into the nearest unoccupied space outside the fissure. Each non-giant in the area makes an Agility test.",
+    "properties": {
+      "group": "Giants",
+      "cost": 7,
+      "tier1": "10 damage; the target falls into the fissure, and is prone and can't stand (EoT)",
+      "tier2": "10 damage; the target is prone and hanging onto the edge of the fissure",
+      "tier3": "The target can shift into the nearest unoccupied space outside the fissure."
+    },
+    "tags": [
+      "malice",
+      "giants"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Giants) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "gnolls-iron-jaws",
+    "name": "Iron Jaws",
+    "summary": "A gnoll acting this turn drops an iron-jawed snare into the area.",
+    "description": "A gnoll acting this turn drops an iron-jawed snare into the area. The first time any enemy moves into the area, they make an Agility test. If they were unaware of the snare, the test takes a bane.\n\nWhile an enemy is bleeding this way, each gnoll in the encounter gains an edge on strikes made against them.",
+    "properties": {
+      "group": "Gnolls",
+      "cost": 3,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Area",
+        "Ranged",
+        "Weapon"
+      ],
+      "distance": "1 cube within 3",
+      "target": "Special",
+      "tier1": "6 damage; bleeding (save ends)",
+      "tier2": "4 damage; bleeding (EoT)",
+      "tier3": "No effect.",
+      "effect": "While an enemy is bleeding this way, each gnoll in the encounter gains an edge on strikes made against them."
+    },
+    "tags": [
+      "malice",
+      "gnolls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Gnolls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "gnolls-bloodpool",
+    "name": "Bloodpool",
+    "summary": "One gnoll minion suddenly explodes into a pool of blood, splattering the area within 3 squares of them.",
+    "description": "One gnoll minion suddenly explodes into a pool of blood, splattering the area within 3 squares of them. Any gnoll who starts their turn in this area deals an extra 5 damage on their next strike before the end of their turn. Once per round, an abyssal hyena who starts their turn in the area turns into a gnoll marauder, keeping their current Stamina.",
+    "properties": {
+      "group": "Gnolls",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "gnolls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Gnolls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "gnolls-echoes-of-laughter",
+    "name": "Echoes of Laughter",
+    "summary": "Until the end of the encounter, the encounter map is encased in a soundscape of laughter and howling.",
+    "description": "Until the end of the encounter, the encounter map is encased in a soundscape of laughter and howling. Each enemy takes a bane on the first power roll they make each round. Whenever a gnoll is killed, this effect is suppressed until the start of the next round.",
+    "properties": {
+      "group": "Gnolls",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "gnolls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Gnolls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "goblins-goblin-mode",
+    "name": "Goblin Mode",
+    "summary": "Each goblin in the encounter gains a +2 bonus to speed until the end of the round.",
+    "description": "Each goblin in the encounter gains a +2 bonus to speed until the end of the round.",
+    "properties": {
+      "group": "Goblins",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "goblins"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Goblins) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "goblins-tiny-stabs",
+    "name": "Tiny Stabs",
+    "summary": "Each enemy in the encounter takes 1 damage for each goblin adjacent to them.",
+    "description": "Each enemy in the encounter takes 1 damage for each goblin adjacent to them.",
+    "properties": {
+      "group": "Goblins",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "goblins"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Goblins) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "goblins-swamp-stink",
+    "name": "Swamp Stink",
+    "summary": "The encounter map is covered in a green mist that lasts until the end of the round, and which can't be dispersed by wind.",
+    "description": "The encounter map is covered in a green mist that lasts until the end of the round, and which can't be dispersed by wind. All areas of the map are difficult terrain for non-goblins, and each non-goblin on the map makes a Might test.",
+    "properties": {
+      "group": "Goblins",
+      "cost": 7,
+      "tier1": "5 poison damage; the creature is weakened until the mist disappears.",
+      "tier2": "The creature is weakened until the mist disappears.",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "goblins"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Goblins) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "griffons-swoop",
+    "name": "Swoop",
+    "summary": "The griffon flies up to their speed, and can make a free strike against each creature who makes an opportunity attack against them during this movement.",
+    "description": "The griffon flies up to their speed, and can make a free strike against each creature who makes an opportunity attack against them during this movement.",
+    "properties": {
+      "group": "Griffons",
+      "cost": 3,
+      "action_type": "Maneuver",
+      "distance": "Self",
+      "target": "Self",
+      "effect": "The griffon flies up to their speed, and can make a free strike against each creature who makes an opportunity attack against them during this movement."
+    },
+    "tags": [
+      "malice",
+      "griffons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Griffons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "griffons-piercing-cry",
+    "name": "Piercing Cry",
+    "summary": "A griffon acting this turn unleashes a hideous screech at one enemy within 5 squares of them, forcing that creature to make an Intuition test.",
+    "description": "A griffon acting this turn unleashes a hideous screech at one enemy within 5 squares of them, forcing that creature to make an Intuition test.",
+    "properties": {
+      "group": "Griffons",
+      "cost": 5,
+      "tier1": "Frightened (save ends)",
+      "tier2": "Frightened (EoT)",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "griffons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Griffons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "griffons-wildwinds",
+    "name": "Wildwinds",
+    "summary": "Winds bluster and blow across the encounter map.",
+    "description": "Winds bluster and blow across the encounter map. Until the end of the encounter, each creature who can't fly or isn't mounted on a flying creature takes a −3 penalty to stability, and any forced movement effect targeting such a creature moves them an additional 5 squares.",
+    "properties": {
+      "group": "Griffons",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "griffons"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Griffons) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hag-casting-curses-and-bodies",
+    "name": "Casting Curses and Bodies",
+    "summary": "The hag utters terrible words that push each enemy within 2 squares of them up to 3 squares.",
+    "description": "The hag utters terrible words that push each enemy within 2 squares of them up to 3 squares.",
+    "properties": {
+      "group": "Hag",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "hag"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hag) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hag-hag-wyrd",
+    "name": "Hag Wyrd",
+    "summary": "After making the power roll, the hag can choose to replace the damage type and condition with lightning damage and dazed, or cold damage and slowed.",
+    "description": "After making the power roll, the hag can choose to replace the damage type and condition with lightning damage and dazed, or cold damage and slowed.",
+    "properties": {
+      "group": "Hag",
+      "cost": 5,
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "distance": "10 x 1 line within 1",
+      "target": "Each enemy in the area",
+      "power_roll": "2d10 + 3",
+      "tier1": "5 fire damage; R < 1 frightened (save ends)",
+      "tier2": "8 fire damage; R < 2 frightened (save ends)",
+      "tier3": "11 fire damage; R < 3 frightened (save ends)",
+      "effect": "After making the power roll, the hag can choose to replace the damage type and condition with lightning damage and dazed, or cold damage and slowed."
+    },
+    "tags": [
+      "malice",
+      "hag"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hag) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hag-solo-action",
+    "name": "Solo Action",
+    "summary": "The hag takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The hag takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Hag",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "hag"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hag) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hag-house-call",
+    "name": "House Call",
+    "summary": "The hag's hut springs to life. It enters the encounter map within 10 squares of the hag if it isn't already there and takes its turn. The hut is size 4, has 75 Stamina and damage…",
+    "description": "The hag's hut springs to life. It enters the encounter map within 10 squares of the hag if it isn't already there and takes its turn. The hut is size 4, has 75 Stamina and damage immunity 3, and has speed 8 from its powerful set of animal legs. This feature can't be used if the hut is reduced to 0 Stamina. In addition to its move action, the house can take only the following main action.\n\nKick (Signature Ability)\nArea, Ranged, Weapon | Main action\nDistance: 2 cube within 2\nTarget: Each enemy in the area\nPower Roll: 2d10 + 3\n≤11: 6 damage; push 3; M < 1 prone\n12-16: 10 damage; push 4; M < 2 prone\n17+: 13 damage; push 5; M < 3 prone",
+    "properties": {
+      "group": "Hag",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "hag"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hag) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hobgoblins-goblin-malice-features",
+    "name": "Goblin Malice Features",
+    "summary": "The hobgoblin activates a Malice Feature available to goblins.",
+    "description": "The hobgoblin activates a Malice Feature available to goblins.",
+    "properties": {
+      "group": "Hobgoblins",
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "hobgoblins"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hobgoblins) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hobgoblins-operation-goblin-mode",
+    "name": "Operation Goblin Mode",
+    "summary": "Each goblin in the encounter gains a +3 bonus to speed until the end of the round.",
+    "description": "Each goblin in the encounter gains a +3 bonus to speed until the end of the round.",
+    "properties": {
+      "group": "Hobgoblins",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "hobgoblins"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hobgoblins) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hobgoblins-operation-tactical-swarm",
+    "name": "Operation Tactical Swarm",
+    "summary": "Each hobgoblin in the encounter shifts up to their speed and can take the Defend main action.",
+    "description": "Each hobgoblin in the encounter shifts up to their speed and can take the Defend main action.",
+    "properties": {
+      "group": "Hobgoblins",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "hobgoblins"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hobgoblins) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "hobgoblins-operation-earth-sear",
+    "name": "Operation Earth Sear",
+    "summary": "Until the end of the round, the ground throughout the encounter map becomes blazing hot.",
+    "description": "Until the end of the round, the ground throughout the encounter map becomes blazing hot. Any enemy takes 1 fire damage for each square of the ground they enter. Any enemy who ends their turn on the ground has fire weakness 2 until the start of their next turn.",
+    "properties": {
+      "group": "Hobgoblins",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "hobgoblins"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Hobgoblins) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "humans-alchemical-device",
+    "name": "Alchemical Device",
+    "summary": "Special: This ability can't be used by a minion.",
+    "description": "Special: This ability can't be used by a minion.",
+    "properties": {
+      "group": "Humans",
+      "cost": 3,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Area",
+        "Magic",
+        "Ranged"
+      ],
+      "distance": "3 cube within 10",
+      "target": "Each enemy and object in the area",
+      "power_roll": "2d10 + 2",
+      "tier1": "4 corruption damage; A < 0 slowed (save ends)",
+      "tier2": "6 corruption damage; A < 1 slowed (save ends)",
+      "tier3": "9 corruption damage; A < 2 restrained (save ends)"
+    },
+    "tags": [
+      "malice",
+      "humans"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Humans) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "humans-exploit-opening",
+    "name": "Exploit Opening",
+    "summary": "Each human acting this turn gains an edge on abilities until the end of their turn, or has a double edge on any ability that targets an enemy affected by a condition.",
+    "description": "Each human acting this turn gains an edge on abilities until the end of their turn, or has a double edge on any ability that targets an enemy affected by a condition.",
+    "properties": {
+      "group": "Humans",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "humans"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Humans) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "humans-staying-power",
+    "name": "Staying Power",
+    "summary": "Each non-minion human in the encounter regains Stamina equal to 5 times their level.",
+    "description": "Each non-minion human in the encounter regains Stamina equal to 5 times their level.",
+    "properties": {
+      "group": "Humans",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "humans"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Humans) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "kingfissure-worm-aftershock",
+    "name": "Aftershock",
+    "summary": "Each creature within 5 squares of the kingfissure worm takes 5 damage, and if they have A < 4 they are knocked prone. The kingfissure worm can use this ability only once per round.",
+    "description": "Each creature within 5 squares of the kingfissure worm takes 5 damage, and if they have A < 4 they are knocked prone. The kingfissure worm can use this ability only once per round.",
+    "properties": {
+      "group": "Kingfissure Worm",
+      "cost": 3,
+      "action_type": "Free triggered action",
+      "distance": "Self",
+      "target": "Self",
+      "trigger": "A creature deals damage to the kingfissure worm or one of their tongues.",
+      "effect": "Each creature within 5 squares of the kingfissure worm takes 5 damage, and if they have A < 4 they are knocked prone. The kingfissure worm can use this ability only once per round."
+    },
+    "tags": [
+      "malice",
+      "kingfissure-worm"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Kingfissure Worm) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "kingfissure-worm-solo-action",
+    "name": "Solo Action",
+    "summary": "The kingfissure worm takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The kingfissure worm takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Kingfissure Worm",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "kingfissure-worm"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Kingfissure Worm) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "kingfissure-worm-spontaneous-regeneration",
+    "name": "Spontaneous Regeneration",
+    "summary": "The kingfissure worm loses 35 Stamina and regrows one tongue, to a maximum of three tongues. The worm is then dazed until the end of their turn.",
+    "description": "The kingfissure worm loses 35 Stamina and regrows one tongue, to a maximum of three tongues. The worm is then dazed until the end of their turn.",
+    "properties": {
+      "group": "Kingfissure Worm",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "kingfissure-worm"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Kingfissure Worm) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "kingfissure-worm-megaquake",
+    "name": "Megaquake",
+    "summary": "Until the end of the next round, each target takes a −3 penalty to stability, treats all terrain as difficult terrain, and takes 10 damage whenever they are knocked prone.",
+    "description": "Until the end of the next round, each target takes a −3 penalty to stability, treats all terrain as difficult terrain, and takes 10 damage whenever they are knocked prone.",
+    "properties": {
+      "group": "Kingfissure Worm",
+      "cost": 7,
+      "action_type": "Main action",
+      "keywords": [
+        "Area",
+        "Weapon"
+      ],
+      "distance": "5 burst",
+      "target": "Each enemy and object in the area",
+      "power_roll": "2d10 + 5",
+      "tier1": "8 damage; M < 3 slide 5",
+      "tier2": "13 damage; M < 4 slide 5",
+      "tier3": "17 damage; M < 5 slide 5",
+      "effect": "Until the end of the next round, each target takes a −3 penalty to stability, treats all terrain as difficult terrain, and takes 10 damage whenever they are knocked prone."
+    },
+    "tags": [
+      "malice",
+      "kingfissure-worm"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Kingfissure Worm) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "kobolds-maniple-tactics",
+    "name": "Maniple Tactics",
+    "summary": "Up to 3 kobolds make a free strike, swaps positions with an adjacent kobold, and then that kobold makes a free strike.",
+    "description": "Up to 3 kobolds make a free strike, swaps positions with an adjacent kobold, and then that kobold makes a free strike.",
+    "properties": {
+      "group": "Kobolds",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "kobolds"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Kobolds) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "kobolds-set-the-initiative",
+    "name": "Set the Initiative",
+    "summary": "Two kobolds take their turns in a row.",
+    "description": "Two kobolds take their turns in a row.",
+    "properties": {
+      "group": "Kobolds",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "kobolds"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Kobolds) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "kobolds-shield-wall",
+    "name": "Shield Wall",
+    "summary": "Until the end of the round, all kobolds with Shield? Shield! impose an additional bane on incoming strikes and abilities.",
+    "description": "Until the end of the round, all kobolds with Shield? Shield! impose an additional bane on incoming strikes and abilities.",
+    "properties": {
+      "group": "Kobolds",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "kobolds"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Kobolds) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lich-soul-sip",
+    "name": "Soul Sip",
+    "summary": "The lich makes a free strike against one enemy within 20 squares. They then gain an edge on their next power roll.",
+    "description": "The lich makes a free strike against one enemy within 20 squares. They then gain an edge on their next power roll.",
+    "properties": {
+      "group": "Lich",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "lich"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lich) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lich-solo-action",
+    "name": "Solo Action",
+    "summary": "The lich takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The lich takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Lich",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "lich"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lich) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lich-spirit-shell",
+    "name": "Spirit Shell",
+    "summary": "The lich summons a swirling cloud of angry spirits to surround them until the start of the next round.",
+    "description": "The lich summons a swirling cloud of angry spirits to surround them until the start of the next round. Any creature who deals damage to the lich with a melee strike while the spirit shell is active makes a Presence test.",
+    "properties": {
+      "group": "Lich",
+      "cost": 5,
+      "tier1": "16 psychic damage, dazed (save ends)",
+      "tier2": "Dazed (save ends)",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "lich"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lich) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lich-cloud-of-deceit",
+    "name": "Cloud of Deceit",
+    "summary": "The lich summons a mind-altering mist, turns invisible until the start of their next turn, and moves up to half their speed.",
+    "description": "The lich summons a mind-altering mist, turns invisible until the start of their next turn, and moves up to half their speed. Each enemy within 20 squares of the lich's starting point who has I < 4 is deceived. While deceived, a creature perceives all allies and enemies as the lich, and perceives the environment as an unfamiliar wasteland corrupted by necrotic blight. If other creatures attempt to communicate with a deceived creature, that creature interprets their words as ghastly taunts in the lich's voice.\n\nThis effect lasts until an affected creature takes damage or an ally uses a main action to shake them out of it. Each time this feature is used during an encounter, the distance of the effect decreases by 5 squares (to a minimum of 5 squares) and the potency increases by 1.",
+    "properties": {
+      "group": "Lich",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "lich"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lich) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lightbenders-silent-prowl",
+    "name": "Silent Prowl",
+    "summary": "Each lightbender acting this turn can teleport up to their speed as a move action and attempt to hide as a free maneuver, all until the start of their next turn.",
+    "description": "Each lightbender acting this turn can teleport up to their speed as a move action and attempt to hide as a free maneuver, all until the start of their next turn.",
+    "properties": {
+      "group": "Lightbenders",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "lightbenders"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lightbenders) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lightbenders-duplicate",
+    "name": "Duplicate",
+    "summary": "Each lightbender acting this turn can create a duplicate lightbender in an unoccupied space adjacent to them.",
+    "description": "Each lightbender acting this turn can create a duplicate lightbender in an unoccupied space adjacent to them. The duplicate is indistinguishable from the lightbender except by supernatural means, has 1 Stamina, and has the lightbender's speed. A duplicate acts on the lightbender's turn but can take only move actions. Once per round before or after using an ability, a lightbender can trade places with any lightbender duplicate.",
+    "properties": {
+      "group": "Lightbenders",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "lightbenders"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lightbenders) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lightbenders-everything-the-light-touches",
+    "name": "Everything the Light Touches",
+    "summary": "Each lightbender in the encounter shines radiantly, distorting the senses of any enemy within 5 squares of them. Each affected enemy makes a Reason test.",
+    "description": "Each lightbender in the encounter shines radiantly, distorting the senses of any enemy within 5 squares of them. Each affected enemy makes a Reason test.",
+    "properties": {
+      "group": "Lightbenders",
+      "cost": 7,
+      "tier1": "The target doesn't have line of effect to any lightbender (save ends).",
+      "tier2": "The target doesn't have line of effect to any lightbender (EoT).",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "lightbenders"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lightbenders) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lizardfolks-net-trap",
+    "name": "Net Trap",
+    "summary": "A lizardfolk acting this turn sets up a net trap into the area.",
+    "description": "A lizardfolk acting this turn sets up a net trap into the area. The first time an enemy steps into a square with a net trap, they make an Agility test. If the creature was unaware of the trap, they take a bane on the test.\n\nAny creature not also restrained by a net trap who is adjacent to a creature restrained by the trap can free them as a maneuver.",
+    "properties": {
+      "group": "Lizardfolks",
+      "cost": 3,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Area",
+        "Ranged",
+        "Weapon"
+      ],
+      "distance": "1 cube within 3",
+      "target": "Special",
+      "tier1": "Restrained (save ends).",
+      "tier2": "Restrained (Eot).",
+      "tier3": "No effect.",
+      "effect": "Any creature not also restrained by a net trap who is adjacent to a creature restrained by the trap can free them as a maneuver."
+    },
+    "tags": [
+      "malice",
+      "lizardfolks"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lizardfolks) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lizardfolks-water-pit",
+    "name": "Water Pit",
+    "summary": "A lizardfolk acting this turn unearths a magical size 2 pit that is 2 squares deep and filled with water.",
+    "description": "A lizardfolk acting this turn unearths a magical size 2 pit that is 2 squares deep and filled with water. Any lizardfolk who moves into, then exits the pit on their turn gains 10 temporary Stamina, regrows their tail if applicable, and ends one effect on them that can be ended by a saving throw. While adjacent to the pit, any creature who can burrow or who has the Nature skill can make a Might test or a Reason test to drain it.",
+    "properties": {
+      "group": "Lizardfolks",
+      "cost": 5,
+      "tier1": "The creature falls into the pit and is knocked prone.",
+      "tier2": "The creature fails to empty the pit.",
+      "tier3": "The pit empties of water."
+    },
+    "tags": [
+      "malice",
+      "lizardfolks"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lizardfolks) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "lizardfolks-flood-the-shores",
+    "name": "Flood the Shores",
+    "summary": "Waist-high water floods the entire encounter map.",
+    "description": "Waist-high water floods the entire encounter map. Any lizardfolk submerged in water gains an edge on abilities and doubles their speed while swimming. If there are no open water pits on the encounter map, the water drains away at the end of the round.",
+    "properties": {
+      "group": "Lizardfolks",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "lizardfolks"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Lizardfolks) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "manticores-uncanny-mimicry",
+    "name": "Uncanny Mimicry",
+    "summary": "The manticore uses their mimicry in an attempt to unnerve one creature within their line of effect.",
+    "description": "The manticore uses their mimicry in an attempt to unnerve one creature within their line of effect. If the target has R < 4, they take a bane on power rolls against the manticore (save ends). Each time this feature is used against the same target during the encounter, its potency decreases by 2.",
+    "properties": {
+      "group": "Manticores",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "manticores"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Manticores) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "manticores-solo-action",
+    "name": "Solo Action",
+    "summary": "The manticore takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The manticore takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Manticores",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "manticores"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Manticores) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "manticores-desperate-howl",
+    "name": "Desperate Howl",
+    "summary": "The manticore lets out an unnerving cry. Each enemy within the manticore's line of effect makes an Intuition test.",
+    "description": "The manticore lets out an unnerving cry. Each enemy within the manticore's line of effect makes an Intuition test.",
+    "properties": {
+      "group": "Manticores",
+      "cost": 5,
+      "tier1": "Frightened (save ends)",
+      "tier2": "Frightened (EoT)",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "manticores"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Manticores) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "manticores-barrage-of-barbs",
+    "name": "Barrage of Barbs",
+    "summary": "The manticore sprays tail spikes across the ground within 5 squares of them.",
+    "description": "The manticore sprays tail spikes across the ground within 5 squares of them. Each enemy in that area who has A < 3 is bleeding (save ends). Additionally, the area is difficult terrain, and any enemy takes 3 poison damage for each square of the area they enter. An enemy who takes 9 poison damage this way on one turn is weakened until the end of the encounter.",
+    "properties": {
+      "group": "Manticores",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "manticores"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Manticores) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "medusas-weakening-glare",
+    "name": "Weakening Glare",
+    "summary": "11 or lower: 6 damage; weakened (EoT); 12-16: 10 damage; weakened (EoT); 17+: 12 damage; weakened (save ends)",
+    "description": "11 or lower: 6 damage; weakened (EoT); 12-16: 10 damage; weakened (EoT); 17+: 12 damage; weakened (save ends)",
+    "properties": {
+      "group": "Medusas",
+      "cost": 4,
+      "action_type": "Main action",
+      "keywords": [
+        "Magic",
+        "Ranged",
+        "Strike"
+      ],
+      "distance": "Ranged 10",
+      "target": "One creature",
+      "power_roll": "2d10 + 4",
+      "tier1": "6 damage; weakened (EoT)",
+      "tier2": "10 damage; weakened (EoT)",
+      "tier3": "12 damage; weakened (save ends)"
+    },
+    "tags": [
+      "malice",
+      "medusas"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Medusas) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "medusas-solo-action",
+    "name": "Solo Action",
+    "summary": "The medusa takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The medusa takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Medusas",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "medusas"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Medusas) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "medusas-ssstop-and-lisssten",
+    "name": "Ssstop and Lisssten",
+    "summary": "At a time of the medusa's choosing, a charmed creature moves up to their speed and makes a free strike against an enemy of the medusa's choice as a free triggered action.",
+    "description": "At a time of the medusa's choosing, a charmed creature moves up to their speed and makes a free strike against an enemy of the medusa's choice as a free triggered action. The creature is then no longer charmed.",
+    "properties": {
+      "group": "Medusas",
+      "cost": 5,
+      "action_type": "Main action",
+      "keywords": [
+        "Magic",
+        "Ranged"
+      ],
+      "distance": "Ranged 10",
+      "target": "Three creatures",
+      "power_roll": "2d10 + 4",
+      "tier1": "I < 2 the target is charmed",
+      "tier2": "I < 3 the target is charmed",
+      "tier3": "I < 4 the target is charmed",
+      "effect": "At a time of the medusa's choosing, a charmed creature moves up to their speed and makes a free strike against an enemy of the medusa's choice as a free triggered action. The creature is then no longer charmed."
+    },
+    "tags": [
+      "malice",
+      "medusas"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Medusas) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "medusas-shatter-victims",
+    "name": "Shatter Victims",
+    "summary": "The medusa causes three stone statues within 10 squares of them to each shatter in a 2-cube explosion.",
+    "description": "The medusa causes three stone statues within 10 squares of them to each shatter in a 2-cube explosion. Each enemy in one of those areas makes a Might test. An enemy restrained or slowed by the medusa's Petrify ability has a double bane on the test.",
+    "properties": {
+      "group": "Medusas",
+      "cost": 7,
+      "tier1": "12 damage; vertical push 3; bleeding (save ends)",
+      "tier2": "10 damage; vertical push 3",
+      "tier3": "6 damage"
+    },
+    "tags": [
+      "malice",
+      "medusas"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Medusas) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "minotaurs-bull-rush",
+    "name": "Bull Rush",
+    "summary": "For each 3 Malice spent, one minotaur acting this turn gains a +4 bonus to speed and ignores difficult terrain until the start of their next turn.",
+    "description": "For each 3 Malice spent, one minotaur acting this turn gains a +4 bonus to speed and ignores difficult terrain until the start of their next turn.",
+    "properties": {
+      "group": "Minotaurs",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "minotaurs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Minotaurs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "minotaurs-cut-the-nonsense",
+    "name": "Cut the... Nonsense!",
+    "summary": "One minotaur acting this turn halves any damage they take, and can use the Knockback maneuver as a free triggered action whenever an enemy comes adjacent to them, all until the…",
+    "description": "One minotaur acting this turn halves any damage they take, and can use the Knockback maneuver as a free triggered action whenever an enemy comes adjacent to them, all until the start of their next turn.",
+    "properties": {
+      "group": "Minotaurs",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "minotaurs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Minotaurs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "minotaurs-bullseye",
+    "name": "Bullseye",
+    "summary": "All minotaurs in the encounter fill the area around them with psychic impressions of feeling lost and isolated.",
+    "description": "All minotaurs in the encounter fill the area around them with psychic impressions of feeling lost and isolated. Each enemy within 5 squares of a minotaur is teleported up to 5 squares and makes an Intuition test.",
+    "properties": {
+      "group": "Minotaurs",
+      "cost": 7,
+      "tier1": "The target has line of effect only within 3 squares and is frightened of all minotaurs (save ends).",
+      "tier2": "The target has line of effect only within 3 squares (EoT).",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "minotaurs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Minotaurs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ogres-shockwave",
+    "name": "Shockwave",
+    "summary": "One ogre acting this turn jumps and lands on their rear, causing a 3 burst shockwave. Each size 1 creature in the area makes a Might test or Agility test.",
+    "description": "One ogre acting this turn jumps and lands on their rear, causing a 3 burst shockwave. Each size 1 creature in the area makes a Might test or Agility test.",
+    "properties": {
+      "group": "Ogres",
+      "cost": 3,
+      "tier1": "5 damage; vertical push 3",
+      "tier2": "4 damage; vertical push 2",
+      "tier3": "Push 1"
+    },
+    "tags": [
+      "malice",
+      "ogres"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Ogres) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ogres-bully",
+    "name": "Bully",
+    "summary": "Each ogre in the encounter shifts up to their speed and can make a free strike. If they can, they gang up on the same target rather than picking different targets.",
+    "description": "Each ogre in the encounter shifts up to their speed and can make a free strike. If they can, they gang up on the same target rather than picking different targets.",
+    "properties": {
+      "group": "Ogres",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "ogres"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Ogres) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "ogres-rampage",
+    "name": "Rampage",
+    "summary": "Until the end of the round, each ogre has damage immunity 5 and deals an extra 5 damage with abilities, and heroic abilities that target any ogre have their Heroic Resource cost…",
+    "description": "Until the end of the round, each ogre has damage immunity 5 and deals an extra 5 damage with abilities, and heroic abilities that target any ogre have their Heroic Resource cost reduced by 1 (to a minimum of 1).",
+    "properties": {
+      "group": "Ogres",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "ogres"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Ogres) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "olothec-solo-action",
+    "name": "Solo Action",
+    "summary": "The olothec takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The olothec takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Olothec",
+      "cost": 4
+    },
+    "tags": [
+      "malice",
+      "olothec"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Olothec) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "olothec-writhing-envelopment",
+    "name": "Writhing Envelopment",
+    "summary": "The olothec can pull a target grabbed this way adjacent to them.",
+    "description": "The olothec can pull a target grabbed this way adjacent to them. While grabbed this way, a target can't make saving throws to end any other effects, and the olothec has a double edge on strikes against them.",
+    "properties": {
+      "group": "Olothec",
+      "cost": 4,
+      "action_type": "Main action",
+      "keywords": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "distance": "Melee 3",
+      "target": "One slimed, transformed, or devolved creature",
+      "power_roll": "2d10 + 4",
+      "tier1": "11 psychic damage; A < 2 grabbed",
+      "tier2": "17 psychic damage; A < 3 grabbed",
+      "tier3": "20 psychic damage; A < 4 grabbed",
+      "effect": "The olothec can pull a target grabbed this way adjacent to them. While grabbed this way, a target can't make saving throws to end any other effects, and the olothec has a double edge on strikes against them."
+    },
+    "tags": [
+      "malice",
+      "olothec"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Olothec) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "olothec-memory-of-chaos",
+    "name": "Memory of Chaos",
+    "summary": "The olothec broadcasts their memory of the universe in its primordial state—a sweeping cacophony of transcendental irrationality and unceasing change.",
+    "description": "The olothec broadcasts their memory of the universe in its primordial state—a sweeping cacophony of transcendental irrationality and unceasing change. Until the end of the encounter, any creature who starts their turn within 3 squares of the olothec and has R < 3 is dazed and slowed until the end of their next turn).",
+    "properties": {
+      "group": "Olothec",
+      "cost": 6
+    },
+    "tags": [
+      "malice",
+      "olothec"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Olothec) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "orcs-overwhelming-march",
+    "name": "Overwhelming March",
+    "summary": "Each orc shifts up to their speed, moving through enemy spaces if they can. Each enemy passed through during this movement makes a Might test.",
+    "description": "Each orc shifts up to their speed, moving through enemy spaces if they can. Each enemy passed through during this movement makes a Might test.",
+    "properties": {
+      "group": "Orcs",
+      "cost": 3,
+      "tier1": "6 damage; prone",
+      "tier2": "4 damage; prone",
+      "tier3": "Push 2"
+    },
+    "tags": [
+      "malice",
+      "orcs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Orcs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "orcs-mohler-trench",
+    "name": "Mohler Trench",
+    "summary": "An orc acting this turn summons 2 mohlers out of the ground, who dig a trench that is a 10 x 1 line within 10 squares when they appear.",
+    "description": "An orc acting this turn summons 2 mohlers out of the ground, who dig a trench that is a 10 x 1 line within 10 squares when they appear. The trench is 2 squares deep and is difficult terrain. The trench can't be created directly underneath creatures.",
+    "properties": {
+      "group": "Orcs",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "orcs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Orcs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "orcs-mohler-cavity",
+    "name": "Mohler Cavity",
+    "summary": "The ground shakes as a group of mohlers dig a 5 cube pit beneath an area where at least one creature is on the ground.",
+    "description": "The ground shakes as a group of mohlers dig a 5 cube pit beneath an area where at least one creature is on the ground. The area is difficult terrain. Each orc in the area can shift into the nearest unoccupied space outside the pit before it is completed. Each nonorc in the area makes an Agility test.",
+    "properties": {
+      "group": "Orcs",
+      "cost": 7,
+      "tier1": "4 damage; the target falls; prone and can't stand (EoT)",
+      "tier2": "4 damage; the target falls",
+      "tier3": "The target can shift into the nearest unoccupied space outside the pit."
+    },
+    "tags": [
+      "malice",
+      "orcs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Orcs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "radenwights-trouser-cut",
+    "name": "Trouser Cut",
+    "summary": "If the target is wearing clothing covering the lower half of their body, they must use a maneuver once to pull that clothing up before they can move.",
+    "description": "If the target is wearing clothing covering the lower half of their body, they must use a maneuver once to pull that clothing up before they can move.\n\nSpecial: This ability can't be used by a minion.",
+    "properties": {
+      "group": "Radenwights",
+      "cost": 3,
+      "action_type": "Main action",
+      "keywords": [
+        "Melee",
+        "Strike",
+        "Weapon"
+      ],
+      "distance": "Melee 1",
+      "target": "One creature",
+      "power_roll": "2d10 + 2",
+      "tier1": "7 damage; push 3",
+      "tier2": "10 damage; push 3, taunted (EoT)",
+      "tier3": "13 damage; push 5, taunted (EoT)",
+      "effect": "If the target is wearing clothing covering the lower half of their body, they must use a maneuver once to pull that clothing up before they can move."
+    },
+    "tags": [
+      "malice",
+      "radenwights"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Radenwights) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "radenwights-rat-race",
+    "name": "Rat Race",
+    "summary": "Each radenwight in the encounter shifts up to their speed.",
+    "description": "Each radenwight in the encounter shifts up to their speed. If a radenwight ends this shift adjacent to one or more radenwights, they can make a melee free strike against each enemy adjacent to them.",
+    "properties": {
+      "group": "Radenwights",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "radenwights"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Radenwights) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "radenwights-rally-the-rodents",
+    "name": "Rally the Rodents",
+    "summary": "A radenwight uses music to coordinate living rats, forming a 10 wall of rats scurrying atop one another into unoccupied spaces anywhere on the encounter map.",
+    "description": "A radenwight uses music to coordinate living rats, forming a 10 wall of rats scurrying atop one another into unoccupied spaces anywhere on the encounter map. The wall doesn't block line of effect for radenwights and their allies, but it does for other creatures as the rats coordinate their movements with the radenwights. Each square of the wall has 10 Stamina.\n\nIf the last radenwight in the encounter dies and the wall is still standing, the rats let out a hideous screech as they disperse. Each enemy on the encounter map makes an Intuition test.",
+    "properties": {
+      "group": "Radenwights",
+      "cost": 7,
+      "tier1": "7 sonic damage; the target can't take a respite activity during their next respite",
+      "tier2": "5 sonic damage",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "radenwights"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Radenwights) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "rivals-work-as-one-lvl1",
+    "name": "Work as One",
+    "summary": "Until the end of the round, each rival can impose a bane on a strike made against an adjacent rival as a free triggered action.",
+    "description": "Until the end of the round, each rival can impose a bane on a strike made against an adjacent rival as a free triggered action.",
+    "properties": {
+      "group": "Rivals",
+      "min_level": 1,
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "rivals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Rivals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "rivals-we-just-do-it-better-lvl1",
+    "name": "We Just Do It Better",
+    "summary": "Until the end of the round, whenever any rival makes a power roll against the target of their Rivalry trait, they roll a d3 and add it to the power roll.",
+    "description": "Until the end of the round, whenever any rival makes a power roll against the target of their Rivalry trait, they roll a d3 and add it to the power roll.",
+    "properties": {
+      "group": "Rivals",
+      "min_level": 1,
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "rivals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Rivals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "rivals-check-out-our-loot-lvl1",
+    "name": "Check Out Our Loot",
+    "summary": "One rival pulls out a magic consumable and hurls it, targeting a 5 x 1 line within 1 square of them or a 3 cube within 10 squares of them.",
+    "description": "One rival pulls out a magic consumable and hurls it, targeting a 5 x 1 line within 1 square of them or a 3 cube within 10 squares of them. Each enemy in the area makes an Agility test. The rival chooses a damage type and a condition for the outcome of the test from one of the following pairs: sonic damage and dazed, poison damage and weakened, or fire damage and frightened.",
+    "properties": {
+      "group": "Rivals",
+      "min_level": 1,
+      "cost": 5,
+      "tier1": "11 damage; the condition affects the target (save ends)",
+      "tier2": "8 damage; the condition affects the target (EoT)",
+      "tier3": "5 damage"
+    },
+    "tags": [
+      "malice",
+      "rivals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Rivals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "rivals-calling-the-shots-lvl1",
+    "name": "Calling the Shots",
+    "summary": "Each rival regains 10 Stamina. Until the end of the round, whenever a rival uses an ability against an enemy, each other rival adjacent to that enemy can make a free strike…",
+    "description": "Each rival regains 10 Stamina. Until the end of the round, whenever a rival uses an ability against an enemy, each other rival adjacent to that enemy can make a free strike against them.",
+    "properties": {
+      "group": "Rivals",
+      "min_level": 1,
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "rivals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Rivals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "rivals-coordinated-takedown-lvl1",
+    "name": "Coordinated Takedown",
+    "summary": "Each rival moves up to their speed and uses a main action or maneuver that doesn't cost Malice.",
+    "description": "Each rival moves up to their speed and uses a main action or maneuver that doesn't cost Malice.",
+    "properties": {
+      "group": "Rivals",
+      "min_level": 1,
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "rivals"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Rivals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "shambling-mound-poisoned-vines",
+    "name": "Poisoned Vines",
+    "summary": "The shambling mound seeps noxious residue from their vines.",
+    "description": "The shambling mound seeps noxious residue from their vines. The next time they use their Vine Lash ability before the end of their next turn, they deal an extra 12 poison damage to each target.",
+    "properties": {
+      "group": "Shambling Mound",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "shambling-mound"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Shambling Mound) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "shambling-mound-frenzy-lash",
+    "name": "Frenzy Lash",
+    "summary": "The shambling mound lashes out at each enemy within 10 squares of them, driving them back or into the air. Each target makes an Agility test.",
+    "description": "The shambling mound lashes out at each enemy within 10 squares of them, driving them back or into the air. Each target makes an Agility test.",
+    "properties": {
+      "group": "Shambling Mound",
+      "cost": 5,
+      "tier1": "7 damage; push 7 or vertical push 3; restrained (save ends)",
+      "tier2": "6 damage; push 5 or vertical push 2",
+      "tier3": "3 damage"
+    },
+    "tags": [
+      "malice",
+      "shambling-mound"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Shambling Mound) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "shambling-mound-solo-action",
+    "name": "Solo Action",
+    "summary": "The shambling mound takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The shambling mound takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Shambling Mound",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "shambling-mound"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Shambling Mound) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "shambling-mound-leeching-wilds",
+    "name": "Leeching Wilds",
+    "summary": "Until the end of the shambling mound's next turn, the area within 10 squares of them is difficult terrain for enemies, and any enemy in the area takes a bane on power rolls.",
+    "description": "Until the end of the shambling mound's next turn, the area within 10 squares of them is difficult terrain for enemies, and any enemy in the area takes a bane on power rolls. Any enemy who starts their turn in the area takes 4 acid damage, and the shambling mound regains an equal amount of Stamina.",
+    "properties": {
+      "group": "Shambling Mound",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "shambling-mound"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Shambling Mound) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "time-raiders-gravity-well",
+    "name": "Gravity Well",
+    "summary": "A time raider acting this turn activates a gravity well in the area.",
+    "description": "A time raider acting this turn activates a gravity well in the area. The gravity well sits at the center of the cube and lasts until the end of the encounter, or until a creature adjacent to the well uses a maneuver to deactivate it. The area is difficult terrain for enemies. Any enemy who ends their turn in the area is pulled up to 4 squares toward the well.",
+    "properties": {
+      "group": "Time Raiders",
+      "cost": 3,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Area",
+        "Psionic",
+        "Ranged",
+        "Weapon"
+      ],
+      "distance": "5 cube within 3",
+      "target": "Special",
+      "effect": "A time raider acting this turn activates a gravity well in the area. The gravity well sits at the center of the cube and lasts until the end of the encounter, or until a creature adjacent to the well uses a maneuver to deactivate it. The area is difficult terrain for enemies. Any enemy who ends their turn in the area is pulled up to 4 squares toward the well."
+    },
+    "tags": [
+      "malice",
+      "time-raiders"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Time Raiders) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "time-raiders-recall-module",
+    "name": "Recall Module",
+    "summary": "Until the end of the round, each time raider gains a +3 bonus to speed, and can teleport up to their speed as a move action.",
+    "description": "Until the end of the round, each time raider gains a +3 bonus to speed, and can teleport up to their speed as a move action.",
+    "properties": {
+      "group": "Time Raiders",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "time-raiders"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Time Raiders) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "time-raiders-psi-cage",
+    "name": "Psi-Cage",
+    "summary": "All time raiders in the encounter collectively create a psionic field over the encounter map, which lasts until the first time raider with the highest Stamina maximum drops to 0…",
+    "description": "All time raiders in the encounter collectively create a psionic field over the encounter map, which lasts until the first time raider with the highest Stamina maximum drops to 0 Stamina or chooses to end the field (no action required). While the field is up, each non-time raider on the map makes a Reason test against this psionic effect at the start of each round.",
+    "properties": {
+      "group": "Time Raiders",
+      "cost": 10,
+      "tier1": "10 psychic damage; slowed (EoT)",
+      "tier2": "7 psychic damage; slowed (EoT)",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "time-raiders"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Time Raiders) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "trolls-foul-spew",
+    "name": "Foul Spew",
+    "summary": "One troll acting this turn spews out a half-digested meal in a 5 x 1 line within 1 square of them.",
+    "description": "One troll acting this turn spews out a half-digested meal in a 5 x 1 line within 1 square of them. Each troll in the area regains 3 Stamina. Each enemy in the area makes a Might test.",
+    "properties": {
+      "group": "Trolls",
+      "cost": 3,
+      "tier1": "12 acid damage; dazed (EoT)",
+      "tier2": "10 acid damage; weakened (EoT)",
+      "tier3": "6 acid damage"
+    },
+    "tags": [
+      "malice",
+      "trolls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Trolls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "trolls-emergency-meal",
+    "name": "Emergency Meal",
+    "summary": "Each troll in the encounter can make a free strike against a creature adjacent to them, and regains Stamina equal to the damage dealt.",
+    "description": "Each troll in the encounter can make a free strike against a creature adjacent to them, and regains Stamina equal to the damage dealt.",
+    "properties": {
+      "group": "Trolls",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "trolls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Trolls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "trolls-bloody-banquet",
+    "name": "Bloody Banquet",
+    "summary": "Each winded troll in the encounter disgorges the contents of their stomach onto the ground around them, creating a 1 burst of foul vomitus that lasts until the end of the encounter.",
+    "description": "Each winded troll in the encounter disgorges the contents of their stomach onto the ground around them, creating a 1 burst of foul vomitus that lasts until the end of the encounter. Each non-troll who enters this area for the first time in a round or starts their turn there takes 5 acid damage. Each troll in the area has a double edge on power rolls.",
+    "properties": {
+      "group": "Trolls",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "trolls"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Trolls) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-ravenous-horde-lvl1",
+    "name": "Ravenous Horde",
+    "summary": "At the end of this round, each hero not already adjacent to one or more undead is beset by two rotting zombies who burst up from the ground to appear in adjacent unoccupied spaces.",
+    "description": "At the end of this round, each hero not already adjacent to one or more undead is beset by two rotting zombies who burst up from the ground to appear in adjacent unoccupied spaces. Each zombie is winded. This feature can't be used two rounds in a row.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 1,
+      "cost": 2
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-paranormal-fling-lvl1",
+    "name": "Paranormal Fling",
+    "summary": "Up to three unattended objects on the encounter map rise to float 1 square off the ground.",
+    "description": "Up to three unattended objects on the encounter map rise to float 1 square off the ground. Each object is then pulled 5 squares toward the nearest enemy within 3 squares of the object.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 1,
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-the-grasping-the-hungry-lvl1",
+    "name": "The Grasping, the Hungry",
+    "summary": "Ravenous and rotting undead arms burst forth from 9 connected squares of a vertical or horizontal surface.",
+    "description": "Ravenous and rotting undead arms burst forth from 9 connected squares of a vertical or horizontal surface. Any creature who ends their turn adjacent to an affected square makes an Agility test.\n\nWhile restrained this way, a creature takes 1d6 damage at the start of each of their turns.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 1,
+      "cost": 5,
+      "tier1": "5 damage; restrained (save ends)",
+      "tier2": "5 damage; restrained (EoT)",
+      "tier3": "5 damage",
+      "effect": "While restrained this way, a creature takes 1d6 damage at the start of each of their turns."
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-dread-march-lvl1",
+    "name": "Dread March",
+    "summary": "Up to four undead in the encounter move up to their speed and can make a free strike.",
+    "description": "Up to four undead in the encounter move up to their speed and can make a free strike. The number of undead affected increases by 1 for each additional Malice spent on this feature. If an undead is reduced to 0 Stamina during this dread march, they don't die until the march is resolved.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 1,
+      "cost": 7,
+      "cost_text": "7+ Malice"
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-prior-malice-features-lvl10",
+    "name": "Prior Malice Features",
+    "summary": "The undead activates a Malice feature available to undead of level 9 or lower.",
+    "description": "The undead activates a Malice feature available to undead of level 9 or lower.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 10,
+      "cost": 2,
+      "cost_text": "2-7+ Malice"
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-death-tax-lvl10",
+    "name": "Death Tax",
+    "summary": "The undead attempts to rend the vitality of their foes.",
+    "description": "The undead attempts to rend the vitality of their foes. Each enemy within 5 squares of the undead makes a Might test.\n\nA target who has fewer Recoveries than they would lose is also weakened (save ends).\n\nSpecial: This ability can't be used by a minion.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 10,
+      "cost": 7,
+      "tier1": "10 corruption damage; the target loses 2 Recoveries",
+      "tier2": "8 corruption damage; the target loses 1 Recovery",
+      "tier3": "5 corruption damage",
+      "effect": "A target who has fewer Recoveries than they would lose is also weakened (save ends)."
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-prior-malice-features-lvl4",
+    "name": "Prior Malice Features",
+    "summary": "The undead activates a Malice feature available to undead of level 3 or lower.",
+    "description": "The undead activates a Malice feature available to undead of level 3 or lower.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 4,
+      "cost": 2,
+      "cost_text": "2-7+ Malice"
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-blood-hunger-lvl4",
+    "name": "Blood Hunger",
+    "summary": "One undead acting this turn uses a signature ability against a creature who is bleeding.",
+    "description": "One undead acting this turn uses a signature ability against a creature who is bleeding. As a free triggered action, each undead within 5 squares of the first undead moves up to their speed and can make a free strike against the same target.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 4,
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-prior-malice-features-lvl7",
+    "name": "Prior Malice Features",
+    "summary": "The undead activates a Malice feature available to undead of level 6 or lower.",
+    "description": "The undead activates a Malice feature available to undead of level 6 or lower.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 7,
+      "cost": 2,
+      "cost_text": "2-7+ Malice"
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "undead-necrotic-rupture-lvl7",
+    "name": "Necrotic Rupture",
+    "summary": "Until the end of the round, whenever an undead is reduced to 0 Stamina, they deal 8 corruption damage to each enemy within 3 squares of them.",
+    "description": "Until the end of the round, whenever an undead is reduced to 0 Stamina, they deal 8 corruption damage to each enemy within 3 squares of them.",
+    "properties": {
+      "group": "Undead",
+      "min_level": 7,
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "undead"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Undead) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "valok-repeater",
+    "name": "Repeater",
+    "summary": "One valok acting this turn takes an additional main action.",
+    "description": "One valok acting this turn takes an additional main action.",
+    "properties": {
+      "group": "Valok",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "valok"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Valok) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "valok-i-was-not-commanded-to-wait",
+    "name": "I Was Not Commanded to Wait",
+    "summary": "At the end of each turn until the end of the round, one valok can either shift up to 2 squares or make a free strike.",
+    "description": "At the end of each turn until the end of the round, one valok can either shift up to 2 squares or make a free strike.",
+    "properties": {
+      "group": "Valok",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "valok"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Valok) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "valok-rapid-logic-overdrive",
+    "name": "Rapid Logic Overdrive",
+    "summary": "Each valok in the encounter can end one effect on them that can be ended by a saving throw, and can move up to their speed (making use of the bonus below).",
+    "description": "Each valok in the encounter can end one effect on them that can be ended by a saving throw, and can move up to their speed (making use of the bonus below). Additionally, until the end of the encounter, all valok deal an extra 5 damage on strikes and gain a +5 bonus to speed. This feature can be activated multiples times, stacking the effects.",
+    "properties": {
+      "group": "Valok",
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "valok"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Valok) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "voiceless-talkers-guise",
+    "name": "Guise",
+    "summary": "One non-minion voiceless talker projects a psionic screen over their body, preventing other creatures from treating them as an enemy until the end of the voiceless talker's next…",
+    "description": "One non-minion voiceless talker projects a psionic screen over their body, preventing other creatures from treating them as an enemy until the end of the voiceless talker's next turn.",
+    "properties": {
+      "group": "Voiceless Talkers",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "voiceless-talkers"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Voiceless Talkers) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "voiceless-talkers-memory-thief",
+    "name": "Memory Thief",
+    "summary": "Special: This ability can't be used by a minion.",
+    "description": "Special: This ability can't be used by a minion.",
+    "properties": {
+      "group": "Voiceless Talkers",
+      "cost": 5,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Psionic",
+        "Ranged"
+      ],
+      "distance": "Ranged 5",
+      "target": "One creature",
+      "power_roll": "2d10 + 3",
+      "tier1": "6 psychic damage; R < 1 the target can't treat their allies as allies (save ends)",
+      "tier2": "10 psychic damage; R < 2 the target perceives their allies as enemies (save ends)",
+      "tier3": "13 psychic damage; R < 3 the target perceives their allies as enemies (save ends)"
+    },
+    "tags": [
+      "malice",
+      "voiceless-talkers"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Voiceless Talkers) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "voiceless-talkers-evolutionary-circuit",
+    "name": "Evolutionary Circuit",
+    "summary": "All voiceless talkers link their minds, creating a circuit that empowers them while two or more voiceless talkers remain in the encounter.",
+    "description": "All voiceless talkers link their minds, creating a circuit that empowers them while two or more voiceless talkers remain in the encounter. While this circuit is active, any psionic strike made by a voiceless talker deals an extra 5 damage. Additionally, when a non-minion voiceless talker takes damage, they can use a free triggered action to swap places with any voiceless talker minion on the encounter map. The minion takes the damage instead.",
+    "properties": {
+      "group": "Voiceless Talkers",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "voiceless-talkers"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Voiceless Talkers) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-reconstitute-lvl1",
+    "name": "Reconstitute",
+    "summary": "One war dog acting this turn tears apart a nearby corpse of a humanoid and incorporates its body parts into their own. The war dog regains Stamina equal to 5 times their level.",
+    "description": "One war dog acting this turn tears apart a nearby corpse of a humanoid and incorporates its body parts into their own. The war dog regains Stamina equal to 5 times their level.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 1,
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-fire-for-effect-lvl1",
+    "name": "Fire for Effect",
+    "summary": "Each target makes an Agility test. The same condition is imposed on each affected target.",
+    "description": "Each target makes an Agility test. The same condition is imposed on each affected target.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 1,
+      "cost": 5,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Area",
+        "Magic",
+        "Ranged"
+      ],
+      "distance": "4 cube within 10",
+      "target": "Each creature in the area",
+      "tier1": "5 fire damage; slowed or weakened (save ends)",
+      "tier2": "5 fire damage; slowed or weakened (EoT)",
+      "tier3": "5 fire damage",
+      "effect": "Each target makes an Agility test. The same condition is imposed on each affected target."
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-fodder-run-lvl1",
+    "name": "Fodder Run",
+    "summary": "Each war dog minion in the encounter shifts up to their speed and can make a free strike. A minion who does so is then reduced to 0 Stamina.",
+    "description": "Each war dog minion in the encounter shifts up to their speed and can make a free strike. A minion who does so is then reduced to 0 Stamina.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 1,
+      "cost": 7
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-prior-malice-features-lvl10",
+    "name": "Prior Malice Features",
+    "summary": "The war dog activates a Malice feature available to war dogs of level 9 or lower.",
+    "description": "The war dog activates a Malice feature available to war dogs of level 9 or lower.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 10,
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-cry-havoc-lvl10",
+    "name": "Cry Havoc",
+    "summary": "Each war dog within distance deals an extra 15 damage with strikes until the end of their next turn.",
+    "description": "Each war dog within distance deals an extra 15 damage with strikes until the end of their next turn. Additionally, they end any effect on them that can be ended by a saving throw or that ends at the end of their turn, then shift up to their speed and can make a free strike.\n\nSpecial: This ability can't be used by a minion.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 10,
+      "cost": 7,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Area",
+        "Magic"
+      ],
+      "distance": "3 burst",
+      "target": "Each enemy in the area",
+      "power_roll": "2d10 + 5",
+      "tier1": "7 psychic damage",
+      "tier2": "11 psychic damage; P < 4 frightened (save ends)",
+      "tier3": "14 psychic damage; P < 5 frightened (save ends)",
+      "effect": "Each war dog within distance deals an extra 15 damage with strikes until the end of their next turn. Additionally, they end any effect on them that can be ended by a saving throw or that ends at the end of their turn, then shift up to their speed and can make a free strike."
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-prior-malice-features-lvl4",
+    "name": "Prior Malice Features",
+    "summary": "The war dog activates a Malice feature available to war dogs of level 3 or lower.",
+    "description": "The war dog activates a Malice feature available to war dogs of level 3 or lower.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 4,
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-loyalty-unto-death-lvl4",
+    "name": "Loyalty Unto Death",
+    "summary": "Each target who has a loyalty collar shifts up to their speed, then is reduced to 0 Stamina.",
+    "description": "Each target who has a loyalty collar shifts up to their speed, then is reduced to 0 Stamina. After each target's Loyalty Collar trait is resolved, each enemy adjacent to either target makes a Presence test.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 4,
+      "cost": 5,
+      "action_type": "Maneuver",
+      "keywords": [
+        "Magic",
+        "Ranged"
+      ],
+      "distance": "Ranged 10",
+      "target": "Two war dogs",
+      "tier1": "Push 4; the enemy is frightened of the nearest non-minion war dog (save ends)",
+      "tier2": "Push 2; the enemy is frightened of the nearest non-minion war dog (EoT)",
+      "tier3": "Push 2",
+      "effect": "Each target who has a loyalty collar shifts up to their speed, then is reduced to 0 Stamina. After each target's Loyalty Collar trait is resolved, each enemy adjacent to either target makes a Presence test."
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-prior-malice-features-lvl7",
+    "name": "Prior Malice Features",
+    "summary": "The war dog activates a Malice feature available to war dogs of level 6 or lower.",
+    "description": "The war dog activates a Malice feature available to war dogs of level 6 or lower.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 7,
+      "cost": 3,
+      "cost_text": "3-7 Malice"
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "war-dogs-alchemical-cloud-lvl7",
+    "name": "Alchemical Cloud",
+    "summary": "A bank of choking chemicals sweeps across the area of the encounter map. Each enemy in the encounter makes a Might test.",
+    "description": "A bank of choking chemicals sweeps across the area of the encounter map. Each enemy in the encounter makes a Might test.",
+    "properties": {
+      "group": "War Dogs",
+      "min_level": 7,
+      "cost": 7,
+      "tier1": "8 poison damage; dazed (EoT)",
+      "tier2": "7 poison damage; weakened (EoT)",
+      "tier3": "4 poison damage"
+    },
+    "tags": [
+      "malice",
+      "war-dogs"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — War Dogs) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "werewolf-blood-in-their-eyes",
+    "name": "Blood In Their Eyes",
+    "summary": "The werewolf gains 10 temporary Stamina and a +3 bonus to speed until the end of their turn.",
+    "description": "The werewolf gains 10 temporary Stamina and a +3 bonus to speed until the end of their turn. The werewolf can't use this feature if they took any holy damage since ending their last turn.",
+    "properties": {
+      "group": "Werewolf",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "werewolf"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Werewolf) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "werewolf-solo-action",
+    "name": "Solo Action",
+    "summary": "The werewolf takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "description": "The werewolf takes an additional main action on their turn. They can use this feature even if they are dazed.",
+    "properties": {
+      "group": "Werewolf",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "werewolf"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Werewolf) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "werewolf-moonfall",
+    "name": "Moonfall",
+    "summary": "Until the end of the encounter, the encounter map turns to night and the moon appears impossibly huge in the sky.",
+    "description": "Until the end of the encounter, the encounter map turns to night and the moon appears impossibly huge in the sky. The werewolf can take an additional move action or maneuver on each of their turns while they have line of effect to the moon. Any creature who ends their turn with line of effect to the moon with 1 or more rage gains 2 rag.",
+    "properties": {
+      "group": "Werewolf",
+      "cost": 10
+    },
+    "tags": [
+      "malice",
+      "werewolf"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Werewolf) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "wyverns-simmering-anger",
+    "name": "Simmering Anger",
+    "summary": "One wyvern in the encounter can make a free strike against each enemy adjacent to them.",
+    "description": "One wyvern in the encounter can make a free strike against each enemy adjacent to them.",
+    "properties": {
+      "group": "Wyverns",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "wyverns"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Wyverns) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "wyverns-boiling-fury",
+    "name": "Boiling Fury",
+    "summary": "Until the end of the round, each wyvern in the encounter has a double edge on strikes and can use their signature ability instead of a free strike when making opportunity attacks.",
+    "description": "Until the end of the round, each wyvern in the encounter has a double edge on strikes and can use their signature ability instead of a free strike when making opportunity attacks.",
+    "properties": {
+      "group": "Wyverns",
+      "cost": 5
+    },
+    "tags": [
+      "malice",
+      "wyverns"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Wyverns) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "wyverns-overflowing-rage",
+    "name": "Overflowing Rage",
+    "summary": "Every wyvern's anger fills the encounter map with a thick miasma of hatred. Each enemy in the encounter makes an Intuition test.",
+    "description": "Every wyvern's anger fills the encounter map with a thick miasma of hatred. Each enemy in the encounter makes an Intuition test.",
+    "properties": {
+      "group": "Wyverns",
+      "cost": 7,
+      "tier1": "The target is taunted by the nearest creature or object (save ends). While the target is taunted this way, power rolls against them have a double edge.",
+      "tier2": "The target is taunted by the nearest creature or object (save ends).",
+      "tier3": "No effect."
+    },
+    "tags": [
+      "malice",
+      "wyverns"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Wyverns) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "brutal-effectiveness",
+    "name": "Brutal Effectiveness",
+    "summary": "The monster digs into the enemy's weak spot. The next ability the monster uses with a potency has that potency increased by 1.",
+    "description": "The monster digs into the enemy's weak spot. The next ability the monster uses with a potency has that potency increased by 1.",
+    "properties": {
+      "group": "",
+      "cost": 3
+    },
+    "tags": [
+      "malice",
+      "general"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics — Malice) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "malicious-strike",
+    "name": "Malicious Strike",
+    "summary": "The monster pours all their animosity into their attack.",
+    "description": "The monster pours all their animosity into their attack. Their next strike deals extra damage to one target equal to the monster's highest characteristic score. The extra damage increases by 1 for each additional Malice spent on this feature (to a maximum of three times the monster's highest characteristic). This feature can't be used two rounds in a row, even by different monsters.",
+    "properties": {
+      "group": "",
+      "cost": 5,
+      "cost_text": "5+ Malice"
+    },
+    "tags": [
+      "malice",
+      "general"
+    ],
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics — Malice) (mcdm.monsters.v1), via Steel Compendium"
+  }
+]

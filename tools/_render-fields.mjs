@@ -371,6 +371,19 @@ export const CATEGORIES = [
     ],
   },
   {
+    file: 'class-features.json',
+    slug: 'class-features',
+    name: 'Class Features',
+    icon: 'fa-stairs',
+    columns: [
+      ['class', 'Class', 'string'],
+      ['subclass', 'Subclass', 'string'],
+      ['level', 'Level', 'number'],
+      ['kind', 'Kind', 'string'],
+      ['grants_abilities', 'Grants Abilities', 'string'],
+    ],
+  },
+  {
     file: 'cultures.json',
     slug: 'cultures',
     name: 'Cultures',
@@ -567,6 +580,18 @@ export const CATEGORIES = [
     ],
   },
   {
+    file: 'malice-features.json',
+    slug: 'malice-features',
+    name: 'Malice Features',
+    icon: 'fa-skull',
+    director: true,
+    columns: [
+      ['group', 'Group', 'string'],
+      ['cost', 'Malice', 'number'],
+      ['action_type', 'Action', 'string'],
+    ],
+  },
+  {
     file: 'animal-traits.json',
     slug: 'animal-traits',
     name: 'Animal Traits',
@@ -659,6 +684,18 @@ export const CATEGORIES = [
     name: 'Skills',
     icon: 'fa-graduation-cap',
     columns: [['group', 'Group', 'string']],
+  },
+  {
+    file: 'languages.json',
+    slug: 'languages',
+    name: 'Languages',
+    icon: 'fa-language',
+    // foundry_key is the Draw Steel system's language key, for sync; it is
+    // not a column.
+    columns: [
+      ['group', 'Group', 'string'],
+      ['spoken_by', 'Spoken by', 'string'],
+    ],
   },
   {
     file: 'ability-keywords.json',

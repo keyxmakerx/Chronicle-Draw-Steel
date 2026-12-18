@@ -1151,6 +1151,14 @@ var DrawSteelStatblock = (function () {
     '.ds-statblock-panel.is-arriving{animation:sbx-arrive var(--dur-standard,200ms) var(--ease-out,cubic-bezier(.16,1,.3,1)) both}',
     'html[data-motion="off"] .ds-statblock-panel.is-arriving,html[data-motion="calm"] .ds-statblock-panel.is-arriving,html[data-cz-reduce] .ds-statblock-panel.is-arriving,html[data-view-motion="calm"] .ds-statblock-panel.is-arriving{animation:none}',
     '@media (prefers-reduced-motion:reduce){.ds-statblock-panel.is-arriving{animation:none}}',
+    '.sbx-mal{margin-top:12px}',
+    '.sbx-mal-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-standard,200ms) var(--ease-out,cubic-bezier(.16,1,.3,1))}',
+    '.sbx-mal-body.is-open{grid-template-rows:1fr}',
+    '.sbx-mal-in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s linear var(--dur-standard,200ms)}',
+    '.sbx-mal-body.is-open .sbx-mal-in{visibility:visible;transition-delay:0s}',
+    '.sbx-mal-h{margin:12px 0 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-secondary,#4b5563)}',
+    '@media (prefers-reduced-motion:reduce){.sbx-mal-body,.sbx-mal-in{transition:none}}',
+    'html[data-motion="off"] .sbx-mal-body,html[data-motion="calm"] .sbx-mal-body,html[data-cz-reduce] .sbx-mal-body,html[data-view-motion="calm"] .sbx-mal-body,html[data-motion="off"] .sbx-mal-in,html[data-motion="calm"] .sbx-mal-in,html[data-cz-reduce] .sbx-mal-in,html[data-view-motion="calm"] .sbx-mal-in{transition:none}',
     '.sbx-pub{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--color-border,#e5e7eb);border-radius:var(--shape-r-ctl,8px);background:var(--color-bg-tertiary,#f3f4f6);font-size:14px}',
     '.sbx-msg{font-size:13px;color:var(--color-text-secondary,#4b5563)}',
     '.sbx-msg:empty{display:none}',
@@ -1451,6 +1459,78 @@ var DrawSteelStatblock = (function () {
     return f;
   }
 
+  // ── Malice features on a creature page (Director only) ───────────────────
+
+  // maliceForms are the plural spellings a keyword can take in a group's name:
+  // "Goblin" is "Goblins", "Dwarf" is "Dwarves", "Fey" stays itself.
+  function maliceForms(k) {
+    var w = slug(k), out = [w, w + 's', w + 'es'];
+    if (/y$/.test(w)) out.push(w.slice(0, -1) + 'ies');
+    if (/fe?$/.test(w)) out.push(w.replace(/fe?$/, 'ves'));
+    return out;
+  }
+
+  // maliceGroup names the monster group whose Malice features a page gets: the
+  // book entry's group when the page was copied from it, else the first
+  // keyword that spells a group the features file has. '' when neither.
+  function maliceGroup(fields, monsters, features) {
+    var src = bookSource(fields);
+    if (src) {
+      var m = findBySlug(unwrap(monsters), src);
+      var g = m && m.properties && m.properties.group;
+      if (g) return String(g);
+    }
+    var groups = {}, order = [];
+    unwrap(features).forEach(function (x) {
+      var n = x && x.properties && x.properties.group;
+      if (n && !groups[slug(n)]) { groups[slug(n)] = String(n); order.push(slug(n)); }
+    });
+    var kws = parseList(fields && fields.keywords);
+    for (var i = 0; i < kws.length; i++) {
+      var forms = maliceForms(kws[i]);
+      for (var j = 0; j < forms.length; j++) if (groups[forms[j]]) return groups[forms[j]];
+    }
+    return '';
+  }
+
+  // maliceFeatures splits the features file into the group's own and the two
+  // basic ones every monster has (group "").
+  function maliceFeatures(features, group) {
+    var own = [], basic = [];
+    unwrap(features).forEach(function (x) {
+      var g = x && x.properties ? String(x.properties.group || '') : null;
+      if (g === null) return;
+      if (g === '') basic.push(x);
+      else if (group && slug(g) === slug(group)) own.push(x);
+    });
+    return { own: own, basic: basic };
+  }
+
+  // maliceAbility shapes one feature for abilityHtml: the cost, action type
+  // and who it is for sit where an ability's kind sits.
+  function maliceAbility(x) {
+    var p = x.properties || {}, bits = [];
+    bits.push(p.cost_text ? String(p.cost_text) : (num(p.cost) !== null ? p.cost + ' Malice' : ''));
+    if (p.action_type) bits.push(String(p.action_type));
+    if (num(p.min_level) !== null) bits.push('Level ' + p.min_level + '+');
+    if (p.applies_to) bits.push(String(p.applies_to));
+    return {
+      name: x.name, type: 'malice', label: bits.filter(Boolean).join(' · '),
+      keywords: p.keywords, distance: p.distance, target: p.target, trigger: p.trigger,
+      power_roll: p.power_roll, tier1: p.tier1, tier2: p.tier2, tier3: p.tier3,
+      effect: p.effect || x.description || x.summary
+    };
+  }
+
+  // maliceBodyHtml is the folded content: the group's features, then the basic
+  // two under their own small heading. '' when there is nothing to show.
+  function maliceBodyHtml(set, group, ref) {
+    if (!set || !set.own.length) return '';
+    var draw = function (list) { return list.map(function (x) { return abilityHtml(maliceAbility(x), { ref: ref }); }).join(''); };
+    return '<h4 class="sbx-mal-h">' + esc(group) + '</h4>' + draw(set.own) +
+      (set.basic.length ? '<h4 class="sbx-mal-h">Basic Malice features</h4>' + draw(set.basic) : '');
+  }
+
   return {
     apiFetch: apiFetch,
     getJSON: getJSON,
@@ -1481,6 +1561,9 @@ var DrawSteelStatblock = (function () {
     compareHtml: compareHtml,
     abilityHtml: abilityHtml,
     abilityByKey: abilityByKey,
+    maliceGroup: maliceGroup,
+    maliceFeatures: maliceFeatures,
+    maliceBodyHtml: maliceBodyHtml,
     rollTier: rollTier,
     rollButtonHtml: rollButtonHtml,
     mark: mark,
@@ -2109,6 +2192,8 @@ function StatblockPanel(el, config) {
   this.forms = { list: [], shown: [], current: '', loaded: false, error: false, saving: false, tab: '', msg: '', msgKind: '' };
   // vr is what this page is to variants: a recipe, a variant, an original.
   this.vr = { loaded: false, doc: null, kids: [], recipes: null, open: '', pick: '', msg: '', msgHtml: '', msgKind: '', saving: false };
+  // mal is the Director's Malice features for this creature's group.
+  this.mal = { open: false, set: null, group: '', tried: false };
   var rahOpen = false;
   try { rahOpen = window.localStorage.getItem(RAH_KEY) === '1'; } catch (e) { rahOpen = false; }
   this.rah = { open: rahOpen, items: [], who: '', unfolded: {} };
@@ -2222,11 +2307,51 @@ StatblockPanel.prototype.render = function () {
     body = this.sourceHtml() + this.withRules(name, S.html(name, f, { ref: this.ref, refs: this.refs, book: this.bookProps(), picture: S.pictures(this.entity), key: this.isGM, roll: this.playShown() }));
   }
   this.el.innerHTML = '<div class="sbx-wrap">' + bar + pub + this.tabsHtml() + '<div class="sbx-msg" role="status" aria-live="polite"></div>' + this.playHtml() + body +
+    (!form ? this.maliceHtml() : '') +
     (this.isGM && !form ? '<div data-sbx-fvtt-box>' + S.foundryHtml(f, this.fvtt) + '</div>' + this.variantsHtml() : '') + '</div>';
   this.arrive();
   this.bind();
   if (this.ref && this.ref.bindCards && !this._unbindCards) this._unbindCards = this.ref.bindCards(this.el);
-  if (!form) this.loadBook();
+  if (!form) { this.loadBook(); this.loadMalice(); }
+};
+
+// maliceHtml is the Director's folded Malice features section; '' for a player
+// and when the creature's group has none.
+StatblockPanel.prototype.maliceHtml = function () {
+  var S = DrawSteelStatblock, m = this.mal;
+  if (!this.isGM || !m.set) return '';
+  var body = S.maliceBodyHtml(m.set, m.group, this.ref);
+  if (!body) return '';
+  var id = 'sbx-mal-' + S.esc(this.eid);
+  return '<div class="sbx-mal"><button type="button" class="sbx-word" data-sbx-act="malice" aria-expanded="' + (m.open ? 'true' : 'false') + '" aria-controls="' + id + '">Malice features</button>' +
+    '<div class="sbx-mal-body' + (m.open ? ' is-open' : '') + '" id="' + id + '"><div class="sbx-mal-in">' + body + '</div></div></div>';
+};
+
+// loadMalice reads the features once, only for the Director, and quietly: a
+// failed read leaves the section out and the stat block as it is.
+StatblockPanel.prototype.loadMalice = function () {
+  var self = this, S = DrawSteelStatblock, m = this.mal;
+  if (!this.isGM || m.tried || !this.cid) return;
+  m.tried = true;
+  var base = '/campaigns/' + encodeURIComponent(this.cid) + '/systems/drawsteel/data/';
+  var f = this.fields();
+  var mon = S.bookSource(f) ? S.getJSON(base + 'monsters.json').catch(function () { return null; }) : Promise.resolve(null);
+  Promise.all([mon, S.getJSON(base + 'malice-features.json')]).then(function (r) {
+    var group = S.maliceGroup(f, r[0], r[1]);
+    if (!group) return;
+    m.group = group;
+    m.set = S.maliceFeatures(r[1], group);
+    if (!self.editor) self.render();
+  }).catch(function () { /* no section, the stat block stands */ });
+};
+
+// toggleMalice opens or folds the section in place, so the height animates.
+StatblockPanel.prototype.toggleMalice = function () {
+  var m = this.mal;
+  m.open = !m.open;
+  var btn = this.el.querySelector('[data-sbx-act="malice"]'), body = this.el.querySelector('.sbx-mal-body');
+  if (btn) btn.setAttribute('aria-expanded', String(m.open));
+  if (body) body.classList.toggle('is-open', m.open);
 };
 
 // withRules sets the Rules at hand tab and drawer beside a drawn stat block.
@@ -3413,6 +3538,7 @@ StatblockPanel.prototype.bind = function () {
       else if (which === 'form-show') self.toggleShown();
       else if (which === 'form-remove') self.removeForm();
       else if (which === 'rah') self.toggleRules();
+      else if (which === 'malice') self.toggleMalice();
       else { self.publishOpen = !self.publishOpen; self.render(); }
       return;
     }
