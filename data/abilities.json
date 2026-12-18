@@ -19700,12 +19700,12 @@
       "distance": "Ranged 10",
       "target": "One creature",
       "power_roll": "Might or Agility",
-      "tier1": "2 + M or A damage; A < WEAK, {@condition slowed} ({@duration save-ends})",
-      "tier1_display": "2 + M or A damage; A < WEAK, slowed (save-ends)",
-      "tier2": "3 + M or A damage; A < AVERAGE, {@condition slowed} ({@duration save-ends})",
-      "tier2_display": "3 + M or A damage; A < AVERAGE, slowed (save-ends)",
-      "tier3": "5 + M or A damage; A < STRONG, {@condition restrained} ({@duration save-ends})",
-      "tier3_display": "5 + M or A damage; A < STRONG, restrained (save-ends)",
+      "tier1": "2 + M or A damage; A < WEAK, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier1_display": "2 + M or A damage; A < WEAK, slowed (save ends)",
+      "tier2": "3 + M or A damage; A < AVERAGE, {@condition slowed} ({@duration save-ends|save ends})",
+      "tier2_display": "3 + M or A damage; A < AVERAGE, slowed (save ends)",
+      "tier3": "5 + M or A damage; A < STRONG, {@condition restrained} ({@duration save-ends|save ends})",
+      "tier3_display": "5 + M or A damage; A < STRONG, restrained (save ends)",
       "details_display": "granted by — wode-elf · granted via — The Wode Defends"
     },
     "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"

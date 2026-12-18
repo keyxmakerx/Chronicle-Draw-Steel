@@ -15,8 +15,8 @@
   {
     "slug": "censor-exorcist-censor-order",
     "name": "Censor order",
-    "summary": "you hunt your order's hidden enemies, knowing that an open mind is an unguarded fortress. You have the Read Person skill.",
-    "description": "you hunt your order's hidden enemies, knowing that an open mind is an unguarded fortress. You have the Read Person skill.",
+    "summary": "You hunt your order's hidden enemies, knowing that an open mind is an unguarded fortress. You have the Read Person skill.",
+    "description": "You hunt your order's hidden enemies, knowing that an open mind is an unguarded fortress. You have the Read Person skill.",
     "properties": {
       "class": "censor",
       "subclass": "Exorcist",
@@ -28,8 +28,8 @@
   {
     "slug": "censor-oracle-censor-order",
     "name": "Censor order",
-    "summary": "corruption has deep tendrils that can be missed, so you uncover clandestine threats to your order. You have the Magic skill.",
-    "description": "corruption has deep tendrils that can be missed, so you uncover clandestine threats to your order. You have the Magic skill.",
+    "summary": "Corruption has deep tendrils that can be missed, so you uncover clandestine threats to your order. You have the Magic skill.",
+    "description": "Corruption has deep tendrils that can be missed, so you uncover clandestine threats to your order. You have the Magic skill.",
     "properties": {
       "class": "censor",
       "subclass": "Oracle",
@@ -41,8 +41,8 @@
   {
     "slug": "censor-paragon-censor-order",
     "name": "Censor order",
-    "summary": "without a strong example and a firm hand, the weak will be corrupted. You set an example for your order. You have the Lead skill.",
-    "description": "without a strong example and a firm hand, the weak will be corrupted. You set an example for your order. You have the Lead skill.",
+    "summary": "Without a strong example and a firm hand, the weak will be corrupted. You set an example for your order. You have the Lead skill.",
+    "description": "Without a strong example and a firm hand, the weak will be corrupted. You set an example for your order. You have the Lead skill.",
     "properties": {
       "class": "censor",
       "subclass": "Paragon",
@@ -84,8 +84,8 @@
   {
     "slug": "censor-exorcist-judgment-order-benefit",
     "name": "Judgment order benefit",
-    "summary": "you can teleport up to twice your Presence score in squares. This movement must take you closer to the judged creature. You don't need line of effect to your destination.",
-    "description": "you can teleport up to twice your Presence score in squares. This movement must take you closer to the judged creature. You don't need line of effect to your destination.",
+    "summary": "You can teleport up to twice your Presence score in squares. This movement must take you closer to the judged creature. You don't need line of effect to your destination.",
+    "description": "You can teleport up to twice your Presence score in squares. This movement must take you closer to the judged creature. You don't need line of effect to your destination.",
     "properties": {
       "class": "censor",
       "subclass": "Exorcist",
@@ -97,8 +97,8 @@
   {
     "slug": "censor-oracle-judgment-order-benefit",
     "name": "Judgment order benefit",
-    "summary": "you can deal holy damage equal to twice your Presence score to the judged creature.",
-    "description": "you can deal holy damage equal to twice your Presence score to the judged creature.",
+    "summary": "You can deal holy damage equal to twice your Presence score to the judged creature.",
+    "description": "You can deal holy damage equal to twice your Presence score to the judged creature.",
     "properties": {
       "class": "censor",
       "subclass": "Oracle",
@@ -110,8 +110,8 @@
   {
     "slug": "censor-paragon-judgment-order-benefit",
     "name": "Judgment order benefit",
-    "summary": "you can vertical pull the judged creature up to twice your Presence score in squares.",
-    "description": "you can vertical pull the judged creature up to twice your Presence score in squares.",
+    "summary": "You can vertical pull the judged creature up to twice your Presence score in squares.",
+    "description": "You can vertical pull the judged creature up to twice your Presence score in squares.",
     "properties": {
       "class": "censor",
       "subclass": "Paragon",
@@ -419,8 +419,8 @@
   {
     "slug": "censor-exorcist-saints-vigilance",
     "name": "Saint's Vigilance",
-    "summary": "any creature judged by you can't use the Hide maneuver.",
-    "description": "any creature judged by you can't use the Hide maneuver. You gain an edge when searching for hidden creatures, and if you find one, you can use Judgment against them as a free triggered action.",
+    "summary": "Any creature judged by you can't use the Hide maneuver.",
+    "description": "Any creature judged by you can't use the Hide maneuver. You gain an edge when searching for hidden creatures, and if you find one, you can use Judgment against them as a free triggered action.",
     "properties": {
       "class": "censor",
       "subclass": "Exorcist",
@@ -432,8 +432,8 @@
   {
     "slug": "censor-exorcist-a-sense-for-truth",
     "name": "A Sense for Truth",
-    "summary": "if a creature is of a lower level than you, you automatically know when they are lying, though not necessarily the truth behind the lie.",
-    "description": "if a creature is of a lower level than you, you automatically know when they are lying, though not necessarily the truth behind the lie. You gain an edge on tests made to detect lies or hidden motives.",
+    "summary": "If a creature is of a lower level than you, you automatically know when they are lying, though not necessarily the truth behind the lie.",
+    "description": "If a creature is of a lower level than you, you automatically know when they are lying, though not necessarily the truth behind the lie. You gain an edge on tests made to detect lies or hidden motives.",
     "properties": {
       "class": "censor",
       "subclass": "Exorcist",
@@ -445,8 +445,8 @@
   {
     "slug": "censor-oracle-it-was-foretold",
     "name": "It Was Foretold",
-    "summary": "at the start of an encounter, you can take one main action before any other creature and before your first turn.",
-    "description": "at the start of an encounter, you can take one main action before any other creature and before your first turn. Whenever the Director calls for a montage test, you can make one free test before the montage begins, which counts as an earned success or failure as usual.",
+    "summary": "At the start of an encounter, you can take one main action before any other creature and before your first turn.",
+    "description": "At the start of an encounter, you can take one main action before any other creature and before your first turn. Whenever the Director calls for a montage test, you can make one free test before the montage begins, which counts as an earned success or failure as usual.",
     "properties": {
       "class": "censor",
       "subclass": "Oracle",
@@ -458,8 +458,8 @@
   {
     "slug": "censor-oracle-judge-of-character",
     "name": "Judge of Character",
-    "summary": "whenever you would make an Intuition test, you can make a Presence test instead.",
-    "description": "whenever you would make an Intuition test, you can make a Presence test instead.",
+    "summary": "Whenever you would make an Intuition test, you can make a Presence test instead.",
+    "description": "Whenever you would make an Intuition test, you can make a Presence test instead.",
     "properties": {
       "class": "censor",
       "subclass": "Oracle",
@@ -471,8 +471,8 @@
   {
     "slug": "censor-paragon-lead-by-example",
     "name": "Lead by Example",
-    "summary": "while you are adjacent to a creature, your allies gain the benefits of flanking against it. Your allies gain an edge on tests made to aid other creatures with their tests.",
-    "description": "while you are adjacent to a creature, your allies gain the benefits of flanking against it. Your allies gain an edge on tests made to aid other creatures with their tests.",
+    "summary": "While you are adjacent to a creature, your allies gain the benefits of flanking against it. Your allies gain an edge on tests made to aid other creatures with their tests.",
+    "description": "While you are adjacent to a creature, your allies gain the benefits of flanking against it. Your allies gain an edge on tests made to aid other creatures with their tests.",
     "properties": {
       "class": "censor",
       "subclass": "Paragon",
@@ -484,8 +484,8 @@
   {
     "slug": "censor-paragon-stalwart-icon",
     "name": "Stalwart Icon",
-    "summary": "you gain an edge on tests made to intimidate or persuade others.",
-    "description": "you gain an edge on tests made to intimidate or persuade others.",
+    "summary": "You gain an edge on tests made to intimidate or persuade others.",
+    "description": "You gain an edge on tests made to intimidate or persuade others.",
     "properties": {
       "class": "censor",
       "subclass": "Paragon",
@@ -795,8 +795,8 @@
   {
     "slug": "censor-exorcist-evil-revealed",
     "name": "Evil Revealed",
-    "summary": "you automatically see through disguises and illusions created by creatures of your level or lower, and gain an edge on tests to see through those of more powerful creatures.",
-    "description": "you automatically see through disguises and illusions created by creatures of your level or lower, and gain an edge on tests to see through those of more powerful creatures. Whenever you see through a disguise or illusion, you can use Judgment against its creator as a free triggered action.",
+    "summary": "You automatically see through disguises and illusions created by creatures of your level or lower, and gain an edge on tests to see through those of more powerful creatures.",
+    "description": "You automatically see through disguises and illusions created by creatures of your level or lower, and gain an edge on tests to see through those of more powerful creatures. Whenever you see through a disguise or illusion, you can use Judgment against its creator as a free triggered action.",
     "properties": {
       "class": "censor",
       "subclass": "Exorcist",
@@ -808,8 +808,8 @@
   {
     "slug": "censor-oracle-prophecy",
     "name": "Prophecy",
-    "summary": "each time you earn 1 or more Victories, make that many 2d10 rolls and record them in order.",
-    "description": "each time you earn 1 or more Victories, make that many 2d10 rolls and record them in order. Whenever you or a creature within 10 squares makes a power roll, you can use a free triggered action to replace the dice total with your first recorded roll, then discard it. Unused rolls are discarded when you finish a respite.",
+    "summary": "Each time you earn 1 or more Victories, make that many 2d10 rolls and record them in order.",
+    "description": "Each time you earn 1 or more Victories, make that many 2d10 rolls and record them in order. Whenever you or a creature within 10 squares makes a power roll, you can use a free triggered action to replace the dice total with your first recorded roll, then discard it. Unused rolls are discarded when you finish a respite.",
     "properties": {
       "class": "censor",
       "subclass": "Oracle",
@@ -821,8 +821,8 @@
   {
     "slug": "censor-paragon-stand-fast",
     "name": "Stand Fast!",
-    "summary": "at the start of each of your turns, you can spend 1d6 Stamina to end one effect on you that is ended by a saving throw or that ends at the end of your turn.",
-    "description": "at the start of each of your turns, you can spend 1d6 Stamina to end one effect on you that is ended by a saving throw or that ends at the end of your turn. Any ally who starts their turn within 5 squares of you can also spend Stamina to gain this benefit.",
+    "summary": "At the start of each of your turns, you can spend 1d6 Stamina to end one effect on you that is ended by a saving throw or that ends at the end of your turn.",
+    "description": "At the start of each of your turns, you can spend 1d6 Stamina to end one effect on you that is ended by a saving throw or that ends at the end of your turn. Any ally who starts their turn within 5 squares of you can also spend Stamina to gain this benefit.",
     "properties": {
       "class": "censor",
       "subclass": "Paragon",
@@ -1162,8 +1162,8 @@
   {
     "slug": "censor-exorcist-demonologist",
     "name": "Demonologist",
-    "summary": "you treat your Renown as 2 higher than usual when dealing with demons, devils and other agents of chaos.",
-    "description": "you treat your Renown as 2 higher than usual when dealing with demons, devils and other agents of chaos. If you successfully complete a negotiation with one of these creatures, you gain an edge on power rolls made against them and can use Judgment against them as a free triggered action before an encounter begins.",
+    "summary": "You treat your Renown as 2 higher than usual when dealing with demons, devils and other agents of chaos.",
+    "description": "You treat your Renown as 2 higher than usual when dealing with demons, devils and other agents of chaos. If you successfully complete a negotiation with one of these creatures, you gain an edge on power rolls made against them and can use Judgment against them as a free triggered action before an encounter begins.",
     "properties": {
       "class": "censor",
       "subclass": "Exorcist",
@@ -1175,8 +1175,8 @@
   {
     "slug": "censor-oracle-their-past-revealed",
     "name": "Their Past Revealed",
-    "summary": "while speaking with any creature, you can make a medium Presence test to see visions from their past.",
-    "description": "while speaking with any creature, you can make a medium Presence test to see visions from their past. On a success, you see a clear view of any subject related to the creature's past that you wish to understand. On a success with a consequence, you see two visions, one false and one true. On a failure, you lose 2d6 Stamina.",
+    "summary": "While speaking with any creature, you can make a medium Presence test to see visions from their past.",
+    "description": "While speaking with any creature, you can make a medium Presence test to see visions from their past. On a success, you see a clear view of any subject related to the creature's past that you wish to understand. On a success with a consequence, you see two visions, one false and one true. On a failure, you lose 2d6 Stamina.",
     "properties": {
       "class": "censor",
       "subclass": "Oracle",
@@ -1188,8 +1188,8 @@
   {
     "slug": "censor-paragon-vow",
     "name": "Vow",
-    "summary": "if you convince a creature to take an oath, they can't break it for 7 days. If you take an oath, you can't break it for 7 days.",
-    "description": "if you convince a creature to take an oath, they can't break it for 7 days. If you take an oath, you can't break it for 7 days.",
+    "summary": "If you convince a creature to take an oath, they can't break it for 7 days. If you take an oath, you can't break it for 7 days.",
+    "description": "If you convince a creature to take an oath, they can't break it for 7 days. If you take an oath, you can't break it for 7 days.",
     "properties": {
       "class": "censor",
       "subclass": "Paragon",
@@ -3204,8 +3204,8 @@
   {
     "slug": "elementalist-earth-motivate-earth",
     "name": "Motivate Earth",
-    "summary": "you have the Motivate Earth ability. You touch a square containing mundane dirt, stone, or metal and create a 5 wall of the same material, which rises up out of the ground and…",
-    "description": "you have the Motivate Earth ability. You touch a square containing mundane dirt, stone, or metal and create a 5 wall of the same material, which rises up out of the ground and must include the square you touched. Alternatively, you touch a structure made of mundane dirt, stone, or metal that occupies 2 or more squares and open a 1-square opening in it, or touch an existing doorway or other opening that is 1 square or smaller in a mundane dirt, stone, or metal surface and seal it with the same material that makes up the surface.",
+    "summary": "You have the Motivate Earth ability. You touch a square containing mundane dirt, stone, or metal and create a 5 wall of the same material, which rises up out of the ground and…",
+    "description": "You have the Motivate Earth ability. You touch a square containing mundane dirt, stone, or metal and create a 5 wall of the same material, which rises up out of the ground and must include the square you touched. Alternatively, you touch a structure made of mundane dirt, stone, or metal that occupies 2 or more squares and open a 1-square opening in it, or touch an existing doorway or other opening that is 1 square or smaller in a mundane dirt, stone, or metal surface and seal it with the same material that makes up the surface.",
     "properties": {
       "class": "elementalist",
       "subclass": "Earth",
@@ -3221,8 +3221,8 @@
   {
     "slug": "elementalist-fire-return-to-formlessness",
     "name": "Return to Formlessness",
-    "summary": "you have the Return to Formlessness ability.",
-    "description": "you have the Return to Formlessness ability. With the merest touch, you cause an object to turn to slag or ash: you heat one mundane object and cause it to melt or combust, destroying it. If the object is larger than 1 square, then only the square of the object you touch is destroyed.",
+    "summary": "You have the Return to Formlessness ability.",
+    "description": "You have the Return to Formlessness ability. With the merest touch, you cause an object to turn to slag or ash: you heat one mundane object and cause it to melt or combust, destroying it. If the object is larger than 1 square, then only the square of the object you touch is destroyed.",
     "properties": {
       "class": "elementalist",
       "subclass": "Fire",
@@ -3238,8 +3238,8 @@
   {
     "slug": "elementalist-green-it-is-the-soul-which-hears",
     "name": "It Is the Soul Which Hears",
-    "summary": "you can speak with and understand animals, beasts, and plant creatures, even if they don't share a language with you.",
-    "description": "you can speak with and understand animals, beasts, and plant creatures, even if they don't share a language with you. Your ability to communicate with these creatures doesn't make them inherently more intelligent, but you can use Reason instead of Presence while making tests to influence them. Additionally, you can touch a living plant that is not a plant creature to communicate with it telepathically. You can use words to communicate with the plant, but it communicates with you only by transmitting feelings and sensations that can't be overly specific.",
+    "summary": "You can speak with and understand animals, beasts, and plant creatures, even if they don't share a language with you.",
+    "description": "You can speak with and understand animals, beasts, and plant creatures, even if they don't share a language with you. Your ability to communicate with these creatures doesn't make them inherently more intelligent, but you can use Reason instead of Presence while making tests to influence them. Additionally, you can touch a living plant that is not a plant creature to communicate with it telepathically. You can use words to communicate with the plant, but it communicates with you only by transmitting feelings and sensations that can't be overly specific.",
     "properties": {
       "class": "elementalist",
       "subclass": "Green",
@@ -3251,8 +3251,8 @@
   {
     "slug": "elementalist-void-a-beyonding-of-vision",
     "name": "A Beyonding of Vision",
-    "summary": "you instantly recognize illusions for what they are, you can see invisible creatures, and supernatural effects can't conceal creatures and objects from you.",
-    "description": "you instantly recognize illusions for what they are, you can see invisible creatures, and supernatural effects can't conceal creatures and objects from you. Additionally, you always know if an area or object you observe is magical or affected by magic, and you know the specifics of what that magic can do. You also have the Shared Void Sense ability: for each Victory you have, you can target one creature. Each target gains the benefit of your A Beyonding of Vision feature until the end of your next turn, but doesn't gain the use of the Shared Void Sense ability.",
+    "summary": "You instantly recognize illusions for what they are, you can see invisible creatures, and supernatural effects can't conceal creatures and objects from you.",
+    "description": "You instantly recognize illusions for what they are, you can see invisible creatures, and supernatural effects can't conceal creatures and objects from you. Additionally, you always know if an area or object you observe is magical or affected by magic, and you know the specifics of what that magic can do. You also have the Shared Void Sense ability: for each Victory you have, you can target one creature. Each target gains the benefit of your A Beyonding of Vision feature until the end of your next turn, but doesn't gain the use of the Shared Void Sense ability.",
     "properties": {
       "class": "elementalist",
       "subclass": "Void",
@@ -3349,8 +3349,8 @@
   {
     "slug": "elementalist-enchantment-of-battle",
     "name": "Enchantment of Battle",
-    "summary": "you can wear light armor and wield light weapons effectively, even though you don't have a kit.",
-    "description": "you can wear light armor and wield light weapons effectively, even though you don't have a kit. While you wear light armor, you gain a +3 bonus to Stamina, and that bonus increases by 3 at 4th, 7th, and 10th levels. While you wield a light weapon, you gain a +1 damage bonus with weapon abilities, including free strikes. You can use light armor treasures and light weapon treasures. If you have a kit, you can't take this enchantment.",
+    "summary": "You can wear light armor and wield light weapons effectively, even though you don't have a kit.",
+    "description": "You can wear light armor and wield light weapons effectively, even though you don't have a kit. While you wear light armor, you gain a +3 bonus to Stamina, and that bonus increases by 3 at 4th, 7th, and 10th levels. While you wield a light weapon, you gain a +1 damage bonus with weapon abilities, including free strikes. You can use light armor treasures and light weapon treasures. If you have a kit, you can't take this enchantment.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3362,8 +3362,8 @@
   {
     "slug": "elementalist-enchantment-of-celerity",
     "name": "Enchantment of Celerity",
-    "summary": "you gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
-    "description": "you gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
+    "summary": "You gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
+    "description": "You gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3375,8 +3375,8 @@
   {
     "slug": "elementalist-enchantment-of-destruction",
     "name": "Enchantment of Destruction",
-    "summary": "you gain a +1 bonus to rolled damage with magic abilities.",
-    "description": "you gain a +1 bonus to rolled damage with magic abilities.",
+    "summary": "You gain a +1 bonus to rolled damage with magic abilities.",
+    "description": "You gain a +1 bonus to rolled damage with magic abilities.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3388,8 +3388,8 @@
   {
     "slug": "elementalist-enchantment-of-distance",
     "name": "Enchantment of Distance",
-    "summary": "you have a +2 bonus to the distance of your ranged magic abilities.",
-    "description": "you have a +2 bonus to the distance of your ranged magic abilities.",
+    "summary": "You have a +2 bonus to the distance of your ranged magic abilities.",
+    "description": "You have a +2 bonus to the distance of your ranged magic abilities.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3401,8 +3401,8 @@
   {
     "slug": "elementalist-enchantment-of-permanence",
     "name": "Enchantment of Permanence",
-    "summary": "you gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
-    "description": "you gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
+    "summary": "You gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
+    "description": "You gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3427,8 +3427,8 @@
   {
     "slug": "elementalist-ward-of-delightful-consequences",
     "name": "Ward of Delightful Consequences",
-    "summary": "a protective field of void magic absorbs violence aimed at you, then lets you hurl it back at your enemies. The first time each round that you take damage, you gain 1 surge.",
-    "description": "a protective field of void magic absorbs violence aimed at you, then lets you hurl it back at your enemies. The first time each round that you take damage, you gain 1 surge.",
+    "summary": "A protective field of void magic absorbs violence aimed at you, then lets you hurl it back at your enemies. The first time each round that you take damage, you gain 1 surge.",
+    "description": "A protective field of void magic absorbs violence aimed at you, then lets you hurl it back at your enemies. The first time each round that you take damage, you gain 1 surge.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3440,8 +3440,8 @@
   {
     "slug": "elementalist-ward-of-excellent-protection",
     "name": "Ward of Excellent Protection",
-    "summary": "you weave a shield of all the elements around yourself, channeling their full protective power.",
-    "description": "you weave a shield of all the elements around yourself, channeling their full protective power. You have immunity to acid, cold, corruption, fire, lightning, poison, or sonic damage equal to your Reason score.",
+    "summary": "You weave a shield of all the elements around yourself, channeling their full protective power.",
+    "description": "You weave a shield of all the elements around yourself, channeling their full protective power. You have immunity to acid, cold, corruption, fire, lightning, poison, or sonic damage equal to your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3453,8 +3453,8 @@
   {
     "slug": "elementalist-ward-of-natures-affection",
     "name": "Ward of Nature's Affection",
-    "summary": "the green energy writhing within your body allows you to produce powerful vines when you're in danger.",
-    "description": "the green energy writhing within your body allows you to produce powerful vines when you're in danger. Whenever a creature within a number of squares equal to your Reason score deals damage to you, you can use a free triggered action to slide that creature up to a number of squares equal to your Reason score.",
+    "summary": "The green energy writhing within your body allows you to produce powerful vines when you're in danger.",
+    "description": "The green energy writhing within your body allows you to produce powerful vines when you're in danger. Whenever a creature within a number of squares equal to your Reason score deals damage to you, you can use a free triggered action to slide that creature up to a number of squares equal to your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3466,8 +3466,8 @@
   {
     "slug": "elementalist-ward-of-surprising-reactivity",
     "name": "Ward of Surprising Reactivity",
-    "summary": "you use the magic of fire to create a ward of explosive energy.",
-    "description": "you use the magic of fire to create a ward of explosive energy. Whenever an adjacent creature deals damage to you, you can use a free triggered action to push that creature up to a number of squares equal to twice your Reason score.",
+    "summary": "You use the magic of fire to create a ward of explosive energy.",
+    "description": "You use the magic of fire to create a ward of explosive energy. Whenever an adjacent creature deals damage to you, you can use a free triggered action to push that creature up to a number of squares equal to twice your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -3569,8 +3569,8 @@
   {
     "slug": "elementalist-earth-disciple-of-earth",
     "name": "Disciple of Earth",
-    "summary": "your body is strengthened by your mind's connection to the element of permanence.",
-    "description": "your body is strengthened by your mind's connection to the element of permanence. You have a +6 bonus to Stamina, and you gain an additional +3 bonus to Stamina whenever you gain a level past 2nd.",
+    "summary": "Your body is strengthened by your mind's connection to the element of permanence.",
+    "description": "Your body is strengthened by your mind's connection to the element of permanence. You have a +6 bonus to Stamina, and you gain an additional +3 bonus to Stamina whenever you gain a level past 2nd.",
     "properties": {
       "class": "elementalist",
       "subclass": "Earth",
@@ -3582,8 +3582,8 @@
   {
     "slug": "elementalist-fire-disciple-of-fire",
     "name": "Disciple of Fire",
-    "summary": "your connection to fire allows you to protect yourself from it, even as you rip away the protections of others.",
-    "description": "your connection to fire allows you to protect yourself from it, even as you rip away the protections of others. You have fire immunity equal to 5 plus your level. Additionally, fire damage you deal ignores a target's fire immunity. At the start of a combat encounter, you gain a number of surges equal to your Victories. Whenever you spend a surge to deal extra damage, you can make that damage fire damage.",
+    "summary": "Your connection to fire allows you to protect yourself from it, even as you rip away the protections of others.",
+    "description": "Your connection to fire allows you to protect yourself from it, even as you rip away the protections of others. You have fire immunity equal to 5 plus your level. Additionally, fire damage you deal ignores a target's fire immunity. At the start of a combat encounter, you gain a number of surges equal to your Victories. Whenever you spend a surge to deal extra damage, you can make that damage fire damage.",
     "properties": {
       "class": "elementalist",
       "subclass": "Fire",
@@ -3595,8 +3595,8 @@
   {
     "slug": "elementalist-green-disciple-of-the-green",
     "name": "Disciple of the Green",
-    "summary": "you can use a maneuver to shapeshift into a type of creature on the Green Animal Forms table (below).",
-    "description": "you can use a maneuver to shapeshift into a type of creature on the Green Animal Forms table (below). While in animal form, you can speak, and you use your Reason score to make melee free strikes. Your statistics stay the same except as noted on the table.",
+    "summary": "You can use a maneuver to shapeshift into a type of creature on the Green Animal Forms table (below).",
+    "description": "You can use a maneuver to shapeshift into a type of creature on the Green Animal Forms table (below). While in animal form, you can speak, and you use your Reason score to make melee free strikes. Your statistics stay the same except as noted on the table.",
     "properties": {
       "class": "elementalist",
       "subclass": "Green",
@@ -3608,8 +3608,8 @@
   {
     "slug": "elementalist-void-there-is-no-space-between",
     "name": "There Is No Space Between",
-    "summary": "you have the There Is No Space Between ability: a maneuver that opens two size 1 portals in unoccupied spaces within distance.",
-    "description": "you have the There Is No Space Between ability: a maneuver that opens two size 1 portals in unoccupied spaces within distance. When you or any ally touch a portal, that creature can choose to be instantly teleported to an unoccupied space of their choice adjacent to the other portal.",
+    "summary": "You have the There Is No Space Between ability: a maneuver that opens two size 1 portals in unoccupied spaces within distance.",
+    "description": "You have the There Is No Space Between ability: a maneuver that opens two size 1 portals in unoccupied spaces within distance. When you or any ally touch a portal, that creature can choose to be instantly teleported to an unoccupied space of their choice adjacent to the other portal.",
     "properties": {
       "class": "elementalist",
       "subclass": "Void",
@@ -3918,8 +3918,8 @@
   {
     "slug": "elementalist-earth-earth-accepts-me",
     "name": "Earth Accepts Me",
-    "summary": "you have the Earth Accepts Me ability: a main action to step into a mundane dirt, metal, or stone object that is as large as you or larger, and remain inside it for as long as you…",
-    "description": "you have the Earth Accepts Me ability: a main action to step into a mundane dirt, metal, or stone object that is as large as you or larger, and remain inside it for as long as you like.",
+    "summary": "You have the Earth Accepts Me ability: a main action to step into a mundane dirt, metal, or stone object that is as large as you or larger, and remain inside it for as long as you…",
+    "description": "You have the Earth Accepts Me ability: a main action to step into a mundane dirt, metal, or stone object that is as large as you or larger, and remain inside it for as long as you like.",
     "properties": {
       "class": "elementalist",
       "subclass": "Earth",
@@ -3935,8 +3935,8 @@
   {
     "slug": "elementalist-fire-a-conversation-with-fire",
     "name": "A Conversation With Fire",
-    "summary": "when you spend 1 uninterrupted minute in front of a fire, you can speak the name of another creature.",
-    "description": "when you spend 1 uninterrupted minute in front of a fire, you can speak the name of another creature. If that creature is willing to speak to you, their image appears in the fire, and they can see you before them in a shimmering ball of light. The two of you can speak to each other through these images as if you were together in person. As a maneuver, you or the creature can end the conversation.",
+    "summary": "When you spend 1 uninterrupted minute in front of a fire, you can speak the name of another creature.",
+    "description": "When you spend 1 uninterrupted minute in front of a fire, you can speak the name of another creature. If that creature is willing to speak to you, their image appears in the fire, and they can see you before them in a shimmering ball of light. The two of you can speak to each other through these images as if you were together in person. As a maneuver, you or the creature can end the conversation.",
     "properties": {
       "class": "elementalist",
       "subclass": "Fire",
@@ -3948,8 +3948,8 @@
   {
     "slug": "elementalist-green-remember-growth-and-sun-and-rain",
     "name": "Remember Growth and Sun and Rain",
-    "summary": "you have the Remember Growth and Sun and Rain ability: a main action that stirs any wood's memory so you see and hear any events that have occurred within 10 squares of the object…",
-    "description": "you have the Remember Growth and Sun and Rain ability: a main action that stirs any wood's memory so you see and hear any events that have occurred within 10 squares of the object within the last 12 hours.",
+    "summary": "You have the Remember Growth and Sun and Rain ability: a main action that stirs any wood's memory so you see and hear any events that have occurred within 10 squares of the object…",
+    "description": "You have the Remember Growth and Sun and Rain ability: a main action that stirs any wood's memory so you see and hear any events that have occurred within 10 squares of the object within the last 12 hours.",
     "properties": {
       "class": "elementalist",
       "subclass": "Green",
@@ -3965,8 +3965,8 @@
   {
     "slug": "elementalist-void-distance-is-only-memory",
     "name": "Distance Is Only Memory",
-    "summary": "each time you finish a respite, you can open a two-way portal that leads to any place you have previously been.",
-    "description": "each time you finish a respite, you can open a two-way portal that leads to any place you have previously been. You and your allies can pass through the portal, which remains open for 1 hour or until you dismiss it as a main action.",
+    "summary": "Each time you finish a respite, you can open a two-way portal that leads to any place you have previously been.",
+    "description": "Each time you finish a respite, you can open a two-way portal that leads to any place you have previously been. You and your allies can pass through the portal, which remains open for 1 hour or until you dismiss it as a main action.",
     "properties": {
       "class": "elementalist",
       "subclass": "Void",
@@ -4037,8 +4037,8 @@
   {
     "slug": "elementalist-earth-quaking-earth",
     "name": "Quaking Earth",
-    "summary": "at the end of each of your turns, you can push each enemy in the area up to a number of squares equal to your Reason score.",
-    "description": "at the end of each of your turns, you can push each enemy in the area up to a number of squares equal to your Reason score.",
+    "summary": "At the end of each of your turns, you can push each enemy in the area up to a number of squares equal to your Reason score.",
+    "description": "At the end of each of your turns, you can push each enemy in the area up to a number of squares equal to your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "Earth",
@@ -4050,8 +4050,8 @@
   {
     "slug": "elementalist-fire-burning-grounds",
     "name": "Burning Grounds",
-    "summary": "at the end of each of your turns, each enemy in the area takes fire damage equal to your Reason score.",
-    "description": "at the end of each of your turns, each enemy in the area takes fire damage equal to your Reason score.",
+    "summary": "At the end of each of your turns, each enemy in the area takes fire damage equal to your Reason score.",
+    "description": "At the end of each of your turns, each enemy in the area takes fire damage equal to your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "Fire",
@@ -4063,8 +4063,8 @@
   {
     "slug": "elementalist-green-flowering-bed",
     "name": "Flowering Bed",
-    "summary": "at the end of each of your turns, each ally in the area gains temporary Stamina equal to your Reason score.",
-    "description": "at the end of each of your turns, each ally in the area gains temporary Stamina equal to your Reason score.",
+    "summary": "At the end of each of your turns, each ally in the area gains temporary Stamina equal to your Reason score.",
+    "description": "At the end of each of your turns, each ally in the area gains temporary Stamina equal to your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "Green",
@@ -4076,8 +4076,8 @@
   {
     "slug": "elementalist-void-veiling-bed",
     "name": "Veiling Bed",
-    "summary": "the area provides concealment for you and your allies.",
-    "description": "the area provides concealment for you and your allies.",
+    "summary": "The area provides concealment for you and your allies.",
+    "description": "The area provides concealment for you and your allies.",
     "properties": {
       "class": "elementalist",
       "subclass": "Void",
@@ -4115,8 +4115,8 @@
   {
     "slug": "elementalist-earth-the-mountain-does-not-move",
     "name": "The Mountain Does Not Move",
-    "summary": "you stand firm and magnetize your allies to stay grounded.",
-    "description": "you stand firm and magnetize your allies to stay grounded. Your stability increases by your level. Additionally, whenever an ally within distance of your Hurl Element ability is force moved, you can use a free triggered action to decrease your stability down to a minimum of 0, then increase the ally's stability by an amount equal to the stability you lost. This change lasts until the end of the round.",
+    "summary": "You stand firm and magnetize your allies to stay grounded.",
+    "description": "You stand firm and magnetize your allies to stay grounded. Your stability increases by your level. Additionally, whenever an ally within distance of your Hurl Element ability is force moved, you can use a free triggered action to decrease your stability down to a minimum of 0, then increase the ally's stability by an amount equal to the stability you lost. This change lasts until the end of the round.",
     "properties": {
       "class": "elementalist",
       "subclass": "Earth",
@@ -4128,8 +4128,8 @@
   {
     "slug": "elementalist-fire-smoldering-step",
     "name": "Smoldering Step",
-    "summary": "you can use 1 square of movement to walk into an area of fire your size or larger and teleport to any other area of fire your size or larger within 10 squares of the first area.",
-    "description": "you can use 1 square of movement to walk into an area of fire your size or larger and teleport to any other area of fire your size or larger within 10 squares of the first area. Additionally, whenever you use a fire ability or are targeted by an ability that deals fire damage, each enemy adjacent to you takes fire damage equal to your Reason score.",
+    "summary": "You can use 1 square of movement to walk into an area of fire your size or larger and teleport to any other area of fire your size or larger within 10 squares of the first area.",
+    "description": "You can use 1 square of movement to walk into an area of fire your size or larger and teleport to any other area of fire your size or larger within 10 squares of the first area. Additionally, whenever you use a fire ability or are targeted by an ability that deals fire damage, each enemy adjacent to you takes fire damage equal to your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "Fire",
@@ -4141,8 +4141,8 @@
   {
     "slug": "elementalist-green-hide-of-tenfold-shields",
     "name": "Hide of Tenfold Shields",
-    "summary": "your animal forms become hardier. You gain temporary Stamina equal to your level when you enter an animal form in combat, which is added to any temporary Stamina provided by the…",
-    "description": "your animal forms become hardier. You gain temporary Stamina equal to your level when you enter an animal form in combat, which is added to any temporary Stamina provided by the animal form. Additionally, an adjacent ally can use a maneuver to pet you. If they do so, you can lose temporary Stamina down to a minimum of 0. The ally gains temporary Stamina equal to the amount you lost.",
+    "summary": "Your animal forms become hardier. You gain temporary Stamina equal to your level when you enter an animal form in combat, which is added to any temporary Stamina provided by the…",
+    "description": "Your animal forms become hardier. You gain temporary Stamina equal to your level when you enter an animal form in combat, which is added to any temporary Stamina provided by the animal form. Additionally, an adjacent ally can use a maneuver to pet you. If they do so, you can lose temporary Stamina down to a minimum of 0. The ally gains temporary Stamina equal to the amount you lost.",
     "properties": {
       "class": "elementalist",
       "subclass": "Green",
@@ -4154,8 +4154,8 @@
   {
     "slug": "elementalist-void-pierce-the-veil-of-substance",
     "name": "Pierce the Veil of Substance",
-    "summary": "solidity is merely a suggestion to you. Mundane barriers that are 1 square thick or less do not block your senses or line of effect. You can only sense or have line of effect past…",
-    "description": "solidity is merely a suggestion to you. Mundane barriers that are 1 square thick or less do not block your senses or line of effect. You can only sense or have line of effect past one such barrier at a time. Additionally, whenever you use a void ability, you or one ally within distance of the ability can teleport a number of squares equal to your Reason score.",
+    "summary": "Solidity is merely a suggestion to you. Mundane barriers that are 1 square thick or less do not block your senses or line of effect. You can only sense or have line of effect past…",
+    "description": "Solidity is merely a suggestion to you. Mundane barriers that are 1 square thick or less do not block your senses or line of effect. You can only sense or have line of effect past one such barrier at a time. Additionally, whenever you use a void ability, you or one ally within distance of the ability can teleport a number of squares equal to your Reason score.",
     "properties": {
       "class": "elementalist",
       "subclass": "Void",
@@ -4298,8 +4298,8 @@
   {
     "slug": "elementalist-earth-summon-source-of-earth",
     "name": "Summon Source of Earth",
-    "summary": "you have the Summon Source of Earth ability: a main action that brings a source of earth, a level 8 Brute elemental, from an unoccupied space within distance.",
-    "description": "you have the Summon Source of Earth ability: a main action that brings a source of earth, a level 8 Brute elemental, from an unoccupied space within distance. The source takes their turn immediately after you, moving up to their speed and either taking a main action or a maneuver. The source is dismissed at the start of your next turn.",
+    "summary": "You have the Summon Source of Earth ability: a main action that brings a source of earth, a level 8 Brute elemental, from an unoccupied space within distance.",
+    "description": "You have the Summon Source of Earth ability: a main action that brings a source of earth, a level 8 Brute elemental, from an unoccupied space within distance. The source takes their turn immediately after you, moving up to their speed and either taking a main action or a maneuver. The source is dismissed at the start of your next turn.",
     "properties": {
       "class": "elementalist",
       "subclass": "Earth",
@@ -4315,8 +4315,8 @@
   {
     "slug": "elementalist-fire-the-flame-primordial",
     "name": "The Flame Primordial",
-    "summary": "you produce a fire that entrances the fates, distracting them from aiding your foes.",
-    "description": "you produce a fire that entrances the fates, distracting them from aiding your foes. Whenever you deal fire damage to a creature or object, they take an extra 1d6 fire damage. If you deal fire damage to a mundane object, you can use a free triggered action to target it with your Return to Formlessness ability instead. Additionally, any enemy who starts their turn adjacent to you has fire weakness equal to your Reason score until the start of their next turn. This increases to twice your Reason score if the enemy is made of or is wearing mostly metal.",
+    "summary": "You produce a fire that entrances the fates, distracting them from aiding your foes.",
+    "description": "You produce a fire that entrances the fates, distracting them from aiding your foes. Whenever you deal fire damage to a creature or object, they take an extra 1d6 fire damage. If you deal fire damage to a mundane object, you can use a free triggered action to target it with your Return to Formlessness ability instead. Additionally, any enemy who starts their turn adjacent to you has fire weakness equal to your Reason score until the start of their next turn. This increases to twice your Reason score if the enemy is made of or is wearing mostly metal.",
     "properties": {
       "class": "elementalist",
       "subclass": "Fire",
@@ -4328,8 +4328,8 @@
   {
     "slug": "elementalist-green-chimeric-manifestation",
     "name": "Chimeric Manifestation",
-    "summary": "nature isn't static and unchanging, and neither are you.",
-    "description": "nature isn't static and unchanging, and neither are you. You can enter or exit your animal form as a free maneuver the first time you use your Disciple of the Green feature on your turn. Additionally, whenever you use your Disciple of the Green feature, you can select an additional animal form and gain the positive benefits from both forms. You can choose the size of either animal, and if both animal forms grant you the same benefit, you can choose whichever you prefer. You gain the highest speed between the two animal forms and have all types of movement from both forms. You can only combine animal forms whose levels add up to 12 or less. For example, you can combine a shark (8th level) with a horse (4th level), but you can't combine a shark with a bear (5th level).",
+    "summary": "Nature isn't static and unchanging, and neither are you.",
+    "description": "Nature isn't static and unchanging, and neither are you. You can enter or exit your animal form as a free maneuver the first time you use your Disciple of the Green feature on your turn. Additionally, whenever you use your Disciple of the Green feature, you can select an additional animal form and gain the positive benefits from both forms. You can choose the size of either animal, and if both animal forms grant you the same benefit, you can choose whichever you prefer. You gain the highest speed between the two animal forms and have all types of movement from both forms. You can only combine animal forms whose levels add up to 12 or less. For example, you can combine a shark (8th level) with a horse (4th level), but you can't combine a shark with a bear (5th level).",
     "properties": {
       "class": "elementalist",
       "subclass": "Green",
@@ -4341,8 +4341,8 @@
   {
     "slug": "elementalist-void-black-hole-star",
     "name": "Black Hole Star",
-    "summary": "you warp gravity around your heavenly body and can pull even the sturdiest titans toward your core.",
-    "description": "you warp gravity around your heavenly body and can pull even the sturdiest titans toward your core. At the end of each of your turns, you target one creature or object within distance of your Hurl Element ability and vertical pull that target up to 5 squares. If their stability reduces this forced movement, they are pulled a minimum of 2 squares. This forced movement ignores stability for your allies. Additionally, your Mantle of Essence improves. While in the area of the aura, enemies and objects have their stability reduced by an amount equal to your level.",
+    "summary": "You warp gravity around your heavenly body and can pull even the sturdiest titans toward your core.",
+    "description": "You warp gravity around your heavenly body and can pull even the sturdiest titans toward your core. At the end of each of your turns, you target one creature or object within distance of your Hurl Element ability and vertical pull that target up to 5 squares. If their stability reduces this forced movement, they are pulled a minimum of 2 squares. This forced movement ignores stability for your allies. Additionally, your Mantle of Essence improves. While in the area of the aura, enemies and objects have their stability reduced by an amount equal to your level.",
     "properties": {
       "class": "elementalist",
       "subclass": "Void",
@@ -4460,7 +4460,7 @@
     "slug": "elementalist-one",
     "name": "One",
     "summary": "You become the embodiment of the element of your chosen specialization.",
-    "description": "You become the embodiment of the element of your chosen specialization. Whenever you use magic, elemental motes flit around you and your skin changes to reflect your element, taking on an earthen or stony appearance for earth, appearing like flickering flame for fire, gaining a leaf pattern for green, and becoming a starry expanse for void. Additionally, you gain one of the following benefits:",
+    "description": "You become the embodiment of the element of your chosen specialization. Whenever you use magic, elemental motes flit around you and your skin changes to reflect your element, taking on an earthen or stony appearance for earth, appearing like flickering flame for fire, gaining a leaf pattern for green, and becoming a starry expanse for void. Additionally, you gain the benefit your specialization gives, as shown on the One Specialization Features table: Master of Earth, Master of Fire, Master of Green or Master of Void.",
     "properties": {
       "class": "elementalist",
       "subclass": "",
@@ -4472,8 +4472,8 @@
   {
     "slug": "elementalist-earth-master-of-earth",
     "name": "Master of Earth",
-    "summary": "you have damage immunity 5. Additionally, as a respite activity, you can shape the mundane earth around you in a 1-mile radius. You can open sinkholes, form mountains, level…",
-    "description": "you have damage immunity 5. Additionally, as a respite activity, you can shape the mundane earth around you in a 1-mile radius. You can open sinkholes, form mountains, level mundane structures or whole settlements, create canyons, raise islands or sink them in the sea, and perform similar feats. You can't use this respite activity if another creature within 1 mile is already using it. Once you use this respite activity, you can't use it again for 10 days.",
+    "summary": "You have damage immunity 5. Additionally, as a respite activity, you can shape the mundane earth around you in a 1-mile radius. You can open sinkholes, form mountains, level…",
+    "description": "You have damage immunity 5. Additionally, as a respite activity, you can shape the mundane earth around you in a 1-mile radius. You can open sinkholes, form mountains, level mundane structures or whole settlements, create canyons, raise islands or sink them in the sea, and perform similar feats. You can't use this respite activity if another creature within 1 mile is already using it. Once you use this respite activity, you can't use it again for 10 days.",
     "properties": {
       "class": "elementalist",
       "subclass": "Earth",
@@ -4485,8 +4485,8 @@
   {
     "slug": "elementalist-fire-master-of-fire",
     "name": "Master of Fire",
-    "summary": "the damage bonus of your Acolyte of Fire feature increases to +5 and applies to all your magic abilities.",
-    "description": "the damage bonus of your Acolyte of Fire feature increases to +5 and applies to all your magic abilities. Additionally, your Return to Formlessness ability can be used on supernatural objects (but not on artifacts). When you melt a treasure, you gain breath equal to its echelon.",
+    "summary": "The damage bonus of your Acolyte of Fire feature increases to +5 and applies to all your magic abilities.",
+    "description": "The damage bonus of your Acolyte of Fire feature increases to +5 and applies to all your magic abilities. Additionally, your Return to Formlessness ability can be used on supernatural objects (but not on artifacts). When you melt a treasure, you gain breath equal to its echelon.",
     "properties": {
       "class": "elementalist",
       "subclass": "Fire",
@@ -4498,8 +4498,8 @@
   {
     "slug": "elementalist-green-master-of-green",
     "name": "Master of Green",
-    "summary": "the number of Recoveries you have increases by 2, and each time you finish a respite, you can grant each ally who finished the respite with you 2 additional Recoveries.",
-    "description": "the number of Recoveries you have increases by 2, and each time you finish a respite, you can grant each ally who finished the respite with you 2 additional Recoveries. Your allies' additional Recoveries disappear when they finish their next respite. Additionally, as a respite activity, you can perform a ritual that causes a fruit tree to spring from the ground, grow, mature, and produce 1d6 of a treasure called Life Fruit. You can use a respite activity to cause an existing tree to produce another 1d6 Life Fruit, but it does not grow these magic consumables on its own. As a maneuver, a creature can consume a Life Fruit or feed it to an adjacent willing ally. When a creature eats a Life Fruit, they restore all their Stamina, they can end all conditions or effects on themself, and they can stand up if prone. Additionally, if the creature desires, their aging pauses for 1d10 years. If the creature eats additional Life Fruit and chooses to pause their aging, the effects don't stack. Instead, the creature gains the benefit from the Life Fruit that pauses their aging for the longest time.",
+    "summary": "The number of Recoveries you have increases by 2, and each time you finish a respite, you can grant each ally who finished the respite with you 2 additional Recoveries.",
+    "description": "The number of Recoveries you have increases by 2, and each time you finish a respite, you can grant each ally who finished the respite with you 2 additional Recoveries. Your allies' additional Recoveries disappear when they finish their next respite. Additionally, as a respite activity, you can perform a ritual that causes a fruit tree to spring from the ground, grow, mature, and produce 1d6 of a treasure called Life Fruit. You can use a respite activity to cause an existing tree to produce another 1d6 Life Fruit, but it does not grow these magic consumables on its own. As a maneuver, a creature can consume a Life Fruit or feed it to an adjacent willing ally. When a creature eats a Life Fruit, they restore all their Stamina, they can end all conditions or effects on themself, and they can stand up if prone. Additionally, if the creature desires, their aging pauses for 1d10 years. If the creature eats additional Life Fruit and chooses to pause their aging, the effects don't stack. Instead, the creature gains the benefit from the Life Fruit that pauses their aging for the longest time.",
     "properties": {
       "class": "elementalist",
       "subclass": "Green",
@@ -4511,8 +4511,8 @@
   {
     "slug": "elementalist-void-master-of-void",
     "name": "Master of Void",
-    "summary": "whenever you willingly move, you can teleport.",
-    "description": "whenever you willingly move, you can teleport. Additionally, your mind is connected to the mystery and helps you find the answers you seek. You no longer require project sources for research projects. Whenever you use a respite activity to make a project roll for a research project, you automatically complete the project.",
+    "summary": "Whenever you willingly move, you can teleport.",
+    "description": "Whenever you willingly move, you can teleport. Additionally, your mind is connected to the mystery and helps you find the answers you seek. You no longer require project sources for research projects. Whenever you use a respite activity to make a project roll for a research project, you automatically complete the project.",
     "properties": {
       "class": "elementalist",
       "subclass": "Void",
@@ -4563,8 +4563,8 @@
   {
     "slug": "fury-berserker-primordial-aspect",
     "name": "Primordial aspect",
-    "summary": "you channel your ferocity into physical might, acting as a living version of the forces that shape the world. You have the Lift skill.",
-    "description": "you channel your ferocity into physical might, acting as a living version of the forces that shape the world. You have the Lift skill.",
+    "summary": "You channel your ferocity into physical might, acting as a living version of the forces that shape the world. You have the Lift skill.",
+    "description": "You channel your ferocity into physical might, acting as a living version of the forces that shape the world. You have the Lift skill.",
     "properties": {
       "class": "fury",
       "subclass": "Berserker",
@@ -4576,8 +4576,8 @@
   {
     "slug": "fury-reaver-primordial-aspect",
     "name": "Primordial aspect",
-    "summary": "you channel your ferocity into instinct and cunning, challenging the order of civilization. You have the Hide skill.",
-    "description": "you channel your ferocity into instinct and cunning, challenging the order of civilization. You have the Hide skill.",
+    "summary": "You channel your ferocity into instinct and cunning, challenging the order of civilization. You have the Hide skill.",
+    "description": "You channel your ferocity into instinct and cunning, challenging the order of civilization. You have the Hide skill.",
     "properties": {
       "class": "fury",
       "subclass": "Reaver",
@@ -4589,8 +4589,8 @@
   {
     "slug": "fury-stormwight-primordial-aspect",
     "name": "Primordial aspect",
-    "summary": "you channel your ferocity into primordial storms and can take on the form of an animal or an animal hybrid form.",
-    "description": "you channel your ferocity into primordial storms and can take on the form of an animal or an animal hybrid form. You have the Track skill.\n\nYour primordial aspect is your subclass, and your choice of aspect determines many of the features you'll gain as you gain new levels.",
+    "summary": "You channel your ferocity into primordial storms and can take on the form of an animal or an animal hybrid form.",
+    "description": "You channel your ferocity into primordial storms and can take on the form of an animal or an animal hybrid form. You have the Track skill.\n\nYour primordial aspect is your subclass, and your choice of aspect determines many of the features you'll gain as you gain new levels.",
     "properties": {
       "class": "fury",
       "subclass": "Stormwight",
@@ -4830,8 +4830,8 @@
   {
     "slug": "fury-berserker-unstoppable-force",
     "name": "Unstoppable Force",
-    "summary": "whenever you use the Charge main action, you can use a strike signature ability or a strike heroic ability instead of a free strike.",
-    "description": "whenever you use the Charge main action, you can use a strike signature ability or a strike heroic ability instead of a free strike. Additionally, you can jump as part of your charge.",
+    "summary": "Whenever you use the Charge main action, you can use a strike signature ability or a strike heroic ability instead of a free strike.",
+    "description": "Whenever you use the Charge main action, you can use a strike signature ability or a strike heroic ability instead of a free strike. Additionally, you can jump as part of your charge.",
     "properties": {
       "class": "fury",
       "subclass": "Berserker",
@@ -4843,8 +4843,8 @@
   {
     "slug": "fury-reaver-inescapable-wrath",
     "name": "Inescapable Wrath",
-    "summary": "you have a bonus to speed equal to your Agility score, and you ignore difficult terrain.",
-    "description": "you have a bonus to speed equal to your Agility score, and you ignore difficult terrain.",
+    "summary": "You have a bonus to speed equal to your Agility score, and you ignore difficult terrain.",
+    "description": "You have a bonus to speed equal to your Agility score, and you ignore difficult terrain.",
     "properties": {
       "class": "fury",
       "subclass": "Reaver",
@@ -4856,8 +4856,8 @@
   {
     "slug": "fury-stormwight-tooth-and-claw",
     "name": "Tooth and Claw",
-    "summary": "at the end of each of your turns, each enemy adjacent to you takes damage equal to your Might score.",
-    "description": "at the end of each of your turns, each enemy adjacent to you takes damage equal to your Might score.",
+    "summary": "At the end of each of your turns, each enemy adjacent to you takes damage equal to your Might score.",
+    "description": "At the end of each of your turns, each enemy adjacent to you takes damage equal to your Might score.",
     "properties": {
       "class": "fury",
       "subclass": "Stormwight",
@@ -4923,8 +4923,8 @@
   {
     "slug": "fury-berserker-immovable-object",
     "name": "Immovable Object",
-    "summary": "you add your level to your effective size for the purpose of interacting with creatures and objects, including determining whether you can lift an object, are affected by forced…",
-    "description": "you add your level to your effective size for the purpose of interacting with creatures and objects, including determining whether you can lift an object, are affected by forced movement, and so forth. This has no effect on whether you can be grabbed. Additionally, you have a bonus to stability equal to your Might score.",
+    "summary": "You add your level to your effective size for the purpose of interacting with creatures and objects, including determining whether you can lift an object, are affected by forced…",
+    "description": "You add your level to your effective size for the purpose of interacting with creatures and objects, including determining whether you can lift an object, are affected by forced movement, and so forth. This has no effect on whether you can be grabbed. Additionally, you have a bonus to stability equal to your Might score.",
     "properties": {
       "class": "fury",
       "subclass": "Berserker",
@@ -4936,8 +4936,8 @@
   {
     "slug": "fury-reaver-see-through-their-tricks",
     "name": "See Through Their Tricks",
-    "summary": "you have a double edge on tests made to search for hidden creatures, discern hidden motives, or detect lies. You also have a double edge on tests made to gamble!",
-    "description": "you have a double edge on tests made to search for hidden creatures, discern hidden motives, or detect lies. You also have a double edge on tests made to gamble!",
+    "summary": "You have a double edge on tests made to search for hidden creatures, discern hidden motives, or detect lies. You also have a double edge on tests made to gamble!",
+    "description": "You have a double edge on tests made to search for hidden creatures, discern hidden motives, or detect lies. You also have a double edge on tests made to gamble!",
     "properties": {
       "class": "fury",
       "subclass": "Reaver",
@@ -4949,8 +4949,8 @@
   {
     "slug": "fury-stormwight-natures-knight",
     "name": "Nature's Knight",
-    "summary": "you can speak with animals and elementals.",
-    "description": "you can speak with animals and elementals. Additionally, you automatically sense the presence of animals and elementals within 10 squares of you, even if they are hidden. When you are in a negotiation with an animal or elemental, you treat your Renown as 1 higher than usual. This stacks with the increase to your effective Renown in a negotiation with an animal of your type while in animal form (see Stormwight kits).",
+    "summary": "You can speak with animals and elementals.",
+    "description": "You can speak with animals and elementals. Additionally, you automatically sense the presence of animals and elementals within 10 squares of you, even if they are hidden. When you are in a negotiation with an animal or elemental, you treat your Renown as 1 higher than usual. This stacks with the increase to your effective Renown in a negotiation with an animal of your type while in animal form (see Stormwight kits).",
     "properties": {
       "class": "fury",
       "subclass": "Stormwight",
@@ -5073,8 +5073,8 @@
   {
     "slug": "fury-berserker-bounder",
     "name": "Bounder",
-    "summary": "your jump distance and height double. Additionally, when you fall, you reduce the effective height of your fall by a number of squares equal to your jump distance for the purpose…",
-    "description": "your jump distance and height double. Additionally, when you fall, you reduce the effective height of your fall by a number of squares equal to your jump distance for the purpose of determining damage and whether you land prone. You are not prone after falling and landing on another creature.",
+    "summary": "Your jump distance and height double. Additionally, when you fall, you reduce the effective height of your fall by a number of squares equal to your jump distance for the purpose…",
+    "description": "Your jump distance and height double. Additionally, when you fall, you reduce the effective height of your fall by a number of squares equal to your jump distance for the purpose of determining damage and whether you land prone. You are not prone after falling and landing on another creature.",
     "properties": {
       "class": "fury",
       "subclass": "Berserker",
@@ -5086,8 +5086,8 @@
   {
     "slug": "fury-reaver-unfettered",
     "name": "Unfettered",
-    "summary": "at the start of your turn, you can end any restrained condition on you. Additionally, you have a double edge on tests made to escape being confined or imprisoned.",
-    "description": "at the start of your turn, you can end any restrained condition on you. Additionally, you have a double edge on tests made to escape being confined or imprisoned.",
+    "summary": "At the start of your turn, you can end any restrained condition on you. Additionally, you have a double edge on tests made to escape being confined or imprisoned.",
+    "description": "At the start of your turn, you can end any restrained condition on you. Additionally, you have a double edge on tests made to escape being confined or imprisoned.",
     "properties": {
       "class": "fury",
       "subclass": "Reaver",
@@ -5099,8 +5099,8 @@
   {
     "slug": "fury-stormwight-stormborn",
     "name": "Stormborn",
-    "summary": "you and each ally within 5 squares of you ignore negative effects from inclement weather, such as banes or environmental damage.",
-    "description": "you and each ally within 5 squares of you ignore negative effects from inclement weather, such as banes or environmental damage. Additionally, you can use the Blessing of Fortunate Weather feature as if you were a 1st-level conduit.",
+    "summary": "You and each ally within 5 squares of you ignore negative effects from inclement weather, such as banes or environmental damage.",
+    "description": "You and each ally within 5 squares of you ignore negative effects from inclement weather, such as banes or environmental damage. Additionally, you can use the Blessing of Fortunate Weather feature as if you were a 1st-level conduit.",
     "properties": {
       "class": "fury",
       "subclass": "Stormwight",
@@ -5303,8 +5303,8 @@
   {
     "slug": "fury-berserker-strongest-there-is",
     "name": "Strongest There Is",
-    "summary": "your strength is unmatched. Whenever you make a Might test, you can roll three dice and choose which two to use. Additionally, whenever you use the Knockback maneuver, the forced…",
-    "description": "your strength is unmatched. Whenever you make a Might test, you can roll three dice and choose which two to use. Additionally, whenever you use the Knockback maneuver, the forced movement distance gains a bonus equal to your Might score.",
+    "summary": "Your strength is unmatched. Whenever you make a Might test, you can roll three dice and choose which two to use. Additionally, whenever you use the Knockback maneuver, the forced…",
+    "description": "Your strength is unmatched. Whenever you make a Might test, you can roll three dice and choose which two to use. Additionally, whenever you use the Knockback maneuver, the forced movement distance gains a bonus equal to your Might score.",
     "properties": {
       "class": "fury",
       "subclass": "Berserker",
@@ -5316,8 +5316,8 @@
   {
     "slug": "fury-reaver-a-step-ahead",
     "name": "A Step Ahead",
-    "summary": "you move with legendary grace. Whenever you make an Agility test, you can roll three dice and choose which two to use. Additionally, whenever you use the Disengage move action,…",
-    "description": "you move with legendary grace. Whenever you make an Agility test, you can roll three dice and choose which two to use. Additionally, whenever you use the Disengage move action, the distance you can shift gains a bonus equal to your Agility score.",
+    "summary": "You move with legendary grace. Whenever you make an Agility test, you can roll three dice and choose which two to use. Additionally, whenever you use the Disengage move action,…",
+    "description": "You move with legendary grace. Whenever you make an Agility test, you can roll three dice and choose which two to use. Additionally, whenever you use the Disengage move action, the distance you can shift gains a bonus equal to your Agility score.",
     "properties": {
       "class": "fury",
       "subclass": "Reaver",
@@ -5329,8 +5329,8 @@
   {
     "slug": "fury-stormwight-menagerie",
     "name": "Menagerie",
-    "summary": "you can use all stormwight kits. During a respite, you can choose to swap your stormwight kit and still take another respite activity. Your Nature's Knight feature now lets you…",
-    "description": "you can use all stormwight kits. During a respite, you can choose to swap your stormwight kit and still take another respite activity. Your Nature's Knight feature now lets you automatically sense the presence of animals within 1 mile of you. Additionally, whenever you make a test to track another creature, you can roll three dice and choose which two to use.",
+    "summary": "You can use all stormwight kits. During a respite, you can choose to swap your stormwight kit and still take another respite activity. Your Nature's Knight feature now lets you…",
+    "description": "You can use all stormwight kits. During a respite, you can choose to swap your stormwight kit and still take another respite activity. Your Nature's Knight feature now lets you automatically sense the presence of animals within 1 mile of you. Additionally, whenever you make a test to track another creature, you can roll three dice and choose which two to use.",
     "properties": {
       "class": "fury",
       "subclass": "Stormwight",
@@ -5532,9 +5532,9 @@
   },
   {
     "slug": "null-chronokinetic",
-    "name": "[[Chronokinetic]]",
-    "summary": "your training unmoors you from temporal reality, allowing you to use the flow of time as another dimension that all things move through. You gain one skill from the lore group.",
-    "description": "your training unmoors you from temporal reality, allowing you to use the flow of time as another dimension that all things move through. You gain one skill from the lore group.",
+    "name": "Chronokinetic",
+    "summary": "Your training unmoors you from temporal reality, allowing you to use the flow of time as another dimension that all things move through. You gain one skill from the lore group.",
+    "description": "Your training unmoors you from temporal reality, allowing you to use the flow of time as another dimension that all things move through. You gain one skill from the lore group.",
     "properties": {
       "class": "null",
       "subclass": "",
@@ -5545,9 +5545,9 @@
   },
   {
     "slug": "null-cryokinetic",
-    "name": "[[Cryokinetic]]",
-    "summary": "you can tap into absolute cold, the most essential energy of myriad manifolds, and manifest its effects in your body. You gain one skill from the crafting group.",
-    "description": "you can tap into absolute cold, the most essential energy of myriad manifolds, and manifest its effects in your body. You gain one skill from the crafting group.",
+    "name": "Cryokinetic",
+    "summary": "You can tap into absolute cold, the most essential energy of myriad manifolds, and manifest its effects in your body. You gain one skill from the crafting group.",
+    "description": "You can tap into absolute cold, the most essential energy of myriad manifolds, and manifest its effects in your body. You gain one skill from the crafting group.",
     "properties": {
       "class": "null",
       "subclass": "",
@@ -5558,9 +5558,9 @@
   },
   {
     "slug": "null-metakinetic",
-    "name": "[[Metakinetic]]",
-    "summary": "you learn to see through the illusions of the universe to more fully understand your body and its psionic potential. You gain one skill from the exploration group.",
-    "description": "you learn to see through the illusions of the universe to more fully understand your body and its psionic potential. You gain one skill from the exploration group.",
+    "name": "Metakinetic",
+    "summary": "You learn to see through the illusions of the universe to more fully understand your body and its psionic potential. You gain one skill from the exploration group.",
+    "description": "You learn to see through the illusions of the universe to more fully understand your body and its psionic potential. You gain one skill from the exploration group.",
     "properties": {
       "class": "null",
       "subclass": "",
@@ -5658,8 +5658,8 @@
   {
     "slug": "null-density-augmentation",
     "name": "Density Augmentation",
-    "summary": "you gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
-    "description": "you gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
+    "summary": "You gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
+    "description": "You gain a +6 bonus to Stamina, and this bonus increases by 6 at 4th, 7th, and 10th levels. Additionally, you gain a +1 bonus to stability.",
     "properties": {
       "class": "null",
       "subclass": "",
@@ -5671,8 +5671,8 @@
   {
     "slug": "null-force-augmentation",
     "name": "Force Augmentation",
-    "summary": "your damage-dealing psionic abilities gain a +1 bonus to rolled damage.",
-    "description": "your damage-dealing psionic abilities gain a +1 bonus to rolled damage.",
+    "summary": "Your damage-dealing psionic abilities gain a +1 bonus to rolled damage.",
+    "description": "Your damage-dealing psionic abilities gain a +1 bonus to rolled damage.",
     "properties": {
       "class": "null",
       "subclass": "",
@@ -5684,8 +5684,8 @@
   {
     "slug": "null-speed-augmentation",
     "name": "Speed Augmentation",
-    "summary": "you gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
-    "description": "you gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
+    "summary": "You gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
+    "description": "You gain a +1 bonus to speed and to the distance you can shift when you take the Disengage move action.",
     "properties": {
       "class": "null",
       "subclass": "",
@@ -5800,8 +5800,8 @@
   {
     "slug": "null-chronokinetic-rapid-processing",
     "name": "Rapid Processing",
-    "summary": "as a maneuver, you can read an entire book or process a similar amount of information. Additionally, during any respite, you can take an additional respite activity.",
-    "description": "as a maneuver, you can read an entire book or process a similar amount of information. Additionally, during any respite, you can take an additional respite activity.",
+    "summary": "As a maneuver, you can read an entire book or process a similar amount of information. Additionally, during any respite, you can take an additional respite activity.",
+    "description": "As a maneuver, you can read an entire book or process a similar amount of information. Additionally, during any respite, you can take an additional respite activity.",
     "properties": {
       "class": "null",
       "subclass": "Chronokinetic",
@@ -5813,8 +5813,8 @@
   {
     "slug": "null-cryokinetic-entropic-adaptability",
     "name": "Entropic Adaptability",
-    "summary": "you have cold immunity equal to twice your Intuition score.",
-    "description": "you have cold immunity equal to twice your Intuition score. Additionally, you ignore difficult terrain related to cold and ice, and you can automatically climb at full speed while moving.",
+    "summary": "You have cold immunity equal to twice your Intuition score.",
+    "description": "You have cold immunity equal to twice your Intuition score. Additionally, you ignore difficult terrain related to cold and ice, and you can automatically climb at full speed while moving.",
     "properties": {
       "class": "null",
       "subclass": "Cryokinetic",
@@ -5826,8 +5826,8 @@
   {
     "slug": "null-metakinetic-inertial-sink",
     "name": "Inertial Sink",
-    "summary": "you add your Intuition score to your effective size for the purpose of interacting with creatures and objects, such as for determining whether you can lift an object, whether you…",
-    "description": "you add your Intuition score to your effective size for the purpose of interacting with creatures and objects, such as for determining whether you can lift an object, whether you are affected by forced movement, and so forth. This has no effect on whether you can be grabbed. Additionally, when you fall, you reduce the effective height of the fall by 5 squares in addition to any other reductions. Whenever you take damage from being force moved, you reduce that damage by an amount equal to your level.",
+    "summary": "You add your Intuition score to your effective size for the purpose of interacting with creatures and objects, such as for determining whether you can lift an object, whether you…",
+    "description": "You add your Intuition score to your effective size for the purpose of interacting with creatures and objects, such as for determining whether you can lift an object, whether you are affected by forced movement, and so forth. This has no effect on whether you can be grabbed. Additionally, when you fall, you reduce the effective height of the fall by 5 squares in addition to any other reductions. Whenever you take damage from being force moved, you reduce that damage by an amount equal to your level.",
     "properties": {
       "class": "null",
       "subclass": "Metakinetic",
@@ -6017,8 +6017,8 @@
   {
     "slug": "null-chronokinetic-instant-action",
     "name": "Instant Action",
-    "summary": "if you're not surprised at the start of your first turn in combat, you gain an edge on ability rolls and gain 2 surges.",
-    "description": "if you're not surprised at the start of your first turn in combat, you gain an edge on ability rolls and gain 2 surges. If you are surprised, you can spend 3 discipline to no longer be surprised and gain the benefits of this feature.",
+    "summary": "If you're not surprised at the start of your first turn in combat, you gain an edge on ability rolls and gain 2 surges.",
+    "description": "If you're not surprised at the start of your first turn in combat, you gain an edge on ability rolls and gain 2 surges. If you are surprised, you can spend 3 discipline to no longer be surprised and gain the benefits of this feature.",
     "properties": {
       "class": "null",
       "subclass": "Chronokinetic",
@@ -6030,8 +6030,8 @@
   {
     "slug": "null-cryokinetic-chilling-readiness",
     "name": "Chilling Readiness",
-    "summary": "you steel yourself for imminent danger by tapping into your body's cold energy. At the start of any combat, you gain a number of surges equal to your Victories.",
-    "description": "you steel yourself for imminent danger by tapping into your body's cold energy. At the start of any combat, you gain a number of surges equal to your Victories.",
+    "summary": "You steel yourself for imminent danger by tapping into your body's cold energy. At the start of any combat, you gain a number of surges equal to your Victories.",
+    "description": "You steel yourself for imminent danger by tapping into your body's cold energy. At the start of any combat, you gain a number of surges equal to your Victories.",
     "properties": {
       "class": "null",
       "subclass": "Cryokinetic",
@@ -6043,8 +6043,8 @@
   {
     "slug": "null-metakinetic-inertial-fulcrum",
     "name": "Inertial Fulcrum",
-    "summary": "whenever you use an ability to reduce damage dealt to you or to reduce the distance of forced movement imposed upon you, you can deal damage to one enemy in the area of your Null…",
-    "description": "whenever you use an ability to reduce damage dealt to you or to reduce the distance of forced movement imposed upon you, you can deal damage to one enemy in the area of your Null Field ability equal to your Intuition score.",
+    "summary": "Whenever you use an ability to reduce damage dealt to you or to reduce the distance of forced movement imposed upon you, you can deal damage to one enemy in the area of your Null…",
+    "description": "Whenever you use an ability to reduce damage dealt to you or to reduce the distance of forced movement imposed upon you, you can deal damage to one enemy in the area of your Null Field ability equal to your Intuition score.",
     "properties": {
       "class": "null",
       "subclass": "Metakinetic",
@@ -6338,8 +6338,8 @@
   {
     "slug": "null-chronokinetic-shared-momentum",
     "name": "Shared Momentum",
-    "summary": "when you take the Disengage move action, one ally in the area of your Null Field ability can also take the Disengage move action as a free triggered action, using your distance…",
-    "description": "when you take the Disengage move action, one ally in the area of your Null Field ability can also take the Disengage move action as a free triggered action, using your distance for that move action.",
+    "summary": "When you take the Disengage move action, one ally in the area of your Null Field ability can also take the Disengage move action as a free triggered action, using your distance…",
+    "description": "When you take the Disengage move action, one ally in the area of your Null Field ability can also take the Disengage move action as a free triggered action, using your distance for that move action.",
     "properties": {
       "class": "null",
       "subclass": "Chronokinetic",
@@ -6351,8 +6351,8 @@
   {
     "slug": "null-cryokinetic-synaptic-triage",
     "name": "Synaptic Triage",
-    "summary": "as a free maneuver, you can spend 1d6 Stamina to remove one effect on you. Each creature of your choice in the area of your Null Field ability also gains this benefit.",
-    "description": "as a free maneuver, you can spend 1d6 Stamina to remove one effect on you. Each creature of your choice in the area of your Null Field ability also gains this benefit.",
+    "summary": "As a free maneuver, you can spend 1d6 Stamina to remove one effect on you. Each creature of your choice in the area of your Null Field ability also gains this benefit.",
+    "description": "As a free maneuver, you can spend 1d6 Stamina to remove one effect on you. Each creature of your choice in the area of your Null Field ability also gains this benefit.",
     "properties": {
       "class": "null",
       "subclass": "Cryokinetic",
@@ -6364,8 +6364,8 @@
   {
     "slug": "null-metakinetic-inertial-dampener",
     "name": "Inertial Dampener",
-    "summary": "you and each creature or object of your choice in the area of your Null Field ability gain a bonus to stability equal to your Intuition score.",
-    "description": "you and each creature or object of your choice in the area of your Null Field ability gain a bonus to stability equal to your Intuition score. A creature who attempts to force move a target with this bonus takes psychic damage equal to your Intuition score.",
+    "summary": "You and each creature or object of your choice in the area of your Null Field ability gain a bonus to stability equal to your Intuition score.",
+    "description": "You and each creature or object of your choice in the area of your Null Field ability gain a bonus to stability equal to your Intuition score. A creature who attempts to force move a target with this bonus takes psychic damage equal to your Intuition score.",
     "properties": {
       "class": "null",
       "subclass": "Metakinetic",
@@ -6567,9 +6567,9 @@
   },
   {
     "slug": "shadow-college-of-black-ash",
-    "name": "[[College of Black Ash]]",
-    "summary": "the college founded the art of being a shadow.",
-    "description": "the college founded the art of being a shadow. Its graduates are unmatched in mobility, using sorcery to teleport around the battlefield, manipulate shadows, and summon darkness. You have the Magic skill.",
+    "name": "College of Black Ash",
+    "summary": "The college founded the art of being a shadow.",
+    "description": "The college founded the art of being a shadow. Its graduates are unmatched in mobility, using sorcery to teleport around the battlefield, manipulate shadows, and summon darkness. You have the Magic skill.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -6580,9 +6580,9 @@
   },
   {
     "slug": "shadow-college-of-caustic-alchemy",
-    "name": "[[College of Caustic Alchemy]]",
-    "summary": "the college teaches its students recipes for the acids, bombs, and poisons used in their grim work. Graduates of the college are exceptional assassins. You have the Alchemy skill.",
-    "description": "the college teaches its students recipes for the acids, bombs, and poisons used in their grim work. Graduates of the college are exceptional assassins. You have the Alchemy skill.",
+    "name": "College of Caustic Alchemy",
+    "summary": "The college teaches its students recipes for the acids, bombs, and poisons used in their grim work. Graduates of the college are exceptional assassins. You have the Alchemy skill.",
+    "description": "The college teaches its students recipes for the acids, bombs, and poisons used in their grim work. Graduates of the college are exceptional assassins. You have the Alchemy skill.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -6593,9 +6593,9 @@
   },
   {
     "slug": "shadow-college-of-the-harlequin-mask",
-    "name": "[[College of the Harlequin Mask]]",
-    "summary": "graduates learn illusion magic, which they use to infiltrate enemy strongholds and create orchestrated chaos in combat.",
-    "description": "graduates learn illusion magic, which they use to infiltrate enemy strongholds and create orchestrated chaos in combat. You have the Lie skill.\n\nYour shadow college is your subclass, and your choice of college determines many of the features you'll gain as you gain new levels.",
+    "name": "College of the Harlequin Mask",
+    "summary": "Graduates learn illusion magic, which they use to infiltrate enemy strongholds and create orchestrated chaos in combat.",
+    "description": "Graduates learn illusion magic, which they use to infiltrate enemy strongholds and create orchestrated chaos in combat. You have the Lie skill.\n\nYour shadow college is your subclass, and your choice of college determines many of the features you'll gain as you gain new levels.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -6825,8 +6825,8 @@
   {
     "slug": "shadow-black-ash-burning-ash",
     "name": "Burning Ash",
-    "summary": "the ash you leave behind burns your foes. The first time on a turn that you use a shadow ability to teleport away from or into a space adjacent to an enemy, that enemy takes fire…",
-    "description": "the ash you leave behind burns your foes. The first time on a turn that you use a shadow ability to teleport away from or into a space adjacent to an enemy, that enemy takes fire damage equal to your Agility score.",
+    "summary": "The ash you leave behind burns your foes. The first time on a turn that you use a shadow ability to teleport away from or into a space adjacent to an enemy, that enemy takes fire…",
+    "description": "The ash you leave behind burns your foes. The first time on a turn that you use a shadow ability to teleport away from or into a space adjacent to an enemy, that enemy takes fire damage equal to your Agility score.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -6839,8 +6839,8 @@
   {
     "slug": "shadow-caustic-alchemy-trained-assassin",
     "name": "Trained Assassin",
-    "summary": "whenever you make a strike that has no bane or double bane, and that incorporates 1 or more surges, you gain 1 additional surge that you can use only on that strike.",
-    "description": "whenever you make a strike that has no bane or double bane, and that incorporates 1 or more surges, you gain 1 additional surge that you can use only on that strike.",
+    "summary": "Whenever you make a strike that has no bane or double bane, and that incorporates 1 or more surges, you gain 1 additional surge that you can use only on that strike.",
+    "description": "Whenever you make a strike that has no bane or double bane, and that incorporates 1 or more surges, you gain 1 additional surge that you can use only on that strike.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -6853,8 +6853,8 @@
   {
     "slug": "shadow-harlequin-mask-friend",
     "name": "Friend!",
-    "summary": "whenever an enemy uses an ability or trait that targets multiple allies and you are within distance of the effect, you can choose to be a target of the effect as well.",
-    "description": "whenever an enemy uses an ability or trait that targets multiple allies and you are within distance of the effect, you can choose to be a target of the effect as well. Additionally, when you use your I'm No Threat ability, you can take the Disengage move action as part of that ability.",
+    "summary": "Whenever an enemy uses an ability or trait that targets multiple allies and you are within distance of the effect, you can choose to be a target of the effect as well.",
+    "description": "Whenever an enemy uses an ability or trait that targets multiple allies and you are within distance of the effect, you can choose to be a target of the effect as well. Additionally, when you use your I'm No Threat ability, you can take the Disengage move action as part of that ability.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -7040,8 +7040,8 @@
   {
     "slug": "shadow-black-ash-trail-of-cinders",
     "name": "Trail of Cinders",
-    "summary": "whenever you reduce a non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your Black Ash Teleport ability.",
-    "description": "whenever you reduce a non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your Black Ash Teleport ability. Additionally, you can now bring an adjacent willing creature along with you whenever you use a shadow ability to teleport. The creature appears in an unoccupied space adjacent to the space into which you teleported. If no such space exists, they can't teleport with you.",
+    "summary": "Whenever you reduce a non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your Black Ash Teleport ability.",
+    "description": "Whenever you reduce a non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your Black Ash Teleport ability. Additionally, you can now bring an adjacent willing creature along with you whenever you use a shadow ability to teleport. The creature appears in an unoccupied space adjacent to the space into which you teleported. If no such space exists, they can't teleport with you.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -7054,8 +7054,8 @@
   {
     "slug": "shadow-caustic-alchemy-volatile-reagents",
     "name": "Volatile Reagents",
-    "summary": "whenever you take damage, each enemy adjacent to you takes fire, acid, or poison damage (your choice) equal to your Agility score.",
-    "description": "whenever you take damage, each enemy adjacent to you takes fire, acid, or poison damage (your choice) equal to your Agility score. Additionally, your Defensive Roll ability now allows you to shift up to 5 squares, including shifting vertically. If you don't end this shift on solid ground and are not flying, you fall.",
+    "summary": "Whenever you take damage, each enemy adjacent to you takes fire, acid, or poison damage (your choice) equal to your Agility score.",
+    "description": "Whenever you take damage, each enemy adjacent to you takes fire, acid, or poison damage (your choice) equal to your Agility score. Additionally, your Defensive Roll ability now allows you to shift up to 5 squares, including shifting vertically. If you don't end this shift on solid ground and are not flying, you fall.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -7068,8 +7068,8 @@
   {
     "slug": "shadow-harlequin-mask-harlequin-gambit",
     "name": "Harlequin Gambit",
-    "summary": "whenever you reduce an adjacent non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your I'm No Threat ability and then move up to your speed.",
-    "description": "whenever you reduce an adjacent non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your I'm No Threat ability and then move up to your speed. If the creature is the same size as you, you can disguise yourself as them using I'm No Threat without spending insight. If you do, while I'm No Threat is active, the creature's body is disguised to look like your body. The illusion ends on their body if another creature physically interacts with it. When the illusion would end for either you or the creature's body, it ends for both.",
+    "summary": "Whenever you reduce an adjacent non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your I'm No Threat ability and then move up to your speed.",
+    "description": "Whenever you reduce an adjacent non-minion creature to 0 Stamina, you can immediately use a free maneuver to use your I'm No Threat ability and then move up to your speed. If the creature is the same size as you, you can disguise yourself as them using I'm No Threat without spending insight. If you do, while I'm No Threat is active, the creature's body is disguised to look like your body. The illusion ends on their body if another creature physically interacts with it. When the illusion would end for either you or the creature's body, it ends for both.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -7260,8 +7260,8 @@
   {
     "slug": "shadow-black-ash-cinder-step",
     "name": "Cinder Step",
-    "summary": "whenever you willingly move, you can teleport.",
-    "description": "whenever you willingly move, you can teleport. When you teleport this way, it counts as using a shadow ability for the purpose of using your Burning Ash and Trail of Cinders features.",
+    "summary": "Whenever you willingly move, you can teleport.",
+    "description": "Whenever you willingly move, you can teleport. When you teleport this way, it counts as using a shadow ability for the purpose of using your Burning Ash and Trail of Cinders features.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -7274,8 +7274,8 @@
   {
     "slug": "shadow-caustic-alchemy-time-bomb",
     "name": "Time Bomb",
-    "summary": "you have damage immunity against area abilities and effects equal to your Agility score. You also have the Time Bomb ability, which you can use once per round on your turn.",
-    "description": "you have damage immunity against area abilities and effects equal to your Agility score. You also have the Time Bomb ability, which you can use once per round on your turn.",
+    "summary": "You have damage immunity against area abilities and effects equal to your Agility score. You also have the Time Bomb ability, which you can use once per round on your turn.",
+    "description": "You have damage immunity against area abilities and effects equal to your Agility score. You also have the Time Bomb ability, which you can use once per round on your turn.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -7292,8 +7292,8 @@
   {
     "slug": "shadow-harlequin-mask-parkour",
     "name": "Parkour",
-    "summary": "your movement no longer provokes opportunity attacks.",
-    "description": "your movement no longer provokes opportunity attacks. Additionally, you can use your Harlequin Gambit feature as a free triggered action when a creature is reduced to 0 Stamina by your Clever Trick ability.",
+    "summary": "Your movement no longer provokes opportunity attacks.",
+    "description": "Your movement no longer provokes opportunity attacks. Additionally, you can use your Harlequin Gambit feature as a free triggered action when a creature is reduced to 0 Stamina by your Clever Trick ability.",
     "properties": {
       "class": "shadow",
       "subclass": "",
@@ -7497,8 +7497,8 @@
   {
     "slug": "tactician-insurgent-tactical-doctrine",
     "name": "Tactical doctrine",
-    "summary": "doing your duty, playing fair, and dying honorably in battle is your opponent's job.",
-    "description": "doing your duty, playing fair, and dying honorably in battle is your opponent's job. You'll do whatever it takes to keep your allies alive. You gain a skill from the intrigue skill group.",
+    "summary": "Doing your duty, playing fair, and dying honorably in battle is your opponent's job.",
+    "description": "Doing your duty, playing fair, and dying honorably in battle is your opponent's job. You'll do whatever it takes to keep your allies alive. You gain a skill from the intrigue skill group.",
     "properties": {
       "class": "tactician",
       "subclass": "Insurgent",
@@ -7510,8 +7510,8 @@
   {
     "slug": "tactician-mastermind-tactical-doctrine",
     "name": "Tactical doctrine",
-    "summary": "you have an encyclopedic knowledge of warfare, viewing the battlefield as a game board and seeking victory by thinking steps ahead of your opponents.",
-    "description": "you have an encyclopedic knowledge of warfare, viewing the battlefield as a game board and seeking victory by thinking steps ahead of your opponents. You gain a skill from the lore skill group.",
+    "summary": "You have an encyclopedic knowledge of warfare, viewing the battlefield as a game board and seeking victory by thinking steps ahead of your opponents.",
+    "description": "You have an encyclopedic knowledge of warfare, viewing the battlefield as a game board and seeking victory by thinking steps ahead of your opponents. You gain a skill from the lore skill group.",
     "properties": {
       "class": "tactician",
       "subclass": "Mastermind",
@@ -7523,8 +7523,8 @@
   {
     "slug": "tactician-vanguard-tactical-doctrine",
     "name": "Tactical doctrine",
-    "summary": "you have learned the stratagems of ancient heroes, letting you lead from the front lines and seek victory through sheer force of will and personality.",
-    "description": "you have learned the stratagems of ancient heroes, letting you lead from the front lines and seek victory through sheer force of will and personality. You gain a skill from the interpersonal skill group.\n\nYour tactical doctrine is your subclass, and your choice of doctrine determines many of the features you'll gain as you gain new levels.",
+    "summary": "You have learned the stratagems of ancient heroes, letting you lead from the front lines and seek victory through sheer force of will and personality.",
+    "description": "You have learned the stratagems of ancient heroes, letting you lead from the front lines and seek victory through sheer force of will and personality. You gain a skill from the interpersonal skill group.\n\nYour tactical doctrine is your subclass, and your choice of doctrine determines many of the features you'll gain as you gain new levels.",
     "properties": {
       "class": "tactician",
       "subclass": "Vanguard",
@@ -7764,8 +7764,8 @@
   {
     "slug": "tactician-insurgent-infiltration-tactics",
     "name": "Infiltration Tactics",
-    "summary": "you have trained your squad to work together, stay silent, and wait for the opportune time to strike.",
-    "description": "you have trained your squad to work together, stay silent, and wait for the opportune time to strike. Whenever you or any ally within 10 squares of you becomes hidden, that creature gains 1 surge.",
+    "summary": "You have trained your squad to work together, stay silent, and wait for the opportune time to strike.",
+    "description": "You have trained your squad to work together, stay silent, and wait for the opportune time to strike. Whenever you or any ally within 10 squares of you becomes hidden, that creature gains 1 surge.",
     "properties": {
       "class": "tactician",
       "subclass": "Insurgent",
@@ -7777,8 +7777,8 @@
   {
     "slug": "tactician-mastermind-goaded",
     "name": "Goaded",
-    "summary": "you have learned to leverage your marked foes' psychology and goad them into acting before they're tactically ready.",
-    "description": "you have learned to leverage your marked foes' psychology and goad them into acting before they're tactically ready. Whenever a creature marked by you uses a strike that targets you or any ally within your line of effect, you can use a free triggered action to change one target of the strike to you or another ally within your line of effect. The new target must be within distance of the ability and within line of effect of the creature using it.",
+    "summary": "You have learned to leverage your marked foes' psychology and goad them into acting before they're tactically ready.",
+    "description": "You have learned to leverage your marked foes' psychology and goad them into acting before they're tactically ready. Whenever a creature marked by you uses a strike that targets you or any ally within your line of effect, you can use a free triggered action to change one target of the strike to you or another ally within your line of effect. The new target must be within distance of the ability and within line of effect of the creature using it.",
     "properties": {
       "class": "tactician",
       "subclass": "Mastermind",
@@ -7790,8 +7790,8 @@
   {
     "slug": "tactician-vanguard-melee-superiority",
     "name": "Melee Superiority",
-    "summary": "after constant drills, you can more accurately anticipate an enemy's plan and thwart their attempts to move across the battlefield.",
-    "description": "after constant drills, you can more accurately anticipate an enemy's plan and thwart their attempts to move across the battlefield. Whenever you make an opportunity attack, the target's speed is reduced to 0 until the end of the current turn. Mark Benefit: when a creature marked by you attempts to move or shift within distance of your melee free strike, you can use a free triggered action and spend 2 focus to make a melee free strike against that creature.",
+    "summary": "After constant drills, you can more accurately anticipate an enemy's plan and thwart their attempts to move across the battlefield.",
+    "description": "After constant drills, you can more accurately anticipate an enemy's plan and thwart their attempts to move across the battlefield. Whenever you make an opportunity attack, the target's speed is reduced to 0 until the end of the current turn. Mark Benefit: when a creature marked by you attempts to move or shift within distance of your melee free strike, you can use a free triggered action and spend 2 focus to make a melee free strike against that creature.",
     "properties": {
       "class": "tactician",
       "subclass": "Vanguard",
@@ -7955,8 +7955,8 @@
   {
     "slug": "tactician-insurgent-distracted",
     "name": "Distracted",
-    "summary": "you have mastered the ability to distract your foes, allowing you and your allies to take advantage of their gaps in attention.",
-    "description": "you have mastered the ability to distract your foes, allowing you and your allies to take advantage of their gaps in attention. Whenever you or any ally attempts to hide, any creature marked by you doesn't count as an observer. Additionally, you and your allies can use other allies as cover for the purpose of hiding.",
+    "summary": "You have mastered the ability to distract your foes, allowing you and your allies to take advantage of their gaps in attention.",
+    "description": "You have mastered the ability to distract your foes, allowing you and your allies to take advantage of their gaps in attention. Whenever you or any ally attempts to hide, any creature marked by you doesn't count as an observer. Additionally, you and your allies can use other allies as cover for the purpose of hiding.",
     "properties": {
       "class": "tactician",
       "subclass": "Insurgent",
@@ -7968,8 +7968,8 @@
   {
     "slug": "tactician-insurgent-leave-no-trace",
     "name": "Leave No Trace",
-    "summary": "you and any ally within 10 squares of you can move at full speed while sneaking.",
-    "description": "you and any ally within 10 squares of you can move at full speed while sneaking. Additionally, enemies within 10 squares of you take a bane on tests made to search for you or your allies while any of you are hidden.",
+    "summary": "You and any ally within 10 squares of you can move at full speed while sneaking.",
+    "description": "You and any ally within 10 squares of you can move at full speed while sneaking. Additionally, enemies within 10 squares of you take a bane on tests made to search for you or your allies while any of you are hidden.",
     "properties": {
       "class": "tactician",
       "subclass": "Insurgent",
@@ -7981,8 +7981,8 @@
   {
     "slug": "tactician-mastermind-anticipation",
     "name": "Anticipation",
-    "summary": "you have learned to be more preemptive on the battlefield, thinking more steps ahead than your opponents. You can target two creatures with your Mark ability.",
-    "description": "you have learned to be more preemptive on the battlefield, thinking more steps ahead than your opponents. You can target two creatures with your Mark ability.",
+    "summary": "You have learned to be more preemptive on the battlefield, thinking more steps ahead than your opponents. You can target two creatures with your Mark ability.",
+    "description": "You have learned to be more preemptive on the battlefield, thinking more steps ahead than your opponents. You can target two creatures with your Mark ability.",
     "properties": {
       "class": "tactician",
       "subclass": "Mastermind",
@@ -7994,8 +7994,8 @@
   {
     "slug": "tactician-mastermind-i-predicted-that",
     "name": "I Predicted That",
-    "summary": "your expertise in history and lore allows you and your allies to outthink rivals in the present day. You and any ally within 10 squares of you gain an edge on Reason tests.",
-    "description": "your expertise in history and lore allows you and your allies to outthink rivals in the present day. You and any ally within 10 squares of you gain an edge on Reason tests.",
+    "summary": "Your expertise in history and lore allows you and your allies to outthink rivals in the present day. You and any ally within 10 squares of you gain an edge on Reason tests.",
+    "description": "Your expertise in history and lore allows you and your allies to outthink rivals in the present day. You and any ally within 10 squares of you gain an edge on Reason tests.",
     "properties": {
       "class": "tactician",
       "subclass": "Mastermind",
@@ -8007,8 +8007,8 @@
   {
     "slug": "tactician-vanguard-shake-it-off",
     "name": "Shake It Off",
-    "summary": "as a free maneuver, you can spend 1d6 Stamina to ignore a consequence from a test, or to end one effect on you that is ended by a saving throw or that ends at the end of your turn.",
-    "description": "as a free maneuver, you can spend 1d6 Stamina to ignore a consequence from a test, or to end one effect on you that is ended by a saving throw or that ends at the end of your turn. Any ally adjacent to you can also spend Stamina as a free maneuver to gain this benefit.",
+    "summary": "As a free maneuver, you can spend 1d6 Stamina to ignore a consequence from a test, or to end one effect on you that is ended by a saving throw or that ends at the end of your turn.",
+    "description": "As a free maneuver, you can spend 1d6 Stamina to ignore a consequence from a test, or to end one effect on you that is ended by a saving throw or that ends at the end of your turn. Any ally adjacent to you can also spend Stamina as a free maneuver to gain this benefit.",
     "properties": {
       "class": "tactician",
       "subclass": "Vanguard",
@@ -8020,8 +8020,8 @@
   {
     "slug": "tactician-vanguard-tactical-offensive",
     "name": "Tactical Offensive",
-    "summary": "when you use the Charge main action to attack a creature marked by you, you can use a signature or heroic ability with the Melee and Strike keywords instead of a melee free strike.",
-    "description": "when you use the Charge main action to attack a creature marked by you, you can use a signature or heroic ability with the Melee and Strike keywords instead of a melee free strike.",
+    "summary": "When you use the Charge main action to attack a creature marked by you, you can use a signature or heroic ability with the Melee and Strike keywords instead of a melee free strike.",
+    "description": "When you use the Charge main action to attack a creature marked by you, you can use a signature or heroic ability with the Melee and Strike keywords instead of a melee free strike.",
     "properties": {
       "class": "tactician",
       "subclass": "Vanguard",
@@ -8185,8 +8185,8 @@
   {
     "slug": "tactician-insurgent-asymmetric-warfare",
     "name": "Asymmetric Warfare",
-    "summary": "you have advanced your skills in subterfuge, now directing full battlefield strategy and logistics.",
-    "description": "you have advanced your skills in subterfuge, now directing full battlefield strategy and logistics. During a montage test or negotiation, you can obtain one automatic success on a test made using a skill from the intrigue skill group. Additionally, you can use skills from the intrigue skill group to conceal large groups of people, such as escaping civilians and groups of guerilla warriors.",
+    "summary": "You have advanced your skills in subterfuge, now directing full battlefield strategy and logistics.",
+    "description": "You have advanced your skills in subterfuge, now directing full battlefield strategy and logistics. During a montage test or negotiation, you can obtain one automatic success on a test made using a skill from the intrigue skill group. Additionally, you can use skills from the intrigue skill group to conceal large groups of people, such as escaping civilians and groups of guerilla warriors.",
     "properties": {
       "class": "tactician",
       "subclass": "Insurgent",
@@ -8198,8 +8198,8 @@
   {
     "slug": "tactician-mastermind-grand-strategy",
     "name": "Grand Strategy",
-    "summary": "you have grown your skills in strategy, wielding intricate battlefield tactics and plans.",
-    "description": "you have grown your skills in strategy, wielding intricate battlefield tactics and plans. During a montage test or negotiation, you can obtain one automatic success on a test made using a skill from the lore skill group. Additionally, when you take a respite, you can make a project roll for a research project in addition to undertaking another respite activity.",
+    "summary": "You have grown your skills in strategy, wielding intricate battlefield tactics and plans.",
+    "description": "You have grown your skills in strategy, wielding intricate battlefield tactics and plans. During a montage test or negotiation, you can obtain one automatic success on a test made using a skill from the lore skill group. Additionally, when you take a respite, you can make a project roll for a research project in addition to undertaking another respite activity.",
     "properties": {
       "class": "tactician",
       "subclass": "Mastermind",
@@ -8211,8 +8211,8 @@
   {
     "slug": "tactician-vanguard-shock-and-awe",
     "name": "Shock and Awe",
-    "summary": "you have expanded your leadership skills, strengthening your followers' morale and providing logistical support.",
-    "description": "you have expanded your leadership skills, strengthening your followers' morale and providing logistical support. During a montage test or negotiation, you can obtain one automatic success on a test made using a skill from the interpersonal skill group. Additionally, you can convince a group of people to help you with a crafting project during a respite. If these people are available when you take a respite, you can make a project roll for a crafting project in addition to undertaking another respite activity.",
+    "summary": "You have expanded your leadership skills, strengthening your followers' morale and providing logistical support.",
+    "description": "You have expanded your leadership skills, strengthening your followers' morale and providing logistical support. During a montage test or negotiation, you can obtain one automatic success on a test made using a skill from the interpersonal skill group. Additionally, you can convince a group of people to help you with a crafting project during a respite. If these people are available when you take a respite, you can make a project roll for a crafting project in addition to undertaking another respite activity.",
     "properties": {
       "class": "tactician",
       "subclass": "Vanguard",
@@ -8237,8 +8237,8 @@
   {
     "slug": "tactician-insurgent-bait-and-ambush",
     "name": "Bait and Ambush",
-    "summary": "you have trained your squad to be silent ambushers.",
-    "description": "you have trained your squad to be silent ambushers. Mark Benefit: when you or any ally makes a strike against a creature marked by you, you can spend 2 focus to let the character making the strike shift up to a number of squares equal to your Reason score and use the Hide maneuver as a free maneuver once during the shift. The creature can shift before or after the strike is resolved.",
+    "summary": "You have trained your squad to be silent ambushers.",
+    "description": "You have trained your squad to be silent ambushers. Mark Benefit: when you or any ally makes a strike against a creature marked by you, you can spend 2 focus to let the character making the strike shift up to a number of squares equal to your Reason score and use the Hide maneuver as a free maneuver once during the shift. The creature can shift before or after the strike is resolved.",
     "properties": {
       "class": "tactician",
       "subclass": "Insurgent",
@@ -8250,8 +8250,8 @@
   {
     "slug": "tactician-mastermind-pincer-movement",
     "name": "Pincer Movement",
-    "summary": "you have trained your squad to coordinate their movements to maximize combat impact.",
-    "description": "you have trained your squad to coordinate their movements to maximize combat impact. Mark Benefit: when you or any ally makes a strike against a creature marked by you, you can spend 2 focus to have the character making the strike shift up to a number of squares equal to your Reason score before the strike is resolved. If you didn't make the strike, you can make this shift as well. If you did make the strike, one ally within 10 squares of you can make this shift as well.",
+    "summary": "You have trained your squad to coordinate their movements to maximize combat impact.",
+    "description": "You have trained your squad to coordinate their movements to maximize combat impact. Mark Benefit: when you or any ally makes a strike against a creature marked by you, you can spend 2 focus to have the character making the strike shift up to a number of squares equal to your Reason score before the strike is resolved. If you didn't make the strike, you can make this shift as well. If you did make the strike, one ally within 10 squares of you can make this shift as well.",
     "properties": {
       "class": "tactician",
       "subclass": "Mastermind",
@@ -8263,8 +8263,8 @@
   {
     "slug": "tactician-vanguard-see-your-enemies-driven-before-you",
     "name": "See Your Enemies Driven Before You",
-    "summary": "you have trained your squad to maximize impact and break enemy lines when they attack.",
-    "description": "you have trained your squad to maximize impact and break enemy lines when they attack. Mark Benefit: when you or any ally makes a melee strike against a creature marked by you, you can spend 2 focus to have the character making the strike push the target up to a number of squares equal to your Reason score. That character can then shift up to a number of squares equal to your Reason score, ending this shift adjacent to the target.",
+    "summary": "You have trained your squad to maximize impact and break enemy lines when they attack.",
+    "description": "You have trained your squad to maximize impact and break enemy lines when they attack. Mark Benefit: when you or any ally makes a melee strike against a creature marked by you, you can spend 2 focus to have the character making the strike push the target up to a number of squares equal to your Reason score. That character can then shift up to a number of squares equal to your Reason score, ending this shift adjacent to the target.",
     "properties": {
       "class": "tactician",
       "subclass": "Vanguard",
@@ -8845,8 +8845,8 @@
   {
     "slug": "talent-chronopathy-ease-the-hours",
     "name": "Ease the Hours",
-    "summary": "you can increase the number of rounds in a montage test by 1 if the test would end before the heroes hit the success limit.",
-    "description": "you can increase the number of rounds in a montage test by 1 if the test would end before the heroes hit the success limit.",
+    "summary": "You can increase the number of rounds in a montage test by 1 if the test would end before the heroes hit the success limit.",
+    "description": "You can increase the number of rounds in a montage test by 1 if the test would end before the heroes hit the success limit.",
     "properties": {
       "class": "talent",
       "subclass": "Chronopathy",
@@ -8858,8 +8858,8 @@
   {
     "slug": "talent-telekinesis-ease-their-fall",
     "name": "Ease Their Fall",
-    "summary": "whenever you land after a fall, or if any falling creature lands within 2 squares of you, you can use a free triggered action to reduce the falling damage by an amount equal to 2…",
-    "description": "whenever you land after a fall, or if any falling creature lands within 2 squares of you, you can use a free triggered action to reduce the falling damage by an amount equal to 2 + your Reason score.",
+    "summary": "Whenever you land after a fall, or if any falling creature lands within 2 squares of you, you can use a free triggered action to reduce the falling damage by an amount equal to 2…",
+    "description": "Whenever you land after a fall, or if any falling creature lands within 2 squares of you, you can use a free triggered action to reduce the falling damage by an amount equal to 2 + your Reason score.",
     "properties": {
       "class": "talent",
       "subclass": "Telekinesis",
@@ -8871,8 +8871,8 @@
   {
     "slug": "talent-telepathy-ease-the-mind",
     "name": "Ease the Mind",
-    "summary": "you gain an edge on tests made to stop combat and start a negotiation.",
-    "description": "you gain an edge on tests made to stop combat and start a negotiation. Additionally, if you are present during a negotiation, any NPC who has a hostile or suspicious starting attitude has their patience increased by 1 (to a maximum of 5).",
+    "summary": "You gain an edge on tests made to stop combat and start a negotiation.",
+    "description": "You gain an edge on tests made to stop combat and start a negotiation. Additionally, if you are present during a negotiation, any NPC who has a hostile or suspicious starting attitude has their patience increased by 1 (to a maximum of 5).",
     "properties": {
       "class": "talent",
       "subclass": "Telepathy",
@@ -9049,8 +9049,8 @@
   {
     "slug": "talent-chronopathy-distortion-temporal",
     "name": "Distortion Temporal",
-    "summary": "while you are not dying, time behaves irregularly around you in a 3 aura.",
-    "description": "while you are not dying, time behaves irregularly around you in a 3 aura. That area is difficult terrain for enemies. Additionally, when an ally enters the area for the first time in a combat round or starts their turn there, they gain a +2 bonus to speed until the end of the turn.",
+    "summary": "While you are not dying, time behaves irregularly around you in a 3 aura.",
+    "description": "While you are not dying, time behaves irregularly around you in a 3 aura. That area is difficult terrain for enemies. Additionally, when an ally enters the area for the first time in a combat round or starts their turn there, they gain a +2 bonus to speed until the end of the turn.",
     "properties": {
       "class": "talent",
       "subclass": "Chronopathy",
@@ -9062,8 +9062,8 @@
   {
     "slug": "talent-chronopathy-speed-of-thought",
     "name": "Speed of Thought",
-    "summary": "once per combat round while you are not dying, you can spend 2 clarity when you use a triggered action to turn it into a free triggered action.",
-    "description": "once per combat round while you are not dying, you can spend 2 clarity when you use a triggered action to turn it into a free triggered action.",
+    "summary": "Once per combat round while you are not dying, you can spend 2 clarity when you use a triggered action to turn it into a free triggered action.",
+    "description": "Once per combat round while you are not dying, you can spend 2 clarity when you use a triggered action to turn it into a free triggered action.",
     "properties": {
       "class": "talent",
       "subclass": "Chronopathy",
@@ -9075,8 +9075,8 @@
   {
     "slug": "talent-telekinesis-kinetic-amplifier",
     "name": "Kinetic Amplifier",
-    "summary": "whenever you force move a creature, you can spend up to 2 surges. For each surge spent, the forced movement distance gains a bonus equal to your Reason score.",
-    "description": "whenever you force move a creature, you can spend up to 2 surges. For each surge spent, the forced movement distance gains a bonus equal to your Reason score.",
+    "summary": "Whenever you force move a creature, you can spend up to 2 surges. For each surge spent, the forced movement distance gains a bonus equal to your Reason score.",
+    "description": "Whenever you force move a creature, you can spend up to 2 surges. For each surge spent, the forced movement distance gains a bonus equal to your Reason score.",
     "properties": {
       "class": "talent",
       "subclass": "Telekinesis",
@@ -9088,8 +9088,8 @@
   {
     "slug": "talent-telekinesis-triangulate",
     "name": "Triangulate",
-    "summary": "whenever an ally uses a ranged ability while you are within the ability's distance, you can spend 1 clarity as a free triggered action to allow them to use the ability as if they…",
-    "description": "whenever an ally uses a ranged ability while you are within the ability's distance, you can spend 1 clarity as a free triggered action to allow them to use the ability as if they were in your space.",
+    "summary": "Whenever an ally uses a ranged ability while you are within the ability's distance, you can spend 1 clarity as a free triggered action to allow them to use the ability as if they…",
+    "description": "Whenever an ally uses a ranged ability while you are within the ability's distance, you can spend 1 clarity as a free triggered action to allow them to use the ability as if they were in your space.",
     "properties": {
       "class": "talent",
       "subclass": "Telekinesis",
@@ -9101,8 +9101,8 @@
   {
     "slug": "talent-telepathy-compulsion",
     "name": "Compulsion",
-    "summary": "whenever you obtain a success on a test using a skill from the interpersonal skill group while interacting with an NPC, you can ask them a question using your Telepathic Speech…",
-    "description": "whenever you obtain a success on a test using a skill from the interpersonal skill group while interacting with an NPC, you can ask them a question using your Telepathic Speech feature. The NPC must answer the question truthfully to the best of their ability.",
+    "summary": "Whenever you obtain a success on a test using a skill from the interpersonal skill group while interacting with an NPC, you can ask them a question using your Telepathic Speech…",
+    "description": "Whenever you obtain a success on a test using a skill from the interpersonal skill group while interacting with an NPC, you can ask them a question using your Telepathic Speech feature. The NPC must answer the question truthfully to the best of their ability.",
     "properties": {
       "class": "talent",
       "subclass": "Telepathy",
@@ -9114,8 +9114,8 @@
   {
     "slug": "talent-telepathy-remote-amplification",
     "name": "Remote Amplification",
-    "summary": "the distance of your ranged psionic abilities increases by 5. Additionally, the range of your Telepathic Speech feature increases to 1 mile.",
-    "description": "the distance of your ranged psionic abilities increases by 5. Additionally, the range of your Telepathic Speech feature increases to 1 mile.",
+    "summary": "The distance of your ranged psionic abilities increases by 5. Additionally, the range of your Telepathic Speech feature increases to 1 mile.",
+    "description": "The distance of your ranged psionic abilities increases by 5. Additionally, the range of your Telepathic Speech feature increases to 1 mile.",
     "properties": {
       "class": "talent",
       "subclass": "Telepathy",
@@ -9173,8 +9173,8 @@
   {
     "slug": "talent-dynamic-power-1-clarity",
     "name": "Dynamic Power (1 clarity)",
-    "summary": "if the ability force moves a target, the forced movement distance gains a bonus equal to your Reason score.",
-    "description": "if the ability force moves a target, the forced movement distance gains a bonus equal to your Reason score.",
+    "summary": "If the ability force moves a target, the forced movement distance gains a bonus equal to your Reason score.",
+    "description": "If the ability force moves a target, the forced movement distance gains a bonus equal to your Reason score.",
     "properties": {
       "class": "talent",
       "subclass": "",
@@ -9186,8 +9186,8 @@
   {
     "slug": "talent-expanded-power-3-clarity",
     "name": "Expanded Power (3 clarity)",
-    "summary": "if the ability targets an area, you increase the size of the area by 1. If the area is a line, you increase the size of one dimension, not both.",
-    "description": "if the ability targets an area, you increase the size of the area by 1. If the area is a line, you increase the size of one dimension, not both.",
+    "summary": "If the ability targets an area, you increase the size of the area by 1. If the area is a line, you increase the size of one dimension, not both.",
+    "description": "If the ability targets an area, you increase the size of the area by 1. If the area is a line, you increase the size of one dimension, not both.",
     "properties": {
       "class": "talent",
       "subclass": "",
@@ -9199,8 +9199,8 @@
   {
     "slug": "talent-extended-power-1-clarity",
     "name": "Extended Power (1 clarity)",
-    "summary": "if the ability is ranged, the distance gains a bonus equal to your Reason score. If the ability is melee, the distance gains a +2 bonus.",
-    "description": "if the ability is ranged, the distance gains a bonus equal to your Reason score. If the ability is melee, the distance gains a +2 bonus.",
+    "summary": "If the ability is ranged, the distance gains a bonus equal to your Reason score. If the ability is melee, the distance gains a +2 bonus.",
+    "description": "If the ability is ranged, the distance gains a bonus equal to your Reason score. If the ability is melee, the distance gains a +2 bonus.",
     "properties": {
       "class": "talent",
       "subclass": "",
@@ -9212,8 +9212,8 @@
   {
     "slug": "talent-heightened-power-1-clarity",
     "name": "Heightened Power (1 clarity)",
-    "summary": "if the ability deals rolled damage, it deals extra damage equal to your Reason score.",
-    "description": "if the ability deals rolled damage, it deals extra damage equal to your Reason score.",
+    "summary": "If the ability deals rolled damage, it deals extra damage equal to your Reason score.",
+    "description": "If the ability deals rolled damage, it deals extra damage equal to your Reason score.",
     "properties": {
       "class": "talent",
       "subclass": "",
@@ -9225,8 +9225,8 @@
   {
     "slug": "talent-magnified-power-5-clarity",
     "name": "Magnified Power (5 clarity)",
-    "summary": "if the ability has a potency, you increase that potency by an amount equal to your Reason score.",
-    "description": "if the ability has a potency, you increase that potency by an amount equal to your Reason score.",
+    "summary": "If the ability has a potency, you increase that potency by an amount equal to your Reason score.",
+    "description": "If the ability has a potency, you increase that potency by an amount equal to your Reason score.",
     "properties": {
       "class": "talent",
       "subclass": "",
@@ -9238,8 +9238,8 @@
   {
     "slug": "talent-shared-power-5-clarity",
     "name": "Shared Power (5 clarity)",
-    "summary": "if the ability targets individual creatures or objects, you target one additional creature or object within distance.",
-    "description": "if the ability targets individual creatures or objects, you target one additional creature or object within distance.",
+    "summary": "If the ability targets individual creatures or objects, you target one additional creature or object within distance.",
+    "description": "If the ability targets individual creatures or objects, you target one additional creature or object within distance.",
     "properties": {
       "class": "talent",
       "subclass": "",
@@ -9251,8 +9251,8 @@
   {
     "slug": "talent-sharpened-power-1-clarity",
     "name": "Sharpened Power (1 clarity)",
-    "summary": "if the ability has any power roll, that roll gains an edge.",
-    "description": "if the ability has any power roll, that roll gains an edge.",
+    "summary": "If the ability has any power roll, that roll gains an edge.",
+    "description": "If the ability has any power roll, that roll gains an edge.",
     "properties": {
       "class": "talent",
       "subclass": "",
@@ -9409,8 +9409,8 @@
   {
     "slug": "talent-chronopathy-doubling-the-hours",
     "name": "Doubling the Hours",
-    "summary": "while you have 5 or more Victories, you can undertake an additional respite activity during a respite.",
-    "description": "while you have 5 or more Victories, you can undertake an additional respite activity during a respite.",
+    "summary": "While you have 5 or more Victories, you can undertake an additional respite activity during a respite.",
+    "description": "While you have 5 or more Victories, you can undertake an additional respite activity during a respite.",
     "properties": {
       "class": "talent",
       "subclass": "Chronopathy",
@@ -9422,8 +9422,8 @@
   {
     "slug": "talent-chronopathy-stasis-shield",
     "name": "Stasis Shield",
-    "summary": "you have the Stasis Shield ability (3 clarity): a triggered action that, when a target takes damage, teleports yourself or one creature or object to an unoccupied space adjacent…",
-    "description": "you have the Stasis Shield ability (3 clarity): a triggered action that, when a target takes damage, teleports yourself or one creature or object to an unoccupied space adjacent to you.",
+    "summary": "You have the Stasis Shield ability (3 clarity): a triggered action that, when a target takes damage, teleports yourself or one creature or object to an unoccupied space adjacent…",
+    "description": "You have the Stasis Shield ability (3 clarity): a triggered action that, when a target takes damage, teleports yourself or one creature or object to an unoccupied space adjacent to you.",
     "properties": {
       "class": "talent",
       "subclass": "Chronopathy",
@@ -9439,8 +9439,8 @@
   {
     "slug": "talent-telekinesis-levitation-field",
     "name": "Levitation Field",
-    "summary": "you have the Levitation Field ability: a 3 burst maneuver; each ally in the area can fly until the start of your next turn and can immediately shift up to their speed.",
-    "description": "you have the Levitation Field ability: a 3 burst maneuver; each ally in the area can fly until the start of your next turn and can immediately shift up to their speed. Spend 5 clarity and the effects last for 1 hour instead.",
+    "summary": "You have the Levitation Field ability: a 3 burst maneuver; each ally in the area can fly until the start of your next turn and can immediately shift up to their speed.",
+    "description": "You have the Levitation Field ability: a 3 burst maneuver; each ally in the area can fly until the start of your next turn and can immediately shift up to their speed. Spend 5 clarity and the effects last for 1 hour instead.",
     "properties": {
       "class": "talent",
       "subclass": "Telekinesis",
@@ -9456,8 +9456,8 @@
   {
     "slug": "talent-telekinesis-low-gravity",
     "name": "Low Gravity",
-    "summary": "your mind can carry your body through tough times. You ignore difficult terrain and don't need to spend additional movement while prone.",
-    "description": "your mind can carry your body through tough times. You ignore difficult terrain and don't need to spend additional movement while prone.",
+    "summary": "Your mind can carry your body through tough times. You ignore difficult terrain and don't need to spend additional movement while prone.",
+    "description": "Your mind can carry your body through tough times. You ignore difficult terrain and don't need to spend additional movement while prone.",
     "properties": {
       "class": "talent",
       "subclass": "Telekinesis",
@@ -9469,8 +9469,8 @@
   {
     "slug": "talent-telepathy-mindlink",
     "name": "Mindlink",
-    "summary": "during a respite, you can choose a number of creatures up to your Reason score who you have communicated with using your Telepathic Speech feature, creating a telepathic link…",
-    "description": "during a respite, you can choose a number of creatures up to your Reason score who you have communicated with using your Telepathic Speech feature, creating a telepathic link among all of you. Whenever a linked creature spends one or more Recoveries, each other linked creature can spend a Recovery.",
+    "summary": "During a respite, you can choose a number of creatures up to your Reason score who you have communicated with using your Telepathic Speech feature, creating a telepathic link…",
+    "description": "During a respite, you can choose a number of creatures up to your Reason score who you have communicated with using your Telepathic Speech feature, creating a telepathic link among all of you. Whenever a linked creature spends one or more Recoveries, each other linked creature can spend a Recovery.",
     "properties": {
       "class": "talent",
       "subclass": "Telepathy",
@@ -9482,8 +9482,8 @@
   {
     "slug": "talent-telepathy-universal-connection",
     "name": "Universal Connection",
-    "summary": "the range of your Telepathic Speech feature increases to anywhere on the same world.",
-    "description": "the range of your Telepathic Speech feature increases to anywhere on the same world.",
+    "summary": "The range of your Telepathic Speech feature increases to anywhere on the same world.",
+    "description": "The range of your Telepathic Speech feature increases to anywhere on the same world.",
     "properties": {
       "class": "talent",
       "subclass": "Telepathy",
@@ -9698,9 +9698,9 @@
   },
   {
     "slug": "troubadour-auteur",
-    "name": "[[Auteur]]",
-    "summary": "you seek drama from story and recount, using your magic to manipulate the sequence of events unfolding before you. You have the Brag skill.",
-    "description": "you seek drama from story and recount, using your magic to manipulate the sequence of events unfolding before you. You have the Brag skill.",
+    "name": "Auteur",
+    "summary": "You seek drama from story and recount, using your magic to manipulate the sequence of events unfolding before you. You have the Brag skill.",
+    "description": "You seek drama from story and recount, using your magic to manipulate the sequence of events unfolding before you. You have the Brag skill.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -9711,9 +9711,9 @@
   },
   {
     "slug": "troubadour-duelist",
-    "name": "[[Duelist]]",
-    "summary": "drama infuses your every movement done in tandem with another.",
-    "description": "drama infuses your every movement done in tandem with another. You perform dances of death, putting trust in your opponent to return your passion in kind. You have the Gymnastics skill.",
+    "name": "Duelist",
+    "summary": "Drama infuses your every movement done in tandem with another.",
+    "description": "Drama infuses your every movement done in tandem with another. You perform dances of death, putting trust in your opponent to return your passion in kind. You have the Gymnastics skill.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -9724,9 +9724,9 @@
   },
   {
     "slug": "troubadour-virtuoso",
-    "name": "[[Virtuoso]]",
-    "summary": "you find drama in music and song, weaving magic between vibrations and filling the audience with your pathos. You have the Music skill and can play an instrument.",
-    "description": "you find drama in music and song, weaving magic between vibrations and filling the audience with your pathos. You have the Music skill and can play an instrument.",
+    "name": "Virtuoso",
+    "summary": "You find drama in music and song, weaving magic between vibrations and filling the audience with your pathos. You have the Music skill and can play an instrument.",
+    "description": "You find drama in music and song, weaving magic between vibrations and filling the audience with your pathos. You have the Music skill and can play an instrument.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -9795,8 +9795,8 @@
   {
     "slug": "troubadour-choreography",
     "name": "Choreography",
-    "summary": "while this performance is active, each target who starts their turn in the 5 aura gains a +2 bonus to speed until the end of their turn.",
-    "description": "while this performance is active, each target who starts their turn in the 5 aura gains a +2 bonus to speed until the end of their turn.",
+    "summary": "While this performance is active, each target who starts their turn in the 5 aura gains a +2 bonus to speed until the end of their turn.",
+    "description": "While this performance is active, each target who starts their turn in the 5 aura gains a +2 bonus to speed until the end of their turn.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -9808,8 +9808,8 @@
   {
     "slug": "troubadour-revitalizing-limerick",
     "name": "Revitalizing Limerick",
-    "summary": "at the end of each of your turns while this performance is active, you can choose up to a number of targets equal to your Presence score. Each chosen target can spend a Recovery.",
-    "description": "at the end of each of your turns while this performance is active, you can choose up to a number of targets equal to your Presence score. Each chosen target can spend a Recovery.",
+    "summary": "At the end of each of your turns while this performance is active, you can choose up to a number of targets equal to your Presence score. Each chosen target can spend a Recovery.",
+    "description": "At the end of each of your turns while this performance is active, you can choose up to a number of targets equal to your Presence score. Each chosen target can spend a Recovery.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -10026,8 +10026,8 @@
   {
     "slug": "troubadour-allow-me-to-introduce-tonights-players",
     "name": "Allow Me to Introduce Tonight's Players",
-    "summary": "whenever you take the first turn in a combat encounter, you can use a main action to introduce yourself and your allies to your opponents.",
-    "description": "whenever you take the first turn in a combat encounter, you can use a main action to introduce yourself and your allies to your opponents. Each ally can shift up to their speed, and ability rolls made against them have a double bane until the end of the combat round. Additionally, any surprised enemy is no longer surprised.",
+    "summary": "Whenever you take the first turn in a combat encounter, you can use a main action to introduce yourself and your allies to your opponents.",
+    "description": "Whenever you take the first turn in a combat encounter, you can use a main action to introduce yourself and your allies to your opponents. Each ally can shift up to their speed, and ability rolls made against them have a double bane until the end of the combat round. Additionally, any surprised enemy is no longer surprised.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -10039,8 +10039,8 @@
   {
     "slug": "troubadour-formal-introductions",
     "name": "Formal Introductions",
-    "summary": "as a respite activity, you can scribe a notice of your arrival (such as a calling card or a formal letter) addressed to an enemy.",
-    "description": "as a respite activity, you can scribe a notice of your arrival (such as a calling card or a formal letter) addressed to an enemy. You can deliver the notice to the target personally if you are in the same general area, send it by courier, or leave it in a covert location for the target to find. You can have only one notice active at a time. The Director determines when the target receives your notice. When the target receives the notice, they become alarmed and take desperate measures to stop you. The Director gains 1 additional Malice per combat round during encounters involving the target. The heroes start each such encounter with 2 additional hero tokens. These hero tokens disappear at the end of the encounter.",
+    "summary": "As a respite activity, you can scribe a notice of your arrival (such as a calling card or a formal letter) addressed to an enemy.",
+    "description": "As a respite activity, you can scribe a notice of your arrival (such as a calling card or a formal letter) addressed to an enemy. You can deliver the notice to the target personally if you are in the same general area, send it by courier, or leave it in a covert location for the target to find. You can have only one notice active at a time. The Director determines when the target receives your notice. When the target receives the notice, they become alarmed and take desperate measures to stop you. The Director gains 1 additional Malice per combat round during encounters involving the target. The heroes start each such encounter with 2 additional hero tokens. These hero tokens disappear at the end of the encounter.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -10052,8 +10052,8 @@
   {
     "slug": "troubadour-my-reputation-precedes-me",
     "name": "My Reputation Precedes Me",
-    "summary": "you can invoke your reputation at the start of a social interaction with one or more NPCs who haven't met you before, automatically creating a bond with one of those NPCs from…",
-    "description": "you can invoke your reputation at the start of a social interaction with one or more NPCs who haven't met you before, automatically creating a bond with one of those NPCs from that group as if using your Scene Partner feature. This bond counts against the limit on active bonds from your Scene Partner feature. While the bond is active, all heroes present treat their Renown as 2 higher than usual for the purpose of entering into a negotiation with the bonded NPC. The Director can award the heroes 1 hero token to make you infamous among the group of creatures instead, and preventing you from forming this bond. Until you take action to improve your reputation, all heroes present take a bane on tests made to interact with creatures in the group using skills from the interpersonal skill group. You can still use your Scene Partner feature to find allies within the group.",
+    "summary": "You can invoke your reputation at the start of a social interaction with one or more NPCs who haven't met you before, automatically creating a bond with one of those NPCs from…",
+    "description": "You can invoke your reputation at the start of a social interaction with one or more NPCs who haven't met you before, automatically creating a bond with one of those NPCs from that group as if using your Scene Partner feature. This bond counts against the limit on active bonds from your Scene Partner feature. While the bond is active, all heroes present treat their Renown as 2 higher than usual for the purpose of entering into a negotiation with the bonded NPC. The Director can award the heroes 1 hero token to make you infamous among the group of creatures instead, and preventing you from forming this bond. Until you take action to improve your reputation, all heroes present take a bane on tests made to interact with creatures in the group using skills from the interpersonal skill group. You can still use your Scene Partner feature to find allies within the group.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -10132,8 +10132,8 @@
   {
     "slug": "troubadour-auteur-missed-cue",
     "name": "Missed Cue",
-    "summary": "if you aren't surprised at the start of an encounter, you can choose one enemy within your line of effect who is not a leader or solo creature.",
-    "description": "if you aren't surprised at the start of an encounter, you can choose one enemy within your line of effect who is not a leader or solo creature. The Director temporarily removes the chosen creature from the encounter. The chosen creature enters the encounter at the start of the second combat round. You must earn 3 Victories before you can use this feature again.",
+    "summary": "If you aren't surprised at the start of an encounter, you can choose one enemy within your line of effect who is not a leader or solo creature.",
+    "description": "If you aren't surprised at the start of an encounter, you can choose one enemy within your line of effect who is not a leader or solo creature. The Director temporarily removes the chosen creature from the encounter. The chosen creature enters the encounter at the start of the second combat round. You must earn 3 Victories before you can use this feature again.",
     "properties": {
       "class": "troubadour",
       "subclass": "Auteur",
@@ -10145,8 +10145,8 @@
   {
     "slug": "troubadour-duelist-foil",
     "name": "Foil",
-    "summary": "at the start of an encounter, choose one creature within your line of effect.",
-    "description": "at the start of an encounter, choose one creature within your line of effect. You have a double edge on power rolls made against or in competition with that creature. The chosen creature also has a double edge on power rolls made against or in competition with you. If the chosen creature is reduced to 0 Stamina, you can choose a new foil at the start of the next combat round.",
+    "summary": "At the start of an encounter, choose one creature within your line of effect.",
+    "description": "At the start of an encounter, choose one creature within your line of effect. You have a double edge on power rolls made against or in competition with that creature. The chosen creature also has a double edge on power rolls made against or in competition with you. If the chosen creature is reduced to 0 Stamina, you can choose a new foil at the start of the next combat round.",
     "properties": {
       "class": "troubadour",
       "subclass": "Duelist",
@@ -10158,8 +10158,8 @@
   {
     "slug": "troubadour-virtuoso-second-album",
     "name": "Second Album",
-    "summary": "you have the following performance abilities, usable with your Routines feature.",
-    "description": "you have the following performance abilities, usable with your Routines feature. \"Fire Up the Night\": each target who starts their turn in the area doesn't take a bane on strikes against creatures with concealment, and once during their turn can search for hidden creatures as a free maneuver. \"Never-Ending Hero\": each target who starts their turn dying while in the area gains an edge on power rolls and ignores the effects of bleeding until the end of their turn.",
+    "summary": "You have the following performance abilities, usable with your Routines feature.",
+    "description": "You have the following performance abilities, usable with your Routines feature. \"Fire Up the Night\": each target who starts their turn in the area doesn't take a bane on strikes against creatures with concealment, and once during their turn can search for hidden creatures as a free maneuver. \"Never-Ending Hero\": each target who starts their turn dying while in the area gains an edge on power rolls and ignores the effects of bleeding until the end of their turn.",
     "properties": {
       "class": "troubadour",
       "subclass": "Virtuoso",
@@ -10261,8 +10261,8 @@
   {
     "slug": "troubadour-foreshadowing",
     "name": "Foreshadowing",
-    "summary": "you can ask the Director for two clues regarding an upcoming encounter or negotiation. One of the clues can be false.",
-    "description": "you can ask the Director for two clues regarding an upcoming encounter or negotiation. One of the clues can be false.",
+    "summary": "You can ask the Director for two clues regarding an upcoming encounter or negotiation. One of the clues can be false.",
+    "description": "You can ask the Director for two clues regarding an upcoming encounter or negotiation. One of the clues can be false.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -10274,8 +10274,8 @@
   {
     "slug": "troubadour-hear-ye-hear-ye",
     "name": "Hear Ye!",
-    "summary": "by bragging, intimidating, leading, or lying, you attempt to spread one piece of information into the local area.",
-    "description": "by bragging, intimidating, leading, or lying, you attempt to spread one piece of information into the local area. Make a Presence test. On a tier 1 result, your information reaches no one. On a tier 2 result, your information reaches the nearest populated area of town size or larger, and you and each ally present when you make the test gain an edge on Presence tests in that area until one of you spends a Recovery. On a tier 3 result, your information reaches the nearest populated area of town size or larger, plus the next closest such population, and you and allies present for your test gain an edge on Presence tests made in those areas until you start your next respite.",
+    "summary": "By bragging, intimidating, leading, or lying, you attempt to spread one piece of information into the local area.",
+    "description": "By bragging, intimidating, leading, or lying, you attempt to spread one piece of information into the local area. Make a Presence test. On a tier 1 result, your information reaches no one. On a tier 2 result, your information reaches the nearest populated area of town size or larger, and you and each ally present when you make the test gain an edge on Presence tests in that area until one of you spends a Recovery. On a tier 3 result, your information reaches the nearest populated area of town size or larger, plus the next closest such population, and you and allies present for your test gain an edge on Presence tests made in those areas until you start your next respite.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -10288,8 +10288,8 @@
   {
     "slug": "troubadour-latest-goss",
     "name": "Latest Goss",
-    "summary": "you can ask the Director for three rumors regarding the area you're in or an area you plan on entering before your next respite. One of the rumors can be false.",
-    "description": "you can ask the Director for three rumors regarding the area you're in or an area you plan on entering before your next respite. One of the rumors can be false.",
+    "summary": "You can ask the Director for three rumors regarding the area you're in or an area you plan on entering before your next respite. One of the rumors can be false.",
+    "description": "You can ask the Director for three rumors regarding the area you're in or an area you plan on entering before your next respite. One of the rumors can be false.",
     "properties": {
       "class": "troubadour",
       "subclass": "",
@@ -10301,8 +10301,8 @@
   {
     "slug": "troubadour-auteur-fix-it-in-post",
     "name": "Fix It in Post",
-    "summary": "once on each of your turns, you can use a free maneuver to change one condition affecting a creature within distance of your Dramatic Monologue ability.",
-    "description": "once on each of your turns, you can use a free maneuver to change one condition affecting a creature within distance of your Dramatic Monologue ability. Choose one of the following conditions on the target: bleeding, frightened, prone, slowed, or taunted. You change that condition to another of those conditions, maintaining the duration and origin of the original condition. A target who is no longer prone can stand up.",
+    "summary": "Once on each of your turns, you can use a free maneuver to change one condition affecting a creature within distance of your Dramatic Monologue ability.",
+    "description": "Once on each of your turns, you can use a free maneuver to change one condition affecting a creature within distance of your Dramatic Monologue ability. Choose one of the following conditions on the target: bleeding, frightened, prone, slowed, or taunted. You change that condition to another of those conditions, maintaining the duration and origin of the original condition. A target who is no longer prone can stand up.",
     "properties": {
       "class": "troubadour",
       "subclass": "Auteur",
@@ -10314,8 +10314,8 @@
   {
     "slug": "troubadour-auteur-take-two",
     "name": "Take Two!",
-    "summary": "you have the performance ability Take Two!, usable with your Routines feature.",
-    "description": "you have the performance ability Take Two!, usable with your Routines feature. While it is active, each target who starts their turn in the area can reroll the first power roll that turn that obtains a tier 2 outcome. They must use the new roll.",
+    "summary": "You have the performance ability Take Two!, usable with your Routines feature.",
+    "description": "You have the performance ability Take Two!, usable with your Routines feature. While it is active, each target who starts their turn in the area can reroll the first power roll that turn that obtains a tier 2 outcome. They must use the new roll.",
     "properties": {
       "class": "troubadour",
       "subclass": "Auteur",
@@ -10331,8 +10331,8 @@
   {
     "slug": "troubadour-duelist-verbal-duel",
     "name": "Verbal Duel",
-    "summary": "once on each of your turns while the target of your Foil feature is adjacent to you, you can use a free maneuver to exchange words with them.",
-    "description": "once on each of your turns while the target of your Foil feature is adjacent to you, you can use a free maneuver to exchange words with them. Make an opposed Presence test with the target. Whoever gets the higher result can make a free strike, which deals psychic damage instead of its usual damage.",
+    "summary": "Once on each of your turns while the target of your Foil feature is adjacent to you, you can use a free maneuver to exchange words with them.",
+    "description": "Once on each of your turns while the target of your Foil feature is adjacent to you, you can use a free maneuver to exchange words with them. Make an opposed Presence test with the target. Whoever gets the higher result can make a free strike, which deals psychic damage instead of its usual damage.",
     "properties": {
       "class": "troubadour",
       "subclass": "Duelist",
@@ -10344,8 +10344,8 @@
   {
     "slug": "troubadour-duelist-we-cant-be-upstaged",
     "name": "We Can't Be Upstaged!",
-    "summary": "you have the performance ability We Can't Be Upstaged!, usable with your Routines feature.",
-    "description": "you have the performance ability We Can't Be Upstaged!, usable with your Routines feature. While it is active, a target who starts their turn in the area gains a bonus to the distance they can shift equal to your Presence score until the end of their turn.",
+    "summary": "You have the performance ability We Can't Be Upstaged!, usable with your Routines feature.",
+    "description": "You have the performance ability We Can't Be Upstaged!, usable with your Routines feature. While it is active, a target who starts their turn in the area gains a bonus to the distance they can shift equal to your Presence score until the end of their turn.",
     "properties": {
       "class": "troubadour",
       "subclass": "Duelist",
@@ -10361,8 +10361,8 @@
   {
     "slug": "troubadour-virtuoso-bolstering-banter",
     "name": "Bolstering Banter",
-    "summary": "once on each of your turns, you can use a free maneuver to exchange words with a target of your current performance, other than yourself.",
-    "description": "once on each of your turns, you can use a free maneuver to exchange words with a target of your current performance, other than yourself. The target can spend a Recovery to gain temporary Stamina equal to their recovery value.",
+    "summary": "Once on each of your turns, you can use a free maneuver to exchange words with a target of your current performance, other than yourself.",
+    "description": "Once on each of your turns, you can use a free maneuver to exchange words with a target of your current performance, other than yourself. The target can spend a Recovery to gain temporary Stamina equal to their recovery value.",
     "properties": {
       "class": "troubadour",
       "subclass": "Virtuoso",
@@ -10374,8 +10374,8 @@
   {
     "slug": "troubadour-virtuoso-medley",
     "name": "Medley",
-    "summary": "you can maintain two performances at a time using your Routines feature.",
-    "description": "you can maintain two performances at a time using your Routines feature.",
+    "summary": "You can maintain two performances at a time using your Routines feature.",
+    "description": "You can maintain two performances at a time using your Routines feature.",
     "properties": {
       "class": "troubadour",
       "subclass": "Virtuoso",
@@ -10556,8 +10556,8 @@
   {
     "slug": "troubadour-auteur-deleted-scene",
     "name": "Deleted Scene",
-    "summary": "whenever a creature within distance of your Dramatic Monologue ability makes a power roll, you can spend 1 drama as a free triggered action to use Dramatic Monologue, targeting…",
-    "description": "whenever a creature within distance of your Dramatic Monologue ability makes a power roll, you can spend 1 drama as a free triggered action to use Dramatic Monologue, targeting only one creature.",
+    "summary": "Whenever a creature within distance of your Dramatic Monologue ability makes a power roll, you can spend 1 drama as a free triggered action to use Dramatic Monologue, targeting…",
+    "description": "Whenever a creature within distance of your Dramatic Monologue ability makes a power roll, you can spend 1 drama as a free triggered action to use Dramatic Monologue, targeting only one creature.",
     "properties": {
       "class": "troubadour",
       "subclass": "Auteur",
@@ -10569,8 +10569,8 @@
   {
     "slug": "troubadour-duelist-masterwork",
     "name": "Masterwork",
-    "summary": "choose one of your signature abilities and name it after yourself.",
-    "description": "choose one of your signature abilities and name it after yourself. You always have this ability available, even if it is sourced from a kit you switch out. Whenever you use this ability, you gain an edge and 1 surge that you can use only on this ability. Additionally, when your named signature ability is the last ability you use in an encounter, you can immediately use the Hear Ye, Hear Ye! effect of your Zeitgeist feature to tell tales of your exploits after the encounter ends.",
+    "summary": "Choose one of your signature abilities and name it after yourself.",
+    "description": "Choose one of your signature abilities and name it after yourself. You always have this ability available, even if it is sourced from a kit you switch out. Whenever you use this ability, you gain an edge and 1 surge that you can use only on this ability. Additionally, when your named signature ability is the last ability you use in an encounter, you can immediately use the Hear Ye, Hear Ye! effect of your Zeitgeist feature to tell tales of your exploits after the encounter ends.",
     "properties": {
       "class": "troubadour",
       "subclass": "Duelist",
@@ -10582,8 +10582,8 @@
   {
     "slug": "troubadour-virtuoso-crowd-favorites",
     "name": "Crowd Favorites",
-    "summary": "you have the performance abilities Moonlight Sonata and Radical Fantasia, usable with your Routines feature.",
-    "description": "you have the performance abilities Moonlight Sonata and Radical Fantasia, usable with your Routines feature. Under Moonlight Sonata, each dead target in the area can choose to continue taking turns after death: on each of their turns, a target can move and use either a main action or a maneuver, but can't spend Recoveries or use triggered actions, and at the end of the encounter each target who chose to take turns this way turns to dust and blows away. Under Radical Fantasia, each target who starts their turn in the area ignores difficult terrain, and any ability they use that imposes forced movement gains a +2 bonus to the forced movement distance until the end of their turn. Additionally, once per combat round, each target can use a triggered action as a free triggered action.",
+    "summary": "You have the performance abilities Moonlight Sonata and Radical Fantasia, usable with your Routines feature.",
+    "description": "You have the performance abilities Moonlight Sonata and Radical Fantasia, usable with your Routines feature. Under Moonlight Sonata, each dead target in the area can choose to continue taking turns after death: on each of their turns, a target can move and use either a main action or a maneuver, but can't spend Recoveries or use triggered actions, and at the end of the encounter each target who chose to take turns this way turns to dust and blows away. Under Radical Fantasia, each target who starts their turn in the area ignores difficult terrain, and any ability they use that imposes forced movement gains a +2 bonus to the forced movement distance until the end of their turn. Additionally, once per combat round, each target can use a triggered action as a free triggered action.",
     "properties": {
       "class": "troubadour",
       "subclass": "Virtuoso",

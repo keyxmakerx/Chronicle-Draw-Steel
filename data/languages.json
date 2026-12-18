@@ -110,11 +110,11 @@
   {
     "slug": "khoursirian",
     "name": "Khoursirian",
-    "summary": "Spoken by polder, human.",
-    "description": "Spoken by polder, human.",
+    "summary": "Spoken by polder, human; the human tongue of Khoursir.",
+    "description": "Spoken by polder, human; the human tongue of Khoursir.",
     "properties": {
       "group": "Playable peoples",
-      "spoken_by": "polder, human",
+      "spoken_by": "polder, human; the human tongue of Khoursir",
       "foundry_key": "khoursirian"
     },
     "source": "Draw Steel Heroes Book, ch. 4 (mcdm.heroes.v1)"
