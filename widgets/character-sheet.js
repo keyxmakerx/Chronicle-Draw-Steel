@@ -328,6 +328,18 @@
     return '';
   }
 
+  // A hero whose picture has no map token made from it yet wears a dashed
+  // empty token on the portrait and a line under it, where the Editor that
+  // makes one can be opened. Only for whoever may change the picture, and only
+  // where Chronicle has the Editor.
+  function noTokenYet(data, src) {
+    var C = window.Chronicle;
+    return !!(src && data.canChangeImage && data.campaignId && data.entityId && C && C.heroStage &&
+      typeof C.heroStage.open === 'function' && !f(data, 'token_image', ''));
+  }
+  var NO_TOKEN_SLOT = '<span class="cs-notoken" aria-hidden="true">No token</span>';
+  var NO_TOKEN_LINE = '<p class="cs-notoken-line">No token yet: Foundry shows the generic token until one is made in the Editor.</p>';
+
   // refText escapes THEN resolves {@category term} tokens to ref spans. Safe to
   // call before the glossary loads (renderText degrades to plain text), but the
   // mount is deferred until refRenderer.load() resolves so first paint is lit.
@@ -833,7 +845,7 @@
       '</div>';
 
     return '<div class="cs-id">' +
-      '<div class="cs-port">' + portraitHtml + chip + '</div>' +
+      '<div class="cs-port">' + portraitHtml + (noTokenYet(data, safePortrait) ? NO_TOKEN_SLOT : '') + chip + '</div>' +
       '<div class="cs-id-main"><div class="cs-id-orig">' + slots + '</div>' + fixed + '</div>' +
     '</div>' + choiceNotesHtml(data) +
     '<div class="cs-id-fold" data-cs-pick-fold tabindex="-1"></div>';
@@ -2224,8 +2236,10 @@
       var C = window.Chronicle;
       var stage = C && C.heroStage && typeof C.heroStage.open === 'function';
       if (C && (stage || (C.tokenMaker && typeof C.tokenMaker.open === 'function')) && data.campaignId && data.entityId) {
-        rows.push({ label: 'Make token', note: 'What stands on the map', act: function () {
-          var o = { campaignId: data.campaignId, entityId: data.entityId, name: data.name || '', art: src, from: node, save: 'field' };
+        rows.push({ label: stage ? 'Editor' : 'Make token', note: stage ? 'Token, picture and effects' : 'What stands on the map', act: function () {
+          // A hero sheet's page is a hero's: the stage then offers only the
+          // effect looks the Director lets heroes pick, which Foundry honours.
+          var o = { campaignId: data.campaignId, entityId: data.entityId, name: data.name || '', art: src, from: node, save: 'field', hero: true };
           var cls = f(data, 'class', '');
           o.subtitle = (cls ? cls + ' · ' : '') + 'Level ' + num(data, 'level', 1);
           if (stage) C.heroStage.open(o); else C.tokenMaker.open(o);
@@ -4055,7 +4069,8 @@
       : '<span class="sh-port-ph" data-cs-portrait' + portraitAttrs(data, '') + '>' + fa('shield-halved') + '</span>';
     // Changing the picture is a quiet word under the picture it changes.
     var chip = data.canChangeImage ? '<button type="button" class="sh-dpicchg sh-dq" data-cs-change-image>Change picture</button>' : '';
-    return '<div class="sh-port sh-dport sh-dq">' + pic + '</div>' + chip;
+    var none = noTokenYet(data, src);
+    return '<div class="sh-port sh-dport sh-dq">' + pic + (none ? NO_TOKEN_SLOT : '') + '</div>' + (none ? '<div class="cs-notoken-under">' + chip + NO_TOKEN_LINE + '</div>' : chip);
   }
 
   function dashProg(data) {
@@ -8192,7 +8207,9 @@
     '.ds-pmenu-row > span { display:grid; gap:1px; }',
     '.ds-pmenu-label { font-weight:600; }',
     '.ds-pmenu-row small { font-size:12.5px; color:var(--color-text-muted,#646b78); }',
-    '[data-cs-portrait-menu] { cursor:pointer; } [data-cs-portrait-menu]:focus-visible { outline:2px solid var(--color-accent,#6366f1); outline-offset:2px; }'
+    '[data-cs-portrait-menu] { cursor:pointer; } [data-cs-portrait-menu]:focus-visible { outline:2px solid var(--color-accent,#6366f1); outline-offset:2px; }',
+    '.cs-notoken { position:absolute; right:5px; top:5px; z-index:1; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; text-align:center; font-size:8.5px; line-height:1.1; font-weight:600; color:#fff; border:1.5px dashed rgb(255 255 255 / .75); background:rgb(15 17 21 / .55); pointer-events:none; }',
+    '.cs-notoken-line { margin:6px 0 0; max-width:16em; font-size:11.5px; line-height:1.4; color:var(--color-text-secondary,#4b5563); }'
   ];
 
   function injectStyles() {
@@ -8701,6 +8718,8 @@
       '  Q .sh-top > .sh-id { display:block;grid-column:2;grid-row:1 / span 2;padding:0;border:0;min-width:0; }',
       '  Q .sh-dpicchg { justify-self:center;min-height:32px;padding:4px 2px;border:0;background:none;cursor:pointer;font:600 calc(12px * var(--ts)) var(--paper-ui-font);color:var(--paper-accent);text-underline-offset:3px; }',
       '  Q .sh-dpicchg:hover { text-decoration:underline; }',
+      '  Q .cs-notoken-under { display:grid;justify-items:center;align-self:start; }',
+      '  Q .cs-notoken-line { text-align:center;margin:0;max-width:13em;font:calc(11px * var(--ts))/1.35 var(--paper-ui-font);color:var(--paper-mute); }',
       '  Q .sh-dpicchg:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
       '  Q .sh-dport { width:104px;height:104px;border-radius:var(--shape-r-panel,12px);overflow:hidden;border:' + edge + ';box-shadow:var(--elev-resting,none);background:var(--paper-under); }',
       '  Q .sh-dport .sh-port-ph { font-size:calc(34px * var(--ts)); }',
