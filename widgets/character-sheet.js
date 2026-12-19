@@ -552,6 +552,18 @@
     }).catch(function (e) { if (strict) throw e; return none; });
   }
 
+  // fetchHeroWindow reads how long the hero's player may still change its
+  // picks, and where the builder opens on it. Chronicle answers only the
+  // player who holds the hero; anyone else, or a Chronicle without the
+  // route, gets null and the sheet shows nothing.
+  function fetchHeroWindow(cid, eid) {
+    if (!cid || !eid || !Chronicle || typeof Chronicle.apiFetch !== 'function') return Promise.resolve(null);
+    var url = '/campaigns/' + encodeURIComponent(cid) + '/entities/' + encodeURIComponent(eid) + '/hero-changes';
+    return Chronicle.apiFetch(url).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (b) { return b && b.lock ? b : null; }, function () { return null; });
+  }
+
   // fetchCarried reads what the hero carries from the page's links, as this
   // viewer may see them (Chronicle drops Director-only links and hidden
   // items), shaped like the mount's children. The sheet asks only when the
@@ -2652,6 +2664,8 @@
       if (pick) { e.preventDefault(); pickOrigin(pick); return; }
       var edOpenBtn = t.closest('[data-cs-ed-open]');
       if (edOpenBtn) { e.preventDefault(); openEditor(edOpenBtn); return; }
+      var askBtn = t.closest('[data-cs-ask-time]');
+      if (askBtn) { e.preventDefault(); askMoreTime(askBtn, data); return; }
       var edSave = t.closest('[data-cs-ed-save]');
       if (edSave) { e.preventDefault(); saveEditor(edSave); return; }
       var edCancel = t.closest('[data-cs-ed-cancel]');
@@ -3389,7 +3403,7 @@
     }).join('') + '</dl>' : '';
 
     var chip = data.canChangeImage ? '<button type="button" class="sh-idpick sh-fq" data-cs-change-image>Change picture</button>' : '';
-    return '<p class="sh-idline sh-id-l">' + line + '</p>' + who + set + dashTodoTags(data, canPick) + pIdentityTodo(data, canPick) + choiceNotesHtml(data) + pTraits(data) +
+    return '<p class="sh-idline sh-id-l">' + line + '</p>' + who + set + dashTodoTags(data, canPick) + pIdentityTodo(data, canPick) + choiceNotesHtml(data) + pTraits(data) + pWindow(data) +
       '<div class="sh-idmore">' + more + chip + (hint ? '<span class="sh-sub sh-idhint sh-fq' + (more ? ' sh-id-q' : '') + '">' + hint + '</span>' : '') + '</div>';
   }
 
@@ -5979,6 +5993,67 @@
     return '<div class="sh-ed" data-cs-ed-form="gmlore"><label class="sh-k" for="cs-ed-gmlore">GM lore</label>' +
       '<textarea id="cs-ed-gmlore" class="sh-edta" data-cs-ed-ta rows="8" maxlength="' + GMLORE_MAX + '">' + esc(draft) + '</textarea>' +
       edBar('Save') + '</div>';
+  }
+
+  // The player's time to change their picks: a line over a thin bar that
+  // runs down as the days go, with the way into the builder. Once the time is
+  // up the bar is empty and the line offers to ask the Director for more;
+  // after asking it says the ask waits. Without times set it is the line
+  // alone. Only the hero's player is sent it.
+  function pWindow(data) {
+    var w = data.heroWindow;
+    if (!w || !w.lock) return '';
+    var inner = windowInner(w.lock, w.builder);
+    return inner ? '<div class="sh-win" data-cs-win>' + inner + '</div>' : '';
+  }
+
+  function windowInner(l, builder) {
+    var label, act, frac = 0, now = Date.now();
+    var until = l.until ? Date.parse(l.until) : NaN, from = l.from ? Date.parse(l.from) : NaN;
+    if (l.open) {
+      if (!builder) return '';
+      var ms = until - now;
+      label = !l.ruled || isNaN(until) ? 'You can change your picks'
+        : ms < 864e5 ? 'Less than a day left to change your picks'
+        : Math.ceil(ms / 864e5) + ' days left to change your picks';
+      frac = isNaN(until) ? 1 : !isNaN(from) && until > from ? Math.min(1, Math.max(0.04, ms / (until - from))) : 1;
+      act = '<a class="sh-link" href="' + esc(builder) + '">Open in the builder</a>';
+    } else if (l.asked) {
+      label = 'You asked for more time on ' + esc(windowDay(l.asked));
+      act = '<span class="sh-winwait">Waiting for your Director</span>';
+    } else {
+      label = 'Your picks are set for now';
+      act = '<button type="button" class="sh-link" data-cs-ask-time>Ask for more time</button>';
+    }
+    var bar = l.ruled ? '<div class="sh-winbar" aria-hidden="true"><span style="width:' + (frac * 100).toFixed(1) + '%"></span></div>' : '';
+    return '<div class="sh-winrow"><span class="sh-winlabel">' + label + '</span>' + act + '</div>' + bar;
+  }
+
+  function windowDay(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try { return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return d.toDateString(); }
+  }
+
+  // Sends the player's ask for more time, then redraws the line from what
+  // Chronicle says the hero's window is now.
+  function askMoreTime(btn, data) {
+    var box = btn.closest('[data-cs-win]');
+    if (!box || btn.disabled || !data || !data.campaignId || !data.entityId) return;
+    btn.disabled = true;
+    var url = '/campaigns/' + encodeURIComponent(data.campaignId) + '/entities/' + encodeURIComponent(data.entityId) + '/hero-changes/ask';
+    Chronicle.apiFetch(url, { method: 'POST' }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (b) {
+        if (!res.ok || !b.lock) throw new Error(b.message || 'Your ask could not be sent. Try again.');
+        return b;
+      });
+    }).then(function (b) {
+      data.heroWindow = { lock: b.lock, builder: data.heroWindow && data.heroWindow.builder };
+      box.innerHTML = windowInner(b.lock, null);
+    }).catch(function (e) {
+      btn.disabled = false;
+      if (Chronicle.notify) Chronicle.notify(e.message, 'error');
+    });
   }
 
   // The traits a hero bought, and the quiet word to change them. Nothing
@@ -9059,6 +9134,15 @@
       '[data-sheet] .sh-ed-total { margin:0;font-weight:600; }',
       '[data-sheet] .sh-grants,[data-sheet] .sh-trl { list-style:none;margin:0;padding:0;display:grid;gap:4px; }',
       '[data-sheet] .sh-traits { margin-top:8px; }',
+      '[data-sheet] .sh-win { margin-top:12px;max-width:560px; }',
+      '[data-sheet] .sh-winrow { display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font:500 calc(12.5px * var(--ts)) var(--paper-ui-font); }',
+      '[data-sheet] .sh-winlabel { color:var(--paper-ink-soft); }',
+      '[data-sheet] .sh-winwait { color:var(--paper-mute); }',
+      '[data-sheet] .sh-win a.sh-link { text-decoration:none; }',
+      '[data-sheet] .sh-win .sh-link:hover { text-decoration:underline;text-underline-offset:3px; }',
+      '[data-sheet] .sh-win .sh-link:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
+      '[data-sheet] .sh-winbar { position:relative;height:3px;margin-top:6px;border-radius:2px;background:var(--paper-edge);overflow:hidden; }',
+      '[data-sheet] .sh-winbar > span { position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--paper-accent); }',
       // The Progression panel. Shape and colour come from the sheet's tokens,
       // so every style dresses it; touch controls are 44 tall.
       '[data-sheet] :is(.sh-pg-lv,.sh-pg-row) { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:10px 2px;border-bottom:1px solid color-mix(in srgb,var(--paper-edge) 70%,transparent); }',
@@ -9948,9 +10032,11 @@
         var origins = ensureEditRefs(campaignId, Object.keys(ORIGIN_FILES).map(function (k) { return ORIGIN_FILES[k]; }));
         var rules = (data.isOwner || data.isGm) ? fetchChoiceRules(campaignId, entityId, refresh) : Promise.resolve({ breaks: [], waiting: [] });
         var carried = (!data.armoryItems && !data.children.length) ? fetchCarried(campaignId, entityId) : Promise.resolve(null);
-        Promise.all([loadRef, loadSkillDefs(campaignId), layered, loadPerkDefs(campaignId), editing, rules, loadAbilityDefs(campaignId), origins, carried]).then(function (got) {
+        var windowed = data.isOwner ? fetchHeroWindow(campaignId, entityId) : Promise.resolve(null);
+        Promise.all([loadRef, loadSkillDefs(campaignId), layered, loadPerkDefs(campaignId), editing, rules, loadAbilityDefs(campaignId), origins, carried, windowed]).then(function (got) {
           if (gone()) return;
           loaded();
+          data.heroWindow = got[9];
           if (got[8] && got[8].length) data.children = got[8];
           el._csSeen = seenKey(got[2].lv, got[5], seeded ? null : entity);
           data.choiceBreaks = got[5].breaks;
