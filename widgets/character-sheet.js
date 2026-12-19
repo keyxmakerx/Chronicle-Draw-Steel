@@ -8667,6 +8667,9 @@
       '[data-sheet] .sh-idset-todo > .sh-miss :is(dt,dd,.sh-idpick) { color:var(--color-danger,#dc2626) !important; }',
       '[data-sheet] .sh-id.is-unfin { position:relative; }',
       '[data-sheet] .sh-id.is-unfin .sh-dprog { margin-top:44px; }',
+      // On a narrow sheet the class line is the identity's first row, so it
+      // keeps clear of the tape's corner instead of running under it.
+      '[data-sheet] .sh-id.is-unfin .sh-idwho { padding-right:88px; }',
       '[data-sheet] .sh-unfin-c { position:absolute;top:0;right:0;width:104px;height:104px;overflow:hidden;pointer-events:none;z-index:1; }',
       '[data-sheet] .sh-unfin { pointer-events:auto;position:absolute;top:20px;right:-45px;width:150px;transform:rotate(45deg);padding:4px 0;border:0;cursor:pointer;font:800 calc(10.5px * var(--ts,1)) var(--paper-ui-font,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 0 3px #000,0 0 1px #000;background:repeating-linear-gradient(-45deg,var(--color-danger,#dc2626) 0 8px,#1a1c23 8px 16px);box-shadow:0 1px 3px rgba(0,0,0,.35); }',
       '[data-sheet] .sh-unfin:focus-visible { outline:2px solid #fff;outline-offset:-4px; }',
@@ -8774,6 +8777,7 @@
       // tags and traits run on under it instead of leaving the middle empty.
       '  Q .sh-top { display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 24px;align-items:start; }',
       '  Q .sh-top > .sh-id { display:block;grid-column:2;grid-row:1 / span 2;padding:0;border:0;min-width:0; }',
+      '  Q .sh-id.is-unfin .sh-idwho { padding-right:0; }',
       '  Q .sh-dpicchg { justify-self:center;min-height:32px;padding:4px 2px;border:0;background:none;cursor:pointer;font:600 calc(12px * var(--ts)) var(--paper-ui-font);color:var(--paper-accent);text-underline-offset:3px; }',
       '  Q .sh-dpicchg:hover { text-decoration:underline; }',
       '  Q .sh-dpicchg:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
