@@ -680,6 +680,16 @@ not the Monsters book). `properties`: `kind` (`companion`), `level`, `organizati
 power_roll, tier1..3, effect}`) and `advancement` (`{level, name, effect}` for
 levels 3, 6 and 10).
 
+A creature page tied to a Beastheart as a companion is served the hero's Stamina,
+which is what `stamina` "= yours" means. `manifest.json`'s `companion_follows_hero`
+declares it for Chronicle: when the hero's `class` is Beastheart (any case), the
+companion's `stamina` is the hero's `stamina_max`, and its `winded` is half of it,
+rounded down (the published Winded figure). Each rule is `{hero_class_field,
+hero_class_value, copies: [{hero_field, companion_field, half?}]}`. Only what is
+served changes: the page's own numbers stay as the director typed them, and
+current Stamina is never touched. Chronicle ignores a malformed block, so
+`tools/test-companion-follows-hero.mjs` checks every key against the presets.
+
 ## summons.json
 
 The Summoner's 49 portfolio minions and four portfolio champions. Same shape as
