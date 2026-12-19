@@ -8300,6 +8300,8 @@
     '.ds-pmenu { position:fixed; z-index:60; min-width:220px; max-width:min(300px, calc(100vw - 16px)); padding:4px; box-sizing:border-box; border:1px solid var(--color-border,#e5e7eb); border-radius:var(--shape-r-ctl,8px); background:var(--color-card-bg,#fff); color:var(--color-text-primary,#111827); box-shadow:var(--elev-hover,0 6px 16px -4px rgba(0,0,0,.12)); font-size:14px; line-height:1.35; text-align:left; transform-origin:top left; animation:ds-pmenu-in var(--dur-everyday,120ms) var(--ease-out,ease-out) both; }',
     '@keyframes ds-pmenu-in { from { opacity:0; transform:scale(.96); } }',
     '@media (prefers-reduced-motion: reduce) { .ds-pmenu { animation:none; } }',
+    // In the dark the menu is a shade lighter than the page it floats on.
+    '.dark .ds-pmenu { background:color-mix(in srgb,var(--color-card-bg,#1f2937) 93%,#fff); border-color:rgb(255 255 255 / .12); box-shadow:0 2px 5px rgb(0 0 0 / .3),0 8px 20px rgb(0 0 0 / .55); }',
     '.ds-picview { position:fixed; inset:0; z-index:var(--z-modal,9999); display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; background:rgb(10 10 20 / .78); animation:ds-picview-in var(--dur-standard,200ms) var(--ease-out,ease-out) both; cursor:zoom-out; }',
     '.ds-picview.is-still { animation:none; }',
     '@keyframes ds-picview-in { from { opacity:0; } }',
@@ -9137,7 +9139,14 @@
       // On a phone the group label is a heading, not a field label.
       'Q .sh-fq .sx-h .paper-kind { font:600 calc(18px * var(--ts))/1.2 var(--font-heading, var(--paper-ui-font));letter-spacing:0;text-transform:none;color:var(--paper-ink); }',
       'Q .sh-fq .sx-grp + .sx-grp { margin-top:28px; }',
-      'Q .sh-fq .sx-name { font-weight:600;font-size:calc(14px * var(--ts)); }'
+      'Q .sh-fq .sx-name { font-weight:600;font-size:calc(14px * var(--ts)); }',
+      // The small pop-ups lie above the sheet as its panels do: a finer edge
+      // and a shadow that shows, and in the dark a lighter surface. The box a
+      // panel came from keeps an accent edge while it is out.
+      'Q :is(.sh-sc,.sh-vt-pop) { border-color:color-mix(in srgb,var(--paper-edge) 86%,rgb(17 24 39));box-shadow:0 2px 5px rgb(17 24 39 / .07),0 8px 20px rgb(17 24 39 / .18); }',
+      'Q :is(.sh-sc,.sh-vt-pop):where(.dark *) { --paper:color-mix(in srgb,var(--color-card-bg,#1f2937) 93%,#fff);background:var(--paper);border-color:rgb(255 255 255 / .12);box-shadow:0 2px 5px rgb(0 0 0 / .3),0 8px 20px rgb(0 0 0 / .55); }',
+      'Q :is(.paper-drawer,.sh-sc) .sh-chip:where(.dark *) { background:color-mix(in srgb,var(--paper) 86%,#fff); }',
+      'Q .sh-dcard:has([data-sheet-open][aria-expanded="true"]) { border-color:var(--paper-accent); }'
     ].map(function (r) { return r.replace(/Q /g, Q + ' '); });
   }
 
