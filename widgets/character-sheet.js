@@ -3425,7 +3425,12 @@
       return '<div><dt>' + s.label + '</dt><dd>' + pOrigin(data, s, canPick) + '</dd></div>';
     }).join('') + '</dl>' : '';
 
-    var chip = (data.canChangeImage && !(portraitSrc(data) && editorReady(data))) ? '<button type="button" class="sh-idpick sh-fq" data-cs-change-image>Change picture</button>' : '';
+    // The narrow sheet hides the portrait, so its Editor tab can't be the way
+    // in there: the quiet word opens the Editor instead of the picker.
+    var edHere = portraitSrc(data) && editorReady(data);
+    var chip = edHere
+      ? '<button type="button" class="sh-idpick sh-fq" data-cs-hero-editor aria-label="' + escAttr('Open the editor for ' + (data.name || 'this hero') + ': token, picture and effects') + '">Editor</button>'
+      : data.canChangeImage ? '<button type="button" class="sh-idpick sh-fq" data-cs-change-image>Change picture</button>' : '';
     return '<p class="sh-idline sh-id-l">' + line + '</p>' + who + set + dashTodoTags(data, canPick) + pIdentityTodo(data, canPick) + choiceNotesHtml(data) + pTraits(data) +
       '<div class="sh-idmore">' + more + chip + (hint ? '<span class="sh-sub sh-idhint sh-fq' + (more ? ' sh-id-q' : '') + '">' + hint + '</span>' : '') + '</div>';
   }

@@ -100,6 +100,12 @@ for (const draw of [
             assert.ok(/cs-notoken/.test(html), 'the no-token mark stays');
             assert.ok(!/role="button"/.test(portrait), 'the picture itself is no longer a control');
           }
+          if (draw.name === 'paper sheet') {
+            // The narrow sheet hides the portrait, so its quiet word is the way in.
+            const whole = cs.paperSheetHtml(data);
+            assert.equal(/<button[^>]*class="sh-idpick sh-fq" data-cs-hero-editor[^>]*>Editor<\/button>/.test(whole), editor, 'narrow: the Editor word');
+            assert.equal(/class="sh-idpick sh-fq" data-cs-change-image/.test(whole), !editor && r.canChangeImage, 'narrow: Change picture only without the Editor');
+          }
           const none = draw.html(Object.assign({}, data, { imagePath: '' }));
           assert.ok(!/cs-edtab/.test(none), 'no picture: no Editor tab');
           assert.equal(/data-cs-change-image/.test(none), r.canChangeImage, 'no picture: the picker opens on click');
