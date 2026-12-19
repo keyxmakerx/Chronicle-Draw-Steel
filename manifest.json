@@ -1849,6 +1849,16 @@
     },
     "award": { "field": "victories", "label": "Award a victory" }
   },
+  "companion_follows_hero": [
+    {
+      "hero_class_field": "class",
+      "hero_class_value": "Beastheart",
+      "copies": [
+        { "hero_field": "stamina_max", "companion_field": "stamina" },
+        { "hero_field": "stamina_max", "companion_field": "winded", "half": true }
+      ]
+    }
+  ],
   "relation_presets": [
     {
       "slug": "ally",
