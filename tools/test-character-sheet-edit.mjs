@@ -19,6 +19,7 @@ const cs = require('../widgets/character-sheet.js');
 const load = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
 
 const REFS = {
+  'languages.json': load('languages.json'),
   'ancestries.json': load('ancestries.json'), 'skills.json': load('skills.json'), 'perks.json': load('perks.json'),
   'careers.json': load('careers.json'), 'cultures.json': load('cultures.json'), 'kits.json': load('kits.json'),
   'culture-aspects.json': load('culture-aspects.json')
@@ -30,12 +31,13 @@ const HERO = (fields, extra) => Object.assign({
 // A form stand-in: collectEditor only asks for checked options and two inputs.
 const form = (opts) => ({
   querySelectorAll: (sel) => {
+    if (/data-cs-lang-chip/.test(sel)) return (opts.chips || []).map((c) => ({ getAttribute: (a) => (a === 'data-cs-lang-chip' ? c : null) }));
     const kind = (sel.match(/data-cs-opt="(\w+)"/) || [])[1];
     return (opts.boxes || []).filter((b) => b.kind === kind).map((b) => ({ value: b.value, checked: b.checked !== false }));
   },
   querySelector: (sel) => {
     if (/data-cs-ed-ta/.test(sel)) return { value: opts.text || '' };
-    if (/data-cs-ed-lang/.test(sel)) return { value: opts.lang || '' };
+    if (/data-cs-lang-q/.test(sel)) return { value: opts.typed || '' };
     const about = (sel.match(/data-cs-ed-about="(\w+)"/) || [])[1];
     if (about) return opts.about && about in opts.about ? { value: opts.about[about] } : { value: '' };
     return null;
@@ -116,13 +118,67 @@ test('about: pronouns, gender and looks are optional, shown in the Story panel, 
 test('skills and languages: stored as JSON arrays of strings, skills by id', () => {
   const hero = HERO({ skills_json: JSON.stringify(['endurance']), languages_json: JSON.stringify(['Common']) });
   const ed = cs.edSkillsHtml(hero);
-  assert.ok(/value="endurance" checked/.test(ed) && /value="handleAnimals"/.test(ed) && /value="Common, ?"|value="Common"/.test(ed));
-  const got = cs.collectEditor('skills', form({ boxes: [{ kind: 'skills', value: 'lie' }, { kind: 'skills', value: 'sneak' }], lang: 'Common, Anvilic,common' }), hero);
+  assert.ok(/value="endurance" checked/.test(ed) && /value="handleAnimals"/.test(ed) && /data-cs-lang-chip="Common"/.test(ed));
+  const got = cs.collectEditor('skills', form({ boxes: [{ kind: 'skills', value: 'lie' }, { kind: 'skills', value: 'sneak' }], chips: ['Common', 'Anvilic', 'common'] }), hero);
   assert.equal(got.patch.skills_json, '["lie","sneak"]');
   assert.equal(got.patch.languages_json, '["Common","Anvilic"]', 'duplicates dropped case-insensitively');
   const many = Array.from({ length: 41 }, (_, i) => ({ kind: 'skills', value: 's' + i }));
   assert.ok(cs.collectEditor('skills', form({ boxes: many }), hero).problem);
-  assert.ok(cs.collectEditor('skills', form({ lang: 'x'.repeat(65) }), hero).problem);
+  assert.ok(cs.collectEditor('skills', form({ chips: ['x'.repeat(65)] }), hero).problem);
+});
+
+test('languages show as chips in stored order, escaped, with the list\'s spelling for known names', () => {
+  const hero = HERO({ languages_json: JSON.stringify(['caelian', 'Anjali', 'Zorbish', '<img src=x onerror=1>']) });
+  const ed = cs.edSkillsHtml(hero);
+  const chips = [...ed.matchAll(/data-cs-lang-chip="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(chips, ['Caelian', 'Anjali', 'Zorbish', '&lt;img src=x onerror=1&gt;']);
+  assert.doesNotMatch(ed, /<img src=x/);
+  assert.match(ed, /aria-label="Remove Caelian"/);
+  assert.match(ed, /placeholder="Add a language"/);
+  assert.match(ed, /role="listbox"/);
+  assert.doesNotMatch(ed, /data-cs-opt="languages"/, 'no checkbox grid any more');
+});
+
+test('collecting languages reads the chips, deduped, keeping unknown names', () => {
+  const hero = HERO({});
+  const got = cs.collectEditor('skills', form({ chips: ['Caelian', 'Anjali', 'caelian', 'Zorbish'] }), hero);
+  assert.equal(got.patch.languages_json, '["Caelian","Anjali","Zorbish"]');
+  assert.equal(cs.collectEditor('skills', form({}), hero).patch.languages_json, '[]');
+});
+
+test('with no language list loaded the chips still show and a name can still be typed', () => {
+  cs.setEditRefs(Object.assign({}, REFS, { 'languages.json': [] }), null);
+  const ed = cs.edSkillsHtml(HERO({ languages_json: '["Caelian"]' }));
+  assert.match(ed, /data-cs-lang-chip="Caelian"/);
+  assert.match(ed, /data-cs-lang-q/);
+  assert.deepEqual(cs.languageMatches([], [], 'Zorbish'), [{ name: 'Zorbish', group: '', own: true }]);
+});
+
+const L = [
+  { name: 'Caelian', properties: { group: 'Common tongue' } },
+  { name: 'Anjali', properties: { group: 'Playable peoples' } },
+  { name: 'Variac', properties: { group: 'Human languages' } },
+  { name: 'Aelian', properties: { group: 'Dead languages' } }
+];
+test('languageMatches offers unchosen substring matches and the add-your-own row', () => {
+  const names = (rows) => rows.map((r) => (r.own ? '+' : '') + r.name);
+  const cases = [
+    ['empty text offers nothing', '', [], []],
+    ['spaces only offer nothing', '   ', [], []],
+    ['substring, case-insensitive, prefix first', 'LIAN', [], ['Caelian', 'Aelian', '+LIAN']],
+    ['prefix before inner match', 'a', [], ['Anjali', 'Aelian', 'Caelian', 'Variac', '+a']],
+    ['a chosen language is not offered', 'ael', ['aelian'], ['Caelian', '+ael']],
+    ['exact listed name has no own row', 'anjali', [], ['Anjali']],
+    ['exact chosen name offers nothing', 'Anjali', ['Anjali'], []],
+    ['unknown text is offered as your own, trimmed', '  Zorbish ', [], ['+Zorbish']]
+  ];
+  for (const [label, typed, have, want] of cases) assert.deepEqual(names(cs.languageMatches(L, have, typed)), want, label);
+  const group = cs.languageMatches(L, [], 'variac')[0];
+  assert.equal(group.group, 'Human languages');
+  const big = Array.from({ length: 20 }, (_, i) => ({ name: 'Tongue' + i, properties: { group: 'g' } }));
+  assert.equal(cs.languageMatches(big, [], 'tongue').filter((r) => !r.own).length, 6, 'at most six listed matches');
+  assert.equal(cs.languageSpelling(L, 'caELIAN'), 'Caelian');
+  assert.equal(cs.languageSpelling(L, 'Zorbish'), 'Zorbish');
 });
 
 test('skills and languages stay pickable on a Foundry-linked hero; perks are Foundry\'s there', () => {
@@ -235,4 +291,12 @@ test('fetchChoiceRules reads the fields route and never errors the sheet', async
     globalThis.window.Chronicle.apiFetch = () => Promise.reject(new Error('down'));
     assert.deepEqual(await cs.fetchChoiceRules('c1', 'e1'), { breaks: [], waiting: [] });
   } finally { globalThis.window.Chronicle.apiFetch = was; }
+});
+
+test('a language still in the search box when Save is pressed is kept, in the list\'s spelling', () => {
+  const hero = HERO({});
+  const got = cs.collectEditor('skills', form({ chips: ['Caelian'], typed: '  anjali ' }), hero);
+  assert.deepEqual(JSON.parse(got.patch.languages_json), ['Caelian', 'Anjali']);
+  const own = cs.collectEditor('skills', form({ chips: ['Caelian'], typed: 'Old Szetch' }), hero);
+  assert.deepEqual(JSON.parse(own.patch.languages_json), ['Caelian', 'Old Szetch']);
 });
