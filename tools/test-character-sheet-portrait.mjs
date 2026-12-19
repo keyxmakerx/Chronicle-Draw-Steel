@@ -71,3 +71,40 @@ for (const draw of [
     });
   }
 }
+
+// Where Chronicle has the Editor, it is the way to change the picture: a plain
+// Editor tab on the portrait and no menu, no change-picture words.
+for (const draw of [
+  { name: 'band', html: (d) => cs.rIdentity({}, d) },
+  { name: 'paper sheet', html: (d) => cs.paperSheetHtml(d).match(/<header class="sh-top">([^]*?)<\/header>/)[1] },
+]) {
+  for (const r of ROLES) {
+    for (const stage of [true, false]) {
+      test(`${draw.name}, ${r.who}, ${stage ? 'with' : 'without'} the Editor: tab or old menu`, () => {
+        const C = globalThis.window.Chronicle;
+        const prior = C.heroStage;
+        C.heroStage = stage ? { open() {} } : undefined;
+        C.sheetMotion = draw.name === 'paper sheet' ? {} : undefined;
+        try {
+          const data = { name: 'Bren', canChangeImage: r.canChangeImage, campaignId: 'c1', entityId: 'e1', imagePath: MEDIA, fields: { class: 'Tactician', level: 1 } };
+          const html = draw.html(data);
+          const tab = /<button[^>]*class="cs-edtab"[^>]*data-cs-hero-editor/.test(html);
+          const portrait = html.match(/<img[^>]*data-cs-portrait[^>]*>/)[0];
+          const editor = stage && r.canChangeImage;
+          assert.equal(tab, editor, 'the Editor tab only with the Editor and the right to change');
+          assert.equal(/data-cs-portrait-menu/.test(portrait), !editor && r.canChangeImage, 'the old menu only without the Editor');
+          assert.equal(/data-cs-portrait-view=/.test(portrait), !r.canChangeImage, 'a viewer still sees the full size');
+          if (editor) {
+            assert.ok(/aria-label="Open the editor for Bren: token, picture and effects"/.test(html));
+            assert.ok(!/Change picture/.test(html) && !/data-cs-change-image/.test(html));
+            assert.ok(/cs-notoken/.test(html), 'the no-token mark stays');
+            assert.ok(!/role="button"/.test(portrait), 'the picture itself is no longer a control');
+          }
+          const none = draw.html(Object.assign({}, data, { imagePath: '' }));
+          assert.ok(!/cs-edtab/.test(none), 'no picture: no Editor tab');
+          assert.equal(/data-cs-change-image/.test(none), r.canChangeImage, 'no picture: the picker opens on click');
+        } finally { C.heroStage = prior; }
+      });
+    }
+  }
+}
