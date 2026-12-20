@@ -370,5 +370,181 @@
       "details_display": "format — <stat block>: <trait>, <trait>, ... · trait order — mobility, defensive, offensive, supernatural"
     },
     "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Animals) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "organization-minion",
+    "name": "Minion (organization)",
+    "summary": "Weak alone, dangerous in a squad. A minion squad shares one Stamina pool and loses a creature each time damage empties one creature's worth of it.",
+    "description": "Weak alone, dangerous in a squad. A {@combat minion} squad shares one Stamina pool and loses a creature each time damage empties one creature's worth of it.",
+    "properties": {
+      "rule_type": "organization",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "organization-horde",
+    "name": "Horde (organization)",
+    "summary": "Fights in pairs. Two hordes fill one hero slot in quick building.",
+    "description": "Fights in pairs. Two hordes fill one hero slot in quick building.",
+    "properties": {
+      "rule_type": "organization",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "organization-platoon",
+    "name": "Platoon (organization)",
+    "summary": "One for one. A single standard creature.",
+    "description": "One for one. A single standard creature.",
+    "properties": {
+      "rule_type": "organization",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "organization-elite",
+    "name": "Elite (organization)",
+    "summary": "A tougher single creature. Fills two hero slots in quick building.",
+    "description": "A tougher single creature. Fills two hero slots in quick building.",
+    "properties": {
+      "rule_type": "organization",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "organization-leader",
+    "name": "Leader (organization)",
+    "summary": "Commands a group. Fills two hero slots like an elite, with actions of its own. A captain is a creature that leads a squad of minions.",
+    "description": "Commands a group. Fills two hero slots like an elite, with actions of its own. A {@combat captain} is a creature that leads a squad of minions.",
+    "properties": {
+      "rule_type": "organization",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "organization-solo",
+    "name": "Solo (organization)",
+    "summary": "A fight on its own. A solo creature stands in for a whole encounter, with a big Stamina pool and extra actions each round.",
+    "description": "A fight on its own. A {@combat solo|solo creature} stands in for a whole encounter, with a big Stamina pool and extra actions each round.",
+    "properties": {
+      "rule_type": "organization",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "organization-swarm",
+    "name": "Swarm (organization)",
+    "summary": "A cloud of small animals. Swarms should favor area abilities and take up more space.",
+    "description": "A cloud of small animals. Swarms should favor area abilities and take up more space.",
+    "properties": {
+      "rule_type": "organization",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-ambusher",
+    "name": "Ambusher (role)",
+    "summary": "Strikes from concealment with devastating opening attacks.",
+    "description": "Strikes from concealment with devastating opening attacks.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-artillery",
+    "name": "Artillery (role)",
+    "summary": "Heavy ranged damage, but vulnerable up close.",
+    "description": "Heavy ranged damage, but vulnerable up close.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-brute",
+    "name": "Brute (role)",
+    "summary": "High damage and tough, but slow or predictable.",
+    "description": "High damage and tough, but slow or predictable.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-controller",
+    "name": "Controller (role)",
+    "summary": "Shapes the battlefield with conditions and forced movement.",
+    "description": "Shapes the battlefield with conditions and forced movement.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-defender",
+    "name": "Defender (role)",
+    "summary": "A tanky front-liner that protects allies and holds space.",
+    "description": "A tanky front-liner that protects allies and holds space.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-harrier",
+    "name": "Harrier (role)",
+    "summary": "Fast and mobile, darting in and out.",
+    "description": "Fast and mobile, darting in and out.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-hexer",
+    "name": "Hexer (role)",
+    "summary": "Debuffs and conditions, often at range or with magic.",
+    "description": "Debuffs and conditions, often at range or with magic.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-mount",
+    "name": "Mount (role)",
+    "summary": "Built to carry a rider and boost their mobility.",
+    "description": "Built to carry a rider and boost their mobility.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "role-support",
+    "name": "Support (role)",
+    "summary": "Heals, buffs or repositions allies instead of dealing damage.",
+    "description": "Heals, buffs or repositions allies instead of dealing damage.",
+    "properties": {
+      "rule_type": "role",
+      "category": "monster-building"
+    },
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   }
 ]
