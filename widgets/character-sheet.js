@@ -716,9 +716,69 @@
   function parseAbilities(data) {
     var arr = parseJson(f(data, 'abilities_json', ''), []);
     var hr = f(data, 'heroic_resource_name', '');
-    return Array.isArray(arr) ? arr.map(function (a) {
+    var own = Array.isArray(arr) ? arr.map(function (a) {
       return a && typeof a === 'object' ? fillFromPackage(fromEffectList(a, hr)) : a;
     }) : [];
+    return Array.isArray(arr) ? own.concat(grantedAbilities(data, own)) : own;
+  }
+
+  // The package's granted abilities (perk, title, treasure, ancestry and
+  // complication entries list them in grants_abilities) in the sheet's own
+  // ability shape. They are shown, never written into abilities_json, and an
+  // ability the hero's list already holds by name is not shown twice.
+  function grantedAbilities(data, have) {
+    var defs = editRefs['abilities.json'];
+    if (!Array.isArray(defs) || !defs.length) return [];
+    var bySlug = {};
+    defs.forEach(function (e) { if (e && e.slug) bySlug[e.slug] = e; });
+    var seen = {};
+    (have || []).forEach(function (a) { if (a && a.name) seen[abilityKey(a.name)] = true; });
+    var out = [];
+    function grant(src, entry) {
+      var slugs = entry && entry.properties && entry.properties.grants_abilities;
+      if (!Array.isArray(slugs)) return;
+      slugs.forEach(function (s) {
+        var e = bySlug[s];
+        if (!e || !e.properties) return;
+        var a = abilityFromEntry(e, src);
+        var k = abilityKey(a.name);
+        if (seen[k]) return;
+        seen[k] = true;
+        out.push(a);
+      });
+    }
+    [['perks_json', 'perks.json'], ['titles_json', 'titles.json'], ['treasures_json', 'treasures.json']].forEach(function (p) {
+      listNames(data, p[0]).forEach(function (n) { var e = findEntry(editRefs[p[1]], n); if (e) grant(e.name, e); });
+    });
+    var comp = originVal(data, 'complication');
+    if (comp) { var ce = findEntry(editRefs['complications.json'], comp); if (ce) grant(ce.name, ce); }
+    var anc = findEntry(editRefs['ancestries.json'], f(data, 'ancestry', ''));
+    if (anc && anc.properties && Array.isArray(anc.properties.grants_abilities)) {
+      var via = {};
+      (anc.properties.signature_traits || []).forEach(function (t) { if (t && t.name) via[String(t.name).toLowerCase()] = true; });
+      boughtTraits(data).forEach(function (n) { via[String(n).toLowerCase()] = true; });
+      anc.properties.grants_abilities.forEach(function (s) {
+        var e = bySlug[s], t = e && e.properties && e.properties.granted_via;
+        if (e && t && via[String(t).toLowerCase()]) grant(anc.name, { properties: { grants_abilities: [s] } });
+      });
+    }
+    return out;
+  }
+
+  // A reference ability entry as the sheet draws one: the cost leaves the name,
+  // the tiers become flat tier text and `grantedFrom` names the source.
+  function abilityFromEntry(e, source) {
+    var p = e.properties, act = String(p.action_type || '').toLowerCase();
+    var type = act.indexOf('trigger') !== -1 ? 'triggered' : act.indexOf('free maneuver') !== -1 ? 'freeManeuver'
+      : act.indexOf('maneuver') !== -1 ? 'maneuver' : act.indexOf('move') !== -1 ? 'move' : 'main';
+    var cost = Number(p.cost_amount) > 0 ? Number(p.cost_amount) : 0;
+    var tier = {};
+    [1, 2, 3].forEach(function (n) { var t = p['tier' + n + '_display'] || p['tier' + n]; if (t) tier['tier' + n] = t; });
+    return {
+      name: String(e.name || '').replace(/\s*\([^)]*\)\s*$/, ''), type: type, cost: cost, category: cost ? 'heroic' : '',
+      distance: p.distance || '', target: p.target || '', trigger: p.trigger_display || p.trigger || '',
+      effectAfter: p.effect_display || p.effect || '', tiers: Object.keys(tier).length ? [tier] : [], grantedFrom: source
+    };
   }
 
   // Draw Steel 1.1 and later keep an ability's rules text as a list of
@@ -2595,6 +2655,87 @@
     };
     el.addEventListener('change', inst._onEdChange);
 
+    // The language search: typing lists matches, arrows move the highlight,
+    // Enter or a click adds a chip, Escape or leaving the box closes the list.
+    function langBox(t) { return t && t.closest ? t.closest('[data-cs-lang]') : null; }
+    function langHave(box) {
+      return [].map.call(box.querySelectorAll('[data-cs-lang-chip]'), function (n) { return n.getAttribute('data-cs-lang-chip'); });
+    }
+    function langOpts(box) { return box.querySelectorAll('[data-cs-lang-add]'); }
+    function langActive(box, i) {
+      var q = box.querySelector('[data-cs-lang-q]'), opts = langOpts(box);
+      [].forEach.call(opts, function (o, k) { o.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      if (!q) return;
+      if (i >= 0 && opts[i]) { q.setAttribute('aria-activedescendant', opts[i].id); if (opts[i].scrollIntoView) opts[i].scrollIntoView({ block: 'nearest' }); }
+      else q.removeAttribute('aria-activedescendant');
+    }
+    function langClose(box) {
+      var q = box.querySelector('[data-cs-lang-q]'), ul = box.querySelector('.sh-lang-list');
+      if (ul) { ul.hidden = true; ul.innerHTML = ''; }
+      if (q) { q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+    }
+    function langOpen(box) {
+      var q = box.querySelector('[data-cs-lang-q]'), ul = box.querySelector('.sh-lang-list');
+      if (!q || !ul) return;
+      var rows = languageMatches(editRefs['languages.json'] || [], langHave(box), q.value);
+      ul.innerHTML = langRowsHtml(rows, rows.length ? 0 : -1, ul.id);
+      ul.hidden = !rows.length;
+      q.setAttribute('aria-expanded', rows.length ? 'true' : 'false');
+      langActive(box, rows.length ? 0 : -1);
+    }
+    function langAdd(box, raw) {
+      var name = String(raw || '').trim();
+      var ul = box.querySelector('[data-cs-lang-chips]'), q = box.querySelector('[data-cs-lang-q]');
+      if (name && ul) {
+        name = languageSpelling(editRefs['languages.json'] || [], name);
+        var dupe = langHave(box).some(function (n) { return n.toLowerCase() === name.toLowerCase(); });
+        if (!dupe) ul.insertAdjacentHTML('beforeend', langChipHtml(name));
+      }
+      if (q) { q.value = ''; if (q.focus) q.focus({ preventScroll: true }); }
+      langClose(box);
+    }
+    inst._onLangEv = function (e) {
+      var t = e.target, box = langBox(t);
+      if (!box || !t.matches || !t.matches('[data-cs-lang-q]')) {
+        // A press on a row keeps the focus in the box so the click still lands.
+        if (e.type === 'mousedown' && box && t.closest && t.closest('.sh-lang-list')) e.preventDefault();
+        return;
+      }
+      if (e.type === 'input') { langOpen(box); return; }
+      if (e.type === 'focusout') {
+        if (!e.relatedTarget || !box.contains(e.relatedTarget)) langClose(box);
+        return;
+      }
+      if (e.type !== 'keydown') return;
+      var opts = langOpts(box), cur = -1;
+      [].forEach.call(opts, function (o, k) { if (o.getAttribute('aria-selected') === 'true') cur = k; });
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!opts.length) { langOpen(box); return; }
+        var n = opts.length;
+        langActive(box, e.key === 'ArrowDown' ? (cur + 1) % n : (cur - 1 + n) % n);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (cur >= 0 && opts[cur]) langAdd(box, opts[cur].getAttribute('data-cs-lang-add'));
+      } else if ((e.key === 'Escape' || e.key === 'Esc') && opts.length) {
+        e.preventDefault(); e.stopImmediatePropagation(); langClose(box);
+      }
+    };
+    ['input', 'keydown', 'focusout', 'mousedown'].forEach(function (ev) { el.addEventListener(ev, inst._onLangEv, ev === 'keydown'); });
+    inst._onLangClick = function (e) {
+      var t = e.target, box = langBox(t);
+      if (!box || !t.closest) return;
+      var add = t.closest('[data-cs-lang-add]'), rm = t.closest('[data-cs-lang-rm]');
+      if (add) { e.preventDefault(); langAdd(box, add.getAttribute('data-cs-lang-add')); }
+      else if (rm) {
+        e.preventDefault();
+        var chip = rm.closest('[data-cs-lang-chip]'), q = box.querySelector('[data-cs-lang-q]');
+        if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+        if (q && q.focus) q.focus({ preventScroll: true });
+      }
+    };
+    el.addEventListener('click', inst._onLangClick);
+
     // A name in "Every hero can" opens that move's card under the paragraph;
     // the same name again, or another one, closes it.
     function toggleEvery(btn) {
@@ -3679,7 +3820,8 @@
     var meta = (result ? [dist, one] : [one]).filter(Boolean).join(' · ');
     var head = '<span class="sx-top"><b class="sx-name">' + star + esc(name) + tag + '</b>' +
       '<span class="sx-res num' + (tv ? ' sx-res-t' : '') + '">' + esc(result || dist) + '</span></span>' + tierBoxesHtml(tv) +
-      (meta ? '<span class="sx-meta">' + esc(meta) + '</span>' : '');
+      (meta ? '<span class="sx-meta">' + esc(meta) + '</span>' : '') +
+      (a.grantedFrom ? '<span class="sx-meta sx-from">from ' + esc(a.grantedFrom) + '</span>' : '');
     var tiers = tierLinesHtml(a, best);
     // The full card unfolds in the same line, in place of the short one, so it
     // appears where it was asked for. It is built when first asked for.
@@ -4974,6 +5116,7 @@
       var one = firstSentence(abilityEffectText(a));
       if (one) note = '<span class="sh-danote">' + esc(one) + '</span>';
     }
+    if (a.grantedFrom) note += '<span class="sh-danote sh-dafrom">from ' + esc(a.grantedFrom) + '</span>';
     var id = 'cs-da-' + uid + '-' + idx;
     return '<div class="sh-dai' + (short ? ' is-short' : '') + '">' +
       '<button type="button" class="sh-dar" aria-expanded="false" aria-controls="' + id + '" data-cs-dar="' + idx + '">' +
@@ -5970,9 +6113,11 @@
   // identity band shows the bought traits on first paint.
   var EDIT_FILES = {
     traits: ['ancestries.json'],
-    skills: ['skills.json', 'classes.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
+    skills: ['skills.json', 'languages.json', 'classes.json', 'careers.json', 'cultures.json', 'culture-aspects.json', 'kits.json', 'ancestries.json'],
     perks: ['perks.json', 'careers.json', 'cultures.json', 'kits.json']
   };
+  // Read at mount: the granted abilities show on the face.
+  var GRANT_FILES = ['abilities.json', 'perks.json', 'titles.json', 'treasures.json'];
 
   // The viewer may change the hero's sheet choices; with a Foundry world
   // linked, Foundry owns perks, so those stay read-only there.
@@ -6283,10 +6428,72 @@
       }).join('') + '</div></fieldset>';
     }
     return '<div class="sh-ed" data-cs-ed-form="skills">' + grantsHtml(data, 'skills') + groups + givenNote(given, labelOf) +
-      '<label class="sh-k" for="cs-ed-lang">Languages, separated by commas</label>' + grantsHtml(data, 'languages') +
-      '<input type="text" id="cs-ed-lang" class="sh-edin" data-cs-ed-lang value="' + escAttr(listNames(data, 'languages_json').join(', ')) + '" autocomplete="off">' +
+      '<p class="sh-k">Languages</p>' + grantsHtml(data, 'languages') + languageBoxes(data) +
       '<div class="sh-ed-foot">' + (want ? '<p class="sh-ed-left" data-cs-ed-left data-want="' + want + '" aria-live="polite">' + esc(skillsTallyText(want, picked)) + '</p>' : '') +
       edBar('Save') + '</div></div>';
+  }
+
+  // Languages are chips plus one search box. A name from languages.json keeps
+  // the list's spelling; a name the list lacks (or any, when the list did not
+  // load) stays as typed, so saving never drops one.
+  var LANG_SHOWN = 6;
+  function langName(e) { return e && e.name ? String(e.name) : ''; }
+  function langGroup(e) { return String((e && e.properties && e.properties.group) || ''); }
+
+  // The list's own spelling of a name, or the name unchanged.
+  function languageSpelling(list, name) {
+    var low = String(name).toLowerCase(), found = null;
+    (list || []).some(function (e) { if (langName(e).toLowerCase() === low) { found = langName(e); return true; } return false; });
+    return found || String(name);
+  }
+
+  // Rows the search offers for typed text: up to LANG_SHOWN listed languages
+  // not yet chosen (names starting with the text first), then an "add your
+  // own" row unless the text is already a listed or chosen name.
+  function languageMatches(list, have, typed) {
+    var text = String(typed == null ? '' : typed).trim();
+    if (!text) return [];
+    var needle = text.toLowerCase(), chosen = {}, listed = {};
+    (have || []).forEach(function (n) { chosen[String(n).toLowerCase()] = true; });
+    var hits = [], starts = [];
+    (list || []).forEach(function (e) {
+      var n = langName(e), low = n.toLowerCase();
+      if (!n) return;
+      listed[low] = true;
+      if (chosen[low] || low.indexOf(needle) === -1) return;
+      (low.indexOf(needle) === 0 ? starts : hits).push({ name: n, group: langGroup(e), own: false });
+    });
+    var rows = starts.concat(hits).slice(0, LANG_SHOWN);
+    if (!listed[needle] && !chosen[needle]) rows.push({ name: text, group: '', own: true });
+    return rows;
+  }
+
+  function langChipHtml(name) {
+    return '<li class="sh-lchip" data-cs-lang-chip="' + escAttr(name) + '"><span>' + esc(name) + '</span>' +
+      '<button type="button" class="sh-lchip-x" data-cs-lang-rm aria-label="' + escAttr('Remove ' + name) + '">\u2715</button></li>';
+  }
+
+  // Ids carry the list's own id so two open sheets never share one.
+  function langRowsHtml(rows, active, listId) {
+    return rows.map(function (r, i) {
+      return '<li role="option" id="' + escAttr((listId || 'cs-lang-list') + '-o-' + i) + '" class="sh-lang-o" data-cs-lang-add="' + escAttr(r.name) + '" aria-selected="' + (i === active ? 'true' : 'false') + '">' +
+        (r.own ? 'Add \u201c' + esc(r.name) + '\u201d as your own language' : esc(r.name) + (r.group ? '<span class="sh-lang-g">' + esc(r.group) + '</span>' : '')) + '</li>';
+    }).join('');
+  }
+
+  var langSeq = 0;
+  function languageBoxes(data) {
+    var lid = 'cs-lang-' + (++langSeq);
+    var cat = editRefs['languages.json'] || [];
+    var chips = [], seen = {};
+    listNames(data, 'languages_json').forEach(function (n) {
+      var name = languageSpelling(cat, n);
+      if (!seen[name.toLowerCase()]) { seen[name.toLowerCase()] = true; chips.push(name); }
+    });
+    return '<div class="sh-lang" data-cs-lang><ul class="sh-chips" data-cs-lang-chips aria-label="Your languages">' + chips.map(langChipHtml).join('') + '</ul>' +
+      '<div class="sh-lang-box"><input type="text" id="' + lid + '-q" class="sh-edin" data-cs-lang-q role="combobox" aria-label="Add a language" aria-autocomplete="list" ' +
+      'aria-expanded="false" aria-controls="' + lid + '-list" placeholder="Add a language" maxlength="64" autocomplete="off">' +
+      '<ul id="' + lid + '-list" class="sh-lang-list" role="listbox" aria-label="Matching languages" hidden></ul></div></div>';
   }
 
   function edPerksHtml(data) {
@@ -6349,8 +6556,13 @@
         var given = n.getAttribute ? n.getAttribute('data-cs-given-skill') : null;
         return given || (n.checked ? n.value : null);
       }).filter(Boolean));
-      var li = root.querySelector('[data-cs-ed-lang]');
-      var langs = cleanList((li ? li.value : '').split(/[,;\n]/));
+      var langNames = [].map.call(root.querySelectorAll('[data-cs-lang-chip]'), function (n) {
+        return n.getAttribute('data-cs-lang-chip');
+      });
+      // A name still in the search box when Save is pressed is kept, as the old comma box kept it.
+      var typed = root.querySelector('[data-cs-lang-q]');
+      if (typed && typed.value && String(typed.value).trim()) langNames.push(languageSpelling(editRefs['languages.json'] || [], String(typed.value).trim()));
+      var langs = cleanList(langNames.filter(Boolean));
       var bad = listProblem(skills, 'skills') || listProblem(langs, 'languages');
       return bad ? { problem: bad } : { patch: { skills_json: JSON.stringify(skills), languages_json: JSON.stringify(langs) } };
     }
@@ -7957,12 +8169,13 @@
   function detachListeners(inst, el) {
     [['click', '_onAbilityClick'], ['keydown', '_onAbilityKey'], ['input', '_onAbilityInput'],
       ['mouseover', '_onTipShow'], ['focusin', '_onTipShow'], ['mouseout', '_onTipHide'], ['focusout', '_onTipHide'],
-      ['click', '_onTfClick'], ['change', '_onTfChange'], ['change', '_onEdChange'], ['input', '_onTfInput'], ['focusout', '_onTfLeave'], ['keydown', '_onTfKey'],
+      ['click', '_onTfClick'], ['change', '_onTfChange'], ['change', '_onEdChange'], ['click', '_onLangClick'], ['input', '_onLangEv'], ['focusout', '_onLangEv'], ['mousedown', '_onLangEv'], ['input', '_onTfInput'], ['focusout', '_onTfLeave'], ['keydown', '_onTfKey'],
       ['chronicle:sheet-dock-open', '_onDockOpen'],
       ['click', '_onPgClick'], ['input', '_onPgInput'], ['focusout', '_onPgLeave'], ['click', '_onVtClick']].forEach(function (p) {
       if (inst[p[1]]) el.removeEventListener(p[0], inst[p[1]]);
     });
     if (inst._onPaperKey) el.removeEventListener('keydown', inst._onPaperKey, true);
+    if (inst._onLangEv) el.removeEventListener('keydown', inst._onLangEv, true);
     if (inst._onTipTap) el.removeEventListener('click', inst._onTipTap, true);
     dropTips(inst);
     if (inst._onPgKey) el.removeEventListener('keydown', inst._onPgKey, true);
@@ -7992,7 +8205,7 @@
       document.removeEventListener('pointercancel', inst._onTfUp, true);
     }
     ['_onAbilityClick', '_onAbilityKey', '_onAbilityInput', '_onTipShow', '_onTipHide', '_onTipTap', '_tipReset', '_onTipScroll', '_onTipOutside', '_onTfClick', '_onTfChange', '_onEdChange', '_onTfInput',
-      '_onTfLeave', '_onTfKey', '_onTfDown', '_onTfUp', '_onDockOpen',
+      '_onLangEv', '_onLangClick', '_onTfLeave', '_onTfKey', '_onTfDown', '_onTfUp', '_onDockOpen',
       '_onPaperKey', '_onPanelReady', '_onPanelClose', '_panelBody', '_panelId', '_closeEditor', '_dashIo', '_dashRo', '_dashMo',
       '_onPgClick', '_onPgKey', '_onPgInput', '_onPgLeave', '_onPgDown', '_onPgStepDown', '_onPgUp', '_onVtClick', '_onVtKey', '_onVtInput', '_onVtFocus', '_onVtUp', '_onVtOutside', '_vt', '_pmenu', '_closePortraitMenu'].forEach(function (k) { inst[k] = null; });
   }
@@ -9037,6 +9250,7 @@
       '  Q .sh-dachev { justify-self:end;display:grid;color:var(--paper-mute);transition:transform var(--dur-standard,200ms) var(--ease-out); }',
       '  Q .sh-danote { grid-column:1 / 6;font-size:calc(13px * var(--ts));line-height:1.45;color:var(--paper-ink-soft); }',
       '  Q .sh-danote b { font-weight:600; }',
+      '  Q .sh-dafrom { font-size:calc(12px * var(--ts));color:var(--paper-mute); }',
       '  Q .sh-dai.is-open > .sh-dar { border-left-color:var(--paper-accent);border-radius:0 var(--shape-r-ctl,8px) 0 0;background:color-mix(in srgb,var(--paper-accent) 7%,transparent); }',
       '  Q .sh-dai.is-open .sh-dachev { transform:rotate(180deg); }',
       // Costs more than the hero has: still readable, plainly second.
@@ -9176,6 +9390,18 @@
       '[data-sheet] .sh-edta:focus-visible,[data-sheet] .sh-edin:focus-visible { outline:2px solid var(--paper-accent,#7c3aed);outline-offset:1px; }',
       '[data-sheet] .sh-edlist { max-height:280px;overflow:auto;display:grid;gap:8px; }',
       '[data-sheet] .sh-edset { border:0;padding:0;margin:0;min-width:0; }',
+      '[data-sheet] .sh-chips { list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px; }',
+      '[data-sheet] .sh-lchip { display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--paper-ink,inherit);border:1px solid var(--paper-edge,#d1d5db);border-radius:999px;padding:2px 4px 2px 10px; }',
+      '[data-sheet] .sh-lchip-x { font:inherit;font-size:12px;line-height:1;color:var(--paper-mute,#6b7280);background:transparent;border:0;border-radius:999px;padding:4px 6px;cursor:pointer; }',
+      '[data-sheet] .sh-lchip-x:hover { color:var(--paper-ink,inherit); }',
+      '[data-sheet] .sh-lchip-x:focus-visible { outline:2px solid var(--paper-accent,#7c3aed);outline-offset:1px; }',
+      '[data-sheet] .sh-lang { display:grid;gap:8px; }',
+      '[data-sheet] .sh-lang-box { position:relative; }',
+      '[data-sheet] .sh-lang-list { list-style:none;margin:4px 0 0;padding:4px;position:absolute;left:0;right:0;z-index:5;background:var(--paper-bg, var(--color-card-bg, #fff));color:var(--paper-ink, var(--color-text-body, #111827));box-shadow:0 6px 20px rgba(0,0,0,.18);border:1px solid var(--paper-edge,#d1d5db);border-radius:6px;font-family:var(--paper-ui-font,inherit); }',
+      '[data-sheet] .sh-lang-list[hidden] { display:none; }',
+      '[data-sheet] .sh-lang-o { display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 8px;border-radius:4px;cursor:pointer;color:var(--paper-ink,inherit); }',
+      '[data-sheet] .sh-lang-o[aria-selected="true"] { background:rgb(var(--paper-hl,124 58 237) / .22); }',
+      '[data-sheet] .sh-lang-g { font-size:12px;color:var(--paper-mute,#6b7280); }',
       '[data-sheet] .sh-edcols { display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 12px; }',
       '[data-sheet] .sh-opt { display:flex;gap:8px;align-items:flex-start; }',
       '[data-sheet] .sh-opt input { margin-top:4px;accent-color:var(--paper-accent,#7c3aed); }',
@@ -9862,6 +10088,7 @@
       '[data-sheet] .sx-name { min-width:0;overflow-wrap:anywhere;font:700 calc(14.5px * var(--ts)) var(--paper-head-font);color:var(--paper-ink); }',
       '[data-sheet] .sx-res { text-align:right;white-space:nowrap;font:700 calc(13px * var(--ts)) var(--paper-num-font);color:var(--paper-ink);font-variant-numeric:tabular-nums; }',
       '[data-sheet] .sx-meta { grid-column:1/-1;font:500 calc(11.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute); }',
+      '[data-sheet] .sx-from { font-style:italic;opacity:.85; }',
       '[data-sheet] .sx-star { margin-right:4px;color:var(--paper-accent); }',
       '[data-sheet] .sx-cost { margin-left:8px;border:1px solid var(--paper-edge);border-radius:999px;padding:0 7px;color:var(--paper-accent);font:700 calc(10.5px * var(--ts))/16px var(--paper-ui-font);white-space:nowrap; }',
       '[data-sheet] .sx-no .sx-name,[data-sheet] .sx-no .sx-res { color:var(--paper-mute); }',
@@ -10094,7 +10321,7 @@
           });
         });
         var editing = data.canEditIdentity ? ensureEditRefs(campaignId, EDIT_FILES.traits) : Promise.resolve();
-        var origins = ensureEditRefs(campaignId, Object.keys(ORIGIN_FILES).map(function (k) { return ORIGIN_FILES[k]; }));
+        var origins = ensureEditRefs(campaignId, Object.keys(ORIGIN_FILES).map(function (k) { return ORIGIN_FILES[k]; }).concat(GRANT_FILES));
         var rules = (data.isOwner || data.isGm) ? fetchChoiceRules(campaignId, entityId, refresh) : Promise.resolve({ breaks: [], waiting: [] });
         var carried = (!data.armoryItems && !data.children.length) ? fetchCarried(campaignId, entityId) : Promise.resolve(null);
         var windowed = data.isOwner ? fetchHeroWindow(campaignId, entityId) : Promise.resolve(null);
@@ -10180,7 +10407,7 @@
   // (no CommonJS `module`), so the widget's runtime behavior is unchanged.
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-      setRefRenderer: function (r) { refRenderer = r; }, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
+      setRefRenderer: function (r) { refRenderer = r; }, dashAbRow: dashAbRow, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
       statCardHtml: statCardHtml, statSources: statSources, saveSources: saveSources, saveText: saveText, saveRollText: saveRollText, formulaText: formulaText, canRollStats: canRollStats,
       loadAbilityDefs: loadAbilityDefs, setAbilityDefs: function (arr) { abilityDefs = null; if (arr) { var m = {}; arr.forEach(function (e) { if (e && e.name && !m[abilityKey(e.name)]) m[abilityKey(e.name)] = e; }); abilityDefs = m; } }, abilitiesShort: abilitiesShort, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
       jumpTop: jumpTop, groupOf: groupOf, charLabel: charLabel, firstName: firstName, slugify: slugify,
@@ -10210,7 +10437,7 @@
       loadOwnPresets: loadOwnPresets, choiceNotesHtml: choiceNotesHtml, fetchChoiceRules: fetchChoiceRules,
       ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, classSkillRows: classSkillRows, skillSlug: skillSlug, cleanList: cleanList,
       fixedSkill: fixedSkill, grantedSkills: grantedSkills, grantSourceText: grantSourceText,
-      listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
+      listProblem: listProblem, languageMatches: languageMatches, languageSpelling: languageSpelling, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
       edSkillsHtml: edSkillsHtml, skillsLeft: skillsLeft, skillsTallyText: skillsTallyText, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists, canEditSkills: canEditSkills,
       wroteHere: wroteHere, fetchCarried: fetchCarried, syncDock: syncDock, dashTabs: dashTabs, dashEquipment: dashEquipment, cantPay: cantPay,
       loadOwnEntries: loadOwnEntries,
