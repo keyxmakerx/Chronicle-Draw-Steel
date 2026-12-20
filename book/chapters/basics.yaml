@@ -6,8 +6,17 @@ pages:
       - text: |
           When the outcome is uncertain, you make a [[power roll]]: roll two
           ten-sided dice (2d10), add one characteristic, and read which of
-          three tiers the total lands in. There is no plain miss: the lowest
-          tier is a weak result, not nothing.
+          three tiers the total lands in. Which characteristic you add depends
+          on the kind of roll: the ability or the test tells you.
+
+          Play is a conversation. The Director sets the scene, each player
+          says how their hero acts, and the Director says how the world
+          answers. When a hero tries something with an uncertain outcome and
+          a risk of failing in a way that is interesting, such as attacking a
+          foe, sneaking past a patrol or persuading a queen, the Director
+          calls for a power roll. When combat starts, you move to a
+          square-gridded map and miniatures. The rules get more granular
+          there, but the game is still a conversation.
 
           Try it below. The band your total lands in lights up.
       - type: roll
@@ -33,10 +42,24 @@ pages:
               Tests have their own chapter.
           - title: What each tier means
             text: |
-              Abilities say what each tier does: tier 1 does something small,
-              tier 2 a moderate amount, tier 3 the full effect. For a test,
-              tier 1 usually means you fall short (and may pay for it), tier 2
-              might succeed at a cost, and tier 3 succeeds.
+              The effect or ability that asks for the roll says exactly what
+              each tier does.
+
+              - **Tier 1** is the worst outcome. With an ability you still do
+                something, but the impact is minimal: a strike might deal a
+                little damage and not much else. In a test you might fail at
+                what you set out to do, and might also suffer a negative
+                consequence.
+              - **Tier 2** is the average outcome of many power rolls,
+                especially for 1st-level heroes. An ability has a moderate
+                impact: a strike deals decent damage and has an effect that
+                briefly helps allies or hinders enemies. In a test you might
+                succeed, though depending on the difficulty success might
+                have a cost.
+              - **Tier 3** is the best outcome. An ability delivers its
+                maximum impact: a lot of damage and a powerful or lasting
+                effect. In a test you succeed, and if the test is easy you
+                also get a little something extra.
           - title: Downgrading a roll
             text: |
               You may always pick the outcome of a lower tier than the one
@@ -46,9 +69,11 @@ pages:
           - title: Natural rolls
             text: |
               The **natural roll** is the total on the two dice before your
-              characteristic or any modifier. A natural 19 or 20 is always a
-              tier 3 result, whatever else applies. On an ability roll made as
-              a main action it is also a [[critical hit]].
+              characteristic or any other modifier. The rules often say
+              "rolling a natural 20" for a 20 on the dice before you add
+              anything. A natural 19 or 20 is always a tier 3 result,
+              regardless of any modifiers. On an ability roll made as a main
+              action it is also a [[critical hit]].
           - title: Automatic tier outcomes
             text: |
               Some effects give an automatic tier 1, 2 or 3. They beat every
@@ -58,10 +83,13 @@ pages:
               ones that agree stand.
           - title: Sapient creatures
             text: |
-              Some abilities affect only sapient creatures (capable of
-              human-like thought and emotion) or only nonsapient ones. The
-              Director decides which a creature is. It has nothing to do with
-              its Reason score.
+              All creatures are sentient: they can sense and react to the
+              world. Only some are sapient, possessed of advanced intellect
+              and consciousness. Some abilities and features affect only
+              sapient or only nonsapient creatures. Being sapient depends
+              solely on whether a creature is capable of human-like levels of
+              thought and emotion, never on its Reason score. The Director
+              decides which creatures are sapient.
       - type: callout
         title: Remember
         text: |
@@ -72,8 +100,10 @@ pages:
       - text: |
           Circumstances push a roll up or down. An [[edge]] is a situational
           advantage and adds 2 to the roll. A [[bane]] is a disadvantage and
-          takes 2 away. Striking a prone creature while standing is an edge;
-          striking while prone is a bane.
+          takes 2 away. A standing hero making a melee strike against a prone
+          creature has an edge; making a strike while prone is a bane. Sticky
+          magic gloves might give an edge to climb a wall, and a rainstorm
+          might give a bane to climb it.
       - type: flaps
         items:
           - title: Double edge and double bane
@@ -91,22 +121,33 @@ pages:
               - A double bane and one edge: roll with one bane.
 
               It does not matter how many separate sources made the double.
+          - title: Why two at most
+            text: |
+              Every little advantage or disadvantage in a heroic story has
+              diminishing returns: a hero who is prone and weakened by poison
+              already struggles to attack, so a net that restrains them can't
+              make it much harder. The cap also keeps play quick, because
+              nobody has to count past two circumstances in a busy battle.
           - title: Bonuses and penalties
             text: |
               A few rules add a flat number to a roll, such as the +2 from a
-              skill. They are worked out first, apart from edges and banes,
-              and there is no limit: they always add together. A skill's +2 is
-              not an edge, so you can have both.
+              skill. Each rule gives its own value. Bonuses and penalties are
+              worked out apart from edges and banes, and before them. There
+              is no limit to how many can apply, and they always add
+              together. They are rare, except for skills, which appear on
+              your character sheet.
           - title: Who adds an edge or bane
             text: |
               The rules say when a roll gets one. The Director can also add
-              one for the circumstances: rain making a stone wall slick is
-              a fair bane on a climb.
+              one in answer to the story or the environment. No rule says rain
+              imposes a bane on climbing a stone wall, but it makes sense that
+              it should, so a Director should do so.
           - title: Opposed rolls use numbers instead
             text: |
-              Opposed power rolls have no tiers, so a double edge is +4, a
+              When two creatures make an opposed power roll, the highest roll
+              wins. These rolls have no tiers, so a double edge is +4, a
               double bane is -4, and an automatic tier up or down counts as
-              +4 or -4.
+              +4 or -4. See Tests for opposed rolls.
       - type: example
         title: Edges and banes together
         steps:
@@ -125,58 +166,75 @@ pages:
   - title: Characteristics and dice
     blocks:
       - text: |
-          Every creature has five characteristics. Each is a score from -5 to
-          +5, and the average person has 0 in all five. The score is added to
-          power rolls. Which one you add depends on what you are trying to do.
+          Every creature has five characteristics, which stand for its
+          physical and mental prowess. Each is a score from -5 to +5, and the
+          higher the score, the more impact the creature has with it. A baby
+          rabbit has a Might of -5, an ancient dragon a Might of 5, and the
+          average human has 0 in all five. The score is added to power rolls.
+          Which one you add depends on what you are trying to do.
       - type: cards
         items:
           - title: Might
             summary: Smash, grapple, resist.
             text: |
-              Strength and brawn (M). Breaking doors, swinging an axe,
-              standing in an earthquake, hurling an ally across a chasm.
+              Strength and brawn (M). Breaking down doors, swinging an axe,
+              standing up during an earthquake, hurling an ally across a
+              chasm.
           - title: Agility
             summary: Dodge, tumble, aim.
             text: |
               Coordination and nimbleness (A). Backflipping out of danger,
-              shooting a crossbow, dodging an explosion, lifting keys from a
-              belt.
+              shooting a crossbow, dodging an explosion, plucking keys from a
+              guard's belt.
           - title: Reason
             summary: Deduce, recall, unravel.
             text: |
-              A logical mind and education (R). Solving puzzles, recalling
-              lore, deciphering codes, blasting a foe with psionic power.
+              A logical mind and education (R). Solving a puzzle that unlocks
+              a door, recalling lore about necromancy, deciphering a coded
+              message, blasting a foe with psionic power.
           - title: Intuition
             summary: Sense, spot, hold your nerve.
             text: |
-              Instincts and experience (I). Hearing a distant rider, reading
-              a bluffer's tell, calming a horse, tracking across the tundra.
+              Instincts and experience (I). Recognizing a faint sound as a
+              distant rider, reading the tell of a bluffing gambler, calming
+              a rearing horse, tracking a monster across the tundra.
           - title: Presence
             summary: Lead, negotiate, inspire.
             text: |
-              Force of personality (P). Lying to a judge, rousing a crowd,
-              impressing a queen, casting a spell by singing.
+              Force of personality (P). Lying to a judge, convincing a crowd
+              to join a revolution, impressing a queen at a royal banquet,
+              casting a magic spell by singing a song.
       - type: flaps
         items:
           - title: The dice you need
             text: |
-              Each player, the Director included, wants two ten-sided dice.
-              Some are numbered 0 to 9: a 0 counts as 10. A d6 or two is
-              handy too.
+              Each player, the Director included, should have two ten-sided
+              dice (d10s). Some are numbered 0 to 9, and on those a 0 counts
+              as 10. Others are numbered 1 to 10. The game also makes
+              occasional use of six-sided dice, so one or two d6s are handy
+              too.
           - title: Rolling a d3
             text: |
-              With a d6: 1 or 2 is a 1, 3 or 4 is a 2, 5 or 6 is a 3.
+              On rare occasions the rules call for a three-sided die. If you
+              don't have one, roll a d6: 1 or 2 is a 1, 3 or 4 is a 2, 5 or 6
+              is a 3.
           - title: Rolling a d100
             text: |
-              Roll two d10s and decide which is the tens digit. A 5 and a 3
-              make 53. On dice numbered 1 to 10, a 10 counts as 0, so 10 and
-              9 make 9. Both showing 0 or 10 is 100.
+              Some tables call for a d100. Roll two d10s and decide which is
+              the tens digit and which the ones. A 5 on the tens and a 3 on
+              the ones make 53. On dice numbered 1 to 10, a 10 counts as 0
+              for this, so a 10 on the tens and a 9 on the ones make 09, or
+              9. Both showing 0 or 10 is 100.
   - title: Hero tokens
     blocks:
       - text: |
-          Hero tokens are a bit of luck the whole party shares. They sit in
-          one pool that any hero can draw on. Track them with chips, stones
-          or a tally.
+          In heroic stories luck favors the protagonists, giving them the
+          little bit of extra fortune they need to win the day. Hero tokens
+          stand for that karma: a resource players can rely on when all else
+          fails. They are a group resource, kept in one pool that all the
+          party's characters can draw on. Track them with poker chips,
+          stones or other markers, or a tally on paper or beside a virtual
+          tabletop.
       - type: cards
         items:
           - title: Earning tokens
@@ -184,14 +242,17 @@ pages:
             text: |
               At the start of each session the party has as many [[hero token|hero tokens]]
               as there are heroes. You can earn more by taking a big risk to
-              save others, such as leaping off a cliff to reach a friend, or
-              by succeeding on a test with a reward. The Director decides
-              which acts count.
+              save others: leaping off a cliff to reach a friend at the
+              bottom, crossing a burning bridge to save a stray cat, or
+              wagering your most prized treasure in a negotiation for refugee
+              shelter. You can also be awarded one when you succeed on a test
+              with a reward. The Director has the final say on which acts
+              earn a token.
           - title: Gain 2 surges
             summary: Spend 1 token.
             text: |
-              Spend a hero token to gain 2 [[surge|surges]], which boost the
-              damage or potency of an ability.
+              Spend a hero token to gain 2 [[surge|surges]], which let you
+              increase the damage or potency of an ability.
           - title: Pass a saving throw
             summary: Spend 1 token.
             text: |
@@ -204,10 +265,10 @@ pages:
           - title: Heal
             summary: Spend 2 tokens.
             text: |
-              On your turn, or when you take damage, spend 2 hero tokens (no
-              action needed) to regain Stamina equal to your recovery value.
-              If it is in answer to damage, you regain it before taking the
-              damage.
+              On your turn or when you take damage, spend 2 hero tokens (no
+              action required) to regain Stamina equal to your recovery
+              value. When you do it in answer to damage, you regain the
+              Stamina before taking the damage.
       - type: callout
         title: One benefit at a time
         text: |
@@ -216,29 +277,43 @@ pages:
           session disappear.
       - type: note
         text: |
-          Optional rule: tokens do not reset. For groups with short sessions,
-          the pool carries over instead of refreshing, one player notes the
-          count at session end, and you must remember to award tokens for
-          heroic acts since none arrive automatically.
+          Optional rule, hero tokens don't reset. A Director can decide that
+          tokens don't refresh at the start of each session and don't
+          disappear at the end of one. This suits groups with short sessions
+          of 2 or 3 hours, since it makes tokens less abundant and reliable.
+          One player notes how many tokens are left at the end of each
+          session. The Director should take care to award tokens for heroic
+          behavior, since the heroes get none automatically.
   - title: Rules of thumb
     blocks:
       - type: flaps
         items:
           - title: The game of exceptions
             text: |
-              Plenty of options break the general rules, on purpose. When two
-              rules clash, a specific exception beats a general rule. The
-              Director has the final say.
+              The game has a fair number of rules, and plenty of character
+              options, specialized equipment and other elements that break
+              them. This is on purpose: breaking the rules lets heroes feel
+              special and makes their foes feel extra dangerous. When two
+              rules clash, a specific exception always beats a more general
+              rule. The Director has the final say in how rules are
+              adjudicated.
           - title: Always round down
             text: |
-              Halve an odd number and round down. A parry that halves 7
-              damage leaves 3.
+              When the rules tell you to divide a number in half and an odd
+              number leaves a decimal, round down to the nearest whole
+              number. A tactician who takes 7 damage and uses Parry, a
+              triggered action that halves the damage, takes 3.
           - title: Creatures and objects
             text: |
-              Creatures are living or unliving beings: animals, elves,
-              dragons, zombies. Objects are inanimate matter: walls, ropes,
-              swords, coins. A creature that dies becomes an object, so
-              effects that need a creature no longer touch the body.
+              The rules use "creature" and "object" for the targets of
+              abilities and other effects. Creatures are living or unliving
+              beings: animals, elves, humans, dragons, giants, zombies.
+              Objects are inanimate matter: walls, carriages, cups, swords,
+              ropes, coins, paintings, columns, buildings. When a creature
+              dies its body becomes an object and is affected as one. An
+              elementalist can't use Return to Formlessness to set a living
+              cult leader on fire, but can burn the leader's body after
+              death to stop it being raised as undead.
           - title: Unattended objects
             text: |
               An ability that targets objects affects only **unattended**
@@ -248,13 +323,15 @@ pages:
           - title: Supernatural or mundane
             text: |
               Abilities, creatures, objects and effects that are magic or
-              psionic are **supernatural**. Everything else is **mundane**.
+              psionic in nature are **supernatural**. Those that aren't are
+              **mundane**.
           - title: PCs and NPCs
             text: |
-              Player characters (PCs, heroes) are made and run by the
-              players. Nonplayer characters (NPCs) are run by the Director.
-              When the rules say NPC they usually mean dealing with them
-              outside a fight.
+              Player characters (PCs, heroes) are created and controlled by
+              the players. Nonplayer characters (NPCs) are created and
+              controlled by the Director. NPCs can include any of the game's
+              monsters, but when the rules say NPC they generally mean
+              interacting with them outside of combat.
           - title: No exploiting the rules
             text: |
               Starting a pointless brawl or carrying a bag of rats will not
@@ -263,10 +340,24 @@ pages:
   - title: A heroic story
     blocks:
       - text: |
-          The game is told in scenes. An adventure is a run of scenes with a
-          beginning, middle and end, and a campaign is a series of adventures.
-          Four things make each fight more exciting than the last: Victories,
-          Experience, Heroic Resources and Recoveries.
+          The game is told in a series of scenes with the heroes as the main
+          characters. An adventure is a collection of scenes that make a
+          story with a beginning, middle and end, and a campaign is a
+          collection of adventures that tell the whole epic tale of a group
+          of heroes. Think of an adventure as a movie in a saga, a book in a
+          series or a season of a show. Some heroes finish in a one-shot, an
+          adventure that fits in one game session, like a stand-alone
+          novella or film.
+
+          The game is built so each adventure and each battle grows more
+          exciting as it goes: heroes and their foes both grow in power over
+          an adventure. It isn't time alone that does it, but the adrenaline
+          of battle, the danger of the hero's profession and the pressure to
+          save the world, or some small part of it. Each act of heroism gives
+          a hero the confidence to perform legendary feats against the odds,
+          so the final showdown is far more daring and deadly than the first.
+          Four mechanics build that story: Victories, Experience, Heroic
+          Resources and Recoveries.
       - type: flaps
         items:
           - title: Victories
@@ -287,31 +378,45 @@ pages:
               Victories drop to 0. XP is what improves your hero.
           - title: Heroic Resource
             text: |
-              Your class gives you a Heroic Resource. You gain it in play and
-              spend it on your strongest abilities. Your class explains how.
+              Your class gives you a Heroic Resource, which you manage during
+              play. Earning it can increase your hero's power, and you spend
+              it to activate your most powerful abilities. Your class
+              description explains how to use it.
           - title: Recoveries
             text: |
               A [[recovery]] is a breather. Spending one regains Stamina equal
               to your **recovery value**, one third of your maximum Stamina.
-              In a fight, use the Catch Breath maneuver. Outside danger you
-              can spend them freely. Some allies can let you spend more.
-              You regain all Recoveries on a respite.
+              They are the number of times your hero can take a breather and
+              keep fighting; running out means you have reached your
+              uttermost limit. In combat and other dangerous situations where
+              time is tracked in rounds, use the Catch Breath maneuver.
+              Some heroes have abilities that let them or their allies spend
+              more without it, such as a conduit, an allied tactician or a
+              troubadour. Outside danger you can spend them freely. You
+              regain all Recoveries when you finish a respite.
           - title: Respite
             text: |
-              A respite is 24 uninterrupted hours of sleeping, eating,
-              dressing wounds and recovering. You may also do one respite
-              activity, like a project roll or a [[kit]] change. At the end you
-              regain all Stamina and Recoveries and your Victories become XP.
-              You can chain respites.
+              A respite is a focused period of rest and recuperation: 24
+              uninterrupted hours of doing nothing but sleeping, eating,
+              dressing wounds and recuperating. You may also do one respite
+              activity, like a project roll or a [[kit]] change. When you
+              finish, you regain all Stamina and Recoveries and your Victories
+              become XP. You can take as many respites in a row as you like to
+              get more respite activities done, but your enemies keep
+              scheming meanwhile.
           - title: Safe rest only
             text: |
-              Rest somewhere safe. If enemies, a tremor or biting swarms
-              interrupt a respite, it ends early with no benefits. A normal
-              night's sleep is not a respite.
+              Best to rest somewhere safe, not in a hostile place or at risk
+              of attack. If enemies attacking, an earth tremor, swarms of
+              biting insects or a similar serious distraction interrupt a
+              respite, it ends early and you gain none of the benefits. The
+              usual 8 or so hours of sleep at night is not a respite: the
+              rules assume heroes sleep and eat anyway.
           - title: Numbers you will meet
             text: |
-              - **Stamina** is your health. You are [[winded]] at half your
-                maximum and [[dying]] at zero.
+              - **Stamina** is the measure of a creature's physical vitality
+                and capacity to shrug off or avoid damage. You are [[winded]]
+                at half your maximum and [[dying]] at zero.
               - [[Stability]] shortens any forced movement against you.
               - A [[saving throw]] is a d10 at the end of your turn. On a 6
                 or higher, an effect that says "save ends" stops.
@@ -325,31 +430,45 @@ pages:
   - title: Echelons of play
     blocks:
       - text: |
-          Play covers ten levels, split into four bands called
-          [[echelon|echelons]]. Each sets the kind of threat heroes face, the
-          stakes and the rewards. Some bonuses grow when you enter a new one.
+          Play covers ten levels, from hometown heroes to demigods. At 1st
+          level heroes are already known and can save their local village; by
+          10th, people across the world, maybe across all worlds, know their
+          names. The levels are split into four bands called
+          [[echelon|echelons]]. Each sets the kind of threat heroes can take
+          on, the stakes of their stories and the rewards they receive.
       - type: cards
         items:
           - title: 1st echelon
             summary: Levels 1 to 3. Local heroes.
             text: |
-              You save caravans, besieged villages and city neighborhoods
-              from mortal humanoid bands, with the odd larger monster such as
-              an ogre or chimera. Foes may serve something stronger, hinting
-              at what comes later.
+              You save lost caravans, besieged villages and overlooked city
+              neighborhoods from bands of mortal humanoids: dwarves, elves,
+              goblins, humans, kobolds, orcs and more. You may also face the
+              occasional larger monster such as a bredbeddle, ogre or
+              chimera. These can threaten a small community but rarely plan
+              world domination, and they may serve or be manipulated by
+              stronger threats, foreshadowing what awaits at higher
+              echelons.
           - title: 2nd echelon
             summary: Levels 4 to 6. Known across a region.
             text: |
-              Your fame covers a country or several city districts. You face
-              powerful humanoids such as draconians, devils and hobgoblins,
-              and cunning bosses like medusas and overminds.
+              Your fame covers a country, several city districts or even a
+              planet. You face humanoids of great supernatural power such as
+              draconians, devils and hobgoblins, and bosses with cunning and
+              ambition to match their terrible influence, like medusas and
+              overminds. The humanoid threats of earlier levels return as
+              villainous counterparts of equal power rather than ruffians or
+              marauding armies.
           - title: 3rd echelon
             summary: Levels 7 to 9. Known across a setting.
             text: |
-              Most people know of you. Foes include giants, vampires and
-              valok.
+              Most people know of you and are grateful for saving the
+              continent, the entire city or multiple worlds. Foes include
+              beings of great power such as giants, vampires and valok.
           - title: 4th echelon
             summary: Level 10. Saving the timescape.
             text: |
-              You face threats to the whole timescape: liches, powerful
-              dragons and overlords.
+              You save the entire timescape from threats such as liches,
+              powerful dragons and overlords like Ajax the Invincible. The
+              book covers 10th level here and might go beyond in future
+              products.

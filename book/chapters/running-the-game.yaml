@@ -46,3 +46,24 @@ pages:
         text: |
           A retainer or other NPC fighting beside the heroes counts as a hero
           of their own level when you work out encounter strength.
+  - title: Awarding Victories
+    blocks:
+      - text: |
+          [[Victories]] pace the whole game, because heroes usually want a
+          [[respite]] after every 4 to 6 of them. Hand them out for more than
+          fights. Raise the numbers for notably hard challenges.
+      - type: flaps
+        items:
+          - entry: director-rules/victories-combat
+          - entry: director-rules/victories-montage
+          - entry: director-rules/victories-negotiation
+          - entry: director-rules/victories-puzzles
+          - entry: director-rules/victories-story-goals
+          - entry: director-rules/victories-hazards-and-traps
+          - entry: director-rules/victories-clever-thinking
+  - title: Hero tokens and retainers
+    blocks:
+      - type: flaps
+        items:
+          - entry: director-rules/awarding-hero-tokens
+          - entry: director-rules/retainer-limits

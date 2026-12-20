@@ -896,70 +896,19 @@ pages:
           two sources never stacks. Tap one to see its exact effect.
       - type: flaps
         items:
-          - title: Bleeding
-            text: |
-              Whenever you use a main action, use a triggered action, or make a
-              test or ability roll using Might or Agility, you lose Stamina
-              equal to 1d6 + your level after it resolves. Nothing can prevent
-              the loss, and it happens once per action. A main action used off
-              your turn, such as a free triggered signature ability, still
-              costs it.
-          - title: Dazed
-            text: |
-              On your turn you can do only one thing: a main action, a maneuver
-              or a move action. You cannot use triggered actions, free
-              triggered actions or free maneuvers.
-          - title: Frightened
-            text: |
-              Your ability rolls against the source of your fear take a bane. If
-              the source is a creature, its ability rolls against you gain an
-              edge. You cannot willingly move closer to it if you know where it
-              is. A new frightened condition from a different source replaces
-              the old one.
-          - title: Grabbed
-            text: |
-              Your speed is 0. Only the grabber (or whatever has you grabbed) can
-              force move you. You cannot use Knockback, and you take a bane on
-              abilities that do not target your grabber. If your grabber moves,
-              you go with it, and its speed is halved if its size is equal to
-              or less than yours. Your grabber can use a maneuver to move you
-              to an empty adjacent space, or release you at any time for no
-              action. If you teleport, or you and your grabber are force moved
-              apart, you are no longer grabbed. Use Escape Grab to get free.
-          - title: Prone
-            text: |
-              You are flat on the ground. Your strikes take a bane and melee
-              abilities against you gain an edge. You must crawl, costing 1
-              extra square per square. You cannot climb, jump, swim or fly,
-              and if you were doing one of those you fall. Use Stand Up to
-              rise, unless the effect says otherwise.
-          - title: Restrained
-            text: |
-              Your speed is 0, you cannot use Stand Up and you cannot be force
-              moved. You take a bane on ability rolls and on Might and Agility
-              tests, and abilities used against you gain an edge. Teleporting
-              ends it.
-          - title: Slowed
-            text: Your speed is 2 unless it is already lower, and you cannot shift.
-          - title: Taunted
-            text: |
-              You have a double bane on ability rolls for any ability that does
-              not target the creature who taunted you, as long as you have line
-              of effect to it. A new taunt from a different source replaces the
-              old one.
-          - title: Weakened
-            text: You take a bane on power rolls.
-          - title: Hidden
-            text: |
-              A creature you are hidden from cannot target you with abilities
-              that lack the Area keyword, and you gain an edge on ability rolls
-              against it. Using an ability or losing your cover or concealment
-              ends it.
-          - title: Surprised
-            text: |
-              You cannot use triggered actions or free triggered actions, and
-              ability rolls against you gain an edge, until the end of the first
-              round.
+          - entry: rules-glossary/bleeding
+          - entry: rules-glossary/burning
+          - entry: rules-glossary/charmed
+          - entry: rules-glossary/dazed
+          - entry: rules-glossary/frightened
+          - entry: rules-glossary/grabbed
+          - entry: rules-glossary/hidden
+          - entry: rules-glossary/prone
+          - entry: rules-glossary/restrained
+          - entry: rules-glossary/slowed
+          - entry: rules-glossary/surprised
+          - entry: rules-glossary/taunted
+          - entry: rules-glossary/weakened
           - title: Unconscious
             text: |
               You cannot take main actions, maneuvers, triggered actions, free

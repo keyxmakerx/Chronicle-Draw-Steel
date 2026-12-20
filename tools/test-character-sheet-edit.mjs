@@ -125,9 +125,12 @@ test('skills and languages: stored as JSON arrays of strings, skills by id', () 
   assert.ok(cs.collectEditor('skills', form({ lang: 'x'.repeat(65) }), hero).problem);
 });
 
-test('skills, languages and perks are read-only while a Foundry world is linked', () => {
+test('skills and languages stay pickable on a Foundry-linked hero; perks are Foundry\'s there', () => {
   const linked = HERO({}, { foundryLinked: true });
-  assert.ok(!/data-cs-ed-open/.test(cs.pSkillsPanel(linked)) && !/data-cs-ed-open/.test(cs.pFeaturesPanel(linked)));
+  assert.match(cs.pSkillsPanel(linked), /data-cs-ed-open="skills"/, 'a linked hero\'s player picks skills in Chronicle');
+  assert.ok(cs.canEditSkills(linked) && !cs.canEditLists(linked));
+  assert.ok(!/data-cs-ed-open/.test(cs.pFeaturesPanel(linked)), 'perks stay read-only while linked');
+  assert.ok(!cs.canEditSkills(HERO({}, { campaignId: '' })), 'no campaign, no editor to save with');
   const free = HERO({});
   assert.match(cs.pSkillsPanel(free), /data-cs-ed-open="skills"/);
   assert.match(cs.pFeaturesPanel(free), /data-cs-ed-open="perks"/);

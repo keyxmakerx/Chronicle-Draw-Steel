@@ -117,7 +117,11 @@
     "description": "Your mentor taught you everything and you trusted them completely until they went rogue, betraying you or the organization you both belonged to. Their current whereabouts and activities are unknown, though disturbing rumors are heard from time to time. Even worse, as their former pupil, you're now under suspicion as well.",
     "properties": {
       "benefit": "You know the Corrupt Spirit maneuver, taught to you by your mentor. (In retrospect, that probably should have aroused your suspicion.)\n\nCorrupt Spirit\n\nYou unlock the sinister secrets of pain.\n\nMagic · Maneuver\nSelf · Self\n\nEffect: Until the end of your turn, whenever you use a damage-dealing heroic ability against a single target, you can weaken that target's life force. The ability deals extra corruption damage equal to your highest characteristic score.",
-      "drawback": "You have holy weakness 1. Each time you use Corrupt Spirit, your holy weakness increases by 1, to a maximum equal to your recovery value. Whenever you take holy damage, this weakness resets to 1."
+      "drawback": "You have holy weakness 1. Each time you use Corrupt Spirit, your holy weakness increases by 1, to a maximum equal to your recovery value. Whenever you take holy damage, this weakness resets to 1.",
+      "grants_abilities": [
+        "complication-corrupted-mentor-corrupt-spirit"
+      ],
+      "details_display": "grants abilities — complication-corrupted-mentor-corrupt-spirit"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -582,7 +586,11 @@
     "description": "A bredbeddle stole your head! Usually, being beheaded by one of those magical giants is fatal (see Draw Steel: Monsters), but your latent psionic ability allows you to survive despite your decapitation.",
     "properties": {
       "benefit": "You have the following ability.\n\nShare Head\n\nYou don't have a head, but you can psionically borrow another.\n\nPsionic, Ranged · Maneuver\nRanged 10 · One willing creature\n\nEffect: You can see, hear, and smell as if you were in the target's space. Additionally, you can borrow their mouth to speak when you wish to do so, speaking in your own voice. This effect ends when you use Share Head on a different target, when the target moves more than 10 squares away from you, or when the target is no longer willing to share their head with you.",
-      "drawback": "Having no head, you can't see, hear, smell, taste, or verbalize except by using the Share Head ability. Additionally, you can't wear gear that requires a head, such as a helmet or hat."
+      "drawback": "Having no head, you can't see, hear, smell, taste, or verbalize except by using the Share Head ability. Additionally, you can't wear gear that requires a head, such as a helmet or hat.",
+      "grants_abilities": [
+        "complication-lost-your-head-share-head"
+      ],
+      "details_display": "grants abilities — complication-lost-your-head-share-head"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -636,7 +644,11 @@
     "summary": "You can perceive ghosts and spirits that others don't sense. These supernatural entities constantly whisper unsettling secrets in your mind—when they're not trying to kill you.",
     "description": "You can perceive ghosts and spirits that others don't sense. These supernatural entities constantly whisper unsettling secrets in your mind—when they're not trying to kill you.",
     "properties": {
-      "benefit_and_drawback": "Incorporeal undead within 10 squares of you can communicate telepathically with you. Additionally, you have the Contact Spirits ability.\n\nContact Spirits\n\nThe restless dead speak to you.\n\nMagic · Main action\nSelf · Self\n\nPower Roll + Intuition or Presence:\n\n- ≤11: You take corruption damage equal to 5 + your level.\n- 12-16: The spirit of anyone you know of who has died speaks to you, provided they are on the same world as you. You learn how they died and can ask them one question, which they can answer truthfully or untruthfully. The spirit knows everything they knew in life, and is aware of events that took place in their immediate surroundings since their death.\n- 17+: As tier 2, but you can ask three questions.\n\nEffect: If any sapient creatures have died nearby within the last 24 hours, you have a double bane on the power roll for this ability if any of those creatures were hostile to you, or a double edge if any of them were friendly to you. When you use this ability, you can't do so again until you earn 1 or more Victories."
+      "benefit_and_drawback": "Incorporeal undead within 10 squares of you can communicate telepathically with you. Additionally, you have the Contact Spirits ability.\n\nContact Spirits\n\nThe restless dead speak to you.\n\nMagic · Main action\nSelf · Self\n\nPower Roll + Intuition or Presence:\n\n- ≤11: You take corruption damage equal to 5 + your level.\n- 12-16: The spirit of anyone you know of who has died speaks to you, provided they are on the same world as you. You learn how they died and can ask them one question, which they can answer truthfully or untruthfully. The spirit knows everything they knew in life, and is aware of events that took place in their immediate surroundings since their death.\n- 17+: As tier 2, but you can ask three questions.\n\nEffect: If any sapient creatures have died nearby within the last 24 hours, you have a double bane on the power roll for this ability if any of those creatures were hostile to you, or a double edge if any of them were friendly to you. When you use this ability, you can't do so again until you earn 1 or more Victories.",
+      "grants_abilities": [
+        "complication-medium-contact-spirits"
+      ],
+      "details_display": "grants abilities — complication-medium-contact-spirits"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -647,7 +659,11 @@
     "description": "Your mother and father never saw eye to eye. You know this because your father is still alive and your mother is a medusa. This made your childhood difficult, and now it's making your adulthood complicated as well.",
     "properties": {
       "benefit": "You have the following ability.\n\nStone Eyes\n\nYour looks don't kill—they petrify.\n\nMagic, Ranged, Strike · Main action\nRanged 10 · One creature\n\nPower Roll + Might or Presence:\n\n- ≤11: 2 damage; M < WEAK, slowed (save ends)\n- 12-16: 4 damage; M < AVERAGE, slowed (save ends)\n- 17+: 6 damage; M < STRONG, slowed (save ends)\n\nEffect: This ability has no effect on a creature who can't see you or who purposefully avoids looking at your eyes. A creature reduced to 0 Stamina by this ability is turned to inanimate stone.",
-      "drawback": "Out of combat, you use your Stone Eyes ability on anyone who meets your gaze, whether you intend to or not. Your companions know not to make eye contact, but strangers are likely to trigger the ability unless you cover your eyes."
+      "drawback": "Out of combat, you use your Stone Eyes ability on anyone who meets your gaze, whether you intend to or not. Your companions know not to make eye contact, but strangers are likely to trigger the ability unless you cover your eyes.",
+      "grants_abilities": [
+        "complication-medusa-blood-stone-eyes"
+      ],
+      "details_display": "grants abilities — complication-medusa-blood-stone-eyes"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -745,7 +761,11 @@
     "description": "In times of stress, you get headaches. Psionic energy builds up in your mind until you feel as though your head might explode. And if you're not careful, it actually does explode, radiating psychic waves that harm friends and enemies alike.",
     "properties": {
       "benefit": "You have the following heroic ability.\n\nPsychic Blast (Special Heroic Resource Cost)\n\nPsionic energy bursts from your body in an iridescent shimmer.\n\nArea, Psionic · Main action\n3 burst · Each creature in the area\n\nEffect: Using this ability costs all your Heroic Resource.\n\nPower Roll + Your Highest Characteristic Score:\n\n- ≤11: 1 psychic damage for each Heroic Resource you spend, to a maximum equal to your level\n- 12-16: 1 psychic damage for each Heroic Resource you spend, to a maximum equal to your level + your highest characteristic\n- 17+: 1 psychic damage for each Heroic Resource you spend",
-      "drawback": "Whenever you become bleeding, frightened, or weakened, you must use Psychic Blast as a free triggered action."
+      "drawback": "Whenever you become bleeding, frightened, or weakened, you must use Psychic Blast as a free triggered action.",
+      "grants_abilities": [
+        "complication-psychic-eruption-psychic-blast"
+      ],
+      "details_display": "grants abilities — complication-psychic-eruption-psychic-blast"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -793,7 +813,11 @@
     "description": "You are the only survivor of a cataclysmic psionic event—an experiment gone wrong, a voiceless talker attack, or some naturally occurring phenomenon of a far-off part of the timescape. It left you with a psionic talent, but also made you vulnerable to telepathic attacks.",
     "properties": {
       "benefit": "You have the following ability, which you can use as a ranged free strike.\n\nTelekinetic Grasp\n\nYou reach out with your mind to move a creature or object.\n\nPsionic, Ranged, Strike · Maneuver\nRanged 10 · One creature or object\n\nPower Roll + Might, Intuition, or Presence:\n\n- ≤11: Push or pull 1\n- 12-16: Push or pull 2\n- 17+: Push or pull 3",
-      "drawback": "You have psychic weakness 5."
+      "drawback": "You have psychic weakness 5.",
+      "grants_abilities": [
+        "complication-rogue-talent-telekinetic-grasp"
+      ],
+      "details_display": "grants abilities — complication-rogue-talent-telekinetic-grasp"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -972,7 +996,11 @@
     "description": "You were trained as an officer, but you no longer serve. Whether you fled from a battle, were dishonorably discharged, or defected from an evil army, you make your own way in the world now—though your military training will never truly leave you.",
     "properties": {
       "benefit": "You have the following ability.\n\nIssue Order\n\n\"Move or die, folks.\"\n\nRanged · Main action\nRanged 10 · One ally\n\nEffect: The target can use a triggered action to take a main action, a maneuver, or a move action.\n\nSpecial: If you have the Strike Now tactician ability, the target can use a free triggered action instead of a triggered action to gain the benefit of this ability.",
-      "drawback": "Rather than attracting followers at 3, 6, 9, and 12 Renown, you can attract followers only when your Renown reaches 4, 8, 12, and 16. See Renown in Chapter 13: Rewards."
+      "drawback": "Rather than attracting followers at 3, 6, 9, and 12 Renown, you can attract followers only when your Renown reaches 4, 8, 12, and 16. See Renown in Chapter 13: Rewards.",
+      "grants_abilities": [
+        "complication-stripped-of-rank-issue-order"
+      ],
+      "details_display": "grants abilities — complication-stripped-of-rank-issue-order"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1053,7 +1081,11 @@
       "omissions": [
         "The name of the setting character whose war dogs wear the collar is not reproduced; the mechanics are complete."
       ],
-      "provenance_display": "omissions — The name of the setting character whose war dogs wear the collar is not reproduced; the mechanics are complete."
+      "grants_abilities": [
+        "complication-war-dog-collar-posthumous-retirement"
+      ],
+      "provenance_display": "omissions — The name of the setting character whose war dogs wear the collar is not reproduced; the mechanics are complete.",
+      "details_display": "grants abilities — complication-war-dog-collar-posthumous-retirement"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1086,7 +1118,11 @@
     "description": "You nearly lost your life at sea, but then you heard the voice. Someone—or something—in the water called out to you, telling you to swim. The ocean was suddenly no longer your doom but your parent, granting you a fragment of its power. But for what purpose, you can't be sure.",
     "properties": {
       "benefit": "You can automatically swim at full speed while moving, and you can breathe underwater. Additionally, you have the following ability.\n\nRogue Wave\n\nYou summon a wave of water to batter your foe.\n\nMagic, Ranged, Strike · Main action\nRanged 10 · One creature or object\n\nPower Roll + Your Highest Characteristic Score:\n\n- ≤11: 2 damage; push or pull 1\n- 12-16: 5 damage; push or pull 2\n- 17+: 7 damage; push or pull 3\n\nEffect: You can forgo dealing damage with this ability.",
-      "drawback": "You have lightning weakness 5. Additionally, the ocean or a creature it sends to seek you can assign you a quest. If you don't do the ocean's bidding, it might temporarily deny you this complication's benefits—including being able to breathe underwater—at an inconvenient time."
+      "drawback": "You have lightning weakness 5. Additionally, the ocean or a creature it sends to seek you can assign you a quest. If you don't do the ocean's bidding, it might temporarily deny you this complication's benefits—including being able to breathe underwater—at an inconvenient time.",
+      "grants_abilities": [
+        "complication-waterborn-rogue-wave"
+      ],
+      "details_display": "grants abilities — complication-waterborn-rogue-wave"
     },
     "source": "Draw Steel Heroes Book, ch. 8 (mcdm.heroes.v1), via Steel Compendium"
   },

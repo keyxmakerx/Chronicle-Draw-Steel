@@ -251,7 +251,12 @@
       ],
       "card_border": "scales",
       "card_colour": "#2fb5a4",
-      "provenance_display": "custom fields — description · omissions — The verse of the oath recited by the Remember Your Oath trait is flavor text and is not reproduced here; the trait's mechanics are complete."
+      "grants_abilities": [
+        "ancestry-dragon-knight-draconian-pride",
+        "ancestry-dragon-knight-dragon-breath"
+      ],
+      "provenance_display": "custom fields — description · omissions — The verse of the oath recited by the Remember Your Oath trait is flavor text and is not reproduced here; the trait's mechanics are complete.",
+      "details_display": "grants abilities — ancestry-dragon-knight-draconian-pride, ancestry-dragon-knight-dragon-breath"
     },
     "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -708,7 +713,11 @@
       ],
       "card_border": "vine",
       "card_colour": "#6fae4f",
-      "provenance_display": "custom fields — description"
+      "grants_abilities": [
+        "ancestry-polder-shadowmeld"
+      ],
+      "provenance_display": "custom fields — description",
+      "details_display": "grants abilities — ancestry-polder-shadowmeld"
     },
     "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -790,8 +799,11 @@
       ],
       "card_border": "ice",
       "card_colour": "#8fd8b0",
+      "grants_abilities": [
+        "ancestry-revenant-detonate-sigil"
+      ],
       "provenance_display": "custom fields — description",
-      "details_display": "ancestry points note — 3 ancestry points instead if your size is 1S."
+      "details_display": "ancestry points note — 3 ancestry points instead if your size is 1S. · grants abilities — ancestry-revenant-detonate-sigil"
     },
     "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -904,7 +916,13 @@
       ],
       "card_border": "glass-midnight",
       "card_colour": "#a78bfa",
-      "provenance_display": "custom fields — description"
+      "grants_abilities": [
+        "ancestry-time-raider-concussive-slam",
+        "ancestry-time-raider-psionic-bolt",
+        "ancestry-time-raider-minor-acceleration"
+      ],
+      "provenance_display": "custom fields — description",
+      "details_display": "grants abilities — ancestry-time-raider-concussive-slam, ancestry-time-raider-psionic-bolt, ancestry-time-raider-minor-acceleration"
     },
     "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -985,7 +1003,11 @@
       ],
       "card_border": "great-rune",
       "card_colour": "#5fd3a2",
-      "provenance_display": "custom fields — description"
+      "grants_abilities": [
+        "ancestry-wode-elf-the-wode-defends"
+      ],
+      "provenance_display": "custom fields — description",
+      "details_display": "grants abilities — ancestry-wode-elf-the-wode-defends"
     },
     "source": "Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel Compendium"
   }

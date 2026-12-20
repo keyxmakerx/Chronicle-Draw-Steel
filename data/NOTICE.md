@@ -13,10 +13,12 @@ from the published Draw Steel 1.0 ruleset (the *Heroes Book*):
 | `kits.json` | The twenty-one kits: equipment, armor and weapon categories, Stamina/speed/stability/damage/distance/disengage bonuses, and signature abilities | *Heroes Book* ch. 6 (Kits) |
 | `careers.json` | The eighteen careers: description, skills, languages, perk, Renown, wealth and project points where a career grants them, the Quick Build picks, the career questions, and the six inciting incidents | *Heroes Book* ch. 4 (Background) |
 | `classes.json` | The eleven classes at class level (the Beastheart and Summoner rows come from their own books, see below): Heroic Resource, starting characteristics and primary characteristics, potency, starting Stamina, Stamina per level, Recoveries, skills, the subclass names, and whether the class uses a kit at 1st level (abilities live in `abilities.json`) | *Heroes Book* ch. 5 (Classes) |
+| `languages.json` | The languages the book names: Caelian, the playable and other speaking peoples' languages with who speaks them, the human languages of Vasloria and beyond, and the dead languages with the lore each holds | *Heroes Book* ch. 4 (Background) |
+| `class-features.json` | Class and subclass features by level, 1st to 10th, for the nine Heroes Book classes, and for the Beastheart and Summoner from their own books (see below): what each level grants, each domain, order, aspect, college, tradition or doctrine feature, the characteristic increases, the perk and skill picks, and which abilities in `abilities.json` a feature grants or offers | *Heroes Book* ch. 5 (Classes) |
 | `cultures.json` | The Typical Ancestry Cultures and Archetypical Cultures tables as sample cultures, each with the skill options of its three aspects and its languages (Caelian plus the culture's own) | *Heroes Book* ch. 4 (Background) |
 | `culture-aspects.json` | The thirteen culture aspects (five environments, two organizations, six upbringings) with their skill options | *Heroes Book* ch. 4 (Background) |
 | `complications.json` | The one hundred complications with their benefit and drawback text (including the abilities and projects a few of them grant) | *Heroes Book* ch. 8 (Complications) |
-| `abilities.json` | 604 abilities: the eleven classes' signature/heroic/other abilities with their Heroic Resource costs, the twenty-one kit signature abilities, and the common main actions, maneuvers and move actions — each with keywords, type, distance, target, power-roll tiers and effect text | *Heroes Book* ch. 5 (Classes), ch. 6 (Kits), ch. 10 (Combat) |
+| `abilities.json` | 634 abilities: the eleven classes' signature/heroic/other abilities with their Heroic Resource costs, the twenty-one kit signature abilities, the common main actions, maneuvers and move actions, and the thirty abilities that perks, titles, treasures, ancestry traits and complications grant (copied from those entries, each pointing back by `granted_by`) — each with keywords, type, distance, target, power-roll tiers and effect text | *Heroes Book* ch. 3 (Ancestries), ch. 5 (Classes), ch. 6 (Kits), ch. 7 (Perks), ch. 8 (Complications), ch. 10 (Combat), ch. 13 (Rewards) |
 | `ability-keywords.json` | The ability keywords, the four elemental specializations, and the talent traditions | *Heroes Book* ch. 5 (Classes) |
 | `ancestry-point-buy.json` | The ancestry-points budget rule, signature vs. purchased traits, the starting size/speed/stability baseline, the per-ancestry budget table, and the revenant's Previous Life case | *Heroes Book* ch. 3 (Ancestries) |
 | `transformations.json` | The ready-made transformations a Director can put on a hero partway through a campaign: Vampire Scion (the complication's benefit and drawback text) and Revenant (its signature and purchased traits, its ancestry points, and its immunity and weakness figures). The text is copied from `complications.json` and `ancestries.json`; the field changes are this package's own arrangement of it | *Heroes Book* ch. 3 (Ancestries), ch. 8 (Complications) |
@@ -24,12 +26,13 @@ from the published Draw Steel 1.0 ruleset (the *Heroes Book*):
 | `encounter-building.json` | The six-step encounter-building procedure: the five difficulty tiers with their budget bands and Victory awards, encounter strength and its table, budget spending rules, creature level and count limits, initiative groups, and Quick Encounter Building | *Monsters Book* ch. 1 (Monster Basics) |
 | `monsters.json` | 394 creature stat blocks from the bestiary: each creature's level, organization, role, EV, size, Stamina, speed, stability, free strike, characteristics, immunities, weaknesses and movement, with its traits, abilities and villain actions as printed | *Monsters Book* ch. 2 (Monsters) |
 | `creature-abilities.json` | 1,555 creature abilities, traits and villain actions from the bestiary, each with keywords, type, distance, target, power-roll tiers and effect text, alongside 51 of this package's own templates | *Monsters Book* ch. 2 (Monsters) |
+| `malice-features.json` | 188 Director's Malice features: the 2 every monster can use and each monster group's own "[Creature] Malice" block (45 groups), with cost, action type, keywords, distance, target and power-roll tiers where printed | *Monsters Book* ch. 1 (Monster Basics — Malice) and ch. 2 (Monsters), the group Malice features |
 | `animal-traits.json` | The thirty-five animal traits with their point costs, upgrades, and optional lines | *Monsters Book* ch. 2 (Monsters — Animals) |
 | `negotiation.json` | The negotiation rules: the six starting attitudes with their Interest and Patience, the twelve motivations and pitfalls, the argument outcomes, the offer at each Interest level, and the procedural rules (when to negotiate, stats, opening, uncovering motivations, making arguments, Renown and Impression, ending) | *Heroes Book* ch. 11 (Negotiation) |
 | `tests.json` | The test rules: when to test, difficulty and its outcome table, the five characteristics, consequences and rewards, who rolls and reactive tests, how skills apply, assisting, hiding and group tests, with three examples | *Heroes Book* ch. 9 (Tests) |
 | `montages.json` | The montage test rules: scene, rounds, limits, the three difficulties with party-size adjustments, outcomes and Victories, and the sample montage | *Heroes Book* ch. 9 (Tests, Montage Tests) |
 | `downtime.json` | The downtime rules: respite and its activities, how projects are started and tracked, the project roll and breakthroughs, project events, and the crafting and research rules. The sample projects are in `projects.json` | *Heroes Book* ch. 1 and ch. 12 (Downtime Projects) |
-| `class-fights.json` | The class pop-up books' rules: for each of the eleven classes, its Heroic Resource, the quote and gain text from its class chapter, the start-of-fight and start-of-turn gains, the triggers with how often each pays and how much, the 3 and 5 costs of its 1st-level heroic abilities (the Beastheart's 3 and 5, the Summoner's 7), and its own rules (the conduit's prayer, the shadow's edge discount, the talent's strain, the troubadour's death and return); plus the power roll and the winded and dying thresholds the fights use | *Heroes Book* ch. 1 (The Basics), ch. 5 (Classes), ch. 10 (Combat) |
+| `class-fights.json` | The class pop-up books' rules: for each of the eleven classes, its Heroic Resource, the quote and gain text from its class chapter, the start-of-fight and start-of-turn gains, the triggers with how often each pays and how much, the 3 and 5 costs of its 1st-level heroic abilities (the Beastheart's 3 and 5; the Summoner's 7, because its example fight plays a 3rd-level hero), and its own rules (the conduit's prayer, the shadow's edge discount, the talent's strain, the troubadour's death and return); plus the power roll and the winded and dying thresholds the fights use | *Heroes Book* ch. 1 (The Basics), ch. 5 (Classes), ch. 10 (Combat) |
 | `perks.json` | The forty-seven perks with their full text, including the abilities a few of them grant | *Heroes Book* ch. 7 (Perks) |
 | `titles.json` | The fifty-nine titles: echelon, prerequisite, benefits and special lines | *Heroes Book* ch. 13 (Rewards) |
 | `treasures.json` | The ninety-eight treasures (consumables, trinkets, leveled treasures and artifacts): keywords, crafting-project lines, effects and the benefits at 1st, 5th and 9th level | *Heroes Book* ch. 13 (Rewards) |
@@ -377,12 +380,12 @@ and highest characteristic are what those formulas give.
 Organization Modifier table has rows for minion, horde, platoon, leader, elite,
 and solo only. The `swarm` entry carries `"source": "custom"` and null modifiers.
 
-**`abilities.json` contains no custom content.** Every one of the 604 entries is
+**`abilities.json` contains no custom content.** Every one of the 634 entries is
 published rules text and carries its real provenance in its root `source`
 (ch. 5 for the nine Heroes book classes' abilities, the Beastheart and Summoner books for theirs, ch. 6 for kit signature abilities, ch. 10 for the
-common actions). As with `kits.json`, the only non-published thing about the file
+common actions, and the chapter of the perk, title, treasure, ancestry or complication that grants an ability for the granted ones). As with `kits.json`, the only non-published thing about the file
 is the *shape* of the data: field names such as `cost_resource` and
-`additional_power_rolls`, the `class`/`kit`/`common` split in `properties.category`,
+`additional_power_rolls`, the `class`/`kit`/`common`/`perk`/`title`/`treasure`/`ancestry`/`complication` split in `properties.category`,
 the `signature`/`heroic`/`free-strike`/`ability`/`common-ability` values in
 `properties.type` (derived from whether the published ability names itself a
 signature ability and whether it has a Heroic Resource cost), and the
@@ -528,23 +531,24 @@ does not name *Encounters*, so nothing from that book is here.
 
 | File | Content | Source |
 |------|---------|--------|
-| `classes.json` (2 entries) | The Beastheart and Summoner at class level: Heroic Resource, characteristics, potency, Stamina, Recoveries, skills, and the Summoner's four circles (Blight, Graves, Spring, Storms) as subclasses | *The Beastheart for Draw Steel*, *The Summoner*: the class chapters |
+| `classes.json` (2 entries) | The Beastheart and Summoner at class level: Heroic Resource, characteristics, potency, Stamina, Recoveries, skills, the Summoner's four circles (Blight, Graves, Spring, Storms) and the Beastheart's four wild natures (Guardian, Prowler, Punisher, Spark) as subclasses | *The Beastheart for Draw Steel*, *The Summoner*: the class chapters |
 | `abilities.json` (85 entries) | 59 Beastheart abilities and 26 Summoner abilities with keywords, distance, target, power-roll tiers, spend lines and effect text | each book's ability pages |
 | `ability-keywords.json` (3 entries) | Beastheart, Companion (both from the Beastheart's companion rules) and Champion (from the Summoner's portfolio champion rules) | the two books |
 | `class-fights.json` (2 `class-resource-*` entries) | Ferocity and Essence: what each gains at the start of a fight and of a turn, and its own trigger | the two books' Ferocity and Essence features |
 | `companions.json` | The Beastheart's 14 companions: stat block, the companion's own abilities and traits, and the features they gain at levels 3, 6 and 10 | *The Beastheart for Draw Steel*, the companion stat blocks and advancement features |
+| `class-features.json` (154 entries) | The Beastheart's (73) and Summoner's (81) class and subclass features by level, 1st to 10th, in the same shape as the other classes' rows: the wild nature and circle choices and their features, ability picks, characteristic increases, perks and skills (the companions' and minions' own level features stay in `companions.json` and `summons.json`) | *The Beastheart for Draw Steel*, *The Summoner*: the class feature pages (`en/books/beastheart/md/feature/beastheart/level-N/`, `en/books/summoner/md/feature/summoner/level-N/`) and the class pages' advancement tables |
 | `summons.json` | The Summoner's 49 portfolio minions (12 Blight, 13 Storms, 12 Spring, 12 Graves) and four portfolio champions with their 10th-level features | *The Summoner*, the minion and champion stat blocks and advancement features |
 
 They were converted mechanically from the Steel Compendium's `data-unified`
 repository (`SteelCompendium/data-unified`, `en/unified/json/`: `class/`,
 `feature/ability/{beastheart,summoner}/`, `monster/companion/`,
 `monster/minion/summoner/`, `monster/champion/summoner/` and the matching
-`advancement-features/` folders), which publishes them under the same Creator
+`advancement-features/` folders; the class features also come from the
+Steel Compendium's markdown for each book, `en/books/{beastheart,summoner}/md/`), which publishes them under the same Creator
 License notice. `{@category term}` markers replace the source's links where a
 glossary entry exists and plain words where it does not.
 
-What is left out, so nobody mistakes a gap for an oversight: the class features
-text (as for the other classes), perks, titles, treasures, the Summoner's circle
+What is left out, so nobody mistakes a gap for an oversight: perks, titles, treasures, the Summoner's circle
 fixtures, retainers and rivals, and each book's chapters of advice and setting.
 
 Two things do not match the other classes, and both are in the data on purpose:
@@ -552,10 +556,16 @@ Two things do not match the other classes, and both are in the data on purpose:
 - **Summoner heroic-ability costs.** The published data prints no cost on any
   Summoner ability. The class's own features state them: each ability offered at
   3rd, 6th and 9th level costs 7, 9 and 11 essence, and those are `heroic` entries
-  with that cost. The 14 abilities offered at 1st level carry no cost and no
-  signature mark, because the data does not say which of them are the 5-essence
-  heroic abilities and which are free; they stay `ability` entries until someone
-  with the book settles it.
+  with that cost. The class's 1st-level features say the summoner picks one
+  5-essence heroic ability but the Steel Compendium leaves out the list. The
+  Draw Steel system for Foundry (`MetaMorphic-Digital/draw-steel`, its
+  `abilities` compendium, folder "5 Essence") files six of the 14 1st-level
+  abilities there with a cost of 5: Distraction Tactics, Essence Transfer,
+  Explosive Parade, Rallying Cry, Shields of Essence and Summoner's Sword.
+  Those six are `heroic` entries costing 5 essence; the other eight (Call Forth,
+  the four quick commands, Minion Bridge, Strike for Me and Summoner Strike)
+  are features every summoner has or chooses, and stay `ability` entries. The
+  book itself has not been checked.
 - **Setting names.** The same rule as above. The Beastheart ability *Let's Take
   This Outside* named two planes of the setting; both are replaced by neutral
   phrases and the entry's `properties.omissions` says so. Creature names, circle

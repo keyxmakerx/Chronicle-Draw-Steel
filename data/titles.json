@@ -23,7 +23,10 @@
     "properties": {
       "echelon": "2nd",
       "prerequisite": "You are victorious in battle in an arena or some other public contest of combat.",
-      "effect": "Choose one of the following benefits:\n\n- Dirty Fighting: While you are standing, your melee strikes gain a +3 damage bonus against prone creatures. Additionally, being prone doesn't impose a bane on your strikes.\n- Foes as Weapons: Whenever you have a creature of your size or smaller grabbed, you can use them as a weapon when you make a melee weapon free strike. Both the target and the grabbed enemy take the strike's damage.\n- Instant Celebrity: You earn 1 Renown.\n- Showstopper: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nShowstopper (5 Heroic Resource)\n\nMelee, Strike, Weapon · Main action\nMelee 1 · One creature\n\nPower Roll + Might or Agility:\n\n- ≤11: 6 damage; I < WEAK, slowed (save ends)\n- 12-16: 10 damage; I < AVERAGE, frightened (save ends)\n- 17+: 14 damage; I < STRONG, dazed (save ends)\n\nEffect: If you kill a non-minion opponent using this ability, each enemy within 3 squares of you is frightened (save ends)."
+      "effect": "Choose one of the following benefits:\n\n- Dirty Fighting: While you are standing, your melee strikes gain a +3 damage bonus against prone creatures. Additionally, being prone doesn't impose a bane on your strikes.\n- Foes as Weapons: Whenever you have a creature of your size or smaller grabbed, you can use them as a weapon when you make a melee weapon free strike. Both the target and the grabbed enemy take the strike's damage.\n- Instant Celebrity: You earn 1 Renown.\n- Showstopper: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nShowstopper (5 Heroic Resource)\n\nMelee, Strike, Weapon · Main action\nMelee 1 · One creature\n\nPower Roll + Might or Agility:\n\n- ≤11: 6 damage; I < WEAK, slowed (save ends)\n- 12-16: 10 damage; I < AVERAGE, frightened (save ends)\n- 17+: 14 damage; I < STRONG, dazed (save ends)\n\nEffect: If you kill a non-minion opponent using this ability, each enemy within 3 squares of you is frightened (save ends).",
+      "grants_abilities": [
+        "title-arena-fighter-showstopper"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -83,7 +86,10 @@
     "properties": {
       "echelon": "2nd",
       "prerequisite": "You lead an army in battle and win.",
-      "effect": "Choose one of the following benefits:\n\n- Charge!: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nCharge! (9 Heroic Resource)\n\nFollow me!\n\nArea · Main action\n3 burst · Self and each ally in the area\n\nEffect: Each target can use the Charge main action.\n\n- Renowned Warrior: You earn 1 Renown.\n- Student of War: Choose a 1st-level doctrine feature from the tactician class. You gain that feature even if you don't have the Tactical Doctrine feature."
+      "effect": "Choose one of the following benefits:\n\n- Charge!: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nCharge! (9 Heroic Resource)\n\nFollow me!\n\nArea · Main action\n3 burst · Self and each ally in the area\n\nEffect: Each target can use the Charge main action.\n\n- Renowned Warrior: You earn 1 Renown.\n- Student of War: Choose a 1st-level doctrine feature from the tactician class. You gain that feature even if you don't have the Tactical Doctrine feature.",
+      "grants_abilities": [
+        "title-battlefield-commander-charge"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -313,7 +319,10 @@
     "properties": {
       "echelon": "2nd",
       "prerequisite": "You defeat a leader or solo creature with the Giant keyword, such as a fire giant chief.",
-      "effect": "Choose one of the following benefits:\n\n- Smallfolk Dodge: Any creature of size 2 or larger takes a bane on strikes against you.\n- The Harder They Fall: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nThe Harder They Fall (7 Heroic Resource)\n\nMelee, Strike, Weapon · Main action\nMelee 1 · One creature\n\nPower Roll + Might or Agility:\n\n- ≤11: 7 damage; M < WEAK, prone and can't stand (save ends)\n- 12-16: 11 damage; M < AVERAGE, prone and can't stand (save ends)\n- 17+: 16 damage; M < STRONG, prone and can't stand (save ends)\n\nSpecial: If the target is size 2 or larger, you gain an edge on this ability.\n\n- Up the Beanstalk: You have the Climb skill. If you already have this skill, you instead gain an edge on tests made using the Climb skill. While you're climbing a creature, the creature has a double bane on strikes against you and you have a double edge on tests made to stay on the creature."
+      "effect": "Choose one of the following benefits:\n\n- Smallfolk Dodge: Any creature of size 2 or larger takes a bane on strikes against you.\n- The Harder They Fall: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nThe Harder They Fall (7 Heroic Resource)\n\nMelee, Strike, Weapon · Main action\nMelee 1 · One creature\n\nPower Roll + Might or Agility:\n\n- ≤11: 7 damage; M < WEAK, prone and can't stand (save ends)\n- 12-16: 11 damage; M < AVERAGE, prone and can't stand (save ends)\n- 17+: 16 damage; M < STRONG, prone and can't stand (save ends)\n\nSpecial: If the target is size 2 or larger, you gain an edge on this ability.\n\n- Up the Beanstalk: You have the Climb skill. If you already have this skill, you instead gain an edge on tests made using the Climb skill. While you're climbing a creature, the creature has a double bane on strikes against you and you have a double edge on tests made to stay on the creature.",
+      "grants_abilities": [
+        "title-giant-slayer-the-harder-they-fall"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -337,7 +346,10 @@
     "properties": {
       "echelon": "2nd",
       "prerequisite": "You have the Troupe Leading Player title, and you have used planning and teamwork to execute a theft that went (reasonably) according to plan.",
-      "effect": "Choose one of the following benefits:\n\n- Mother Hen: You can spend 10 uninterrupted minutes to psionically enhance up to five willing creatures within 10 squares of you who understand a language you know. For the next hour, you and each target can communicate telepathically with each other no matter the distance between you.\n- Sneakers: You gain the Sneak skill. If you already have this skill, you instead gain an edge on tests made using the Sneak skill. During group tests, you can both use the Sneak skill and assist another hero using the Sneak skill.\n- Timely Distraction: You have the following triggered action.\n\nTimely Distraction\n\nComing through with hot soup!  I better watch out for that banana peel!\n\nRanged · Triggered\nRanged 10 · One creature\n\nTrigger: An ally makes a test to lie to, pick the pocket of, hide from, or sneak by the target and doesn't like the outcome.\n\nEffect: You momentarily attract the target's notice to let your ally reroll their test. Once you use this ability, you can't use it again against the same target for 1 hour."
+      "effect": "Choose one of the following benefits:\n\n- Mother Hen: You can spend 10 uninterrupted minutes to psionically enhance up to five willing creatures within 10 squares of you who understand a language you know. For the next hour, you and each target can communicate telepathically with each other no matter the distance between you.\n- Sneakers: You gain the Sneak skill. If you already have this skill, you instead gain an edge on tests made using the Sneak skill. During group tests, you can both use the Sneak skill and assist another hero using the Sneak skill.\n- Timely Distraction: You have the following triggered action.\n\nTimely Distraction\n\nComing through with hot soup!  I better watch out for that banana peel!\n\nRanged · Triggered\nRanged 10 · One creature\n\nTrigger: An ally makes a test to lie to, pick the pocket of, hide from, or sneak by the target and doesn't like the outcome.\n\nEffect: You momentarily attract the target's notice to let your ally reroll their test. Once you use this ability, you can't use it again against the same target for 1 hour.",
+      "grants_abilities": [
+        "title-heist-hero-timely-distraction"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -349,7 +361,10 @@
     "properties": {
       "echelon": "2nd",
       "prerequisite": "A noble or monarch grants you knighthood or a similar rank.",
-      "effect": "Choose one of the following benefits:\n\n- Heraldic Fame: You earn 1 Renown.\n- Knightly Aegis: Your Stamina maximum increases by 6.\n- Knightly Challenge: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nKnightly Challenge (5 Heroic Resource)\n\nHave at thee!\n\nMelee, Strike, Weapon · Main action\nMelee 1 · One creature\n\nPower Roll + Might or Agility:\n\n- ≤11: 7 damage; taunted (save ends)\n- 12-16: 11 damage; taunted (save ends)\n- 17+: 16 damage; taunted (save ends)\n\nEffect: You can end the taunted condition on the target as a free maneuver.\n\nSpecial: If you take this title, you might occasionally be called upon to perform duties for the person who knighted you."
+      "effect": "Choose one of the following benefits:\n\n- Heraldic Fame: You earn 1 Renown.\n- Knightly Aegis: Your Stamina maximum increases by 6.\n- Knightly Challenge: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nKnightly Challenge (5 Heroic Resource)\n\nHave at thee!\n\nMelee, Strike, Weapon · Main action\nMelee 1 · One creature\n\nPower Roll + Might or Agility:\n\n- ≤11: 7 damage; taunted (save ends)\n- 12-16: 11 damage; taunted (save ends)\n- 17+: 16 damage; taunted (save ends)\n\nEffect: You can end the taunted condition on the target as a free maneuver.\n\nSpecial: If you take this title, you might occasionally be called upon to perform duties for the person who knighted you.",
+      "grants_abilities": [
+        "title-knight-knightly-challenge"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -373,7 +388,10 @@
     "properties": {
       "echelon": "3rd",
       "prerequisite": "You visit the realms of gods, devils, or other immortal beings and hear a note of the Music of Creation.",
-      "effect": "Choose one of the following benefits:\n\n- Angelic Chorus: You can use the lessons of musical improvisation in combat. Choose one class act triggered action from the troubadour class. You gain that ability regardless of whether your class and subclass allow you to take it. If this ability allows you to gain or spend drama, you can gain or spend the Heroic Resource of your class in place of drama.\n- Devil's Opera: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nThe Devil's Chord (9 Heroic Resource)\n\nHelloooo Orden!\n\nArea, Magic · Main action\n5 burst · Each creature in the area\n\nPower Roll + Presence:\n\n- ≤11: You take 4 sonic damage unless you have the Performance skill.\n- 12-16: 6 sonic damage; M < AVERAGE, weakened (save ends)\n- 17+: 10 sonic damage; M < STRONG, weakened and bleeding (save ends)\n\nEffect: The soul of any creature killed by this ability is dragged to Hell.\n\n- Music of the Spheres: As a main action, you sing or play a note as delicate and sharp as glass—and just as easily shattered. Until the start of your next turn, whenever a creature within 10 squares makes a strike, they take 8 sonic damage. Whenever you make a strike during that same period, you also take 8 sonic damage."
+      "effect": "Choose one of the following benefits:\n\n- Angelic Chorus: You can use the lessons of musical improvisation in combat. Choose one class act triggered action from the troubadour class. You gain that ability regardless of whether your class and subclass allow you to take it. If this ability allows you to gain or spend drama, you can gain or spend the Heroic Resource of your class in place of drama.\n- Devil's Opera: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nThe Devil's Chord (9 Heroic Resource)\n\nHelloooo Orden!\n\nArea, Magic · Main action\n5 burst · Each creature in the area\n\nPower Roll + Presence:\n\n- ≤11: You take 4 sonic damage unless you have the Performance skill.\n- 12-16: 6 sonic damage; M < AVERAGE, weakened (save ends)\n- 17+: 10 sonic damage; M < STRONG, weakened and bleeding (save ends)\n\nEffect: The soul of any creature killed by this ability is dragged to Hell.\n\n- Music of the Spheres: As a main action, you sing or play a note as delicate and sharp as glass—and just as easily shattered. Until the start of your next turn, whenever a creature within 10 squares makes a strike, they take 8 sonic damage. Whenever you make a strike during that same period, you also take 8 sonic damage.",
+      "grants_abilities": [
+        "title-maestro-the-devils-chord"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -523,7 +541,10 @@
     "properties": {
       "echelon": "1st",
       "prerequisite": "You defeat a leader or solo creature who is size 1S or smaller, such as a goblin monarch.",
-      "effect": "Choose one of the following benefits:\n\n- Come Out to Play: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nCome Out to Play (1 Heroic Resource)\n\nCome out to play—yay!\n\nArea, Magic · Maneuver\n5 burst · Each enemy in the area hidden to you\n\nEffect: Each target who has P < AVERAGE is taunted by you until the end of their next turn, and you know the location of each creature taunted in this way.\n\n- Deadly and Big: Your strikes gain a +3 damage bonus against creatures whose size is smaller than yours.\n- Everybody Move!: When you use the Knockback maneuver, you can target one additional creature of your size or two additional smaller creatures."
+      "effect": "Choose one of the following benefits:\n\n- Come Out to Play: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nCome Out to Play (1 Heroic Resource)\n\nCome out to play—yay!\n\nArea, Magic · Maneuver\n5 burst · Each enemy in the area hidden to you\n\nEffect: Each target who has P < AVERAGE is taunted by you until the end of their next turn, and you know the location of each creature taunted in this way.\n\n- Deadly and Big: Your strikes gain a +3 damage bonus against creatures whose size is smaller than yours.\n- Everybody Move!: When you use the Knockback maneuver, you can target one additional creature of your size or two additional smaller creatures.",
+      "grants_abilities": [
+        "title-ratcatcher-come-out-to-play"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -717,7 +738,10 @@
     "properties": {
       "echelon": "1st",
       "prerequisite": "You defeat a leader or solo creature with the Undead keyword, such as a ghost.",
-      "effect": "Choose one of the following benefits:\n\n- Blessed Weapons: Whenever you use a damage-dealing weapon ability, that ability can deal holy damage instead of its usual damage type.\n- Divine Health: You gain corruption immunity equal to your highest characteristic score. Additionally, you can't be turned into an undead creature.\n- Holy Terror: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nHoly Terror (3 Heroic Resource)\n\nReturn to your grave!\n\nArea, Magic · Maneuver\n3 burst · Each undead enemy in the area\n\nEffect: Each target takes holy damage equal to your Reason, Intuition, or Presence score (your choice). Additionally, each target who has P < STRONG is frightened (save ends)."
+      "effect": "Choose one of the following benefits:\n\n- Blessed Weapons: Whenever you use a damage-dealing weapon ability, that ability can deal holy damage instead of its usual damage type.\n- Divine Health: You gain corruption immunity equal to your highest characteristic score. Additionally, you can't be turned into an undead creature.\n- Holy Terror: You have the following ability, which can be paid for using the Heroic Resource of your class.\n\nHoly Terror (3 Heroic Resource)\n\nReturn to your grave!\n\nArea, Magic · Maneuver\n3 burst · Each undead enemy in the area\n\nEffect: Each target takes holy damage equal to your Reason, Intuition, or Presence score (your choice). Additionally, each target who has P < STRONG is frightened (save ends).",
+      "grants_abilities": [
+        "title-zombie-slayer-holy-terror"
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 13 (mcdm.heroes.v1), via Steel Compendium"
   }
