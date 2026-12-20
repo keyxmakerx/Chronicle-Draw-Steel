@@ -73,6 +73,19 @@ values taken (`feature`; a `choice` is the player's to make, so it is left out).
 `tools/build-render-fields.mjs` rewrites only `categories`, so the key is
 hand-edited and survives a rebuild.
 
+`rules` is the one home of the power roll's numbers: `roll.dice` (`2d10`),
+`roll.tiers` (the bands 11 or lower, 12 to 16, 17 or higher), `roll.crit`
+(`natural_min` 19, always tier 3), `roll.edge` (+2), `roll.bane` (-2),
+`roll.double_shifts_tier` (two edges or two banes move the outcome one tier)
+and `characteristics` (Might, Agility, Reason, Intuition, Presence). Chronicle
+validates it at load and serves it to widgets at
+`/campaigns/:id/systems/drawsteel/rules-block`. Where `crafting` leaves a
+number out, Chronicle takes it from `rules`; `crafting` still repeats dice,
+edge, bane, tiers and characteristics because a Chronicle older than the
+rules block reads only that. `tools/test-rules-block.mjs` pins the two
+against each other, the `crits` block, the book and the glossary. The key is
+hand-edited and survives a rebuild.
+
 ### Generated fields
 
 Because of (3), a `properties` value that is an object or an array cannot be a

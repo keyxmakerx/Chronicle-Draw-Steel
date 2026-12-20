@@ -11,6 +11,27 @@
   "terms": {
     "gm": "Director"
   },
+  "rules": {
+    "roll": {
+      "dice": "2d10",
+      "tiers": [
+        { "tier": 1, "max": 11 },
+        { "tier": 2, "min": 12, "max": 16 },
+        { "tier": 3, "min": 17 }
+      ],
+      "crit": { "natural_min": 19, "tier": 3 },
+      "edge": 2,
+      "bane": -2,
+      "double_shifts_tier": true
+    },
+    "characteristics": [
+      { "key": "might", "label": "Might" },
+      { "key": "agility", "label": "Agility" },
+      { "key": "reason", "label": "Reason" },
+      { "key": "intuition", "label": "Intuition" },
+      { "key": "presence", "label": "Presence" }
+    ]
+  },
   "crafting": {
     "dice": "2d10",
     "characteristics": [
