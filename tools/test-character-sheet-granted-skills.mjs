@@ -103,10 +103,10 @@ test('the editor without a free skill is unchanged', () => {
 
 // A form stand-in holding free rows and boxes in page order.
 const form = (nodes, lang) => ({
-  querySelectorAll: () => nodes.map((n) => n.given
+  querySelectorAll: (sel) => /data-cs-lang-chip/.test(sel) ? (lang ? [lang] : []).map((l) => ({ getAttribute: (a) => (a === 'data-cs-lang-chip' ? l : null) })) : nodes.map((n) => n.given
     ? { getAttribute: (a) => (a === 'data-cs-given-skill' ? n.given : null) }
     : { value: n.value, checked: n.checked !== false, getAttribute: () => null }),
-  querySelector: (sel) => (/data-cs-ed-lang/.test(sel) ? { value: lang || '' } : null)
+  querySelector: () => null
 });
 
 test('saving keeps free skills in skills_json, in page order', () => {
