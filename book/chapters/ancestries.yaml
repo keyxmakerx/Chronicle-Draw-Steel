@@ -73,207 +73,32 @@ pages:
         items:
           - title: Devil
             entry: ancestries/devil
-            summary: Horned, tailed, silver-tongued. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** Silver Tongue gives you one
-              interpersonal skill of your choice and an edge on tests to learn
-              an NPC's motivations and pitfalls in a negotiation.
-
-              **Purchased (3 points):**
-              - Barbed Tail (1): once a round, a melee strike deals extra damage equal to your highest characteristic.
-              - Beast Legs (1): speed 6.
-              - Glowing Eyes (1): when a creature damages you, a triggered action deals it 1d10 + your level psychic damage.
-              - Hellsight (1): no bane on strikes against creatures with concealment.
-              - Impressive Horns (2): saving throws succeed on a 5 or higher.
-              - Prehensile Tail (2): you can't be flanked.
-              - Wings (2): you can fly for a number of rounds equal to your Might (minimum 1).
-
-              *Quick build:* Beast Legs, Impressive Horns.
           - title: Dragon Knight
             entry: ancestries/dragon-knight
-            summary: Draconic and muscled, 6 to 7 feet tall. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** Wyrmplate gives you damage
-              immunity equal to your level to one type: acid, cold, corruption,
-              fire, lightning or poison. You can change the type after a
-              respite.
-
-              **Purchased (3 points):**
-              - Draconian Guard (1): when you or an adjacent creature takes strike damage, a triggered action reduces it by your level.
-              - Draconian Pride (2): a roar signature ability (1 burst, damages and pushes each enemy).
-              - Dragon Breath (2): a breath signature ability (3 cube within 1, damages each enemy).
-              - Prismatic Scales (1): keep one extra Wyrmplate immunity at all times.
-              - Remember Your Oath (1): as a maneuver, saving throws succeed on a 4 or higher until your next turn.
-              - Wings (2): fly for rounds equal to your Might (minimum 1).
-
-              *Quick build:* Dragon Breath, Prismatic Scales.
           - title: Dwarf
             entry: ancestries/dwarf
-            summary: Short and stout, with stone in their flesh. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** Runic Carving lets you carve
-              one rune on your skin in 10 minutes (Detection, Light or Voice).
-
-              **Purchased (3 points):**
-              - Great Fortitude (2): you can't be made weakened.
-              - Grounded (1): +1 stability.
-              - Spark Off Your Skin (2): +6 Stamina, rising by 6 at levels 4, 7 and 10.
-              - Stand Tough (1): your Might counts as 1 higher to resist potencies, and an edge on Might tests against environmental effects and creature traits.
-              - Stone Singer (1): after an hour of singing, reshape unworked stone within 3 squares.
-
-              *Quick build:* Grounded, Spark Off Your Skin.
           - title: Hakaan
             entry: ancestries/hakaan
-            summary: Stone-giant descendants, over 9 feet tall. 3 points.
-            text: |
-              The largest ancestry, size 1L, speed 5. **Signature:** Big!
-
-              **Purchased (3 points):**
-              - All Is a Feather (1): an edge on tests to lift and haul heavy objects.
-              - Doomsight (2): name an encounter in which you will die. You become doomed and get tier 3 on tests and ability rolls, then die at its end.
-              - Forceful (1): +1 to forced movement distance you cause.
-              - Great Fortitude (2): you can't be made weakened.
-              - Stand Tough (1): as the dwarf trait.
-
-              *Quick build:* Doomsight, Forceful.
           - title: High Elf
             entry: ancestries/high-elf
-            summary: Tall and willowy, with metal inlays. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** High Elf Glamor gives an edge on
-              Presence tests using Flirt or Persuade.
-
-              **Purchased (3 points):**
-              - Glamor of Terror (2): when a creature damages you, a triggered action frightens it until the end of its next turn.
-              - Graceful Retreat (1): +1 shift distance when you Disengage.
-              - High Senses (1): an edge on tests to notice threats.
-              - Otherworldly Grace (2): saving throws succeed on a 5 or higher.
-              - Revisit Memory (1): an edge on tests to recall lore.
-              - Unstoppable Mind (2): you can't be made dazed.
-
-              *Quick build:* High Senses, Otherworldly Grace.
           - title: Human
             entry: ancestries/human
-            summary: The most numerous people, and able to sense the supernatural. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** Detect the Supernatural, a
-              maneuver that shows where supernatural objects and undead,
-              constructs and other-world creatures are within 5 squares.
-
-              **Purchased (3 points):**
-              - Can't Take Hold (1): ignore magical difficult terrain, and reduce forced movement from magic or psionics by 1.
-              - Determination (2): a maneuver ends frightened, slowed or weakened.
-              - Perseverance (1): an edge on Endurance tests, and slowed only drops you to speed 3.
-              - Resist the Unnatural (1): a triggered action halves typed damage.
-              - Staying Power (2): +2 Recoveries.
-
-              *Quick build:* Perseverance, Staying Power.
   - title: Peoples, part two
     blocks:
       - type: cards
         items:
           - title: Memonek
             entry: ancestries/memonek
-            summary: A people of metal, marble and glass. 4 points.
-            text: |
-              Size 1M, speed 5. **Signatures:** Fall Lightly (falls are 2
-              squares shorter) and Lightweight (you count as one size smaller
-              against forced movement).
-
-              **Purchased (4 points):**
-              - I Am Law (1): enemies can't move through your space.
-              - Keeper of Order (2): once a round, a free triggered action removes an edge or bane from your or an adjacent creature's power roll.
-              - Lightning Nimbleness (2): speed 7.
-              - Nonstop (2): you can't be made slowed.
-              - Systematic Mind (1): an edge on tests to parse maps and schematics, and you treat unknown languages as a related one.
-              - Unphased (1): you can't be made surprised.
-              - Useful Emotion (1): gain 1 surge at the start of combat.
-
-              *Quick build:* Lightning Nimbleness, Nonstop.
           - title: Orc
             entry: ancestries/orc
-            summary: Green-toned, with colored lines of energy in their veins. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** Relentless. When damage leaves
-              you dying, you can make a free strike against any creature, and
-              if it drops to 0 Stamina you can spend a Recovery.
-
-              **Purchased (3 points):**
-              - Bloodfire Rush (1): the first time you take damage in a round, +2 speed until the round ends.
-              - Glowing Recovery (2): Catch Breath lets you spend any number of Recoveries.
-              - Grounded (1): +1 stability.
-              - Nonstop (2): you can't be made slowed.
-              - Passionate Artisan (1): pick two crafting skills and gain +2 on project rolls that use them.
-
-              *Quick build:* Glowing Recovery, Grounded.
           - title: Polder
             entry: ancestries/polder
-            summary: The smallest ancestry, under three and a half feet. 4 points.
-            text: |
-              Size 1S, speed 5. **Signatures:** Shadowmeld (a maneuver that
-              flattens you into a shadow and hides you from creatures you
-              have cover or concealment from) and Small!
-
-              **Purchased (4 points):**
-              - Corruption Immunity (1): corruption immunity equal to your level + 2.
-              - Fearless (2): you can't be made frightened.
-              - Graceful Retreat (1): +1 shift distance when you Disengage.
-              - Nimblestep (2): ignore difficult terrain and sneak at full speed.
-              - Polder Geist (1): +3 speed on turns when you start out of sight or concealed.
-              - Reactive Tumble (1): when force moved, shift 1 square as a free triggered action.
-
-              *Quick build:* Corruption Immunity, Fearless, Graceful Retreat.
           - title: Revenant
             entry: ancestries/revenant
-            summary: Returned from death to finish unfinished business. 2 points.
-            text: |
-              Size as in your previous life, speed 5. **Signatures:** Former
-              Life and Tough But Withered (immunity to cold, corruption,
-              lightning and poison equal to your level, fire weakness 5, no
-              need to breathe, eat or drink, and you go inert instead of
-              dying).
-
-              **Purchased (2 points, or 3 at size 1S):**
-              - Bloodless (2): you can't be made bleeding.
-              - Previous Life: 1 Point (1): take a 1-point trait from your old ancestry. Repeatable, each a different trait.
-              - Previous Life: 2 Points (2): take a 2-point trait from your old ancestry.
-              - Undead Influence (1): an edge on Reason, Intuition and Presence tests to deal with undead.
-              - Vengeance Mark (2): place sigils on creatures to track them, and gain the Detonate Sigil signature ability.
-
-              *Quick build:* Bloodless, plus Undead Influence at size 1S.
           - title: Time Raider
             entry: ancestries/time-raider
-            summary: Four-armed, one-eyed, often psionic. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** Psychic Scar gives you psychic
-              immunity equal to your level.
-
-              **Purchased (3 points):**
-              - Beyondsight (1): a maneuver lets you see through obstructions 1 square thick or less.
-              - Foresight (1): you know where concealed creatures within 20 are, and you ignore the strike bane against them.
-              - Four-Armed Athletics (1): an edge on Climb, Gymnastics and Swim tests when you can use all arms.
-              - Four-Armed Martial Arts (2): Grab and Knockback can target one extra adjacent creature, and you can hold two grabbed creatures.
-              - Psionic Gift (2): pick one signature ability (see Choices).
-              - Unstoppable Mind (2): you can't be made dazed.
-
-              *Quick build:* Beyondsight, Psionic Gift with Psionic Bolt.
           - title: Wode Elf
             entry: ancestries/wode-elf
-            summary: Lithe and furred, hidden by a natural glamor. 3 points.
-            text: |
-              Size 1M, speed 5. **Signature:** Wode Elf Glamor gives an edge on
-              tests to hide and sneak, and a bane on tests to find you while
-              you are hidden.
-
-              **Purchased (3 points):**
-              - Forest Walk (1): shift into and through difficult terrain.
-              - Otherworldly Grace (2): saving throws succeed on a 5 or higher.
-              - Quick and Brutal (1): a critical hit gives an extra main action and extra move action.
-              - Revisit Memory (1): an edge on tests to recall lore.
-              - Swift (1): speed 6.
-              - The Wode Defends (2): a signature ability usable at will.
-
-              *Quick build:* Swift, Otherworldly Grace.
       - type: note
         text: |
           The full text of every trait is in the Ancestries category of the
@@ -340,3 +165,72 @@ pages:
               Defends hand you a signature ability. Read it like any other
               ability (see Classes, Reading an ability). Signature abilities
               cost nothing and can be used at will.
+  - title: Names and measurements
+    blocks:
+      - text: |
+          Your hero's name is yours to invent, and your Director's setting may
+          use different cultures than Orden's. If you want an Orden-fitting
+          name, these notes help. The Ancestries category of the reference
+          browser carries the traits; the notes here are about the person.
+      - type: flaps
+        items:
+          - title: Names are cultural, not biological
+            text: |
+              Your hero most likely has a name from the culture they were born
+              into or grew up in. A human raised by hakaan would probably have
+              a hakaan name.
+          - title: Last names and bynames
+            text: |
+              Most people in Orden, especially in Vasloria, live in villages
+              and use no last or family name. Everyone knows who "William"
+              is, and people say "our William" for the one who belongs to
+              them. When that is not enough they add a **byname**: Much the
+              Miller's Son, or Alan from the Dale for someone who trades far
+              from home. A byname can be a profession (Clyde the Cartwright)
+              but is not a family name.
+
+              People in a very large city like Capital do use family names,
+              because almost no first name is unique there. Marissa the
+              Cartwright's Daughter soon becomes Marissa Cartwright. Nobles
+              add the area they rule: Lord Edmund Bedegar is Edmund, Lord of
+              Bedegar. Well-settled areas linked by roads also tend to use
+              surnames.
+          - title: Names and gender
+            text: |
+              Most cultures in Vasloria separate masculine and feminine names,
+              though not all do, and outsiders often cannot tell which is
+              which. Every such culture also has names that suit anyone, since
+              which names count as masculine or feminine shifts over time.
+
+              Your hero need not use a birth name, or even know it. Many
+              heroes, talents especially, take a moniker. Some cultures change
+              a name, or one part of it, at different stages of life: high
+              elves sometimes take a new name or a new component at a certain
+              age, so a young woman called Mist can become the master of a
+              tower called Embers.
+          - title: Authentic or comedic
+            text: |
+              An authentic name can ground your hero in the world and tells
+              the table you are serious about the game. A joke name tells the
+              table that you are here to have fun, and that is a fair thing to
+              be serious about. Either way, the choice says something about
+              how you see the game.
+          - title: Measurements
+            text: |
+              The averages for adult height, weight and life expectancy. Many
+              folk fall outside them, and so can your hero. Revenants are not
+              listed: they use their previous ancestry's height and weight,
+              and live until destroyed or until they move on after finishing
+              their unfinished business. Humans live a little longer on Orden
+              than in the real world because of magic.
+
+              - **Devil:** 5'0" to 6'0", 120 to 250 lb, 70 to 120 years.
+              - **Dragon knight:** 6'0" to 7'0", 200 to 350 lb, 50 to 90 years.
+              - **Dwarf:** 4'0" to 4'6", 500 to 1,000 lb, 700 to 1,500 years.
+              - **Wode elf and high elf:** 5'6" to 6'6", 100 to 150 lb, 1,200 to 3,000 years.
+              - **Hakaan:** 9'0" to 10'0", 1,000 to 2,000 lb, 300 to 500 years.
+              - **Human:** 5'0" to 6'0", 100 to 300 lb, 70 to 120 years.
+              - **Memonek:** 5'0" to 6'0", 50 to 100 lb, 70 to 120 years.
+              - **Orc:** 5'6" to 6'6", 150 to 300 lb, 50 to 90 years.
+              - **Polder:** 3'3" to 3'6", 20 to 50 lb, 50 to 90 years.
+              - **Time raider:** 5'0" to 6'0", 120 to 250 lb, 50 to 90 years.
