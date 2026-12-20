@@ -464,6 +464,34 @@
       ]
     },
     {
+      "slug": "tests",
+      "name": "Tests",
+      "icon": "fa-dice-d20",
+      "fields": [
+        { "key": "kind", "label": "Kind", "type": "string" },
+        { "key": "topic", "label": "Topic", "type": "string" }
+      ]
+    },
+    {
+      "slug": "montages",
+      "name": "Montages",
+      "icon": "fa-film",
+      "fields": [
+        { "key": "kind", "label": "Kind", "type": "string" },
+        { "key": "success_limit", "label": "Success Limit", "type": "number" },
+        { "key": "failure_limit", "label": "Failure Limit", "type": "number" }
+      ]
+    },
+    {
+      "slug": "downtime",
+      "name": "Downtime",
+      "icon": "fa-campground",
+      "fields": [
+        { "key": "kind", "label": "Kind", "type": "string" },
+        { "key": "topic", "label": "Topic", "type": "string" }
+      ]
+    },
+    {
       "slug": "rules-glossary",
       "name": "Rules Glossary",
       "icon": "fa-book",
