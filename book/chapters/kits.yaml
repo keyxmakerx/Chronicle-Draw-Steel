@@ -187,201 +187,54 @@ pages:
         items:
           - title: Arcane Archer
             entry: kits/arcane-archer
-            summary: "Bow and magic. Signature, Exploding Arrow."
-            text: |
-              **Gear:** No armor, a bow.
-
-              **Bonuses:** Speed +1, ranged damage +2/+2/+2, ranged distance +10, disengage +1.
-
-              **Signature ability:** Exploding Arrow (Magic, Ranged, Strike, Weapon; main action; ranged 15; one creature or object).
           - title: Martial Artist
             entry: kits/martial-artist
-            summary: "Fast unarmed fighting. Signature, Battle Grace."
-            text: |
-              **Gear:** No armor, unarmed strikes.
-
-              **Bonuses:** Stamina +3 per echelon, speed +3, melee damage +2/+2/+2, disengage +1.
-
-              **Signature ability:** Battle Grace (Melee, Strike, Weapon; main action; melee 1; one creature).
           - title: Panther
             entry: kits/panther
-            summary: "Balanced protection, speed and damage. Signature, Devastating Rush."
-            text: |
-              **Gear:** No armor, a heavy weapon.
-
-              **Bonuses:** Stamina +6 per echelon, speed +1, stability +1, melee damage +0/+0/+4.
-
-              **Signature ability:** Devastating Rush (Melee, Strike, Weapon; main action; melee 1; one creature or object).
           - title: Pugilist
             entry: kits/pugilist
-            summary: "Brawler and boxer. Signature, Let's Dance."
-            text: |
-              **Gear:** No armor, unarmed strikes.
-
-              **Bonuses:** Stamina +6 per echelon, speed +2, stability +1, melee damage +1/+1/+1.
-
-              **Signature ability:** Let's Dance (Melee, Strike, Weapon; main action; melee 1; one creature).
           - title: Sniper
             entry: kits/sniper
-            summary: "Takes down enemies from afar. Signature, Patient Shot."
-            text: |
-              **Gear:** No armor, a bow.
-
-              **Bonuses:** Speed +1, ranged damage +0/+0/+4, ranged distance +10, disengage +1.
-
-              **Signature ability:** Patient Shot (Ranged, Strike, Weapon; main action; ranged 15; one creature).
           - title: Whirlwind
             entry: kits/whirlwind
-            summary: "A whip for mobility and reach. Signature, Extension of My Arm."
-            text: |
-              **Gear:** No armor, a whip.
-
-              **Bonuses:** Speed +3, melee damage +1/+1/+1, melee distance +1, disengage +1.
-
-              **Signature ability:** Extension of My Arm (Melee, Strike, Weapon; main action; melee 3; one creature).
   - title: Kits with light armor
     blocks:
       - type: cards
         items:
           - title: Battlemind
             entry: kits/battlemind
-            summary: "Lightly armored and hard to move. Signature, Unmooring."
-            text: |
-              **Gear:** Light armor, a medium weapon.
-
-              **Bonuses:** Stamina +3 per echelon, speed +2, stability +1, melee damage +2/+2/+2.
-
-              **Signature ability:** Unmooring (Melee, Psionic, Strike, Weapon; main action; melee 1; one creature).
           - title: Cloak and Dagger
             entry: kits/cloak-and-dagger
-            summary: "Throwable light weapons, concealed by a cloak. Signature, Fade."
-            text: |
-              **Gear:** Light armor, a light weapon.
-
-              **Bonuses:** Stamina +3 per echelon, speed +2, melee damage +1/+1/+1, ranged damage +1/+1/+1, ranged distance +5, disengage +1.
-
-              **Signature ability:** Fade (Melee, Ranged, Strike, Weapon; main action; melee 1 or ranged 10; one creature).
           - title: Rapid-Fire
             entry: kits/rapid-fire
-            summary: "Many arrows into nearby enemies. Signature, Two Shot."
-            text: |
-              **Gear:** Light armor, a bow.
-
-              **Bonuses:** Stamina +3 per echelon, speed +1, ranged damage +2/+2/+2, ranged distance +7, disengage +1.
-
-              **Signature ability:** Two Shot (Ranged, Strike, Weapon; main action; ranged 12; two creatures or objects).
           - title: Retiarius
             entry: kits/retiarius
-            summary: "Net in one hand, trident in the other. Signature, Net and Stab."
-            text: |
-              **Gear:** Light armor, an ensnaring weapon and a polearm.
-
-              **Bonuses:** Stamina +3 per echelon, speed +1, melee damage +2/+2/+2, melee distance +1, disengage +1.
-
-              **Signature ability:** Net and Stab (Melee, Strike, Weapon; main action; melee 2; one creature).
           - title: Stick and Robe
             entry: kits/stick-and-robe
-            summary: "A reach weapon and plenty of movement. Signature, Where I Want You."
-            text: |
-              **Gear:** Light armor, a polearm.
-
-              **Bonuses:** Stamina +3 per echelon, speed +2, melee damage +1/+1/+1, melee distance +1, disengage +1.
-
-              **Signature ability:** Where I Want You (Melee, Strike, Weapon; main action; melee 2; one creature).
           - title: Swashbuckler
             entry: kits/swashbuckler
-            summary: "Mobile and hard-hitting in melee. Signature, Fancy Footwork."
-            text: |
-              **Gear:** Light armor, a medium weapon.
-
-              **Bonuses:** Stamina +3 per echelon, speed +3, melee damage +2/+2/+2, disengage +1.
-
-              **Signature ability:** Fancy Footwork (Melee, Strike, Weapon; main action; melee 1; one creature).
           - title: Raider
             entry: kits/raider
-            summary: "Light armor and a shield, full mobility. Signature, Raider's Awe."
-            text: |
-              **Gear:** Light armor and a shield, a light weapon.
-
-              **Bonuses:** Stamina +6 per echelon, speed +1, melee damage +1/+1/+1, ranged damage +1/+1/+1, ranged distance +5, disengage +1.
-
-              **Signature ability:** Raider's Awe (Melee, Ranged, Strike, Weapon; main action; melee 1 or ranged 10; one creature).
           - title: Spellsword
             entry: kits/spellsword
-            summary: "Melee strikes with a little magic. Signature, Leaping Lightning."
-            text: |
-              **Gear:** Light armor and a shield, a medium weapon.
-
-              **Bonuses:** Stamina +6 per echelon, speed +1, stability +1, melee damage +2/+2/+2.
-
-              **Signature ability:** Leaping Lightning (Magic, Melee, Strike, Weapon; main action; melee 1; one creature or object).
   - title: Kits with medium or heavy armor
     blocks:
       - type: cards
         items:
           - title: Dual Wielder
             entry: kits/dual-wielder
-            summary: "Two weapons at once. Signature, Double Strike."
-            text: |
-              **Gear:** Medium armor, light and medium weapons.
-
-              **Bonuses:** Stamina +6 per echelon, speed +2, melee damage +2/+2/+2, disengage +1.
-
-              **Signature ability:** Double Strike (Melee, Strike, Weapon; main action; melee 1; two creatures or objects).
           - title: Guisarmier
             entry: kits/guisarmier
-            summary: "A polearm and sturdy armor. Signature, Forward Thrust, Backward Smash."
-            text: |
-              **Gear:** Medium armor, a polearm.
-
-              **Bonuses:** Stamina +6 per echelon, stability +1, melee damage +2/+2/+2, melee distance +1.
-
-              **Signature ability:** Forward Thrust, Backward Smash (Melee, Strike, Weapon; main action; melee 2; two creatures or objects).
           - title: Ranger
             entry: kits/ranger
-            summary: "Switch easily between melee and ranged. Signature, Hamstring Shot."
-            text: |
-              **Gear:** Medium armor, a bow and a medium weapon.
-
-              **Bonuses:** Stamina +6 per echelon, speed +1, melee damage +1/+1/+1, ranged damage +1/+1/+1, ranged distance +5, disengage +1.
-
-              **Signature ability:** Hamstring Shot (Ranged, Strike, Weapon; main action; ranged 10; one creature).
           - title: Sword and Board
             entry: kits/sword-and-board
-            summary: "A shield that doubles as a weapon. Signature, Shield Bash."
-            text: |
-              **Gear:** Medium armor and a shield, a medium weapon.
-
-              **Bonuses:** Stamina +9 per echelon, stability +1, melee damage +2/+2/+2, disengage +1.
-
-              **Signature ability:** Shield Bash (Melee, Strike, Weapon; main action; melee 1; one creature).
           - title: Mountain
             entry: kits/mountain
-            summary: "Heavy armor, heavy weapon, immovable. Signature, Pain for Pain."
-            text: |
-              **Gear:** Heavy armor, a heavy weapon.
-
-              **Bonuses:** Stamina +9 per echelon, stability +2, melee damage +0/+0/+4.
-
-              **Signature ability:** Pain for Pain (Melee, Strike, Weapon; main action; melee 1; one creature).
           - title: Shining Armor
             entry: kits/shining-armor
-            summary: "The most protection a kit offers. Signature, Protective Attack."
-            text: |
-              **Gear:** Heavy armor and a shield, a medium weapon.
-
-              **Bonuses:** Stamina +12 per echelon, stability +1, melee damage +2/+2/+2.
-
-              **Signature ability:** Protective Attack (Melee, Strike, Weapon; main action; melee 1; one creature).
           - title: Warrior Priest
             entry: kits/warrior-priest
-            summary: "A weapon imbued with divine power. Signature, Weakening Brand."
-            text: |
-              **Gear:** Heavy armor, a light weapon.
-
-              **Bonuses:** Stamina +9 per echelon, speed +1, stability +1, melee damage +1/+1/+1.
-
-              **Signature ability:** Weakening Brand (Magic, Melee, Strike, Weapon; main action; melee 1; one creature or object).
   - title: Stormwight kits
     blocks:
       - text: |

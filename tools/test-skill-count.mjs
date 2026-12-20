@@ -38,12 +38,24 @@ test('short skills mark the hero unfinished, for its player and Directors only',
     const f = { class: 'Censor', subclass: 'Exorcist', ancestry: 'Devil', culture: 'Knightly order', career: 'Disciple', kit: 'Sword and Board', skills_json: JSON.stringify(['religion', 'readPerson']) };
     assert.equal(cs.skillsShort(hero(f)), '2 of 10 skills');
     assert.ok(/Unfinished/.test(cs.unfinishedTape(hero(f))), 'the tape shows');
-    const todo = cs.pIdentityTodo(hero(f), false);
-    assert.ok(/sh-miss[^>]*>2 of 10 skills</.test(todo) && /in Foundry/.test(todo), todo);
+    const todo = cs.pIdentityTodo(hero(f, { campaignId: 'c1' }), false);
+    assert.ok(/sh-miss[^>]*>2 of 10 skills </.test(todo) && /under Skills/.test(todo), todo);
+    assert.ok(/sh-miss-where">· <button type="button"[^>]*data-cs-skills-go>pick 8 more<\/button>/.test(todo), 'the count is a link to the picker, written out, not only a hover title');
+    assert.equal(cs.skillsLeft(hero(f)), 8);
+    assert.ok(/data-cs-ed-open="skills"[^>]*>Pick 8 more skills</.test(cs.pSkillsPanel(hero(f, { campaignId: 'c1' }))), 'the panel\'s link says what is owed');
+    const noEditor = cs.pIdentityTodo(hero(f), false);
+    assert.ok(/pick them in Foundry/.test(noEditor), 'with no campaign to save to, a linked hero is sent to Foundry');
     assert.equal(cs.unfinishedTape(hero(f, { canEditIdentity: false })), '', 'other readers see no tape');
     assert.ok(!/skills/.test(cs.pIdentityTodo(hero(f, { canEditIdentity: false }), false)), 'nor the count');
     const done = Object.assign({}, f, { skills_json: skills(10) });
     assert.equal(cs.skillsShort(hero(done)), '');
+    assert.ok(/>Choose skills and languages</.test(cs.pSkillsPanel(hero(done, { campaignId: 'c1' }))), 'a full hero keeps the plain link');
+    assert.equal(cs.skillsTallyText(9, 6), '3 left to pick');
+    assert.equal(cs.skillsTallyText(9, 9), 'All 9 picked');
+    assert.equal(cs.skillsTallyText(9, 10), '10 picked; your choices give 9');
+    assert.equal(cs.skillsTallyText(0, 4), '', 'an unknown count says nothing');
+    const ed = cs.edSkillsHtml(hero(f, { campaignId: 'c1' }));
+    assert.ok(/class="sh-ed-foot"><p class="sh-ed-left" data-cs-ed-left data-want="10"[^>]*>8 left to pick</.test(ed), 'the picker counts down beside Save');
     assert.equal(cs.unfinishedTape(hero(done)), '', 'a finished hero has no tape');
   } finally { cs.setEditRefs({}); }
 });

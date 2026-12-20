@@ -589,6 +589,18 @@
     }).catch(function (e) { if (strict) throw e; return none; });
   }
 
+  // fetchHeroWindow reads how long the hero's player may still change its
+  // picks, and where the builder opens on it. Chronicle answers only the
+  // player who holds the hero; anyone else, or a Chronicle without the
+  // route, gets null and the sheet shows nothing.
+  function fetchHeroWindow(cid, eid) {
+    if (!cid || !eid || !Chronicle || typeof Chronicle.apiFetch !== 'function') return Promise.resolve(null);
+    var url = '/campaigns/' + encodeURIComponent(cid) + '/entities/' + encodeURIComponent(eid) + '/hero-changes';
+    return Chronicle.apiFetch(url).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (b) { return b && b.lock ? b : null; }, function () { return null; });
+  }
+
   // fetchCarried reads what the hero carries from the page's links, as this
   // viewer may see them (Chronicle drops Director-only links and hidden
   // items), shaped like the mount's children. The sheet asks only when the
@@ -2527,6 +2539,11 @@
       if (kind === 'skills') {
         var rail = el.querySelector('[data-cs-drail]');
         if (rail) redrawKeepingTriggers(rail, dashRailInner(data));
+        // The red count follows the save, and goes once nothing is owed.
+        [].forEach.call(el.querySelectorAll('[data-cs-skills-go]'), function (go) {
+          var mark = go.closest('.sh-miss');
+          if (mark) mark.outerHTML = skillsTodoHtml(data, mark.tagName === 'DIV' ? 'dl' : '');
+        });
       }
       var counts = { skills: ['skills', skillLists(data).skills.length], perks: ['features', featureCount(data)] }[kind];
       var n = counts ? el.querySelector('[data-cs-dtab="' + counts[0] + '"] small') : null;
@@ -2578,6 +2595,15 @@
       });
     }
 
+    // The red skills count leads to the Skills panel: it presses the panel's
+    // own link on screen, so the sheet engine opens and closes it as usual.
+    function openSkillsPanel() {
+      var links = [].filter.call(el.querySelectorAll('[data-sheet-open="skills"]'), function (b) {
+        return b.getClientRects().length > 0 && !b.closest('.paper-drawer');
+      });
+      if (links.length && links[0].getAttribute('aria-expanded') !== 'true') links[0].click();
+    }
+
     // The suggested names a career, culture or kit gives, ticked in one go.
     function useSuggested(btn) {
       var root = btn.closest('[data-cs-ed-form]');
@@ -2591,10 +2617,12 @@
           if (box.value.toLowerCase() === want.toLowerCase()) box.checked = true;
         });
       });
+      skillsTally(root);
     }
 
     inst._onEdChange = function (e) {
       var t = e.target;
+      if (t && t.matches && t.matches('input[data-cs-opt="skills"]')) { skillsTally(t.closest('[data-cs-ed-form]')); return; }
       if (!t || !t.matches || !t.matches('input[data-cs-opt="traits"]')) return;
       var root = t.closest('[data-cs-ed-form]');
       var buy = ancestryPurchase(ancestryOf(data));
@@ -2694,6 +2722,10 @@
       if (pick) { e.preventDefault(); pickOrigin(pick); return; }
       var edOpenBtn = t.closest('[data-cs-ed-open]');
       if (edOpenBtn) { e.preventDefault(); openEditor(edOpenBtn); return; }
+      var skGo = t.closest('[data-cs-skills-go]');
+      if (skGo) { e.preventDefault(); e.stopPropagation(); openSkillsPanel(); return; }
+      var askBtn = t.closest('[data-cs-ask-time]');
+      if (askBtn) { e.preventDefault(); askMoreTime(askBtn, data); return; }
       var edSave = t.closest('[data-cs-ed-save]');
       if (edSave) { e.preventDefault(); saveEditor(edSave); return; }
       var edCancel = t.closest('[data-cs-ed-cancel]');
@@ -3248,21 +3280,33 @@
     var have = cleanList(listNames(data, 'skills_json')).length;
     return want && have < want ? have + ' of ' + want + ' skills' : '';
   }
+  // How many skills the hero's picks still give; 0 when met or unknown.
+  function skillsLeft(data) {
+    var want = skillsWanted(data);
+    return want ? Math.max(0, want - cleanList(listNames(data, 'skills_json')).length) : 0;
+  }
   // The skills item for the to-choose lists: red, and it names where the
-  // picks are made, since a Foundry hero's skills are Foundry's to change.
+  // picks are made: under Skills, linked hero or not, unless this sheet has
+  // no editor (no campaign) and a linked world is the only place left.
   function skillsTodoHtml(data, tag) {
     var t = data.canEditIdentity ? skillsShort(data) : '';
     if (!t) return '';
-    var tip = foundryLinked(data) ? 'Pick the rest on the hero in Foundry.' : 'Pick the rest under Skills.';
+    var inFoundry = !canEditSkills(data) && foundryLinked(data);
+    var tip = inFoundry ? 'Pick the rest on the hero in Foundry.' : 'Pick the rest under Skills.';
+    // The place is written out too: a hover title never shows on a phone.
+    // With a picker on this sheet the place is a link that opens it.
+    var where = ' <small class="sh-miss-where">· ' + (inFoundry ? 'pick them in Foundry' : canEditSkills(data)
+      ? '<button type="button" class="sh-link sh-miss-go" data-cs-skills-go>pick ' + skillsLeft(data) + ' more</button>' : 'pick them under Skills') + '</small>';
     return tag === 'dl'
-      ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + '</dd></div>'
-      : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + '</span>';
+      ? '<div class="sh-miss" tabindex="-1" title="' + escAttr(tip) + '"><dt>Skills</dt><dd>' + esc(t) + where + '</dd></div>'
+      : '<span class="sh-idpick sh-miss" tabindex="-1" title="' + escAttr(tip) + '">' + esc(t) + where + '</span>';
   }
-  // The abilities a 1st-level hero picks, as the Classes chapter lists them:
+  // The abilities a 1st-level hero picks, as each class's chapter lists them:
   // signature abilities, then one heroic ability at each cost. A tactician's
-  // signatures come from its kits; the beastheart and summoner pick
-  // differently and are not counted.
+  // signatures come from its kits; a summoner picks no signature ability
+  // (every summoner has Summoner Strike) and one 5-essence ability.
   var FIRST_ABILITIES = {
+    beastheart: { signature: 1, costs: [3, 5] }, summoner: { signature: 0, costs: [5] },
     censor: { signature: 1, costs: [3, 5] }, conduit: { signature: 2, costs: [3, 5] },
     elementalist: { signature: 2, costs: [3, 5] }, fury: { signature: 1, costs: [3, 5] },
     'null': { signature: 2, costs: [3, 5] }, shadow: { signature: 1, costs: [3, 5] },
@@ -3431,7 +3475,7 @@
     var chip = edHere
       ? '<button type="button" class="sh-idpick sh-fq" data-cs-hero-editor aria-label="' + escAttr('Open the editor for ' + (data.name || 'this hero') + ': token, picture and effects') + '">Editor</button>'
       : data.canChangeImage ? '<button type="button" class="sh-idpick sh-fq" data-cs-change-image>Change picture</button>' : '';
-    return '<p class="sh-idline sh-id-l">' + line + '</p>' + who + set + dashTodoTags(data, canPick) + pIdentityTodo(data, canPick) + choiceNotesHtml(data) + pTraits(data) +
+    return '<p class="sh-idline sh-id-l">' + line + '</p>' + who + set + dashTodoTags(data, canPick) + pIdentityTodo(data, canPick) + choiceNotesHtml(data) + pTraits(data) + pWindow(data) +
       '<div class="sh-idmore">' + more + chip + (hint ? '<span class="sh-sub sh-idhint sh-fq' + (more ? ' sh-id-q' : '') + '">' + hint + '</span>' : '') + '</div>';
   }
 
@@ -5493,6 +5537,11 @@
     var d = skillDefs && skillDefs[String(id).toLowerCase()];
     return (d && d.description) ? ' data-tip="' + escAttr(d.description) + '" tabindex="0"' : '';
   }
+  // The picker's link says what is owed while skills are still to pick.
+  function skillsOpenLabel(data) {
+    var n = skillsLeft(data);
+    return n ? 'Pick ' + n + ' more skill' + (n === 1 ? '' : 's') : 'Choose skills and languages';
+  }
   function pSkillsPanel(data) {
     var sl = skillLists(data);
     var html = '';
@@ -5514,7 +5563,7 @@
         sl.langs.map(function (l) { return '<span class="sh-chip">' + esc(humanizeId(l)) + '</span>'; }).join('') + '</div></div>';
     }
     return (html || pEmpty('No trained skills.')) +
-      (canEditLists(data) ? '<div class="lf-grp">' + edOpen('skills', 'Choose skills and languages') + '</div>' : '');
+      (canEditSkills(data) ? '<div class="lf-grp">' + edOpen('skills', skillsOpenLabel(data)) + '</div>' : '');
   }
 
   // About is who the hero is in a line: pronouns, gender and what they look
@@ -5974,8 +6023,12 @@
   };
 
   // The viewer may change the hero's sheet choices; with a Foundry world
-  // linked, Foundry owns skills, languages and perks, so those stay read-only.
+  // linked, Foundry owns perks, so those stay read-only there.
   function canEditLists(data) { return !!data.canEditIdentity && !foundryLinked(data) && !!data.campaignId; }
+  // Skills and languages are picked in Chronicle even on a linked hero: the
+  // module writes them into the actor's sets, and Foundry sends them back only
+  // when they or an item change there, so a pick made here is not undone.
+  function canEditSkills(data) { return !!data.canEditIdentity && !!data.campaignId; }
 
   function ancestryOf(data) {
     return findEntry(editRefs['ancestries.json'], f(data, 'ancestry', ''));
@@ -6018,6 +6071,67 @@
     return '<div class="sh-ed" data-cs-ed-form="gmlore"><label class="sh-k" for="cs-ed-gmlore">GM lore</label>' +
       '<textarea id="cs-ed-gmlore" class="sh-edta" data-cs-ed-ta rows="8" maxlength="' + GMLORE_MAX + '">' + esc(draft) + '</textarea>' +
       edBar('Save') + '</div>';
+  }
+
+  // The player's time to change their picks: a line over a thin bar that
+  // runs down as the days go, with the way into the builder. Once the time is
+  // up the bar is empty and the line offers to ask the Director for more;
+  // after asking it says the ask waits. Without times set it is the line
+  // alone. Only the hero's player is sent it.
+  function pWindow(data) {
+    var w = data.heroWindow;
+    if (!w || !w.lock) return '';
+    var inner = windowInner(w.lock, w.builder);
+    return inner ? '<div class="sh-win" data-cs-win>' + inner + '</div>' : '';
+  }
+
+  function windowInner(l, builder) {
+    var label, act, frac = 0, now = Date.now();
+    var until = l.until ? Date.parse(l.until) : NaN, from = l.from ? Date.parse(l.from) : NaN;
+    if (l.open) {
+      if (!builder) return '';
+      var ms = until - now;
+      label = !l.ruled || isNaN(until) ? 'You can change your picks'
+        : ms < 864e5 ? 'Less than a day left to change your picks'
+        : Math.ceil(ms / 864e5) + ' days left to change your picks';
+      frac = isNaN(until) ? 1 : !isNaN(from) && until > from ? Math.min(1, Math.max(0.04, ms / (until - from))) : 1;
+      act = '<a class="sh-link" href="' + esc(builder) + '">Open in the builder</a>';
+    } else if (l.asked) {
+      label = 'You asked for more time on ' + esc(windowDay(l.asked));
+      act = '<span class="sh-winwait">Waiting for your Director</span>';
+    } else {
+      label = 'Your picks are set for now';
+      act = '<button type="button" class="sh-link" data-cs-ask-time>Ask for more time</button>';
+    }
+    var bar = l.ruled ? '<div class="sh-winbar" aria-hidden="true"><span style="width:' + (frac * 100).toFixed(1) + '%"></span></div>' : '';
+    return '<div class="sh-winrow"><span class="sh-winlabel">' + label + '</span>' + act + '</div>' + bar;
+  }
+
+  function windowDay(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try { return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); } catch (e) { return d.toDateString(); }
+  }
+
+  // Sends the player's ask for more time, then redraws the line from what
+  // Chronicle says the hero's window is now.
+  function askMoreTime(btn, data) {
+    var box = btn.closest('[data-cs-win]');
+    if (!box || btn.disabled || !data || !data.campaignId || !data.entityId) return;
+    btn.disabled = true;
+    var url = '/campaigns/' + encodeURIComponent(data.campaignId) + '/entities/' + encodeURIComponent(data.entityId) + '/hero-changes/ask';
+    Chronicle.apiFetch(url, { method: 'POST' }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (b) {
+        if (!res.ok || !b.lock) throw new Error(b.message || 'Your ask could not be sent. Try again.');
+        return b;
+      });
+    }).then(function (b) {
+      data.heroWindow = { lock: b.lock, builder: data.heroWindow && data.heroWindow.builder };
+      box.innerHTML = windowInner(b.lock, null);
+    }).catch(function (e) {
+      btn.disabled = false;
+      if (Chronicle.notify) Chronicle.notify(e.message, 'error');
+    });
   }
 
   // The traits a hero bought, and the quiet word to change them. Nothing
@@ -6166,6 +6280,20 @@
     return '<p class="sh-sub sh-given-note">' + esc(lead + ', change ' + what + ', then untick it.') + '</p>';
   }
 
+  // The skills picker's running count against what the hero's picks give.
+  function skillsTallyText(want, have) {
+    if (!want) return '';
+    if (have < want) return (want - have) + ' left to pick';
+    if (have === want) return 'All ' + want + ' picked';
+    return have + ' picked; your choices give ' + want;
+  }
+  function skillsTally(form) {
+    var out = form && form.querySelector('[data-cs-ed-left]');
+    if (!out) return;
+    var have = form.querySelectorAll('input[data-cs-opt="skills"]:checked,[data-cs-given-skill]').length;
+    out.textContent = skillsTallyText(Number(out.getAttribute('data-want')) || 0, have);
+  }
+
   function optBox(kind, id, value, label, checked, hint) {
     return '<div class="sh-opt"><input type="checkbox" id="' + id + '" data-cs-opt="' + kind + '" value="' + escAttr(value) + '"' + (checked ? ' checked' : '') + '>' +
       '<label for="' + id + '"><span class="sh-opt-n">' + esc(label) + '</span>' + (hint ? '<span class="sh-sub sh-opt-d">' + esc(hint) + '</span>' : '') + '</label></div>';
@@ -6195,6 +6323,8 @@
       return '<fieldset class="sh-edset"><legend class="sh-k">' + esc(g.label) + '</legend><div class="sh-edcols">' + boxes + '</div></fieldset>';
     }).join('');
     var rest = Object.keys(have).concat(Object.keys(givenBy)).filter(function (k, i, all) { return !used[k] && all.indexOf(k) === i; });
+    var want = skillsWanted(data);
+    var picked = Object.keys(have).concat(Object.keys(givenBy)).filter(function (k, i, all) { return all.indexOf(k) === i; }).length;
     if (rest.length) {
       groups += '<fieldset class="sh-edset"><legend class="sh-k">Other</legend><div class="sh-edcols">' + rest.map(function (k, i) {
         return givenBy[k] ? givenRow(givenBy[k], labelOf(givenBy[k].id)) : optBox('skills', 'cs-ed-skx-' + i, have[k], humanizeId(have[k]), true, '');
@@ -6203,7 +6333,8 @@
     return '<div class="sh-ed" data-cs-ed-form="skills">' + grantsHtml(data, 'skills') + groups + givenNote(given, labelOf) +
       '<label class="sh-k" for="cs-ed-lang">Languages, separated by commas</label>' + grantsHtml(data, 'languages') +
       '<input type="text" id="cs-ed-lang" class="sh-edin" data-cs-ed-lang value="' + escAttr(listNames(data, 'languages_json').join(', ')) + '" autocomplete="off">' +
-      edBar('Save') + '</div>';
+      '<div class="sh-ed-foot">' + (want ? '<p class="sh-ed-left" data-cs-ed-left data-want="' + want + '" aria-live="polite">' + esc(skillsTallyText(want, picked)) + '</p>' : '') +
+      edBar('Save') + '</div></div>';
   }
 
   function edPerksHtml(data) {
@@ -8217,6 +8348,8 @@
     '.ds-pmenu { position:fixed; z-index:60; min-width:220px; max-width:min(300px, calc(100vw - 16px)); padding:4px; box-sizing:border-box; border:1px solid var(--color-border,#e5e7eb); border-radius:var(--shape-r-ctl,8px); background:var(--color-card-bg,#fff); color:var(--color-text-primary,#111827); box-shadow:var(--elev-hover,0 6px 16px -4px rgba(0,0,0,.12)); font-size:14px; line-height:1.35; text-align:left; transform-origin:top left; animation:ds-pmenu-in var(--dur-everyday,120ms) var(--ease-out,ease-out) both; }',
     '@keyframes ds-pmenu-in { from { opacity:0; transform:scale(.96); } }',
     '@media (prefers-reduced-motion: reduce) { .ds-pmenu { animation:none; } }',
+    // In the dark the menu is a shade lighter than the page it floats on.
+    '.dark .ds-pmenu { background:color-mix(in srgb,var(--color-card-bg,#1f2937) 93%,#fff); border-color:rgb(255 255 255 / .12); box-shadow:0 2px 5px rgb(0 0 0 / .3),0 8px 20px rgb(0 0 0 / .55); }',
     '.ds-picview { position:fixed; inset:0; z-index:var(--z-modal,9999); display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; background:rgb(10 10 20 / .78); animation:ds-picview-in var(--dur-standard,200ms) var(--ease-out,ease-out) both; cursor:zoom-out; }',
     '.ds-picview.is-still { animation:none; }',
     '@keyframes ds-picview-in { from { opacity:0; } }',
@@ -8644,6 +8777,9 @@
       '[data-sheet] .sh-idset-todo > .sh-miss :is(dt,dd,.sh-idpick) { color:var(--color-danger,#dc2626) !important; }',
       '[data-sheet] .sh-id.is-unfin { position:relative; }',
       '[data-sheet] .sh-id.is-unfin .sh-dprog { margin-top:44px; }',
+      // On a narrow sheet the class line is the identity's first row, so it
+      // keeps clear of the tape's corner instead of running under it.
+      '[data-sheet] .sh-id.is-unfin .sh-idwho { padding-right:88px; }',
       '[data-sheet] .sh-unfin-c { position:absolute;top:0;right:0;width:104px;height:104px;overflow:hidden;pointer-events:none;z-index:1; }',
       '[data-sheet] .sh-unfin { pointer-events:auto;position:absolute;top:20px;right:-45px;width:150px;transform:rotate(45deg);padding:4px 0;border:0;cursor:pointer;font:800 calc(10.5px * var(--ts,1)) var(--paper-ui-font,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 0 3px #000,0 0 1px #000;background:repeating-linear-gradient(-45deg,var(--color-danger,#dc2626) 0 8px,#1a1c23 8px 16px);box-shadow:0 1px 3px rgba(0,0,0,.35); }',
       '[data-sheet] .sh-unfin:focus-visible { outline:2px solid #fff;outline-offset:-4px; }',
@@ -8751,6 +8887,7 @@
       // tags and traits run on under it instead of leaving the middle empty.
       '  Q .sh-top { display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 24px;align-items:start; }',
       '  Q .sh-top > .sh-id { display:block;grid-column:2;grid-row:1 / span 2;padding:0;border:0;min-width:0; }',
+      '  Q .sh-id.is-unfin .sh-idwho { padding-right:0; }',
       '  Q .sh-dpicchg { justify-self:center;min-height:32px;padding:4px 2px;border:0;background:none;cursor:pointer;font:600 calc(12px * var(--ts)) var(--paper-ui-font);color:var(--paper-accent);text-underline-offset:3px; }',
       '  Q .sh-dpicchg:hover { text-decoration:underline; }',
       '  Q .cs-notoken-under { display:grid;justify-items:center;align-self:start; }',
@@ -8879,7 +9016,7 @@
       '  Q .sh-dcard { padding:14px 16px;' + box + '}',
       '  Q .sh-dh { display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;padding-bottom:8px;border-bottom:var(--shape-rule,1px) solid ' + hair + ';font:600 calc(16px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
       '  Q .sh-dh small { font:400 calc(12.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute);text-align:right; }',
-      '  Q .sh-dgrp { display:flex;justify-content:space-between;margin:12px 0 2px;' + cap + 'color:var(--paper-accent); }',
+      '  Q .sh-dgrp { display:flex;justify-content:space-between;margin:12px 0 2px;' + cap + 'color:var(--paper-ink-soft); }',
       '  Q .sh-dgrp small { font-weight:500;letter-spacing:0;color:var(--paper-mute); }',
       '  Q .sh-drows { list-style:none;margin:0;padding:0; }',
       '  Q .sh-drows li { padding:4px 0;border-bottom:var(--shape-rule,1px) solid ' + hair + ';font:400 calc(14px * var(--ts))/1.45 var(--paper-ui-font);color:var(--paper-ink); }',
@@ -9069,7 +9206,14 @@
       // On a phone the group label is a heading, not a field label.
       'Q .sh-fq .sx-h .paper-kind { font:600 calc(18px * var(--ts))/1.2 var(--font-heading, var(--paper-ui-font));letter-spacing:0;text-transform:none;color:var(--paper-ink); }',
       'Q .sh-fq .sx-grp + .sx-grp { margin-top:28px; }',
-      'Q .sh-fq .sx-name { font-weight:600;font-size:calc(14px * var(--ts)); }'
+      'Q .sh-fq .sx-name { font-weight:600;font-size:calc(14px * var(--ts)); }',
+      // The small pop-ups lie above the sheet as its panels do: a finer edge
+      // and a shadow that shows, and in the dark a lighter surface. The box a
+      // panel came from keeps an accent edge while it is out.
+      'Q :is(.sh-sc,.sh-vt-pop) { border-color:color-mix(in srgb,var(--paper-edge) 86%,rgb(17 24 39));box-shadow:0 2px 5px rgb(17 24 39 / .07),0 8px 20px rgb(17 24 39 / .18); }',
+      'Q :is(.sh-sc,.sh-vt-pop):where(.dark *) { --paper:color-mix(in srgb,var(--color-card-bg,#1f2937) 93%,#fff);background:var(--paper);border-color:rgb(255 255 255 / .12);box-shadow:0 2px 5px rgb(0 0 0 / .3),0 8px 20px rgb(0 0 0 / .55); }',
+      'Q :is(.paper-drawer,.sh-sc) .sh-chip:where(.dark *) { background:color-mix(in srgb,var(--paper) 86%,#fff); }',
+      'Q .sh-dcard:has([data-sheet-open][aria-expanded="true"]) { border-color:var(--paper-accent); }'
     ].map(function (r) { return r.replace(/Q /g, Q + ' '); });
   }
 
@@ -9108,11 +9252,25 @@
       '[data-sheet] .sh-given-tick::after { content:"";position:absolute;left:3.5px;top:0.5px;width:3px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg); }',
       '[data-sheet] .sh-given-note { margin:0; }',
       '[data-sheet] .sh-ed-bar { display:flex;gap:16px;align-items:center; }',
+      // A long picker keeps its count and Save at the foot of what is in view;
+      // the shadow covers the panel's own padding under it.
+      '[data-sheet] .sh-ed-foot { position:sticky;bottom:0;z-index:1;display:grid;gap:6px;margin:0 -4px;padding:8px 4px 10px;background:var(--paper);border-top:1px solid var(--paper-edge,#d1d5db);box-shadow:0 48px 0 var(--paper); }',
+      '[data-sheet] .sh-ed-left { margin:0;font:600 calc(13px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
+      '[data-sheet] .sh-miss-go { color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0;border:0;background:none; }',
       '[data-sheet] .sh-edsave { border:0;border-radius:6px;padding:8px 16px;font:600 calc(13px * var(--ts)) var(--paper-ui-font);background:var(--paper-accent,#7c3aed);color:var(--paper-on-accent,#fff);cursor:pointer; }',
       '[data-sheet] .sh-edsave:disabled { opacity:.45;cursor:not-allowed; }',
       '[data-sheet] .sh-ed-total { margin:0;font-weight:600; }',
       '[data-sheet] .sh-grants,[data-sheet] .sh-trl { list-style:none;margin:0;padding:0;display:grid;gap:4px; }',
       '[data-sheet] .sh-traits { margin-top:8px; }',
+      '[data-sheet] .sh-win { margin-top:12px;max-width:560px; }',
+      '[data-sheet] .sh-winrow { display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font:500 calc(12.5px * var(--ts)) var(--paper-ui-font); }',
+      '[data-sheet] .sh-winlabel { color:var(--paper-ink-soft); }',
+      '[data-sheet] .sh-winwait { color:var(--paper-mute); }',
+      '[data-sheet] .sh-win a.sh-link { text-decoration:none; }',
+      '[data-sheet] .sh-win .sh-link:hover { text-decoration:underline;text-underline-offset:3px; }',
+      '[data-sheet] .sh-win .sh-link:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
+      '[data-sheet] .sh-winbar { position:relative;height:3px;margin-top:6px;border-radius:2px;background:var(--paper-edge);overflow:hidden; }',
+      '[data-sheet] .sh-winbar > span { position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--paper-accent); }',
       // The Progression panel. Shape and colour come from the sheet's tokens,
       // so every style dresses it; touch controls are 44 tall.
       '[data-sheet] :is(.sh-pg-lv,.sh-pg-row) { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:10px 2px;border-bottom:1px solid color-mix(in srgb,var(--paper-edge) 70%,transparent); }',
@@ -10002,9 +10160,11 @@
         var origins = ensureEditRefs(campaignId, Object.keys(ORIGIN_FILES).map(function (k) { return ORIGIN_FILES[k]; }));
         var rules = (data.isOwner || data.isGm) ? fetchChoiceRules(campaignId, entityId, refresh) : Promise.resolve({ breaks: [], waiting: [] });
         var carried = (!data.armoryItems && !data.children.length) ? fetchCarried(campaignId, entityId) : Promise.resolve(null);
-        Promise.all([loadRef, loadSkillDefs(campaignId), layered, loadPerkDefs(campaignId), editing, rules, loadAbilityDefs(campaignId), origins, carried]).then(function (got) {
+        var windowed = data.isOwner ? fetchHeroWindow(campaignId, entityId) : Promise.resolve(null);
+        Promise.all([loadRef, loadSkillDefs(campaignId), layered, loadPerkDefs(campaignId), editing, rules, loadAbilityDefs(campaignId), origins, carried, windowed]).then(function (got) {
           if (gone()) return;
           loaded();
+          data.heroWindow = got[9];
           if (got[8] && got[8].length) data.children = got[8];
           el._csSeen = seenKey(got[2].lv, got[5], seeded ? null : entity);
           data.choiceBreaks = got[5].breaks;
@@ -10114,7 +10274,7 @@
       ancestryPurchase: ancestryPurchase, grantsFor: grantsFor, grantRows: grantRows, classSkillRows: classSkillRows, skillSlug: skillSlug, cleanList: cleanList,
       fixedSkill: fixedSkill, grantedSkills: grantedSkills, grantSourceText: grantSourceText,
       listProblem: listProblem, featureOf: featureOf, pTraits: pTraits, edBackstoryHtml: edBackstoryHtml, edGmLoreHtml: edGmLoreHtml, edAboutHtml: edAboutHtml, pAbout: pAbout, edTraitsHtml: edTraitsHtml,
-      edSkillsHtml: edSkillsHtml, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists,
+      edSkillsHtml: edSkillsHtml, skillsLeft: skillsLeft, skillsTallyText: skillsTallyText, edPerksHtml: edPerksHtml, collectEditor: collectEditor, canEditLists: canEditLists, canEditSkills: canEditSkills,
       wroteHere: wroteHere, fetchCarried: fetchCarried, syncDock: syncDock, dashTabs: dashTabs, dashEquipment: dashEquipment, cantPay: cantPay,
       loadOwnEntries: loadOwnEntries,
       setEditRefs: function (refs, perks) { editRefs = refs || {}; perkDefs = perks || null; }

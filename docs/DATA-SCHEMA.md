@@ -63,6 +63,16 @@ Chronicle renders this package through `internal/systems`, so data has to be sha
    in the manifest's top-level `director_data` list instead, which keeps the
    raw file from players the same way.
 
+### Manifest root keys that are not categories
+
+`creator_features` tells Chronicle where to fill a hero's `features_json` from
+at creation and level-up: `file` is the data file, `field` the hero field it
+fills, `class_field` and `subclass_field` the `properties` keys that tie an
+entry to the hero's class and subclass, and `kinds` the `properties.kind`
+values taken (`feature`; a `choice` is the player's to make, so it is left out).
+`tools/build-render-fields.mjs` rewrites only `categories`, so the key is
+hand-edited and survives a rebuild.
+
 ### Generated fields
 
 Because of (3), a `properties` value that is an object or an array cannot be a
@@ -284,8 +294,16 @@ with the published damage for the creature they are added to
 ## abilities.json
 
 Hero-facing abilities: the eleven classes' abilities, the kit signature abilities,
-and the common actions every creature has. (Monster abilities live in
+the common actions every creature has, and the abilities that perks, titles,
+treasures, ancestry traits and complications grant. (Monster abilities live in
 `creature-abilities.json`, which uses a deliberately similar but smaller shape.)
+
+A granted ability has `properties.category` `perk`, `title`, `treasure`,
+`ancestry` or `complication`, no `class`, and `properties.granted_by`: the slug
+of the entry in the matching file that grants it (ancestries add `granted_via`,
+the trait). Its slug is `<category>-<source slug>-<ability name>`. The source
+entry lists the slugs in `properties.grants_abilities`, and the words stay in
+its own text too. `tools/test-granted-abilities.mjs` pins both directions.
 
 ```json
 {
@@ -538,6 +556,35 @@ with `properties.kind`:
 Deltas are signed numbers, `0` meaning no change. The chapter's worked "Sample
 Negotiation" is not reproduced (see `data/NOTICE.md`).
 
+## malice-features.json
+
+The Director's Malice features: the basic ones every monster can use
+(`group: ""`) and each monster group's own "[Creature] Malice" block, one item
+per feature. Features whose cost is "N+" or a range keep the first number in
+`cost` and the printed wording in `cost_text`.
+
+```json
+{
+  "slug": "goblins-tiny-stabs",
+  "name": "Tiny Stabs",
+  "description": "Each enemy in the encounter takes 1 damage for each goblin adjacent to them.",
+  "properties": { "group": "Goblins", "cost": 5 },
+  "source": "Draw Steel Monsters Book, ch. 2 (Monsters — Goblins) (mcdm.monsters.v1), via Steel Compendium"
+}
+```
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `group` | string | Matches `monsters.json`'s `group` exactly; `""` for a basic feature |
+| `cost` | number | Malice to spend (the lowest figure for `N+` and ranges) |
+| `cost_text` | string | The printed cost, only when it is not a plain "N Malice" |
+| `min_level` | number | Only for groups printed in level tiers (Demons, Undead, War Dogs, Rivals): the tier's level |
+| `applies_to` | string | Only for Dragons: which dragon's block the feature is from |
+| `action_type`, `keywords`, `distance`, `target`, `power_roll`, `tier1`-`tier3`, `trigger`, `effect` | | The ability fields `monsters.json` uses, present when the feature is printed as an ability |
+
+Director-only like the rest of the Monsters book datasets. The list columns are
+`group`, `cost` and `action_type`.
+
 ## animal-traits.json
 
 The published animal-trait menu — 35 traits an operator buys to build a custom
@@ -633,6 +680,16 @@ not the Monsters book). `properties`: `kind` (`companion`), `level`, `organizati
 power_roll, tier1..3, effect}`) and `advancement` (`{level, name, effect}` for
 levels 3, 6 and 10).
 
+A creature page tied to a Beastheart as a companion is served the hero's Stamina,
+which is what `stamina` "= yours" means. `manifest.json`'s `companion_follows_hero`
+declares it for Chronicle: when the hero's `class` is Beastheart (any case), the
+companion's `stamina` is the hero's `stamina_max`, and its `winded` is half of it,
+rounded down (the published Winded figure). Each rule is `{hero_class_field,
+hero_class_value, copies: [{hero_field, companion_field, half?}]}`. Only what is
+served changes: the page's own numbers stay as the director typed them, and
+current Stamina is never touched. Chronicle ignores a malformed block, so
+`tools/test-companion-follows-hero.mjs` checks every key against the presets.
+
 ## summons.json
 
 The Summoner's 49 portfolio minions and four portfolio champions. Same shape as
@@ -672,6 +729,37 @@ cultures), so a culture pick is never a single aspect. Each carries
 language that fits). The aspects themselves are in `culture-aspects.json`, for
 reading and for building a campaign's own culture.
 `tools/test-hero-creation-rules.mjs` pins all of this.
+
+## class-features.json
+
+One entry per class or subclass feature, levels 1 to 10, for the nine Heroes Book
+classes. The Beastheart and Summoner have none yet. The feature's rules text is
+the root `description`; abilities stay in `abilities.json` and are referenced.
+
+| Property | Type | Meaning |
+|---|---|---|
+| `class` | string | Class slug, as in `classes.json` |
+| `subclass` | string | A subclass name from `classes.json`, or `""` for a class-wide feature |
+| `domain` | string | Only on censor domain features (kind `domain feature`): the domain, which is not a censor subclass, so the hero builder leaves them for the player to add |
+| `level` | number | Level the feature is gained, 1 to 10 |
+| `kind` | string | `feature`, `domain feature`, `option` (one of the picks a feature offers, such as a prayer or ward; the hero builder leaves these to the player), `choice`, `ability choice`, `characteristic increase` or `perk or skill` |
+| `grants_abilities` | array of strings | `abilities.json` slugs the feature grants or offers a pick from; `grants_abilities_display` is its table twin |
+
+`tools/test-class-features.mjs` pins the coverage and the slug references.
+
+## languages.json
+
+One entry per language the Heroes Book names: Caelian, the playable peoples'
+languages, other speaking peoples', the human languages of Vasloria and beyond,
+and the dead languages. A hero's `languages_json` holds these names.
+
+| Property | Type | Meaning |
+|---|---|---|
+| `group` | string | `Common tongue`, `Playable peoples`, `Other speaking peoples`, `Human languages` or `Dead languages` |
+| `spoken_by` | string | Who speaks it (or spoke it, for a dead language), as the book lists them |
+| `foundry_key` | string | The Draw Steel system's key for the language (`DRAW_STEEL.languages`), absent where the system has none (Ananjali) |
+
+`tools/test-languages.mjs` pins the groups and that the cultures' languages are all listed.
 
 ## Widget-only data files
 

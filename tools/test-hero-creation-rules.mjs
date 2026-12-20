@@ -39,7 +39,6 @@ test('a stormwight fury uses no ordinary kit, and says why', () => {
 test('subclasses are named objects under their class, with a text twin', () => {
   for (const c of classes) {
     const subs = c.properties.subclasses;
-    if (c.name === 'Beastheart') { assert.equal(subs, undefined); continue; }
     assert.ok(Array.isArray(subs) && subs.length >= 3, c.name);
     for (const s of subs) assert.equal(typeof s.name, 'string');
     assert.equal(c.properties.subclasses_text, subs.map((s) => s.name).join(', '));
@@ -48,11 +47,8 @@ test('subclasses are named objects under their class, with a text twin', () => {
 });
 
 test('every sourced subclass has a summary and a description for the creator card', () => {
-  // Summoner's circles have no source text in the package yet, so they stay name-only.
-  const unsourced = new Set(['Summoner']);
   for (const c of classes) {
     for (const s of c.properties.subclasses || []) {
-      if (unsourced.has(c.name)) continue;
       for (const k of ['summary', 'description']) {
         assert.ok(typeof s[k] === 'string' && s[k].trim().length > 0, c.name + ' ' + s.name + ' ' + k);
         assert.ok(!/\{@/.test(s[k]), c.name + ' ' + s.name + ' ' + k + ' stays plain text');
@@ -83,7 +79,7 @@ test('a culture can be built one aspect at a time, from every aspect', () => {
     const listed = own.properties[key].map((a) => a.name);
     assert.deepEqual(listed, aspects.filter((a) => a.properties.aspect === kind).map((a) => a.name), key);
     assert.equal(listed.length, n, key);
-    for (const a of own.properties[key]) assert.equal(a.skill_grants[0].count, 1, a.name + ' gives one skill');
+    for (const a of own.properties[key]) assert.equal(a.pick_grants[0].count, 1, a.name + ' gives one skill');
     const f = field('culture_' + kind);
     assert.deepEqual(f.creator.from, { step: 'culture', property: key });
     assert.equal(f.creator.needed, undefined, 'a ready-made culture leaves the aspect steps out');

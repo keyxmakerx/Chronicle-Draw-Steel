@@ -166,6 +166,8 @@ test('the goods list names treasures a shop may stock, with no invented price', 
 // validateCrits) and rejects the whole manifest for one it cannot judge. A
 // natural 19 or 20 on the two d10s of a power roll is a critical hit, judged
 // on the pair's total; Draw Steel has no fumble, and a d20 is never a crit.
-test('the crits block is the power roll crit and nothing else', () => {
-  assert.deepEqual(manifest.crits, [{ dice: '2d10', judge: 'total', succ: [19, 20] }]);
+// Only an ability roll made as a main action crits, so the rule is gated by the
+// "main-action" tag a caller sends; tests, maneuvers and plain rolls omit it.
+test('the crits block is the main-action power roll crit and nothing else', () => {
+  assert.deepEqual(manifest.crits, [{ dice: '2d10', judge: 'total', succ: [19, 20], when: 'main-action' }]);
 });

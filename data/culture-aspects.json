@@ -10,7 +10,7 @@
       "aspect": "environment",
       "skill_options_quick_build": "Navigate",
       "skill_options": "One skill from the exploration or interpersonal skill groups.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Nomadic environment",
           "count": 1,
@@ -171,7 +171,7 @@
       "aspect": "environment",
       "skill_options_quick_build": "Nature",
       "skill_options": "One skill from the crafting or lore skill groups.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Rural environment",
           "count": 1,
@@ -326,7 +326,7 @@
       "aspect": "environment",
       "skill_options_quick_build": "Read Person",
       "skill_options": "One skill from the interpersonal or lore skill groups.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Secluded environment",
           "count": 1,
@@ -502,7 +502,7 @@
       "omissions": [
         "The clause naming a setting city as an example is not reproduced; the description is otherwise complete."
       ],
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Urban environment",
           "count": 1,
@@ -676,7 +676,7 @@
       "aspect": "environment",
       "skill_options_quick_build": "Endurance",
       "skill_options": "One skill from the crafting or exploration skill groups.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Wilderness environment",
           "count": 1,
@@ -819,7 +819,7 @@
       "aspect": "organization",
       "skill_options_quick_build": "Persuade",
       "skill_options": "One skill from the interpersonal or intrigue skill groups.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Bureaucratic organization",
           "count": 1,
@@ -992,7 +992,7 @@
       "aspect": "organization",
       "skill_options_quick_build": "Jump",
       "skill_options": "One skill from the crafting or exploration skill groups.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Communal organization",
           "count": 1,
@@ -1135,7 +1135,7 @@
       "aspect": "upbringing",
       "skill_options_quick_build": "History",
       "skill_options": "One skill from the lore skill group.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Academic upbringing",
           "count": 1,
@@ -1230,7 +1230,7 @@
       "aspect": "upbringing",
       "skill_options_quick_build": "Perform",
       "skill_options": "The Music or Perform skill (from the interpersonal skill group), or one skill from the crafting group.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Creative upbringing",
           "count": 1,
@@ -1325,7 +1325,7 @@
       "aspect": "upbringing",
       "skill_options_quick_build": "Lift",
       "skill_options": "The Blacksmithing skill (from the crafting skill group), the Handle Animals skill (from the interpersonal group), or a skill from the exploration group.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Labor upbringing",
           "count": 1,
@@ -1420,7 +1420,7 @@
       "aspect": "upbringing",
       "skill_options_quick_build": "Sneak",
       "skill_options": "One skill from the intrigue skill group.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Lawless upbringing",
           "count": 1,
@@ -1515,7 +1515,7 @@
       "aspect": "upbringing",
       "skill_options_quick_build": "Intimidate",
       "skill_options": "One of the following: Blacksmithing or Fletching from the crafting skill group; Climb, Endurance, or Ride from the exploration group; Intimidate from the interpersonal group; Alertness or Track from the intrigue group; or Monsters or Strategy from the lore skill group",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Martial upbringing",
           "count": 1,
@@ -1598,7 +1598,7 @@
       "aspect": "upbringing",
       "skill_options_quick_build": "Lead",
       "skill_options": "One skill from the interpersonal skill group.",
-      "skill_grants": [
+      "pick_grants": [
         {
           "label": "Noble upbringing",
           "count": 1,

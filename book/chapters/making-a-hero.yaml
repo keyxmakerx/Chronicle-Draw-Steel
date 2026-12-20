@@ -4,6 +4,20 @@ pages:
   - title: The ten steps
     blocks:
       - text: |
+          If you are not the Director, you create and play one of the main
+          characters in the story: a hero. Your hero is motivated to fight
+          forces of evil to protect the innocent, though each hero has a
+          personal reason for doing so. You do not have to be a pure beacon
+          of good. Heroes have flaws and are complex, like real people, but
+          your hero should be someone who is not afraid to battle monsters
+          for altruistic reasons. If you only want to play a money-grubbing
+          sellsword, the rules can do that, but you will likely be happier
+          playing another game.
+
+          You roleplay the hero you create. The rules often say "you" and
+          "your" for shorthand, and only separate you from your hero when
+          the difference matters.
+      - text: |
           A hero is built in ten steps. The order is a suggestion, not a
           rule. Some players start in the past with ancestry and culture;
           others start with the present, picking a career and a class first
@@ -69,6 +83,12 @@ pages:
             text: |
               If the heroes already know each other, build links between
               them with the other players. Prompts are on the Details page.
+      - type: callout
+        title: Character sheets
+        text: |
+          You will want a character sheet to fill in while you build. Free
+          printable sheets and other resources are at
+          https://mcdm.gg/DS-Resources.
       - type: links
         title: Where each choice lives
         items:
@@ -98,14 +118,26 @@ pages:
             text: |
               Many groups spend the first session making heroes together and
               talking about the campaign. The Director may cover:
-              - Safety tools, and which topics to avoid or embrace.
+              - Safety tools, and which topics to avoid or embrace. The MCDM
+                Tabletop Safety Toolkit (mcdm.gg/SafetyToolkit) has advice
+                for running a successful first session.
               - The world and the major story themes.
               - Options that are limited or rare in this campaign, such as no
                 psionic classes or very few memonek and time raiders. Ask
-                before you fall in love with a build.
-              - What each player hopes to experience.
-              - Making heroes, so backstories can tie together.
-              - A short opening encounter, if there is time.
+                before you fall in love with a build. A memonek or time
+                raider hero in a world where they are exceedingly rare is
+                likely to get a lot of questions from curious NPCs.
+              - What each player hopes to experience, from "I'd love to play
+                out some chase scenes" to "I want to explore themes of loss
+                and grief". These wishes are starting points for a
+                conversation. If not everyone is comfortable with a theme,
+                session zero is the time to reach a consensus.
+              - Making heroes. When a group builds together, they can tie
+                backstories together and plan a party that is strong both in
+                and out of combat.
+              - A short opening encounter, if there is time. Even a quick
+                tavern brawl with some cultists lets you see what the game
+                is about and raises anticipation for the next session.
           - title: Quick build
             text: |
               Every 1st-level option names a **Quick Build**: the most
@@ -416,10 +448,14 @@ pages:
             text: |
               No XP. Heroes gain a level when they reach a story milestone,
               such as defeating the villain of an adventure and foiling their
-              plan. Many Directors make the end of each adventure a milestone
-              and share the goals so players can work toward them. A milestone
-              can be met by violence, negotiation or any other way of thwarting
-              the plan.
+              plan, no matter how many obstacles they faced along the way.
+              Many Directors make the end of each adventure a milestone and
+              share the goals so players can work toward them and engage with
+              the prepared story. For example, in a campaign where the heroes
+              must face nine evil mages, each defeated mage could be a level.
+              Keep milestone goals flexible: defeating a mage could mean
+              stopping them with violence, negotiating until they stand down,
+              or anything else that thwarts their plans.
           - title: Director says so
             text: |
               No XP and no stated goals. The heroes gain a level whenever the
