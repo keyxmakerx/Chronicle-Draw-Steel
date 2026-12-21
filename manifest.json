@@ -580,7 +580,20 @@
           { "fields": ["stamina_max", "stamina_current"], "parts": [{ "step": "class", "property": "starting_stamina" }, { "step": "kit", "property": "stamina_bonus" }] },
           { "fields": ["winded"], "parts": [{ "step": "class", "property": "starting_stamina" }, { "step": "kit", "property": "stamina_bonus" }], "half": true },
           { "fields": ["recoveries", "recoveries_max"], "parts": [{ "step": "class", "property": "recoveries" }] }
-        ]
+        ],
+        "levels": {
+          "max": 10,
+          "parts": [
+            { "field": "stamina_max", "step": "class", "property": "stamina_per_level", "from": 2 },
+            { "field": "stamina_max", "step": "kit", "property": "stamina_bonus", "at": [4, 7, 10] }
+          ],
+          "feature_kinds": ["feature", "characteristic increase"],
+          "traits": [{ "step": "ancestry", "property": "purchased_traits" }],
+          "follow": [
+            { "field": "stamina_current", "of": "stamina_max" },
+            { "field": "winded", "of": "stamina_max", "half": true }
+          ]
+        }
       },
       "fields": [
         {
@@ -1897,7 +1910,8 @@
       "organization": "organization",
       "squads": ["minion"],
       "villains": ["leader", "solo"],
-      "villain_actions": 3
+      "villain_actions": 3,
+      "two_turns": ["solo"]
     },
     "respite": {
       "refill": [

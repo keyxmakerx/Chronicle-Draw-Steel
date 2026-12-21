@@ -296,7 +296,21 @@
         {
           "name": "Spark Off Your Skin",
           "cost": 2,
-          "description": "Your stone skin affords you potent protection. You have a +6 bonus to Stamina, and that bonus increases by 6 at 4th, 7th, and 10th levels."
+          "description": "Your stone skin affords you potent protection. You have a +6 bonus to Stamina, and that bonus increases by 6 at 4th, 7th, and 10th levels.",
+          "increases": [
+            {
+              "fields": [
+                "stamina_max"
+              ],
+              "by": 6,
+              "at": [
+                1,
+                4,
+                7,
+                10
+              ]
+            }
+          ]
         },
         {
           "name": "Stand Tough",
@@ -309,7 +323,7 @@
           "description": "You have a magic connection to the earth. When you spend 1 uninterrupted hour singing, you can reshape any unworked mundane stone within 3 squares. You can't destroy this stone, but you can move each square of it anywhere within 3 squares, piling it off to one side to dig a hole or building it up to create a wall."
         }
       ],
-      "purchased_traits_display": "Great Fortitude (cost: 2) — Your hearty constitution prevents you from losing strength. You can't be made weakened. · Grounded (cost: 1) — Your heavy stone body and connection to the earth make it difficult for others to move you. You have a +1 bonus to stability. · Spark Off Your Skin (cost: 2) — Your stone skin affords you potent protection. You have a +6 bonus to Stamina, and that bonus increases by 6 at 4th, 7th, and 10th levels. · Stand Tough (cost: 1) — Your body is made to withstand the blows of your enemies. Your Might score is treated as 1 higher for the purpose of resisting potencies, and you gain an edge on Might tests when called for to resist environmental effects or a creature's traits or abilities. · Stone Singer (cost: 1) — You have a magic connection to the earth. When you spend 1 uninterrupted hour singing, you can reshape any unworked mundane stone within 3 squares. You can't destroy this stone, but you can move each square of it anywhere within 3 squares, piling it off to one side to dig a hole or building it up to create a wall.",
+      "purchased_traits_display": "Great Fortitude (cost: 2) — Your hearty constitution prevents you from losing strength. You can't be made weakened. · Grounded (cost: 1) — Your heavy stone body and connection to the earth make it difficult for others to move you. You have a +1 bonus to stability. · Spark Off Your Skin (cost: 2; increases: fields: stamina_max; by: 6; at: 1, 4, 7, 10) — Your stone skin affords you potent protection. You have a +6 bonus to Stamina, and that bonus increases by 6 at 4th, 7th, and 10th levels. · Stand Tough (cost: 1) — Your body is made to withstand the blows of your enemies. Your Might score is treated as 1 higher for the purpose of resisting potencies, and you gain an edge on Might tests when called for to resist environmental effects or a creature's traits or abilities. · Stone Singer (cost: 1) — You have a magic connection to the earth. When you spend 1 uninterrupted hour singing, you can reshape any unworked mundane stone within 3 squares. You can't destroy this stone, but you can move each square of it anywhere within 3 squares, piling it off to one side to dig a hole or building it up to create a wall.",
       "custom_fields": [
         "description"
       ],
