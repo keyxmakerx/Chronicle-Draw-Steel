@@ -1963,6 +1963,8 @@
       "description": "Edit a creature's stat block in place, with your party, the encounter budget and completeness checks beside it. Figures follow Draw Steel's published formulas until you change them. On a Creature page, use Edit stat block instead; placed elsewhere, it builds a new creature.",
       "icon": "fa-dragon",
       "script_file": "widgets/monster-builder.js",
+      "on_sight": true,
+      "needs": ["rules-reference", "monster-engine", "monster-party", "statblock-renderer"],
       "config": [
         {
           "key": "entity_id",
@@ -1988,6 +1990,9 @@
       "description": "The creature's stat block, shown under the title of every Creature page, with Edit stat block and Publish for the director. Chronicle mounts it itself.",
       "icon": "fa-scroll",
       "script_file": "widgets/statblock-renderer.js",
+      "on_sight": true,
+      "needs": ["rules-reference", "monster-engine", "monster-party", "monster-builder"],
+      "loads_with": ["import-sheet-check", "homebrew-drawer"],
       "config": [
         {
           "key": "entity_id",
@@ -2007,6 +2012,8 @@
       "description": "Creatures from this campaign and the Draw Steel book: rows that open the stat block in place, roll buttons, hover cards and a reference tray",
       "icon": "fa-book-skull",
       "script_file": "widgets/bestiary-browser.js",
+      "on_sight": true,
+      "needs": ["rules-reference", "monster-engine", "monster-party", "monster-builder", "statblock-renderer"],
       "config": [
         {
           "key": "layout",
@@ -2040,6 +2047,9 @@
       "description": "Full Draw Steel character sheet for hero pages. Mounts on drawsteel-character pages and on any character-preset category, through the manifest's renderers.",
       "icon": "fa-shield-halved",
       "script_file": "widgets/character-sheet.js",
+      "on_sight": true,
+      "needs": ["rules-reference"],
+      "loads_with": ["homebrew-drawer"],
       "config": [
         {
           "key": "entity_id",
@@ -2059,6 +2069,8 @@
       "description": "The dynamic rulebook's editorial front page \u2014 hero Power Roll block, characteristic cards with fold-out wings, condition flap rows, and the Lich's Lair worked-scene hub. Best placed on a campaign dashboard or a dedicated 'Rules' page. Inside a Handbook page it shows only the Lich's Lair, as a pop-up book.",
       "icon": "fa-book-open",
       "script_file": "widgets/rulebook-frontpage.js",
+      "on_sight": true,
+      "needs": ["rulebook-fold-engine", "rulebook-example-player"],
       "config": [
         {
           "key": "campaign_id",
@@ -2073,6 +2085,7 @@
       "description": "Runs a Draw Steel negotiation on an NPC page: interest and patience, motivations and pitfalls, arguments and a log. Players see only what the GM chooses to show.",
       "icon": "fa-handshake",
       "script_file": "widgets/negotiation-tracker.js",
+      "on_sight": true,
       "config": [
         {
           "key": "entity_id",
@@ -2092,6 +2105,7 @@
       "description": "A pop-up book for the Handbook's Negotiation chapter: a cut-paper throne room where the reader picks who speaks and what they say, rolls, and watches the king's interest and patience move by the published rules (read from data/negotiation.json).",
       "icon": "fa-crown",
       "script_file": "widgets/negotiation-audience.js",
+      "on_sight": true,
       "config": [
         {
           "key": "campaign_id",
@@ -2106,6 +2120,7 @@
       "description": "The Handbook's Credits chapter: a cut-paper stage where the eleven classes in white masks take a bow, the MCDM team by role (read from data/credits.json), where to buy the books, the Creator License notice word for word, and a film-style credits roll over the whole window with pause and fast forward.",
       "icon": "fa-film",
       "script_file": "widgets/handbook-credits.js",
+      "on_sight": true,
       "config": [
         {
           "key": "campaign_id",
@@ -2121,6 +2136,7 @@
       "description": "Pop-up books for the Handbook's Classes chapter: a tile per class with its Heroic Resource, and for each class a cut-paper practice fight where the reader clicks the pieces and watches the resource rise and fall by that class's rules (read from data/class-fights.json).",
       "icon": "fa-hand-fist",
       "script_file": "widgets/class-fights.js",
+      "on_sight": true,
       "config": [
         {
           "key": "campaign_id",
@@ -2135,6 +2151,9 @@
       "description": "The Draw Steel budget panel inside Chronicle's encounter builder: the party's encounter strength, the EV spent against the published difficulty bands, the guideline checks and each initiative group's EV. Chronicle loads it itself; there is nothing to place.",
       "icon": "fa-scale-balanced",
       "script_file": "widgets/encounter-budget.js",
+      "on_sight": true,
+      "needs": ["monster-engine"],
+      "loads_with": ["encounters"],
       "host_mounted": true,
       "config": []
     }
@@ -2171,6 +2190,7 @@
       "name": "Rules References",
       "file": "widgets/reference-renderer.js",
       "entry_point": "DrawSteelRefRenderer",
+      "on_sight": true,
       "description": "Resolves {@category term} syntax to styled tooltips with Draw Steel rule definitions. Chronicle loads it as a global before the package's widgets."
     },
     {
@@ -2178,6 +2198,7 @@
       "name": "Monster Engine",
       "file": "widgets/monster-engine.js",
       "entry_point": "MonsterEngine",
+      "on_sight": true,
       "description": "Encounter math for the monster builder, evaluated through the DrawSteelFormulas section of monster-engine.js. Loaded as a global before widget scripts; no visible UI."
     },
     {
@@ -2185,6 +2206,7 @@
       "name": "Monster Party",
       "file": "widgets/monster-party.js",
       "entry_point": "MonsterParty",
+      "on_sight": true,
       "description": "Pure party read + PartyProfile derivation for the monster builder. Loaded as a global before widget scripts; no visible UI."
     },
     {
@@ -2192,6 +2214,7 @@
       "name": "Rulebook Fold Engine",
       "file": "widgets/rulebook-fold-engine.js",
       "entry_point": "RulebookFoldEngine",
+      "on_sight": true,
       "description": "Reusable, content-agnostic fold-interaction module (hinged wing / rotateX flap / FLIP reader takeover, with dismissal priority, viewport clamp, sibling dim, deal-in, face-down search, reduced-motion, plus glossary hover/tap cards). Loaded as a global before widget scripts; consumed by rulebook-frontpage. No visible UI of its own."
     },
     {
@@ -2199,6 +2222,7 @@
       "name": "Rulebook Example Player",
       "file": "widgets/rulebook-example-player.js",
       "entry_point": "RulebookExamplePlayer",
+      "on_sight": true,
       "description": "Reusable, content-agnostic staged-example player: character tokens slide in and glow, lines light one by one, the roll ticks its dice, settles, steps the math out with its why, and the tier stamps on; \u21bb replay; reduced-motion reveals instantly. Scripts are data (data/rulebook-examples.json). Loaded as a global before widget scripts; consumed by rulebook-frontpage. No visible UI of its own."
     }
   ]
