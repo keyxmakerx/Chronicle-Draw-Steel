@@ -59,9 +59,9 @@ pages:
           - It is rarely alone. Snipers come in numbers.
         stats:
           - label: Organization
-            value: Minion, encounter value 1
+            value: Minion, encounter value 3 for four
           - label: Stamina
-            value: 7 (winded at 3)
+            value: 3
           - label: Speed
             value: 5
           - label: Stability
@@ -71,7 +71,7 @@ pages:
           - label: Agility
             value: 1
           - label: Reason
-            value: 3
+            value: 2
           - label: Intuition
             value: 0
           - label: Presence
@@ -94,17 +94,17 @@ pages:
           - Flame and acid seem to give it pause.
         stats:
           - label: Organization
-            value: Elite, encounter value 32
+            value: Elite, encounter value 24
           - label: Stamina
-            value: 80 (winded at 40)
+            value: 140 (winded at 70)
           - label: Size
-            value: 2L
+            value: 2
           - label: Speed
             value: 5
           - label: Stability
             value: 2
           - label: Might
-            value: 4
+            value: 3
           - label: Agility
             value: 0
           - label: Reason
@@ -114,7 +114,7 @@ pages:
           - label: Presence
             value: 1
           - label: Free strike
-            value: 15 damage
+            value: 6 damage
           - label: Trait
             value: Regeneration, regains 10 Stamina at the start of each of its turns
           - label: Ability

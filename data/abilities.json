@@ -535,8 +535,8 @@
       "keywords_display": "Area, Magic",
       "distance": "2 aura",
       "target": "Each enemy in the area",
-      "effect": "Until the end of the encounter or until you are {@combat dying}, whenever a target uses an ability that costs Malice (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters)), they take holy damage equal to three times your Presence score. A target judged by you takes an extra 2d6 holy damage.",
-      "effect_display": "Until the end of the encounter or until you are dying, whenever a target uses an ability that costs Malice (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters)), they take holy damage equal to three times your Presence score. A target judged by you takes an extra 2d6 holy damage."
+      "effect": "Until the end of the encounter or until you are {@combat dying}, whenever a target uses an ability that costs Malice (see the Draw Steel Monsters book), they take holy damage equal to three times your Presence score. A target judged by you takes an extra 2d6 holy damage.",
+      "effect_display": "Until the end of the encounter or until you are dying, whenever a target uses an ability that costs Malice (see the Draw Steel Monsters book), they take holy damage equal to three times your Presence score. A target judged by you takes an extra 2d6 holy damage."
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4872,8 +4872,8 @@
       "distance": "5 cube within 10",
       "target": "Each enemy in the area",
       "power_roll": "Reason",
-      "tier1": "7 fire damage; the Director loses 2 Malice (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters))",
-      "tier1_display": "7 fire damage; the Director loses 2 Malice (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters))",
+      "tier1": "7 fire damage; the Director loses 2 Malice (see the Draw Steel Monsters book)",
+      "tier1_display": "7 fire damage; the Director loses 2 Malice (see the Draw Steel Monsters book)",
       "tier2": "10 fire damage; the Director loses 3 Malice",
       "tier2_display": "10 fire damage; the Director loses 3 Malice",
       "tier3": "15 fire damage; the Director loses 4 Malice",
@@ -7848,8 +7848,8 @@
   {
     "slug": "kit-raiders-awe",
     "name": "Raider's Awe",
-    "summary": "You execute a brutal strike that leaves your foe reeling. (Previously known as \"Shock and Awe\")",
-    "description": "You execute a brutal strike that leaves your foe reeling. (Previously known as \"Shock and Awe\")",
+    "summary": "You execute a brutal strike that leaves your foe reeling.",
+    "description": "You execute a brutal strike that leaves your foe reeling.",
     "properties": {
       "category": "kit",
       "type": "signature",
@@ -11358,8 +11358,8 @@
       "keywords": [],
       "distance": "Self",
       "target": "Self",
-      "effect": "You gain 6 {@resource surge|surges}. Until the end of the encounter or until you are {@combat dying}, whenever the Director spends Malice (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters)), choose yourself or one ally within 10 squares. The chosen character gains 2 of their Heroic Resource.",
-      "effect_display": "You gain 6 surges. Until the end of the encounter or until you are dying, whenever the Director spends Malice (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters)), choose yourself or one ally within 10 squares. The chosen character gains 2 of their Heroic Resource.",
+      "effect": "You gain 6 {@resource surge|surges}. Until the end of the encounter or until you are {@combat dying}, whenever the Director spends Malice (see the Draw Steel Monsters book), choose yourself or one ally within 10 squares. The chosen character gains 2 of their Heroic Resource.",
+      "effect_display": "You gain 6 surges. Until the end of the encounter or until you are dying, whenever the Director spends Malice (see the Draw Steel Monsters book), choose yourself or one ally within 10 squares. The chosen character gains 2 of their Heroic Resource.",
       "details_display": "subclass — Mastermind"
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
@@ -12696,8 +12696,8 @@
       "tier2_display": "14 + P damage; P < AVERAGE, weakened (save ends)",
       "tier3": "20 + P damage; P < STRONG, {@condition weakened} and {@condition slowed} ({@duration save-ends|save ends})",
       "tier3_display": "20 + P damage; P < STRONG, weakened and slowed (save ends)",
-      "effect": "This ability gains an {@combat edge} against a target with a soul (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters)). After you make the {@combat power-roll|power roll}, you or one ally within distance have a double {@combat edge} on the next {@combat power-roll|power roll} you make before the end of the encounter.",
-      "effect_display": "This ability gains an edge against a target with a soul (see [Draw Steel: Monsters](https://mcdm.gg/DS-Monsters)). After you make the power roll, you or one ally within distance have a double edge on the next power roll you make before the end of the encounter.",
+      "effect": "This ability gains an {@combat edge} against a target with a soul (see the Draw Steel Monsters book). After you make the {@combat power-roll|power roll}, you or one ally within distance have a double {@combat edge} on the next {@combat power-roll|power roll} you make before the end of the encounter.",
+      "effect_display": "This ability gains an edge against a target with a soul (see the Draw Steel Monsters book). After you make the power roll, you or one ally within distance have a double edge on the next power roll you make before the end of the encounter.",
       "strained": "You feel dispirited until you finish a respite. If you obtain a tier 3 outcome on the {@combat power-roll|power roll}, you and the target each have {@resource damage-weakness|damage weakness} 5 ({@duration save-ends|save ends}).",
       "details_display": "strained — You feel dispirited until you finish a respite. If you obtain a tier 3 outcome on the power roll, you and the target each have damage weakness 5 (save ends)."
     },
@@ -13065,7 +13065,7 @@
       ],
       "keywords_display": "Area, Psionic, Ranged, Telekinesis",
       "distance": "4 cube within 10",
-      "target": "Each creature and object in the area",
+      "target": "Each enemy and object in the area",
       "power_roll": "Reason",
       "tier1": "6 damage; vertical {@movement pull} 5 toward the center of the area",
       "tier1_display": "6 damage; vertical pull 5 toward the center of the area",

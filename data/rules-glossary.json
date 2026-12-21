@@ -177,7 +177,7 @@
     "slug": "free-strike",
     "name": "Free Strike",
     "summary": "A creature's basic attack, most often made on someone else's turn when a rule allows it.",
-    "description": "A quick, automatic attack a creature can make outside their turn. Typically triggered by an enemy moving out of reach or as part of certain abilities.",
+    "description": "The simplest attack any creature can make. It is most often made on another creature's turn, when a rule allows it, such as when an enemy moves away without shifting. It can also be made as a main action. Heroes make a power roll for theirs; a Director's creature deals the free strike damage in its stat block instead of rolling.",
     "properties": {
       "category": "action"
     }
@@ -548,7 +548,7 @@
     "slug": "minion",
     "name": "Minion",
     "summary": "A weak solo creature that fights in a squad — the squad shares one Stamina pool and loses a minion each time it drops by that much.",
-    "description": "A minion is weak on its own but dangerous in numbers. A squad of minions shares a single Stamina pool: each time damage empties one minion's worth of that pool, one minion in the squad falls, so a single big hit can carry on and drop more than one. Minions never take conditions that would only slow them down, and a minion's listed encounter value covers a small group of them, not one.",
+    "description": "A minion is weak on its own but dangerous in numbers. A squad of minions shares a single Stamina pool: each time damage empties one minion's worth of that pool, one minion in the squad falls, so a single big hit can carry on and drop more than one. Minions can't be winded, regain Stamina or gain temporary Stamina in battle, and a minion's listed encounter value covers four of them, not one.",
     "properties": {
       "category": "combat"
     },
@@ -558,7 +558,7 @@
     "slug": "captain",
     "name": "Captain",
     "summary": "A stronger creature leading a squad of minions — the minions fight harder while their captain is still standing.",
-    "description": "A captain is a sturdier creature placed in charge of a squad of minions. While their captain is alive and near them, the squad's minions fight noticeably harder — the exact bonus is the captain's own trait. Taking the captain down (or moving the squad out of its reach) is usually the fastest way to blunt the whole squad at once.",
+    "description": "A captain is a creature that isn't a minion or a mount, attached to a squad of minions that can understand it. While the squad has a captain, each minion gains the \"With Captain\" benefit on its own stat block, however far away the captain is. The captain acts on the squad's turn and keeps its own Stamina. If the captain falls, another ally can take over at the start of the next round.",
     "properties": {
       "category": "combat"
     },
@@ -577,8 +577,8 @@
   {
     "slug": "victories",
     "name": "Victories",
-    "summary": "A running tally of the fights a party has come through — spent on a respite for lasting rewards.",
-    "description": "Victories are a running tally of the notable fights and challenges a party has come through. They build up across a session and are spent when the party takes a respite, where they convert into Experience Points the party can use for lasting rewards between adventures. They aren't a resource spent mid-combat.",
+    "summary": "A running tally of the challenges a hero has overcome, turned into Experience at a respite.",
+    "description": "Victories count the fights and other challenges a hero has come through since their last respite. They aren't spent in combat, but they make a hero stronger: a hero starts each fight with Heroic Resource equal to their Victories, and the Director starts with Malice equal to the heroes' average. When a respite ends, they turn into Experience.",
     "properties": {
       "category": "resource"
     },

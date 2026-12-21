@@ -1821,14 +1821,14 @@
       "distance": "Ranged 10",
       "target": "Two creatures or objects",
       "power_roll": "2d10 + 3",
-      "tier1": "2 damage; vertical {@movement slide} 2",
-      "tier1_display": "2 damage; vertical slide 2",
-      "tier2": "3 damage; vertical {@movement slide} 4",
-      "tier2_display": "3 damage; vertical slide 4",
-      "tier3": "4 damage; vertical {@movement slide} 6; if this movement brings the target into contact with the ceiling, they are {@condition restrained} ({@duration save-ends|save ends}).",
-      "tier3_display": "4 damage; vertical slide 6; if this movement brings the target into contact with the ceiling, they are restrained (save ends).",
-      "effect": "The cryptic makes an initial power roll that calls down stone pillars from the ceiling. The cryptic then makes a second power roll that raises stone pillars from the floor (📏 Ranged 10 | 🎯 Two creatures or objects on the ground)",
-      "effect_display": "The cryptic makes an initial power roll that calls down stone pillars from the ceiling. The cryptic then makes a second power roll that raises stone pillars from the floor (📏 Ranged 10 | 🎯 Two creatures or objects on the ground)",
+      "tier1": "5 damage; {@condition prone}; M < 1 {@condition restrained} ({@duration save-ends|save ends})",
+      "tier1_display": "5 damage; prone; M < 1 restrained (save ends)",
+      "tier2": "9 damage; {@condition prone}; M < 2 {@condition restrained} ({@duration save-ends|save ends})",
+      "tier2_display": "9 damage; prone; M < 2 restrained (save ends)",
+      "tier3": "12 damage; {@condition prone}; M < 3 {@condition restrained} ({@duration save-ends|save ends})",
+      "tier3_display": "12 damage; prone; M < 3 restrained (save ends)",
+      "effect": "The cryptic makes an initial power roll that calls down stone pillars from the ceiling. The cryptic then makes a second power roll (2d10 + 3) that raises stone pillars from the floor (Ranged 10, two creatures or objects on the ground). Second roll, on an 11 or lower: 2 damage; vertical {@movement slide} 2. On a 12 to 16: 3 damage; vertical {@movement slide} 4. On a 17 or higher: 4 damage; vertical {@movement slide} 6; if this movement brings the target into contact with the ceiling, they are {@condition restrained} ({@duration save-ends|save ends}).",
+      "effect_display": "The cryptic makes an initial power roll that calls down stone pillars from the ceiling. The cryptic then makes a second power roll (2d10 + 3) that raises stone pillars from the floor (Ranged 10, two creatures or objects on the ground). Second roll, on an 11 or lower: 2 damage; vertical slide 2. On a 12 to 16: 3 damage; vertical slide 4. On a 17 or higher: 4 damage; vertical slide 6; if this movement brings the target into contact with the ceiling, they are restrained (save ends).",
       "villain_action_order": "ultimate",
       "organizations": [
         "solo"
@@ -5654,8 +5654,8 @@
       "keywords": [],
       "distance": "Self",
       "target": "Self",
-      "effect": "The zephyr flies up to their speed. If they don't end this movment on solid ground, they are prone.",
-      "effect_display": "The zephyr flies up to their speed. If they don't end this movment on solid ground, they are prone.",
+      "effect": "The zephyr flies up to their speed. If they don't end this movement on solid ground, they are prone.",
+      "effect_display": "The zephyr flies up to their speed. If they don't end this movement on solid ground, they are prone.",
       "organizations": [
         "platoon"
       ],
@@ -7916,8 +7916,8 @@
       "tier2_display": "13 damage; the target gains 4 rage",
       "tier3": "16 damage; the target gains 5 rage",
       "tier3_display": "16 damage; the target gains 5 rage",
-      "effect": "2 Malice: If the target has P < 0, they are afflicted with lycanthpy. Each time the target is unaffected by the potency effect, the potency increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the Find a Cure downtime project in \"Draw Steel: Heroes\" to end this effect.",
-      "effect_display": "2 Malice: If the target has P < 0, they are afflicted with lycanthpy. Each time the target is unaffected by the potency effect, the potency increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the Find a Cure downtime project in \"Draw Steel: Heroes\" to end this effect.",
+      "effect": "2 Malice: If the target has P < 0, they are afflicted with lycanthropy. Each time the target is unaffected by the potency effect, the potency increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the Find a Cure downtime project in \"Draw Steel: Heroes\" to end this effect.",
+      "effect_display": "2 Malice: If the target has P < 0, they are afflicted with lycanthropy. Each time the target is unaffected by the potency effect, the potency increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the Find a Cure downtime project in \"Draw Steel: Heroes\" to end this effect.",
       "organizations": [
         "solo"
       ],
@@ -9232,8 +9232,8 @@
     "description": "From the wodenelg in the Monsters book.",
     "properties": {
       "type": "trait",
-      "effect": "The wodenelg ignores difficult terrain and doesn't provoke oppotunity attacks by moving.",
-      "effect_display": "The wodenelg ignores difficult terrain and doesn't provoke oppotunity attacks by moving.",
+      "effect": "The wodenelg ignores difficult terrain and doesn't provoke opportunity attacks by moving.",
+      "effect_display": "The wodenelg ignores difficult terrain and doesn't provoke opportunity attacks by moving.",
       "organizations": [
         "platoon"
       ],
@@ -15582,14 +15582,14 @@
       "distance": "5 burst",
       "target": "Each creature in the area",
       "power_roll": "2d10 + 3",
-      "tier1": "The hag makes the power roll for all pastries.",
-      "tier1_display": "The hag makes the power roll for all pastries.",
-      "tier2": "The pastry is not removed.",
-      "tier2_display": "The pastry is not removed.",
-      "tier3": "The pastry is removed and can no longer explode.",
-      "tier3_display": "The pastry is removed and can no longer explode.",
-      "effect": "The hag attaches an ornate explosive pastry to each target who has A < 2. At the end of the round, the hag makes one power roll against each creature with a pastry attached to them. Special: A creature wearing a pastry or adjacent to a creature wearing a pastry can attempt an Agility test to remove the pastry as a maneuver.",
-      "effect_display": "The hag attaches an ornate explosive pastry to each target who has A < 2. At the end of the round, the hag makes one power roll against each creature with a pastry attached to them. Special: A creature wearing a pastry or adjacent to a creature wearing a pastry can attempt an Agility test to remove the pastry as a maneuver.",
+      "tier1": "6 poison damage",
+      "tier1_display": "6 poison damage",
+      "tier2": "10 poison damage",
+      "tier2_display": "10 poison damage",
+      "tier3": "13 poison damage",
+      "tier3_display": "13 poison damage",
+      "effect": "The hag attaches an ornate explosive pastry to each target who has A < 2. At the end of the round, the hag makes one power roll against each creature with a pastry attached to them. Special: A creature wearing a pastry or adjacent to a creature wearing a pastry can attempt an Agility test to remove the pastry as a maneuver. On an 11 or lower: the hag makes the power roll for all pastries. On a 12 to 16: the pastry is not removed. On a 17 or higher: the pastry is removed and can no longer explode.",
+      "effect_display": "The hag attaches an ornate explosive pastry to each target who has A < 2. At the end of the round, the hag makes one power roll against each creature with a pastry attached to them. Special: A creature wearing a pastry or adjacent to a creature wearing a pastry can attempt an Agility test to remove the pastry as a maneuver. On an 11 or lower: the hag makes the power roll for all pastries. On a 12 to 16: the pastry is not removed. On a 17 or higher: the pastry is removed and can no longer explode.",
       "villain_action_order": "opener",
       "organizations": [
         "solo"
@@ -17864,14 +17864,14 @@
       "distance": "Ranged 10",
       "target": "One creature or object",
       "power_roll": "2d10 + 2",
-      "tier1": "No effect.",
-      "tier1_display": "No effect.",
-      "tier2": "The detonator is disarmed and destroyed.",
-      "tier2_display": "The detonator is disarmed and destroyed.",
-      "tier3": "The creature can attach the detonator to another creature or object within 5 squares of them.",
-      "tier3_display": "The creature can attach the detonator to another creature or object within 5 squares of them.",
-      "effect": "A detonator attaches to the target. At the end of each round, roll a die. On an odd result, the detonator explodes, triggering the following power roll. Special: A creature adjacent to the target can attempt an Agility test as a maneuver to remove the detonator.",
-      "effect_display": "A detonator attaches to the target. At the end of each round, roll a die. On an odd result, the detonator explodes, triggering the following power roll. Special: A creature adjacent to the target can attempt an Agility test as a maneuver to remove the detonator.",
+      "tier1": "4 acid damage; M < 0 {@condition bleeding} ({@duration save-ends|save ends})",
+      "tier1_display": "4 acid damage; M < 0 bleeding (save ends)",
+      "tier2": "6 acid damage; M < 1 {@condition bleeding} ({@duration save-ends|save ends})",
+      "tier2_display": "6 acid damage; M < 1 bleeding (save ends)",
+      "tier3": "10 acid damage; M < 2 {@condition bleeding} ({@duration save-ends|save ends})",
+      "tier3_display": "10 acid damage; M < 2 bleeding (save ends)",
+      "effect": "A detonator attaches to the target. At the end of each round, roll a die. On an odd result, the detonator explodes, triggering the following power roll. Special: A creature adjacent to the target can attempt an Agility test as a maneuver to remove the detonator. On an 11 or lower: no effect. On a 12 to 16: the detonator is disarmed and destroyed. On a 17 or higher: the creature can attach the detonator to another creature or object within 5 squares of them.",
+      "effect_display": "A detonator attaches to the target. At the end of each round, roll a die. On an odd result, the detonator explodes, triggering the following power roll. Special: A creature adjacent to the target can attempt an Agility test as a maneuver to remove the detonator. On an 11 or lower: no effect. On a 12 to 16: the detonator is disarmed and destroyed. On a 17 or higher: the creature can attach the detonator to another creature or object within 5 squares of them.",
       "organizations": [
         "horde"
       ],
@@ -25090,8 +25090,8 @@
       "keywords": [],
       "distance": "Self",
       "target": "Self",
-      "effect": "The hulking brain shifts up to 4 squares, ignoring difficu terrain.",
-      "effect_display": "The hulking brain shifts up to 4 squares, ignoring difficu terrain.",
+      "effect": "The hulking brain shifts up to 4 squares, ignoring difficult terrain.",
+      "effect_display": "The hulking brain shifts up to 4 squares, ignoring difficult terrain.",
       "organizations": [
         "elite"
       ],
@@ -27669,8 +27669,8 @@
       "tier2_display": "18 damage; M < 3 restrained (save ends) and prone",
       "tier3": "22 damage; prone; M < 4 {@condition restrained} ({@duration save-ends|save ends})",
       "tier3_display": "22 damage; prone; M < 4 restrained (save ends)",
-      "effect": "In suitably soft ground, a target restrained this way is etrenched in a 1-square-deep hole.",
-      "effect_display": "In suitably soft ground, a target restrained this way is etrenched in a 1-square-deep hole.",
+      "effect": "In suitably soft ground, a target restrained this way is entrenched in a 1-square-deep hole.",
+      "effect_display": "In suitably soft ground, a target restrained this way is entrenched in a 1-square-deep hole.",
       "organizations": [
         "elite"
       ],
@@ -36863,8 +36863,8 @@
     "description": "From the troll glutton in the Monsters book.",
     "properties": {
       "type": "trait",
-      "effect": "Once per turn, the glutton can use the Charge main actionas a free maneuver if they target a winded creature.",
-      "effect_display": "Once per turn, the glutton can use the Charge main actionas a free maneuver if they target a winded creature.",
+      "effect": "Once per turn, the glutton can use the Charge main action as a free maneuver if they target a winded creature.",
+      "effect_display": "Once per turn, the glutton can use the Charge main action as a free maneuver if they target a winded creature.",
       "organizations": [
         "elite"
       ],

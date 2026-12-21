@@ -346,7 +346,7 @@ pages:
             text: One size smaller than 1L.
           - title: 1L
             summary: Hakaan
-            text: Four sizes smaller than size 2.
+            text: One size smaller than size 2.
           - title: Size 2
             summary: Ogre
             text: Occupies a 2 by 2 by 2 space.
@@ -487,7 +487,7 @@ pages:
           - 'Judgment''s Hammer, tier 2: 8 holy damage; A < 1, prone. The player writes the number in on the sheet.'
           - 'Target: a bandit with Agility 0. The damage lands.'
           - 'Is 0 less than 1? Yes, so the bandit is knocked prone. A bandit with Agility 1 would have stayed standing.'
-          - 'At tier 1 the effect would be A < 0, which nobody beats, so there is no extra effect at all.'
+          - 'At tier 1 the effect would be A < 0. This bandit has 0, so nothing extra happens. A target with Agility -1 or lower would be affected.'
       - type: flaps
         items:
           - title: Adjusting potencies

@@ -3973,7 +3973,7 @@
       return (typeof v === 'number') ? (v >= 0 ? '+' + v : String(v)) : '–';
     }).join(' · ') : '';
     var en = glossaryEntry('free-strike');
-    var body = '<p class="sx-eff">' + (en && en.description ? refText(en.description) : 'A quick, automatic attack you can make outside your turn.') + '</p>' +
+    var body = '<p class="sx-eff">' + (en && en.description ? refText(en.description) : 'The simplest weapon attack, most often made on someone else\u2019s turn when a rule allows it.') + '</p>' +
       (bonus ? '<p class="sx-eff ds-muted">Damage bonus from your kit at each tier: ' + esc(bonus) + '.</p>' : '');
     return { name: set[0] + ' free strike', dist: set[2], bonus: bonus, body: body };
   }
