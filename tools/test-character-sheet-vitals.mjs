@@ -74,6 +74,23 @@ test('Stamina offers Damage and Heal; Recoveries offers a spend that heals a thi
   assert.ok(!/data-cs-vt-hit/.test(cs.vtPopHtml(owner, 'surges')));
 });
 
+test('temporary Stamina is a second colour on the bar with its number under it, and nothing at all when there is none', () => {
+  const at = (extra) => ({ ...owner, fields: { ...FIELDS, stamina_max: 80, stamina_current: 40, ...extra } });
+  const some = cs.pTurn(at({ stamina_temporary: 10 }));
+  assert.match(some, /<b class="t" style="left:50%;width:12\.5%"><\/b>/, 'it starts where the hero\u2019s own Stamina ends');
+  assert.match(some, /data-vt-tmp>10 temporary</);
+  for (const none of [{}, { stamina_temporary: 0 }]) {
+    const h = cs.pTurn(at(none));
+    assert.match(h, /<b class="t"[^>]* hidden>/);
+    assert.match(h, /data-vt-tmp hidden>/);
+    assert.match(h, /class="sh-bar"[^>]*><span style="width:50%">/, 'the bar is as before');
+  }
+  const full = cs.pTurn(at({ stamina_current: 80, stamina_temporary: 20 }));
+  assert.match(full, /<span style="width:80%"><\/span><b class="t" style="left:80%;width:20%"><\/b><i class="w" style="left:40%">/, 'at full Stamina the whole bar makes room');
+  const theirs = cs.pTurn({ ...at({ stamina_temporary: 10 }), isOwner: false });
+  assert.match(theirs, /data-vt-tmp>10 temporary</, 'everyone who sees the bar sees it');
+});
+
 // ---- In a browser ----
 function findBrowser() {
   let pw = null;
@@ -401,6 +418,47 @@ test('in a browser: when the first of two quick hits fails, Undo of the second g
     await p.click('[data-cs-vt-undo]');
     await p.waitForFunction(() => window.PUTS.length === 3);
     assert.deepEqual((await puts(p))[2], { stamina_current: 19 }, 'the failed 5 damage is not put back as if it had been saved');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('in a browser: temporary Stamina is set in its box, Damage uses it up first, and Undo puts both back', { skip }, async () => {
+  const browser = await B.pw.chromium.launch({ executablePath: B.chrome, args: ['--no-sandbox'] });
+  try {
+    const { p, errors } = await mountAt(browser, 1000, true);
+    const line = () => vis(p, '[data-vt-tmp]').textContent();
+    assert.equal(await p.locator('[data-vt-tmp]').filter({ visible: true }).count(), 0, 'nothing shows until there is some');
+    await vis(p, '[data-cs-vt="stamina"]').click();
+    await p.fill('[data-cs-vt-tmp]', '10');
+    await p.keyboard.press('Enter');
+    await p.waitForFunction(() => window.PUTS.length === 1);
+    assert.deepEqual((await puts(p))[0], { stamina_temporary: 10 });
+    assert.equal(await line(), '10 temporary');
+
+    const hit = async (n, saves) => { await p.fill('[data-cs-vt-amt]', String(n)); await p.click('[data-cs-vt-hit="-1"]'); await p.waitForFunction((c) => window.PUTS.length === c, saves); return (await puts(p))[saves - 1]; };
+    assert.deepEqual(await hit(6, 2), { stamina_temporary: 4 }, 'the hero\u2019s own Stamina is untouched');
+    assert.equal(await line(), '4 temporary');
+    assert.deepEqual(await hit(7, 3), { stamina_temporary: 0, stamina_current: 16 }, 'what is left over comes off the hero');
+    assert.equal(await p.locator('[data-vt-tmp]').filter({ visible: true }).count(), 0);
+    assert.match(await p.textContent('.sh-vt-msg'), /Took 7 damage, 4 of it temporary\. Stamina is 16\./);
+    await p.click('[data-cs-vt-undo]');
+    await p.waitForFunction(() => window.PUTS.length === 4);
+    assert.deepEqual((await puts(p))[3], { stamina_temporary: 4, stamina_current: 19 });
+
+    await p.fill('[data-cs-vt-amt]', '3');
+    await p.click('[data-cs-vt-hit="1"]');
+    await p.waitForFunction(() => window.PUTS.length === 5);
+    assert.deepEqual((await puts(p))[4], { stamina_current: 22 }, 'healing leaves temporary Stamina alone');
+
+    await p.fill('[data-cs-vt-tmp]', '9');
+    assert.deepEqual(await hit(2, 6), { stamina_temporary: 7 }, 'an amount typed but not saved yet counts');
+    await p.fill('[data-cs-vt-tmp]', '-3');
+    await p.locator('[data-cs-vt-tmp]').press('Enter');
+    assert.match(await p.textContent('.sh-vt-msg'), /0 or more/);
+    await p.fill('[data-cs-vt-tmp]', '3');
+    await p.click('#away');
+    await p.waitForFunction(() => window.PUTS.length === 7);
+    assert.deepEqual((await puts(p))[6], { stamina_temporary: 3 }, 'a press outside saves what was typed');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
