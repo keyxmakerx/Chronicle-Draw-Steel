@@ -44,7 +44,7 @@ const ROLES = [
 
 for (const draw of [
   { name: 'band', html: (d) => cs.rIdentity({}, d) },
-  { name: 'paper sheet', html: (d) => cs.paperSheetHtml(d).match(/<header class="sh-top">([^]*?)<\/header>/)[1] },
+  { name: 'paper sheet', html: (d) => cs.paperSheetHtml(d).match(/<header class="sh-top[^"]*">([^]*?)<\/header>/)[1] },
 ]) {
   for (const r of ROLES) {
     test(`${draw.name}, ${r.who}: what a portrait click does`, () => {
@@ -76,7 +76,7 @@ for (const draw of [
 // Editor tab on the portrait and no menu, no change-picture words.
 for (const draw of [
   { name: 'band', html: (d) => cs.rIdentity({}, d) },
-  { name: 'paper sheet', html: (d) => cs.paperSheetHtml(d).match(/<header class="sh-top">([^]*?)<\/header>/)[1] },
+  { name: 'paper sheet', html: (d) => cs.paperSheetHtml(d).match(/<header class="sh-top[^"]*">([^]*?)<\/header>/)[1] },
 ]) {
   for (const r of ROLES) {
     for (const stage of [true, false]) {
@@ -101,10 +101,10 @@ for (const draw of [
             assert.ok(!/role="button"/.test(portrait), 'the picture itself is no longer a control');
           }
           if (draw.name === 'paper sheet') {
-            // The narrow sheet hides the portrait, so its quiet word is the way in.
+            // The paper styles draw no portrait, so their quiet word is the way in.
             const whole = cs.paperSheetHtml(data);
-            assert.equal(/<button[^>]*class="sh-idpick sh-fq" data-cs-hero-editor[^>]*>Editor<\/button>/.test(whole), editor, 'narrow: the Editor word');
-            assert.equal(/class="sh-idpick sh-fq" data-cs-change-image/.test(whole), !editor && r.canChangeImage, 'narrow: Change picture only without the Editor');
+            assert.equal(/<button[^>]*class="sh-idpick sh-fq" data-cs-hero-editor[^>]*>Editor<\/button>/.test(whole), editor, 'paper styles: the Editor word');
+            assert.equal(/class="sh-idpick sh-fq" data-cs-change-image/.test(whole), !editor && r.canChangeImage, 'paper styles: Change picture only without the Editor');
           }
           const none = draw.html(Object.assign({}, data, { imagePath: '' }));
           assert.ok(!/cs-edtab/.test(none), 'no picture: no Editor tab');
@@ -114,3 +114,37 @@ for (const draw of [
     }
   }
 }
+
+// Drawn in a real Chromium, because what shows is decided by container
+// queries; skips when playwright is missing.
+let pw = null;
+try { pw = require('playwright'); } catch (e) { /* skipped below */ }
+
+test('the quiet look shows the portrait and its Editor tab at every width', { skip: !pw && 'playwright not installed' }, async (t) => {
+  const C = globalThis.window.Chronicle, before = { stage: C.heroStage, motion: C.sheetMotion };
+  C.heroStage = { open() {} };
+  C.sheetMotion = {};
+  const browser = await pw.chromium.launch();
+  t.after(async () => { C.heroStage = before.stage; C.sheetMotion = before.motion; await browser.close(); });
+  const own = { name: 'Bren', canChangeImage: true, campaignId: 'c1', entityId: 'e1', imagePath: MEDIA, fields: { class: 'Elementalist', subclass: 'Fire', level: 1 } };
+  const viewer = Object.assign({}, own, { canChangeImage: false });
+  const noArt = (d) => Object.assign({}, d, { imagePath: '' });
+  const page = await browser.newPage();
+  const see = async (data, width, style) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.setContent('<style>body{margin:0}' + cs.dashCss().join('\n') + '</style>' + cs.paperSheetHtml(data).replace('data-sheet>', `data-sheet data-sheet-style="${style || 'modern'}">`));
+    return page.evaluate(() => {
+      const shown = (s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).length;
+      const box = document.querySelector('.sh-top .sh-port').getBoundingClientRect();
+      return { frame: box.width >= 100 && box.height >= 100, tab: shown('.cs-edtab'), word: shown('.sh-idpick[data-cs-hero-editor]') };
+    });
+  };
+  for (const w of [360, 390, 768, 819, 820, 1360]) {
+    assert.deepEqual(await see(own, w), { frame: true, tab: 1, word: 0 }, `the owner at ${w}px`);
+    assert.equal((await see(viewer, w)).frame, true, `another player at ${w}px`);
+  }
+  assert.equal((await see(noArt(own), 390)).frame, true, 'no picture: whoever may add one gets the frame to press');
+  assert.equal((await see(noArt(viewer), 390)).frame, false, 'no picture: nobody else gets an empty frame on a phone');
+  const paper = await see(own, 390, 'parchment');
+  assert.deepEqual([paper.frame, paper.word], [false, 1], 'a paper style keeps its face, with the word as the way in');
+});

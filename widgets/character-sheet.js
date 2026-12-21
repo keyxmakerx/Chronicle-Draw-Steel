@@ -3610,8 +3610,8 @@
       return '<div><dt>' + s.label + '</dt><dd>' + pOrigin(data, s, canPick) + '</dd></div>';
     }).join('') + '</dl>' : '';
 
-    // The narrow sheet hides the portrait, so its Editor tab can't be the way
-    // in there: the quiet word opens the Editor instead of the picker.
+    // The paper styles draw no portrait, so its Editor tab can't be the way in
+    // there: the quiet word opens the Editor instead of the picker.
     var edHere = portraitSrc(data) && editorReady(data);
     var chip = edHere
       ? '<button type="button" class="sh-idpick sh-fq" data-cs-hero-editor aria-label="' + escAttr('Open the editor for ' + (data.name || 'this hero') + ': token, picture and effects') + '">Editor</button>'
@@ -4162,10 +4162,9 @@
   // and name, one row of number boxes, skills, languages and the kit in a
   // narrow column, and one tabbed area for abilities, features, equipment and
   // story. Its pieces (sh-dq) are in the markup for every style and width and
-  // only the quiet look's CSS on a sheet 820px or wider shows them; the parts
-  // they replace there are marked sh-fq. So a phone, a narrow column and every
-  // paper style draw the sheet they always did, and a style changed in the
-  // Customizer needs no redraw.
+  // only the quiet look's CSS on a sheet 820px or wider shows them (a narrower
+  // one shows the portrait alone); the parts they replace there are marked
+  // sh-fq. A style changed in the Customizer needs no redraw.
 
   var DASH_CHARS = ['might', 'agility', 'reason', 'intuition', 'presence'];
   var dashSeq = 0;
@@ -4275,6 +4274,9 @@
 
   function dashSignal(n) { return (typeof n === 'number') ? signedStat(n) : esc(String(n)); }
 
+  // The quiet look shows the portrait at every width. On a narrow sheet an
+  // empty frame is left out for a viewer who can't add a picture (has-port),
+  // since it would only push the stats further down.
   function dashPortrait(data) {
     var name = data.name || 'Unnamed Hero';
     var src = portraitSrc(data);
@@ -7210,7 +7212,7 @@
     }).join('');
     var uid = ++dashSeq;
     var sheet = '<article class="paper sh-sheet" aria-label="' + escAttr(name + "'s sheet") + '">' +
-      pHead(data) + '<header class="sh-top">' + dashPortrait(data) + pIdentity(data) + '</header>' +
+      pHead(data) + '<header class="sh-top' + (portraitSrc(data) || data.canChangeImage ? ' has-port' : '') + '">' + dashPortrait(data) + pIdentity(data) + '</header>' +
       pChanges(data) + dashPin(data) + dashBoxes(data) + pTurn(data) +
       '<div class="sh-dgrid"><aside class="sh-drail sh-dq" aria-label="Skills, languages and kit" data-cs-drail>' + dashRailInner(data) + '</aside>' +
       '<div class="sh-dmain" data-cs-dmain data-dtab="abilities">' + dashUnder(data) + dashTabs(data, uid) +
@@ -9092,6 +9094,25 @@
       '[data-sheet] .sh-dq { display:none; }',
       '[data-sheet] :is(.sh-top,.sh-dgrid,.sh-dmain) { display:contents; }',
       'Q .sh-sheet { container:shdash / inline-size; }',
+      // A phone or narrow column: the portrait stands at the left with the class
+      // line beside it, and the rest of the identity runs full width below.
+      // The Editor tab on it replaces the quiet word under the traits.
+      '@container shdash (max-width:819.98px) {',
+      '  Q .sh-top.has-port { position:relative;display:flex;flex-direction:column;gap:8px; }',
+      '  Q .sh-top.has-port > .sh-id { order:1; }',
+      '  Q .sh-top.has-port > .cs-notoken-under { order:2; }',
+      '  Q .has-port .cs-notoken-line { max-width:none;margin:0; }',
+      '  Q .has-port > .sh-dport { display:block;position:absolute;z-index:1;top:0;left:0;width:104px;height:104px;border-radius:var(--shape-r-panel,12px);background:var(--paper-under); }',
+      '  Q .has-port .sh-idwho { box-sizing:border-box;min-height:104px;padding-left:120px;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:flex-start;font-size:calc(clamp(18px,6.6cqi,24px) * var(--ts)); }',
+      '  Q .has-port :is(.sh-idcls,.sh-idsub):has(+ .sh-idsub) { margin-right:0;padding-right:0;border-right:0; }',
+      '  Q .has-port .sh-idsub { font-size:calc(17px * var(--ts)); }',
+      // The words start under the tape's corner rather than beside it, which
+      // would leave a long class name no room.
+      '  Q .has-port .sh-id.is-unfin .sh-idwho { justify-content:flex-start;padding-top:36px;padding-right:44px; }',
+      '  Q .has-port .sh-idmore > [data-cs-hero-editor] { display:none; }',
+      '}',
+      // The tab is drawn small on the small portrait; a finger gets 44px.
+      '@media (pointer:coarse) { Q .sh-dport button.cs-edtab::before { content:"";position:absolute;inset:-12px -8px 0; } }',
       '@container shdash (min-width:820px) {',
       '  Q .sh-fq { display:none; }',
       '  Q .sh-dq { display:block; }',
