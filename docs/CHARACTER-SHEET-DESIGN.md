@@ -102,7 +102,10 @@ the Customizer preview needs no redraw. The other styles keep their own frames.
 
 In the quiet look, a sheet at least 820px wide is laid out as a dashboard
 (`dashCss`, a container query on `.sh-sheet`, so the sheet's own width decides
-and not the window's). The phone and the paper styles never see it.
+and not the window's). A narrower sheet keeps only the portrait from it, at the
+left with the class line beside it and the Editor tab on it; with no picture
+and no right to add one the frame is left out. The paper styles never see any
+of it.
 
 - Header: portrait (`dashPortrait`), name, the identity tags with a "Still to
   choose" list of pickers (`dashTodoTags`), and the progression box (level,
