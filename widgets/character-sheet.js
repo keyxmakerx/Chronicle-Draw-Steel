@@ -3257,10 +3257,6 @@
       '<summary>' + head + '</summary><div class="fold-body"><div class="fold-in" data-move="fold">' + body + '</div></div></details>';
   }
 
-  // Winded is half the Stamina maximum, rounded down, by the rules, so it is
-  // worked out from the maximum rather than read from the stored field: a
-  // level-up or a hand edit raises the maximum and leaves that field behind.
-  // The stored value is used only when there is no maximum.
   // Temporary Stamina: extra points a hit uses up before the hero's own.
   function tempOf(data) { return Math.max(0, num(data, 'stamina_temporary', 0)); }
   // The Stamina bar's parts, in percent of its width. Temporary Stamina sits
@@ -3281,6 +3277,10 @@
   function tempLine(cls, temp) {
     return '<span class="' + cls + ' num sh-tmp" data-vt-tmp' + (temp ? '' : ' hidden') + '>' + temp + ' temporary</span>';
   }
+  // Winded is half the Stamina maximum, rounded down, by the rules, so it is
+  // worked out from the maximum rather than read from the stored field: a
+  // level-up or a hand edit raises the maximum and leaves that field behind.
+  // The stored value is used only when there is no maximum.
   function windedOf(data) {
     var max = num(data, 'stamina_max', 0);
     return max > 0 ? Math.floor(max / 2) : num(data, 'winded', 0);
