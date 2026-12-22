@@ -37,7 +37,7 @@ terms goes to the maintainer.
 ## Widget Patterns
 
 - Widgets use `Chronicle.register('slug', { init, destroy, ... })`, `Chronicle.apiFetch()` for API calls, `Chronicle.escapeHtml()` for XSS safety.
-- Reference data comes only from `/campaigns/:id/systems/drawsteel/data/<file>.json` (Chronicle's `SystemDataAPI`; old "extension asset path" bases have no route and are forbidden by `tools/test-widget-data-routes.mjs`). No campaign id → degrade honestly, don't fetch.
+- Reference data comes only from `/campaigns/:id/systems/drawsteel/data/<file>.json` (Chronicle's `SystemDataAPI`) or, for the glossary, `/campaigns/:id/systems/drawsteel/rules-glossary`; `tools/test-widget-data-routes.mjs` forbids any other base. No campaign id → degrade honestly, don't fetch.
 - Styles are an injected `<style>` tag, no separate CSS files. Use CSS custom properties with dark-mode fallbacks: `var(--bg-primary, #fff)`.
 - Comments say why, briefly, in a few lines: the rule the code obeys and why. No incident stories, task IDs, dates or `file:line` pointers (those go in the PR); deferred work is `TODO(#issue)`. Licence and formula-provenance comments keep their meaning. CI checks new comments with `tools/check-comment-clutter.sh` (self-test `tools/test-comment-clutter.sh`).
 
@@ -49,12 +49,12 @@ terms goes to the maintainer.
 
 ## Rendering: data has to be shaped for the consumer
 
-Chronicle's reference browser (`internal/systems`) renders a property via `propString` = `fmt.Sprintf("%v", props[key])`: `""` for an absent key, Go-syntax garbage (`map[…]`, `[…]`, `<nil>`) for anything not a scalar. It only shows categories declared in `manifest.json`. Rules:
+Chronicle (`internal/systems`) shows only the categories declared in `manifest.json`, and reads the same field in several places. An entry's own page resolves `{@category term}` markup and draws a structured value in place of its `_display` twin. Other places print the value as it is (`fmt.Sprintf("%v")`): tooltips show Go-syntax garbage (`map[…]`, `[…]`, `<nil>`) and raw markup, and the Rulebook's generated lists drop a value that isn't a scalar. Rules:
 
-- A manifest field key must exist in the data and hold a scalar, or it renders as a silent blank column and missing detail row.
+- A manifest field key must exist in the data and hold a scalar, or some of those places show it blank or broken.
 - A data file with no manifest category is invisible entirely.
 - Nested values get a generated scalar `<key>_display` twin; the manifest points at the twin, widgets keep reading the structured value.
-- `{@category term}` markup (below) is not a contract `propString` knows — only `widgets/reference-renderer.js` resolves it; `propString` prints it verbatim. A key carrying markup anywhere in its file gets a `_display` twin **even if already scalar**, and the manifest points at the twin. Only the twins (plus derived `summary`) are flattened; the structured value and root `description` keep their markers for the tooltips. The decision is per file, not per entry.
+- A key carrying `{@category term}` markup anywhere in its file gets a `_display` twin **even if already scalar**, and the manifest points at the twin. Only the twins (plus derived `summary`) are flattened; the structured value and root `description` keep their markers for the widgets' tooltips. The decision is per file, not per entry.
 
 After editing `data/*.json` by hand, run `node tools/build-render-fields.mjs`: it regenerates the derived fields and `manifest.json`'s `categories` from the single `CATEGORIES` declaration in `tools/_render-fields.mjs`. `tools/test-render-contract.mjs` enforces all of the above in CI.
 
@@ -66,15 +66,15 @@ published formula, or, where none covers it, from the director, and the page
 says which. This package invents no creature numbers.
 
 - `DrawSteelFormulas` in `widgets/monster-engine.js` is the only place published formulas are evaluated. Every return is `{ value, sourced, source, notes }`; `sourced: false` means published data doesn't cover this input and `value` is `null` — never a plausible-looking guess.
-- A figure no formula covers is left for the director, and the UI says so: `derive` in `widgets/monster-builder.js` records per-figure provenance on `st.pr`, each box's chip reads "Published formula", "Changed by you (the formula gives N)" or "No published … Set it yourself.", the checks panel emits `severity: 'provenance'` rows, and the stat block's tick or pen comes from `DrawSteelStatblock.provenance` (no mark when the formulas didn't load). A number the director typed is never overwritten.
+- A figure no formula covers is left for the director, and the UI says so: `derive` in `widgets/monster-builder.js` records per-figure provenance on `st.pr`, each box's chip reads "Published formula", "From the Monsters book", "Changed by you (the formula gives N)" or "No published … Set it yourself.", the checks panel emits `severity: 'provenance'` rows, and the stat block's tick or pen comes from `DrawSteelStatblock.provenance` (no mark when the formulas didn't load). A number the director typed is never overwritten.
 - The panel is titled "Completeness checks", never "Validation", with a standing, unconditional line saying it is not a balance check. A deviation warning fires only against a figure the published formulas can actually produce.
 - Swarm is not a published organization (it's a creature keyword); its `organization_modifier` and `stamina_organization_modifier` are `null`, so a swarm's EV and Stamina are the director's.
 - `data/creatures.json`'s figures must be what the formulas give (swarms excepted).
-- Pinned by `tools/test-monster-formulas.mjs` (module vs. shipped `monster-building.json` / `encounter-building.json`), `tools/test-monster-builder-honesty.mjs` (the editor's claims), `tools/test-statblock-renderer.mjs` (the marks) `tools/test-creature-examples.mjs` (the examples, and no second evaluation site), `tools/test-creature-review-check.mjs` (the AI Import review's check, `Chronicle.sheetChecks.creature`) and `tools/test-creature-ai-figures.mjs` (the preset's notes telling the AI to leave figures to the formulas). Design: `docs/monster-builder.md`.
+- Pinned by `tools/test-monster-formulas.mjs` (module vs. shipped `monster-building.json` / `encounter-building.json`), `tools/test-monster-builder-honesty.mjs` (the editor's claims), `tools/test-statblock-renderer.mjs` (the marks), `tools/test-creature-examples.mjs` (the examples, and no second evaluation site), `tools/test-creature-review-check.mjs` (the AI Import review's check, `Chronicle.sheetChecks.creature`) and `tools/test-creature-ai-figures.mjs` (the preset's notes telling the AI to leave figures to the formulas). Design: `docs/monster-builder.md`.
 
 ## @Reference Syntax
 
-`{@category term}` in text fields marks a rule cross-reference; categories are `condition`, `movement`, `duration`, `resource`, `action`, `combat`. Every term needs a matching entry in `data/rules-glossary.json`. Display override: `{@condition taunted|taunts}` renders as "taunts". `widgets/reference-renderer.js` handles parsing/rendering.
+`{@category term}` in text fields marks a rule cross-reference; categories are `condition`, `movement`, `duration`, `resource`, `action`, `combat`. (The glossary also files entries under `keyword` and `subclass`.) Every term needs a matching entry in `data/rules-glossary.json`. Display override: `{@condition taunted|taunts}` renders as "taunts". `widgets/reference-renderer.js` resolves it in the widgets; Chronicle resolves it on its own pages.
 
 ## Manifest
 
