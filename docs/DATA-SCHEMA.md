@@ -757,8 +757,10 @@ the root `description`; abilities stay in `abilities.json` and are referenced.
 | `level` | number | Level the feature is gained, 1 to 10 |
 | `kind` | string | `feature`, `domain feature`, `option` (one of the picks a feature offers, such as a prayer or ward; the hero builder leaves these to the player), `choice`, `ability choice`, `characteristic increase` or `perk or skill` |
 | `grants_abilities` | array of strings | `abilities.json` slugs the feature grants or offers a pick from; `grants_abilities_display` is its table twin |
+| `increases` | array | What the feature adds to a hero's numbers: `{fields, by, to, max, choose, from, at}`, as Chronicle's `creator_numbers.levels` reads it. An ancestry's purchased trait can carry one too |
 
 `tools/test-class-features.mjs` pins the coverage and the slug references.
+`tools/test-level-numbers.mjs` checks each increase against its text.
 
 ## languages.json
 

@@ -3257,6 +3257,26 @@
       '<summary>' + head + '</summary><div class="fold-body"><div class="fold-in" data-move="fold">' + body + '</div></div></details>';
   }
 
+  // Temporary Stamina: extra points a hit uses up before the hero's own.
+  function tempOf(data) { return Math.max(0, num(data, 'stamina_temporary', 0)); }
+  // The Stamina bar's parts, in percent of its width. Temporary Stamina sits
+  // after the hero's own; when both don't fit in the maximum, the whole bar
+  // shrinks to make room, so the second colour always shows.
+  function barParts(cur, max, winded, temp) {
+    var full = Math.max(max, Math.max(0, cur) + temp), pc = function (n) { return Math.max(0, Math.min(100, (n / full) * 100)); };
+    return max > 0 ? { cur: pc(cur), temp: pc(temp), winded: pc(winded) } : { cur: 0, temp: 0, winded: 0 };
+  }
+  // The bar itself, in the element its box needs (div or span).
+  function barHtml(tag, cur, max, winded, temp) {
+    if (!(max > 0)) return '';
+    var b = barParts(cur, max, winded, temp);
+    return '<' + tag + ' class="sh-bar" aria-hidden="true"><span style="width:' + b.cur + '%"></span>' +
+      '<b class="t" style="left:' + b.cur + '%;width:' + b.temp + '%"' + (temp ? '' : ' hidden') + '></b>' +
+      (winded > 0 ? '<i class="w" style="left:' + b.winded + '%"></i>' : '') + '</' + tag + '>';
+  }
+  function tempLine(cls, temp) {
+    return '<span class="' + cls + ' num sh-tmp" data-vt-tmp' + (temp ? '' : ' hidden') + '>' + temp + ' temporary</span>';
+  }
   // Winded is half the Stamina maximum, rounded down, by the rules, so it is
   // worked out from the maximum rather than read from the stored field: a
   // level-up or a hand edit raises the maximum and leaves that field behind.
@@ -3691,7 +3711,8 @@
       '</div>';
     if (k === 'stamina') {
       h += '<div class="sh-vt-acts"><input class="sh-vt-amt num" type="text" data-cs-vt-amt inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="0" aria-label="Damage or healing">' +
-        '<button type="button" class="sh-vt-act" data-cs-vt-hit="-1">Damage</button><button type="button" class="sh-vt-act" data-cs-vt-hit="1">Heal</button></div>';
+        '<button type="button" class="sh-vt-act" data-cs-vt-hit="-1">Damage</button><button type="button" class="sh-vt-act" data-cs-vt-hit="1">Heal</button></div>' +
+        '<label class="sh-vt-tmp"><span>Temporary</span><input class="sh-vt-amt num" type="text" data-cs-vt-tmp value="' + tempOf(data) + '" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="Temporary Stamina"></label>';
     } else if (k === 'rec') {
       var heal = Math.floor(num(data, 'stamina_max', 0) / 3);
       if (heal > 0) h += '<div class="sh-vt-acts"><button type="button" class="sh-vt-act" data-cs-vt-spend>Spend one, heal ' + heal + '</button></div>';
@@ -3701,16 +3722,12 @@
 
   function pStamina(cur, max, winded, data) {
     var st = staminaState(cur, winded, max);
-    var pct = max > 0 ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0;
-    var bar = max > 0
-      ? '<div class="sh-bar" aria-hidden="true"><span style="width:' + pct + '%"></span>' +
-          (winded > 0 ? '<i class="w" style="left:' + Math.min(100, (winded / max) * 100) + '%"></i>' : '') + '</div>'
-      : '';
+    var temp = tempOf(data), bar = barHtml('div', cur, max, winded, temp);
     var sub = winded > 0
       ? '<span class="sh-sub num">Winded ' + winded + ' · Dying at 0 · Dead at −' + winded + '</span>' : '';
     return '<div class="sh-v"><span class="sh-k">Stamina<span data-vt-state>' + (st ? ' <span class="sh-state ' + st[0] + '">' + st[1] + '</span>' : '') + '</span></span>' +
       '<div class="sh-big"><span class="sh-num">' + vtNum(data, 'stamina', '<span data-v="stamina">' + signed(cur) + '</span>') + ' <small>/ ' + max + '</small></span></div>' +
-      bar + sub + '</div>';
+      bar + tempLine('sh-sub', temp) + sub + '</div>';
   }
 
   function pConditions(data) {
@@ -4411,11 +4428,7 @@
     var winded = windedOf(data);
     var rec = num(data, 'recoveries', 0), recMax = num(data, 'recoveries_max', 0);
     var st = staminaState(cur, winded, max);
-    var pct = max > 0 ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0;
-    var bar = max > 0
-      ? '<span class="sh-bar" aria-hidden="true"><span style="width:' + pct + '%"></span>' +
-          (winded > 0 ? '<i class="w" style="left:' + Math.min(100, (winded / max) * 100) + '%"></i>' : '') + '</span>'
-      : '';
+    var temp = tempOf(data), bar = barHtml('span', cur, max, winded, temp);
     var dots = '';
     for (var i = 0; i < Math.min(recMax, 24); i++) dots += '<i' + (i < rec ? '' : ' class="off"') + '></i>';
     var subs = [];
@@ -4427,7 +4440,7 @@
       '<span class="sh-drec">' + dashLabel(data, 'Recoveries') + '<span class="sh-dbig num">' + vtNum(data, 'rec', '<span data-v="rec">' + rec + '</span>') +
         (recMax ? ' <small>/ ' + wasHtml(data, 'recoveries_max') + recMax + '</small>' : '') + '</span>' +
         (dots ? '<span class="sh-ddots" aria-hidden="true" data-vt-dots>' + dots + '</span>' : '') + '</span>' +
-      '<span class="sh-dstam-b">' + bar + (subs.length ? '<span class="sh-dsubs">' + subs.join('') + '</span>' : '') + '</span>';
+      '<span class="sh-dstam-b">' + bar + tempLine('sh-dsub', temp) + (subs.length ? '<span class="sh-dsubs">' + subs.join('') + '</span>' : '') + '</span>';
     return vitalsBox(data, 'sh-dstam', inner);
   }
 
@@ -5036,7 +5049,6 @@
   function dashPin(data) {
     var cur = num(data, 'stamina_current', 0), max = num(data, 'stamina_max', 0);
     var winded = windedOf(data);
-    var pct = max > 0 ? Math.max(0, Math.min(100, (cur / max) * 100)) : 0;
     var hrName = f(data, 'heroic_resource_name', '') || 'Heroic Resource';
     var src = portraitSrc(data);
     var rec = num(data, 'recoveries', 0), recMax = num(data, 'recoveries_max', 0);
@@ -5044,7 +5056,7 @@
       (src ? '<span class="sh-dpin-port"><img src="' + escAttr(src) + '" alt=""></span>' : '') +
       '<span class="sh-dpin-who">' + esc(data.name || 'Unnamed Hero') + '</span>' +
       '<span class="sh-dpin-st"><span class="sh-dpin-v num"><span class="sh-dk">Stamina</span>' + cur + ' <small>/ ' + max + '</small></span>' +
-        (max > 0 ? '<span class="sh-bar"><span style="width:' + pct + '%"></span>' + (winded > 0 ? '<i class="w" style="left:' + Math.min(100, (winded / max) * 100) + '%"></i>' : '') + '</span>' : '') + '</span>' +
+        barHtml('span', cur, max, winded, tempOf(data)) + '</span>' +
       '<span class="sh-dpin-v num"><span class="sh-dk">' + esc(hrName) + '</span>' + signed(num(data, 'heroic_resource_current', 0)) + '</span>' +
       (isNum(data, 'surges') ? '<span class="sh-dpin-v num"><span class="sh-dk">Surges</span>' + num(data, 'surges', 0) + '</span>' : '') +
       '<span class="sh-dpin-v num sh-dpin-rec"><span class="sh-dk">Recoveries</span>' + rec + (recMax ? ' <small>/ ' + recMax + '</small>' : '') + '</span>' +
@@ -7895,6 +7907,7 @@
     // The number last asked for, while its save is on the way, so a quick
     // second Damage or Spend builds on the first rather than the old number.
     vt.want = {};
+    function aimTemp() { return vt.want.stamina_temporary != null ? vt.want.stamina_temporary : tempOf(data); }
     function aim(k) { var fk = VT[k].field; return vt.want[fk] != null ? vt.want[fk] : cur(k); }
     function say(text, err) {
       var m = pop() && pop().querySelector('.sh-vt-msg');
@@ -7913,6 +7926,8 @@
         var d = Number(b.getAttribute('data-cs-vt-step'));
         b.disabled = d < 0 ? (lim.min != null && v <= lim.min) : (lim.max != null && v >= lim.max);
       });
+      var tb = p.querySelector('[data-cs-vt-tmp]');
+      if (tb && document.activeElement !== tb) tb.value = String(aimTemp());
       var sp = p.querySelector('[data-cs-vt-spend]');
       if (sp) sp.disabled = aim('rec') <= 0;
     }
@@ -7968,10 +7983,17 @@
         var k = b.getAttribute('data-cs-vt');
         b.setAttribute('aria-label', vtLabel(data, k) + ', ' + vtShown(k, cur(k)) + '. Press to change it');
       });
+      var temp = tempOf(data);
       if (max > 0) {
-        var pct = Math.max(0, Math.min(100, (c / max) * 100));
-        [].forEach.call(el.querySelectorAll('.sh-bar > span'), function (n) { n.style.width = pct + '%'; });
+        var b = barParts(c, max, winded, temp);
+        [].forEach.call(el.querySelectorAll('.sh-bar'), function (n) {
+          var own = n.querySelector('span'), t = n.querySelector('.t'), w = n.querySelector('.w');
+          if (own) own.style.width = b.cur + '%';
+          if (t) { t.style.left = b.cur + '%'; t.style.width = b.temp + '%'; t.hidden = !temp; }
+          if (w) w.style.left = b.winded + '%';
+        });
       }
+      [].forEach.call(el.querySelectorAll('[data-vt-tmp]'), function (n) { n.textContent = temp + ' temporary'; n.hidden = !temp; });
       [].forEach.call(el.querySelectorAll('[data-vt-state]'), function (n) {
         n.innerHTML = st ? ' <span class="sh-state ' + st[0] + '">' + st[1] + '</span>' : '';
       });
@@ -7989,7 +8011,7 @@
       // Undo goes back to the number this change started from, which is a
       // change still on its way when presses come quickly, not the saved one.
       var was = {};
-      Object.keys(patch).forEach(function (fk) { was[fk] = vt.want[fk] != null ? vt.want[fk] : f(data, fk, null); });
+      Object.keys(patch).forEach(function (fk) { was[fk] = vt.want[fk] != null ? vt.want[fk] : fk === 'stamina_temporary' ? tempOf(data) : f(data, fk, null); });
       // Saves still on their way, so one that fails can hand its own starting
       // number to a later change that started from it.
       vt.flying = vt.flying || [];
@@ -8073,14 +8095,31 @@
       if (vt.timer) { clearTimeout(vt.timer); vt.timer = null; vt.pending = null; }
       return n == null ? aim(k) : vtClamp(n, vtLimits(data, k));
     }
+    // The temporary box's number, or null when it is not a number to save.
+    function tempTyped() {
+      var b = pop() && pop().querySelector('[data-cs-vt-tmp]'), n = b ? vtParse(b.value) : null;
+      return n == null || n < 0 ? null : n;
+    }
+    function setTemp(quiet) {
+      var n = tempTyped();
+      if (n == null) { if (!quiet) say('Type a whole number, 0 or more.', true); return; }
+      if (n === aimTemp()) return;
+      save({ stamina_temporary: n }, 'stamina', 'Temporary Stamina is ' + n + '.', { undo: true });
+    }
     function hit(sign) {
       var p = pop(), amt = p && p.querySelector('[data-cs-vt-amt]');
       var n = amt ? vtParse(amt.value) : null;
       if (n == null || n <= 0) { say('Type how much first.', true); if (amt) amt.focus(); return; }
-      var before = fold('stamina'), to = vtClamp(before + sign * n, vtLimits(data, 'stamina'));
+      // A hit uses up temporary Stamina first; a new amount typed in its box counts.
+      var typedTemp = tempTyped(), had = typedTemp == null ? aimTemp() : typedTemp, used = sign < 0 ? Math.min(had, n) : 0, left = had - used;
+      var before = fold('stamina'), to = vtClamp(before + sign * (n - used), vtLimits(data, 'stamina'));
       if (amt) amt.value = '';
-      if (to === aim('stamina') && to === before) { say(sign < 0 ? 'Stamina can\u2019t go lower.' : 'Stamina is already full.'); return; }
-      save({ stamina_current: to }, 'stamina', (sign < 0 ? 'Took ' + n + ' damage. ' : 'Healed ' + n + '. ') + 'Stamina is ' + vtShown('stamina', to) + '.', { undo: true });
+      var patch = {};
+      if (left !== aimTemp()) patch.stamina_temporary = left;
+      if (to !== aim('stamina') || (to !== before)) patch.stamina_current = to;
+      if (!used && to === before && to === aim('stamina')) { say(sign < 0 ? 'Stamina can\u2019t go lower.' : 'Stamina is already full.'); return; }
+      save(patch, 'stamina', (sign < 0 ? 'Took ' + n + ' damage' + (used ? ', ' + used + ' of it temporary' : '') + '. ' : 'Healed ' + n + '. ') +
+        'Stamina is ' + vtShown('stamina', to) + (left ? ', plus ' + left + ' temporary' : '') + '.', { undo: true });
     }
     function spend() {
       var rec = fold('rec'), max = num(data, 'stamina_max', 0);
@@ -8147,6 +8186,7 @@
       if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); close(true); return; }
       if (e.key !== 'Enter') return;
       if (e.target.hasAttribute('data-cs-vt-in')) { e.preventDefault(); typed(vt.open); }
+      else if (e.target.hasAttribute('data-cs-vt-tmp')) { e.preventDefault(); setTemp(false); }
       else if (e.target.hasAttribute('data-cs-vt-amt')) { e.preventDefault(); say('Press Damage or Heal.'); }
     };
     // Typing a new number saves the minus or plus still waiting first; the
@@ -8178,6 +8218,7 @@
       if (other && el.contains(other)) return;
       var box = p && p.querySelector('[data-cs-vt-in]');
       if (box && vtParse(box.value) != null && vtParse(box.value) !== cur(vt.open) && !vt.timer) typed(vt.open);
+      setTemp(true);
       close(false);
     };
     el.addEventListener('click', inst._onVtClick);
@@ -9226,7 +9267,10 @@
       '  Q .sh-dstam-b { grid-column:1 / -1;display:block; }',
       '  Q .sh-dstam .sh-bar,Q .sh-dpin .sh-bar { display:block;height:8px;border-radius:999px;margin:6px 0 0;background:var(--paper-under);overflow:visible; }',
       '  Q .sh-dstam .sh-bar span,Q .sh-dpin .sh-bar span { border-radius:999px; }',
+      '  Q .sh-dstam .sh-bar .t,Q .sh-dpin .sh-bar .t { border-radius:0 999px 999px 0; }',
       '  Q .sh-dstam .sh-bar .w,Q .sh-dpin .sh-bar .w { top:-3px;bottom:-3px;width:2px;border-radius:1px; }',
+      '  Q .sh-tmp { font-weight:600;color:var(--paper-accent); }',
+      '  Q .sh-tmp[hidden] { display:none; }',
       '  Q .sh-dsubs { display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-top:6px; }',
       // The left column beside one tabbed area.
       '  Q .sh-dgrid { display:block; }',
@@ -9729,8 +9773,12 @@
       '[data-sheet] .sh-state.winded { background:var(--paper-warn); }',
       '[data-sheet] .sh-bar { position:relative;height:6px;border-radius:3px;background:rgb(var(--paper-burn) / .16);margin:4px 0 1px;overflow:hidden; }',
       '[data-sheet] .sh-bar span { position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--paper-bar);transition:width var(--dur-slide) var(--ease-slide); }',
+      '[data-sheet] .sh-bar .t { position:absolute;top:0;bottom:0;border-radius:0 3px 3px 0;background:var(--paper-accent);box-shadow:-1.5px 0 0 var(--paper);transition:left var(--dur-slide) var(--ease-slide),width var(--dur-slide) var(--ease-slide); }',
+      '[data-sheet] .sh-bar .t[hidden],[data-sheet] .sh-tmp[hidden] { display:none; }',
+      '[data-sheet] .sh-vt-tmp { display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--paper-edge);font:600 calc(14px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
       '[data-sheet] .sh-bar .w { position:absolute;top:0;bottom:0;width:1.5px;background:var(--paper-ink);border-radius:0; }',
       '[data-sheet] .sh-sub { font:500 calc(11.5px * var(--ts))/1.35 var(--paper-ui-font);color:var(--paper-mute); }',
+      '[data-sheet] .sh-tmp { display:block;margin:5px 0 1px;font-weight:600;color:var(--paper-accent); }',
       '[data-sheet] .sh-pips { display:block;max-width:100%;font-size:calc(10px * var(--ts));line-height:1.3;letter-spacing:1.5px;color:var(--paper-accent);word-break:break-all; }',
       '[data-sheet] .sh-cond { display:flex;flex-wrap:wrap;align-items:center;gap:6px; }',
       '[data-sheet] .sh-cond .lbl { margin-right:2px; }',

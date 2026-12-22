@@ -555,7 +555,16 @@
       "class": "beastheart",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "intuition"
+          ],
+          "to": 3
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -790,7 +799,20 @@
       "class": "beastheart",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -1012,7 +1034,16 @@
       "class": "beastheart",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "intuition"
+          ],
+          "to": 5
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -1685,7 +1716,16 @@
       "class": "censor",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "presence"
+          ],
+          "to": 3
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2035,7 +2075,20 @@
       "class": "censor",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2389,7 +2442,16 @@
       "class": "censor",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "presence"
+          ],
+          "to": 5
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2584,7 +2646,21 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 3,
+          "at": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2610,7 +2686,21 @@
       "class": "conduit",
       "subclass": "",
       "level": 1,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 6,
+          "at": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3222,7 +3312,27 @@
       "class": "conduit",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "intuition"
+          ],
+          "to": 3
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 3,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3688,7 +3798,20 @@
       "class": "conduit",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4180,7 +4303,27 @@
       "class": "conduit",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "intuition"
+          ],
+          "to": 5
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 5,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4450,7 +4593,21 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 3,
+          "at": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4502,7 +4659,21 @@
       "class": "elementalist",
       "subclass": "",
       "level": 1,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 6,
+          "at": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4670,7 +4841,22 @@
       "class": "elementalist",
       "subclass": "Earth",
       "level": 2,
-      "kind": "feature"
+      "kind": "feature",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 6
+        },
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 3,
+          "from": 3
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5099,7 +5285,27 @@
       "class": "elementalist",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "reason"
+          ],
+          "to": 3
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 3,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5334,7 +5540,20 @@
       "class": "elementalist",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5534,7 +5753,27 @@
       "class": "elementalist",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "reason"
+          ],
+          "to": 5
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 5,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6083,7 +6322,16 @@
       "class": "fury",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility"
+          ],
+          "to": 3
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6326,7 +6574,20 @@
       "class": "fury",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6543,7 +6804,16 @@
       "class": "fury",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility"
+          ],
+          "to": 5
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6759,7 +7029,21 @@
       "class": "null",
       "subclass": "",
       "level": 1,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 6,
+          "at": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7040,7 +7324,16 @@
       "class": "null",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "agility",
+            "intuition"
+          ],
+          "to": 3
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7270,7 +7563,20 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7498,7 +7804,15 @@
       "class": "null",
       "subclass": "",
       "level": 9,
-      "kind": "feature"
+      "kind": "feature",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 21
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7565,7 +7879,16 @@
       "class": "null",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "agility",
+            "intuition"
+          ],
+          "to": 5
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8056,7 +8379,27 @@
       "class": "shadow",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "agility"
+          ],
+          "to": 3
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 3,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8277,7 +8620,20 @@
       "class": "shadow",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8485,7 +8841,27 @@
       "class": "shadow",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "agility"
+          ],
+          "to": 5
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 5,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9072,7 +9448,21 @@
       "class": "summoner",
       "subclass": "",
       "level": 3,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 3,
+          "at": [
+            3,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9144,7 +9534,27 @@
       "class": "summoner",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "reason"
+          ],
+          "to": 3
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 3,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9411,7 +9821,20 @@
       "class": "summoner",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9600,7 +10023,27 @@
       "class": "summoner",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "reason"
+          ],
+          "to": 5
+        },
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 5,
+          "choose": 1
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -10097,7 +10540,16 @@
       "class": "tactician",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "reason"
+          ],
+          "to": 3
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10340,7 +10792,20 @@
       "class": "tactician",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10570,7 +11035,16 @@
       "class": "tactician",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "reason"
+          ],
+          "to": 5
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10704,7 +11178,21 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 3,
+          "at": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10717,7 +11205,21 @@
       "class": "talent",
       "subclass": "",
       "level": 1,
-      "kind": "option"
+      "kind": "option",
+      "increases": [
+        {
+          "fields": [
+            "stamina_max"
+          ],
+          "by": 6,
+          "at": [
+            1,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11191,7 +11693,16 @@
       "class": "talent",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "reason",
+            "presence"
+          ],
+          "to": 3
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11564,7 +12075,20 @@
       "class": "talent",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11802,7 +12326,16 @@
       "class": "talent",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "reason",
+            "presence"
+          ],
+          "to": 5
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12403,7 +12936,16 @@
       "class": "troubadour",
       "subclass": "",
       "level": 4,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "agility",
+            "presence"
+          ],
+          "to": 3
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12684,7 +13226,20 @@
       "class": "troubadour",
       "subclass": "",
       "level": 7,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "might",
+            "agility",
+            "reason",
+            "intuition",
+            "presence"
+          ],
+          "by": 1,
+          "max": 4
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12893,7 +13448,16 @@
       "class": "troubadour",
       "subclass": "",
       "level": 10,
-      "kind": "characteristic increase"
+      "kind": "characteristic increase",
+      "increases": [
+        {
+          "fields": [
+            "agility",
+            "presence"
+          ],
+          "to": 5
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
