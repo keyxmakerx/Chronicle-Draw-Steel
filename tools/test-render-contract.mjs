@@ -3,10 +3,10 @@
 // Run: node --test tools/test-render-contract.mjs
 //
 // Other tests in tools/ check that the data is CORRECT; this one checks that
-// it is VISIBLE. Chronicle's internal/systems only shows manifest.Categories
-// (handler.go Index()), prints propString(item.Properties, field.Key) =
-// fmt.Sprintf("%v", …) (or "" if absent) for every declared field, and prints
-// root item.Source in the detail header.
+// it is VISIBLE. Chronicle's internal/systems only shows manifest.Categories.
+// Its tooltips print every declared field with fmt.Sprintf("%v", …), and root
+// item.Source under them (generic_tooltip.go); the Rulebook's generated lists
+// drop a value that is not a scalar.
 //
 // Failure modes this file catches:
 //   1. a declared field key the data does not carry     -> silent blank
@@ -14,7 +14,7 @@
 //   3. a data file with no category                     -> invisible entirely
 //   4. provenance in properties.source                  -> blank Source line
 //   5. a derived field stale against its structured source
-//   6. this package's own {@category term} markup       -> printed verbatim
+//   6. this package's own {@category term} markup       -> printed as it is
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -100,7 +100,7 @@ test('no entry carries a null property at all', () => {
   // null-valued entry prints "<nil>".
   const failures = [];
   for (const file of itemFiles) {
-    if (WIDGET_ONLY.has(file)) continue; // legacy root-field shape, not browsed
+    if (WIDGET_ONLY.has(file)) continue; // read by widgets only, never browsed
     for (const it of load(file)) {
       for (const [k, v] of Object.entries(it.properties || {})) {
         if (v === null) failures.push(`data/${file}: ${it.slug}.properties.${k} is null`);
@@ -159,8 +159,8 @@ test('the manifest stays inside Chronicle ValidateManifest limits', () => {
 // ---------------------------------------------------------------------------
 
 test('provenance lives at the root, where the detail header renders it', () => {
-  // system_pages.templ prints `item.Source` — the ROOT field of Chronicle's
-  // ReferenceItem struct. A source inside properties never reaches the page.
+  // Chronicle reads `item.Source`, the ROOT field of its ReferenceItem struct.
+  // A source inside properties never reaches the reader.
   const strays = [];
   for (const file of itemFiles) {
     for (const it of load(file)) {
@@ -244,8 +244,7 @@ test('every derived field and the manifest are up to date', () => {
 });
 
 test('every list row has a summary to show', () => {
-  // The list table always prints item.Summary. Before the derived summary, that
-  // column was empty for every category except creatures.
+  // Chronicle's lists show the summary under each entry's name.
   const failures = [];
   for (const cat of MANIFEST.categories) {
     for (const it of load(`${cat.slug}.json`)) {
@@ -262,9 +261,9 @@ test('every list row has a summary to show', () => {
 // ---------------------------------------------------------------------------
 //
 // `{@combat dying}` is input to widgets/reference-renderer.js, which turns it
-// into a hover-tooltip span. Chronicle's reference browser has no such step —
-// system_pages.templ prints propString(...) and item.Summary as literal text —
-// so a marker that reaches a rendered field prints as raw syntax mid-sentence.
+// into a hover-tooltip span. Chronicle's entry pages resolve it, but its
+// tooltips print a declared field as it is, so a marker there shows as raw
+// syntax mid-sentence.
 //
 // The markers are NOT removed from the data. The structured value keeps them,
 // because that is what the widgets resolve; only the generated `_display` twin
@@ -294,9 +293,9 @@ test('no reference markup survives into any manifest-declared field', () => {
 });
 
 test('no reference markup survives into the other fields the pages print verbatim', () => {
-  // Beyond the declared property fields, system_pages.templ prints item.Summary
-  // (list table), item.Name and item.Source (detail header) and each tag. Only
-  // item.Description is left alone — see the residue note below.
+  // Beyond the declared property fields, Chronicle shows item.Summary,
+  // item.Name, item.Source and each tag. Only item.Description is left alone:
+  // see the note below.
   const failures = [];
   for (const cat of MANIFEST.categories) {
     for (const it of load(`${cat.slug}.json`)) {
@@ -371,12 +370,9 @@ test('flattenRefs resolves a marker to the words the widget would show', () => {
   assert.equal(flattenRefs('{not a marker}'), '{not a marker}');
 });
 
-// RESIDUE, deliberately not asserted away: the root `description` still
-// carries its markers and the item-detail page prints it verbatim — there is
-// no `description_display` slot on Chronicle's ReferenceItem to point at, so
-// flattening it here would delete the interactive rendering.
-// TODO(keyxmakerx/Chronicle#629): resolve markers in propString/templ so the
-// twins are no longer needed.
+// Not asserted: the root `description` keeps its markers. The widgets turn them
+// into tooltips and Chronicle's entry page resolves them, and ReferenceItem has
+// no second description field to hold a flattened copy.
 
 // The creature editor offers an ability template only to the organizations it
 // names, so a missing or misspelled one hides it, and a villain action on a

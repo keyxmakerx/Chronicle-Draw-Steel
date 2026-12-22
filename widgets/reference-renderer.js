@@ -31,7 +31,7 @@ var DrawSteelRefRenderer = (function () {
       self._loaded = true;
       return Promise.resolve();
     }
-    // Campaign-scoped is the only shape Chronicle actually serves (SystemDataAPI);
+    // Campaign-scoped is the only shape Chronicle serves (RulesGlossaryAPI);
     // basePath is a fallback for a host serving the package statically. With
     // neither, there is no source and the catch below leaves an empty glossary.
     var url = this._campaignId

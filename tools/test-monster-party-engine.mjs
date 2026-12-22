@@ -2,7 +2,7 @@
 /**
  * Unit tests for the PURE logic in `widgets/monster-party.js` and
  * `widgets/monster-engine.js` — the party-profile derivation and the grounded
- * EV budget math that drive the party-aware monster builder (redo Phases 0+1).
+ * EV budget math that drive the party-aware monster builder.
  *
  * Both modules are browser globals off which the widget reads; off-browser they
  * export their pure API via module.exports (no Chronicle / window side effects),
@@ -148,7 +148,7 @@ test('deriveParty unions immunities (avoid) and weaknesses (exploit)', () => {
   assert.deepEqual(p.weaknesses, ['Cold', 'Psychic']); // magnitudes stripped, deduped
 });
 
-// ── Party: partial-stat honesty (redo Q4 — never average nulls as zeros) ────
+// ── Party: partial-stat honesty (never average nulls as zeros) ──────────────
 test('deriveParty skips missing stats PER-STAT and reports honest coverage', () => {
   const partial = [
     hero({ level: 2, might: 1, agility: 1, reason: 1, intuition: 1, presence: 1, stamina_max: 18 }),

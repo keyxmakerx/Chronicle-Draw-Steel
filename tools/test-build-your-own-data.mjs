@@ -63,9 +63,8 @@ test('every file is an array of ReferenceItems with unique slugs', () => {
 
 test('domain-specific fields live inside properties, never at the root', () => {
   // CLAUDE.md "Data Format": the root carries only the ReferenceItem keys
-  // Chronicle reads off the root (system_pages.templ prints item.Summary and
-  // item.Source, never properties.summary/source); every domain field goes in
-  // properties.
+  // Chronicle reads off the root (`summary` and `source` included, never
+  // properties.summary/source); every domain field goes in properties.
   const allowed = new Set(['slug', 'name', 'summary', 'description', 'properties', 'tags', 'source']);
   for (const [file, data] of Object.entries(FILES)) {
     for (const e of data) {
@@ -91,8 +90,8 @@ test('every entry declares its provenance in the root source', () => {
 });
 
 test('custom entries are flagged as custom and say what they were derived from', () => {
-  // The operator asked that anything not reproduced from published Draw Steel be
-  // denoted as custom. Both derived entries in ancestry-point-buy.json are, and
+  // Anything not reproduced from published Draw Steel is marked custom, so readers
+  // and the licence can tell the two apart. Both derived entries in ancestry-point-buy.json are, and
   // each names the file it was computed from so the derivation can be re-checked.
   const custom = ANCESTRY_PB.filter((e) => e.source === 'custom');
   assert.deepEqual(
@@ -296,9 +295,9 @@ test('the animal trait point buy is buyable with the free budget', () => {
 });
 
 test('monster formulas are stated as formulas, not as pre-computed numbers', () => {
-  // The published guidance is a set of equations. Baking their output into a table
-  // for a fixed level is how damage-baselines.json drifted from the published math;
-  // these entries keep the equation itself so a consumer can evaluate it per level.
+  // The published guidance is a set of equations. A table of their output for a
+  // fixed level drifts from the published math, so these entries keep the
+  // equation itself and a consumer evaluates it per level.
   for (const slug of ['encounter-value-formula', 'stamina-formula',
     'damage-and-power-roll-tiers']) {
     const e = MONSTER_BUILD.find((x) => x.slug === slug);

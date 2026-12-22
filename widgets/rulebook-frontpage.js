@@ -34,15 +34,11 @@
       '/systems/drawsteel/data/' + file;
   }
 
-  // refBrowserUrl builds Chronicle's OWN reference-browser page route
-  // (internal/systems/routes.go's CategoryList: GET
-  // /campaigns/:id/systems/:mod/:cat — no query-filter param exists on it, so
-  // this can only open a whole category, never a single search result).
-  // "rules-glossary" is the closest REAL category to "Full chapter" / a
-  // characteristic's own rules — there is no manifest category for
-  // characteristics themselves, and inventing one would be exactly the kind
-  // of route this package's data-format rules forbid. No campaign id -> no
-  // route exists, same reasoning as dataUrl.
+  // refBrowserUrl builds the address of a category's page in Chronicle
+  // (GET /campaigns/:id/systems/:mod/:cat). The category must be one
+  // manifest.json declares: "rules-glossary" is the closest to a
+  // characteristic's own rules, since characteristics have no category. No
+  // campaign id -> no route, same reasoning as dataUrl.
   function refBrowserUrl(campaignId, category) {
     if (!campaignId) return null;
     return '/campaigns/' + encodeURIComponent(campaignId) +

@@ -302,8 +302,8 @@ flagged on that entry, so it can be told apart from published content at a glanc
   entries). Published entries instead carry their real provenance in the same
   field, e.g. `"Draw Steel Heroes Book, ch. 3 (mcdm.heroes.v1), via Steel
   Compendium"`. It is a **root** field, not a property, because that is where
-  Chronicle's item-detail header reads it from (`internal/systems/system_pages.templ`
-  prints `item.Source`); provenance parked in `properties` displayed nowhere.
+  Chronicle reads it from (`internal/systems/generic_tooltip.go` prints it in an
+  entry's tooltip); provenance parked in `properties` is displayed nowhere.
 - **`properties.custom_fields`** — lists the fields on that entry that were written
   for this package rather than reproduced. In `ancestries.json`, every entry carries
   `"custom_fields": ["description"]`: because the published ancestry descriptions are
@@ -333,8 +333,10 @@ shape every published ancestry actually has, written down. Both carry
 `description` that they are not published rules. The other six entries in that
 file are published rules text with their real provenance.
 
-**`rules-glossary.json` contains five custom entries: `montage-test`, `minion`,
-`captain`, `solo`, and `victories`.** They exist for the same reason the
+**`rules-glossary.json` contains fourteen custom entries.** `burning` and `charmed`
+are this package's own notes (see above). `speed`, `size`, `might`, `agility`,
+`reason`, `intuition` and `presence` are its own short explanations of those terms.
+The other five are `montage-test`, `minion`, `captain`, `solo`, and `victories`. They exist for the same reason the
 `malice` / `encounter-value` / `encounter-strength` additions above do: the
 Lich's Lair worked example (`rulebook-frontpage.json`'s "THIS SCENE TEACHES →"
 chips and `rulebook-examples.json`'s played scripts) cross-references all five
@@ -345,10 +347,10 @@ elsewhere (`monster-building.json`, `organization-templates.json`,
 `encounter-building.json`); `captain` and `montage-test` describe published
 mechanics the same worked example leans on. For all five, the wording here —
 written for the hover-card and the example player's live Malice/Victories
-counters — is this package's own, not copied from a book. All five carry
-`"source": "custom"`. The other sixty entries in the file are published rules
-text with their real provenance (the same sixty `docs/DATA-SCHEMA.md` →
-"Provenance" tracks as still pending a per-entry citation, not as custom).
+counters — is this package's own, not copied from a book. All fourteen carry
+`"source": "custom"`. The other 214 entries in the file are published rules
+text: 169 carry their real provenance, and 45 are the ones `docs/DATA-SCHEMA.md` →
+"Provenance" tracks as still pending a per-entry citation, not as custom.
 
 **`monster-building.json`, `encounter-building.json`, and `animal-traits.json`
 contain no custom content.** Every entry is published rules text or a published
@@ -398,7 +400,7 @@ same source files, so the two must agree.
 dataset and both kept: `attack` and `resistance` are not published Draw Steel
 ability keywords, and no published ability in `abilities.json` uses either. They
 are flagged `"source": "custom"` with a `note` saying so, and are retained only as
-generic tags for operator-authored content. The other twenty-two entries are
+generic tags for operator-authored content. The other twenty-five entries are
 published definitions and carry their real provenance. Two published elements —
 Air and Water — are deliberately absent: Draw Steel 1.0 ships no elementalist
 specialization for them, so no ability in this package carries those keywords.
@@ -441,9 +443,9 @@ The reclassification is evidenced, not assumed:
   Adept, Death Knight, Lich Overlord, Vampire Lord and Ancient Wyrm — generic and
   other-publisher fantasy monsters that do not appear in the Draw Steel *Monsters*
   book.
-- **The stat blocks are skeletal.** Most entries have `traits: ""` and an
-  `abilities_json` holding names with no mechanics (`[{"name": "Shortbow Shot"}]`).
-  Reproduced statblocks would carry full ability text; these are widget fixtures.
+- **The stat blocks are sketches.** 19 of the 35 have no trait at all, and the 35
+  share 63 abilities between them, most of them one line per tier. A reproduced stat
+  block would carry the book's traits and ability text.
 - **The commit history says so** — `bce204f` ("Expand bestiary to 35 creatures"),
   `fc8432b` ("…example creatures").
 - **None of the 35 is in the book.** The book's own stat blocks are in
@@ -469,29 +471,27 @@ site.
 The `rules-tally` entry is `"source": "custom"`: counts of this package's own
 data files, which `tools/test-handbook-credits.mjs` checks against the files.
 
-## creature-abilities.json is this package's own work
+## creature-abilities.json: the 51 entries that are this package's own work
 
-All 51 entries carry `"source": "custom"`. They are ability templates for the
+51 of the 1,606 entries carry `"source": "custom"`. They are ability templates for the
 creature editor, written in Draw Steel's vocabulary but not reproduced from the
-*Monsters* book.
+*Monsters* book. The other 1,555 are the book's own, each with its real `source` (see
+the table at the top).
 
 - **The 23 older templates** were committed with the example creatures, described
   as "template abilities" (`746cac0`, `bce204f`). Each one with a power roll writes
-  it as "Might vs. Agility". None of the 519 published abilities in
+  it as "Might vs. Agility". None of the 634 published abilities in
   `abilities.json` uses that form, so the templates were not copied from a book.
 - **The 28 newer ones** (Pack Bite through Rising Fury) were written for the
   creature codex.
 - **Their damage numbers are placeholders.** The editor replaces them with the
   published damage for the creature's level and organization.
 
-The *Monsters* book's own creature abilities are not in this file yet. The licence
-allows copying them with the notice above, so they can be added with a real `source`.
-
 ## The CC-BY-4.0 misstatement, and where it was corrected
 
 `manifest.json`, `README.md`, `LICENSE`, `data/creatures.json`, `docs/DATA-SCHEMA.md`,
-`docs/PROJECT-HANDOFF.md`, and `docs/implementation-checklist.md` all described the
-Draw Steel content in this package as **CC-BY-4.0**. That was incorrect: MCDM has not
+`docs/PROJECT-HANDOFF.md`, and `docs/implementation-checklist.md` (the last two are no
+longer in this repository) all described the Draw Steel content in this package as **CC-BY-4.0**. That was incorrect: MCDM has not
 released Draw Steel under Creative Commons, and there is no Draw Steel SRD or free
 Basic Rules tier. A package that ships someone else's licensed rules text while
 declaring itself CC-BY-4.0 misrepresents what a downstream user may do with it.
@@ -505,7 +505,7 @@ Every claim has been corrected:
 | `manifest.json` → `license` | `"CC-BY-4.0"` | `"DRAW STEEL Creator License (rules text) / CC-BY-4.0 (this package's own work)"` — rendered in Chronicle's Admin → Extensions list and system diagnostics header |
 | `manifest.json` → `description` | "Content sourced from publicly available CC-BY-4.0 material." | Creator License attribution + pointer to this file |
 | `data/creatures.json` (×35) | `"source": "Draw Steel CC-BY-4.0, MCDM Productions"` | `"source": "custom"` (see above) |
-| `docs/DATA-SCHEMA.md` | the same string, as the worked `creatures.json` example | `"custom"`, plus the correction recorded in "Provenance" |
+| `docs/DATA-SCHEMA.md` | the same string, as the worked `creatures.json` example | `"custom"`, with the rule in "Provenance" |
 | `docs/PROJECT-HANDOFF.md` | `LICENSE \| CC-BY-4.0`; "if Draw Steel CC-BY-4.0 content is available" | both corrected to the Creator License position |
 | `docs/implementation-checklist.md` | "Sourced from CC-BY-4.0 Draw Steel content only" | removed with the rest of that old sprint plan |
 

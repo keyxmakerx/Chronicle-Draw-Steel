@@ -128,7 +128,7 @@ var DrawSteelStatblock = (function () {
     return c;
   }
 
-  // isCreature says whether a page's fields hold a stat block at all, for pages
+  // hasStatblock says whether a page's fields hold a stat block at all, for pages
   // whose type alone can't tell (an NPC type that carries creature fields).
   function hasStatblock(fields) {
     var f = fields || {};
@@ -782,11 +782,6 @@ var DrawSteelStatblock = (function () {
     return h + (o.key ? keyHtml(seen) : '') + '</article>';
   }
 
-  // foundryHtml is the director's "In Foundry" box: what Foundry sent back and
-  // whether it may. Chronicle owns the stat block; Foundry owns only current
-  // Stamina and conditions, and sends them only while the toggle is on (the
-  // page's `foundry` system state, read by the Chronicle Sync module).
-  // state.sendBack is true, false, or null while unknown (toggle disabled).
   // monsterWhere is where Foundry keeps a matched monster, with the few
   // numbers it reported, for the match line.
   function monsterWhere(m) {
@@ -861,6 +856,11 @@ var DrawSteelStatblock = (function () {
     return !!(m && m.state === 'matched' && m.use === 'foundry');
   }
 
+  // foundryHtml is the director's "In Foundry" box: what Foundry sent back and
+  // whether it may. Chronicle owns the stat block; Foundry owns only current
+  // Stamina and conditions, and sends them only while the toggle is on (the
+  // page's `foundry` system state, read by the Chronicle Sync module).
+  // state.sendBack is true, false, or null while unknown (toggle disabled).
   function foundryHtml(f, state) {
     var st = state || {};
     var max = num(f.stamina);
@@ -3882,7 +3882,7 @@ StatblockPanel.prototype.loadRecipes = function () {
   });
 };
 
-// recipeNames is each recipe once, its base part first.
+// recipeGroups is each recipe once, its base part first.
 StatblockPanel.prototype.recipeGroups = function () {
   var groups = {}, order = [];
   (this.vr.recipes || []).forEach(function (r) {

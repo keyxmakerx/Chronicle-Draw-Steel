@@ -131,8 +131,8 @@ test('every Creative Commons mention is scoped to this package own work', () => 
 });
 
 test('no data entry claims Creative Commons provenance', () => {
-  // creatures.json shipped 35 of these, and system_pages.templ prints
-  // item.Source in the detail header — so the misstatement was on the page.
+  // Chronicle prints an entry's `source` in its tooltip, so a wrong licence
+  // there is a claim readers see.
   const offenders = [];
   for (const file of readdirSync(path.join(ROOT, 'data'))) {
     if (!file.endsWith('.json')) continue;

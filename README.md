@@ -11,7 +11,9 @@
 
 ### Stat blocks on creature pages
 
-Creature and NPC pages get a Draw Steel stat block under the title. Characteristics, abilities with their power-roll tiers, and villain actions are all there, and rules terms explain themselves on hover. The director edits it in place: Encounter Value, Stamina and free strike follow the published formulas, and each figure says whether it came from a formula or from you. Start from a blank stat block or one of the Draw Steel book's monsters, generate one that fits your party, or have any AI chat fill it in from a guide the editor copies for you. An NPC who only needs to fight can instead fight as a monster from the book, this campaign or your Foundry world: the page shows you that stat block, borrowed (players see none until the page has a stat block of its own), and the Chronicle Foundry module gives the NPC's actor the same numbers and abilities. The checks panel tells you whether the stat block is filled in. It does not tell you whether the fight is balanced.
+Creature and NPC pages get a Draw Steel stat block under the title. Characteristics, abilities with their power-roll tiers, and villain actions are all there, and rules terms explain themselves on hover. The director edits it in place: Encounter Value, Stamina and free strike follow the published formulas, and each figure says whether it came from a formula or from you. Start blank or from a creature in the Draw Steel book, generate one that fits your party, or have any AI chat fill it in from a guide the editor copies for you.
+
+An NPC who only needs to fight can instead fight as a monster from the book, this campaign or your Foundry world: the page shows you that stat block, borrowed (players see none until the page has a stat block of its own), and the Chronicle Foundry module gives the NPC's actor the same numbers and abilities. The checks panel tells you whether the stat block is filled in. It does not tell you whether the fight is balanced.
 
 ### A rulebook players can read
 
@@ -23,24 +25,25 @@ Chronicle's Rules page opens the package as a handbook you turn the pages of. Th
 
 - **Bestiary**: your campaign's creatures and the Monsters book's 394 stat blocks in one list. Open a stat block in place, roll its power rolls, and add a book creature to your campaign.
 - **Negotiation tracker**: run a negotiation on an NPC page with the published rules for interest, patience, motivations and pitfalls.
-- **Hero sheet**: a read-only hero sheet, synced from Foundry VTT.
-- **DM Screen**: Stamina, Recoveries, the heroic resource and current conditions for each hero.
-- **Page types**: Hero and Creature types that sync with Foundry VTT actors through the [Chronicle Sync module](https://github.com/keyxmakerx/Chronicle-Foundry-Module).
-- **Reference data**: 604 hero abilities, 12 ancestries, 21 kits, 18 careers, 11 classes, 14 Beastheart companions, 53 Summoner minions and champions, 27 cultures, 13 culture aspects, 100 complications, 57 skills, 47 perks, 59 titles, 98 treasures, 16 downtime projects, 86 glossary entries, the negotiation rules, 1,606 creature abilities (1,555 of them from the Monsters book), the Monsters book's 394 stat blocks (named villains left out, see `data/NOTICE.md`) and 35 example creatures written for this package.
+- **Hero builder**: players make a hero in Chronicle from the package's ancestries, cultures, careers, classes, kits and complications, with the rules beside each choice.
+- **Hero sheet**: abilities worked out for the hero, origins, features and skills. The hero's player changes Stamina, Recoveries, Surges, Victories and their choices on it, and rolls tests from it.
+- **Encounter budget**: party Strength, EV spent and the published guidelines, inside Chronicle's encounter builder.
+- **DM Screen**: Stamina, Recoveries, the heroic resource and current conditions for each hero, with Malice, hero tokens and the respite.
+- **Page types**: Hero, Creature and Item types. With the [Chronicle Sync module](https://github.com/keyxmakerx/Chronicle-Foundry-Module), heroes and creatures sync with Foundry VTT actors.
+- **Reference data**: 634 hero abilities, 12 ancestries, 21 kits, 18 careers, 11 classes, 14 Beastheart companions, 53 Summoner minions and champions, 27 cultures, 13 culture aspects, 100 complications, 57 skills, 47 perks, 59 titles, 98 treasures, 16 downtime projects, 228 glossary entries, the negotiation rules, 1,606 creature abilities (1,555 of them from the Monsters book), the Monsters book's 394 stat blocks (named villains left out, see `data/NOTICE.md`) and 35 example creatures written for this package.
 
 ## Install
 
-1. In Chronicle, go to **Admin > Packages** and add `https://github.com/keyxmakerx/Chronicle-Draw-Steel`.
-2. Install the latest release.
-3. In your campaign, open **Manage > Game & features** and pick **Draw Steel** in the **Game system** card.
+You need a running [Chronicle](https://github.com/keyxmakerx/Chronicle) and an admin account on it.
 
-Without the package manager, download the release ZIP from GitHub Releases and upload it from **Campaign Settings > Content Packs > Upload System**, then check the validation report.
+1. In the admin sidebar, open **Game systems & modules** and press **Add package**. Paste `https://github.com/keyxmakerx/Chronicle-Draw-Steel`, with **Game system** as the type. Chronicle installs the latest release.
+2. In your campaign, open **Campaign settings > Game & features** and pick **Draw Steel** in the **Game system** card.
 
-To update, install the newer release from **Admin > Packages**. Chronicle adds any new sheet fields to campaigns already using Draw Steel. It never brings back a field a GM deleted.
+To update, install the newer release from **Game systems & modules**, or turn on automatic updates there. New sheet fields reach campaigns already using Draw Steel the next time Chronicle starts. A field a GM deleted never comes back.
 
 If your campaign syncs with Foundry, update the [Chronicle Sync module](https://github.com/keyxmakerx/Chronicle-Foundry-Module) in every world first: an older module writes this package's skills, languages, perks and purchased traits to Foundry wrongly.
 
-Stat blocks and the negotiation tracker show on pages of the types added under NPCs on the **Characters** page. The type's layout needs the **Game System Panels** block, under the title.
+Stat blocks and the negotiation tracker show on pages of the types listed under NPCs on the **Characters** page, and stat blocks on creature pages too. If you arranged a type's page layout yourself, it needs the **Game System Panels** block.
 
 ## Contributing
 
@@ -61,9 +64,9 @@ Every file in `data/` is a JSON array of Chronicle **ReferenceItem** objects. Ea
 node --test tools/test-*.mjs
 ```
 
-[`docs/WIDGET-GUIDE.md`](docs/WIDGET-GUIDE.md) covers each widget and [`docs/monster-builder.md`](docs/monster-builder.md) the stat block editor.
+[`docs/WIDGET-GUIDE.md`](docs/WIDGET-GUIDE.md) covers each widget, [`docs/monster-builder.md`](docs/monster-builder.md) the stat block editor, [`docs/CHARACTER-SHEET-DESIGN.md`](docs/CHARACTER-SHEET-DESIGN.md) the hero sheet and [`docs/FOUNDRY-SYNC-MAP.md`](docs/FOUNDRY-SYNC-MAP.md) which Foundry value each field holds.
 
-Releases come from **Actions > Release > Run workflow** with a version such as `0.13.7`. The Git tag is the version, and Chronicle installs the latest non-prerelease tag's source zip, and `.gitattributes` keeps `tools/` and `.github/` out of it.
+Releases come from **Actions > Release > Run workflow** with a version such as `4.0.0`. The Git tag is the version. Chronicle installs the source zip of the newest release that is not a prerelease, and `.gitattributes` keeps `tools/` and `.github/` out of it.
 
 </details>
 
