@@ -205,11 +205,8 @@ found in plain prose, not movement terms.
 `data/skills.json` and the glossary's `keyword` entries come from steelcompendium.io's
 `data-md`, under MCDM's Draw Steel Creator License. `data/NOTICE.md` has the attribution.
 
-## Pictures and tests
+## Tests
 
-- `docs/images/character-sheet-full.png`, `ability-card-expanded.png` and
-  `ability-rail-long-list.png` are old renders of the box layout. Do not take the current
-  sheet's look from them.
 - The file exports its pure helpers for Node, and its `Chronicle.register` call is
   skipped when there is no `Chronicle`. Start with `tools/test-character-sheet.mjs`;
   `tools/test-character-sheet-xss.mjs` pins escaping.

@@ -129,11 +129,11 @@ test('villain actions on a creature that takes none are dropped', () => {
   assert.match(notes.join('\n'), /Only leaders and solos take villain actions/);
 });
 
-test('characteristics the AI gives are dropped for the published spread', () => {
+test('characteristics the AI gives are dropped for the role’s spread', () => {
   const { st, notes } = read({ name: 'Y', level: 5, organization: 'elite', role: 'defender', characteristics: { might: 9 } });
   const top = Math.max(...['might', 'agility', 'reason', 'intuition', 'presence'].map((k) => st.c[k]));
   assert.equal(top, st.pr.hc.value);
-  assert.match(notes.join('\n'), /characteristics were dropped/);
+  assert.match(notes.join('\n'), /characteristics were dropped; the highest comes from the published formula and the rest are this package’s suggestions/);
 });
 
 test('made-up reference markup becomes plain words', () => {
