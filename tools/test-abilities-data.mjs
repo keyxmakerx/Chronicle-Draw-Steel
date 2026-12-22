@@ -49,9 +49,8 @@ test('slugs are unique', () => {
 test('domain fields live under properties; the root carries only ReferenceItem keys', () => {
   // Chronicle's ReferenceItem (internal/systems/system.go) reads these keys off
   // the root and everything else out of Properties. `source` and `summary` are
-  // root keys BECAUSE the renderer reads them there: system_pages.templ prints
-  // item.Source in the detail header and item.Summary in the list table, and
-  // neither ever looks inside properties. See tools/test-render-contract.mjs.
+  // root keys BECAUSE Chronicle reads them there and never inside properties.
+  // See tools/test-render-contract.mjs.
   const allowedRoot = new Set(['slug', 'name', 'summary', 'description', 'properties', 'tags', 'source']);
   for (const a of ABILITIES) {
     for (const k of Object.keys(a)) {

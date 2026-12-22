@@ -97,7 +97,8 @@ var DrawSteelCreatureEditor = (function () {
     return st.pr && st.pr.hc ? st.pr.hc.value : null;
   }
 
-  // spreadOf is the role's published spread for the level, with the main
+  // spreadOf is the role's spread (this package's own suggestion, listed in
+  // role-templates.json's custom_fields) for the level, with the main
   // characteristic at the published highest and none above it. Without a role
   // spread only Might is set. Null when the level has no published highest.
   function spreadOf(pr) {
@@ -373,7 +374,7 @@ var DrawSteelCreatureEditor = (function () {
   // makes a minion read as a minion and a solo as a solo.
   function specific(t) { return listProp(props(t).organizations).length < 6; }
 
-  // setCharacteristics gives the creature its role's published spread, with
+  // setCharacteristics gives the creature its role's spread (see spreadOf), with
   // the main one at the published highest characteristic and none above it.
   // Returns the reason to show, or '' when the level has no published value.
   function setCharacteristics(st) {
@@ -417,7 +418,8 @@ var DrawSteelCreatureEditor = (function () {
       st.name = head ? head.replace(/\b\w/g, function (x) { return x.toUpperCase(); }) : (noRole(org) ? (org === 'leader' ? 'Warband Captain' : 'Lone Terror') : cap(role) + ' ' + cap(org));
       st.autoName = true;
     }
-    // Speed and stability are the organization's published defaults.
+    // Speed and stability are the organization template's defaults, this
+    // package's own suggestions (organization-templates.json's custom_fields).
     var orgT = S.findBySlug(st.refs.orgs, org), sp = orgT ? Number(orgT.default_speed) : NaN, sb = orgT ? Number(orgT.default_stability) : NaN;
     if (isFinite(sp) && isFinite(sb) && orgT.default_speed != null && orgT.default_stability != null) {
       c.speed = sp; c.stability = sb;

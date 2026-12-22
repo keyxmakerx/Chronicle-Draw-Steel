@@ -1,9 +1,10 @@
 /**
  * Draw Steel Monster Engine — pure encounter math for the monster builder.
  *
- * Every number traces to docs/monster-builder.md's encounter rules and the
- * organization templates (data/organization-templates.json). No Draw Steel
- * math is invented here.
+ * Every number comes from the published formulas in data/monster-building.json
+ * and data/encounter-building.json, evaluated by DrawSteelFormulas below, or
+ * from the organization templates (data/organization-templates.json). No Draw
+ * Steel math is invented here. The rules are in docs/monster-builder.md.
  *
  * Loading: in the browser this attaches the `MonsterEngine` global, served via
  * the manifest `text_renderers` section which loads BEFORE widget scripts (the
@@ -15,10 +16,9 @@ var MonsterEngine = (function () {
 
   // Resolves DrawSteelFormulas, the module holding the PUBLISHED Draw Steel
   // math (the DrawSteelFormulas SECTION at the foot of this file). In the
-  // browser it is a global loaded ahead of this file via the manifest's
-  // text_renderers section; under `node --test` it is required directly.
-  // Resolved lazily so load order in either environment cannot leave this
-  // file holding a stale null.
+  // browser it is the global that section defines; under `node --test` it is
+  // read from this file's exports. Resolved on each call, because the section
+  // runs after this one.
   function formulas() {
     if (typeof DrawSteelFormulas !== 'undefined' && DrawSteelFormulas) return DrawSteelFormulas;
     if (typeof require === 'function') {
@@ -45,7 +45,7 @@ var MonsterEngine = (function () {
   // encounter-strength formula instead. Kept because it documents the shipped
   // org templates' internal consistency: for every org tier,
   // `ev_multiplier / heroesPerCreature` equals the Platoon multiplier of 4
-  // (Platoon is the 1:1 "standard" org, docs/monster-builder.md §2.1)
+  // (Platoon is the 1:1 "standard" org)
   // except the Minion, an intentional outlier. Takes the MEDIAN of that ratio
   // across all orgs so the Minion cannot skew it.
   function standardEvPerHeroLevel(orgTemplates) {
@@ -115,7 +115,8 @@ var MonsterEngine = (function () {
   // strength for the live "spent X / budget Y" meter. `copies` is arithmetic —
   // how many of this creature spend that strength (>= 1) — and is NOT a balance
   // verdict: the published spending limits (creatures per hero, the
-  // six-stat-block cap, minions in fours, star-of-the-show) are checked nowhere.
+  // six-stat-block cap, minions in fours, star-of-the-show) are not checked
+  // here. widgets/encounter-budget.js checks them for a whole encounter.
   function evMeter(creatureEv, budget) {
     var ev = Number(creatureEv);
     var b = Number(budget);
@@ -652,9 +653,8 @@ var DrawSteelFormulas = (function () {
     return result(d.value.tier1, d.sourced, d.source, ['Free strike damage is the tier 1 result of the damage formula.']);
   }
 
-  // highestCharacteristic is the published "1 + echelon", capped at +5, with the
-  // leader/solo +1. Echelon is 1 for levels 1-3, 2 for 4-6, 3 for 7-9, 4 for
-  // 10+ in the published progression; a level below 1 has no echelon.
+  // echelon is 1 for levels 1-3, 2 for 4-6, 3 for 7-9 and 4 for 10+, as
+  // published; a level below 1 has none.
   function echelon(level) {
     var lvl = finiteNum(level);
     if (lvl === null || lvl < 1) return null;
@@ -664,6 +664,8 @@ var DrawSteelFormulas = (function () {
     return 4;
   }
 
+  // highestCharacteristic is the published "1 + echelon", with +1 for a leader
+  // or solo, capped at +5.
   function highestCharacteristic(level, org) {
     var e = echelon(level);
     if (e === null) return result(null, false, null, ['A level of 1 or more is required.']);

@@ -11,7 +11,7 @@
  *   Chronicle.register('character-sheet', { init, destroy })
  *   init reads el.dataset.{fieldsData,entityId,campaignId,csrfToken,children,
  *   isGm,isOwner,visibility,canEditIdentity,canChangeImage,foundryLinked,
- *   armoryItems,sheetHistory}
+ *   armoryItems,sheetHistory,standinImage}
  *
  * When Chronicle.sheetMotion exists the sheet is laid out as paper (see the
  * "Paper sheet" section): a data-sheet root, one .paper of parts, each part
@@ -20,24 +20,23 @@
  *
  * Mounts via Chronicle's dynamic-surface frame (`Chronicle.surface`): each
  * section is a box renderer (`registerBox('ds-*', fn)`) emitting INNER
- * content only — the frame owns box chrome. Only boxes with content are
- * included, so empty sections are absent, not empty titled boxes.
+ * content only: the frame owns box chrome. An empty section shows a
+ * placeholder; only what the viewer may not read is left out.
  *
  * The Abilities box is a master-detail (rail + detail pane) wired via one
  * delegated listener, since the frame re-renders box bodies.
  *
- * Foundry is the source of truth when a world is linked. The write paths are
- * the origin picker (ancestry / culture / career / complication / kit, and
- * class when no Foundry world is linked), delegated to Chronicle.pickChoice,
- * the Director's Changes drawer, which puts transformation layers on and
- * takes them off through Chronicle's layer routes, and the Progression
- * panel, where the hero's owner and the Director change Victories, XP,
- * Renown and Wealth as whole numbers; Foundry takes those on its next sync.
+ * Foundry is the source of truth when a world is linked. The write paths:
+ *   - the origin picker (ancestry / culture / career / complication / kit, and
+ *     class when no Foundry world is linked), through Chronicle.pickChoice;
+ *   - the inline editors (traits, skills, languages, story, looks, GM lore, and
+ *     perks when no world is linked), the vitals and the Progression panel, all
+ *     through saveFields;
+ *   - the Director's Changes drawer, through Chronicle's layer routes.
  *
  * LAYOUT: cross-system slot points (character_skills / character_inventory /
- * character_purchase_history) are appended after the surface, inert + hidden
- * until Chronicle's block registry has a stable hydration path. Names are
- * placeholders.
+ * character_purchase_history) are appended after the sheet, empty and hidden.
+ * Nothing in Chronicle fills them today.
  */
 (function () {
   'use strict';
@@ -288,7 +287,7 @@
 
   // safeImgUrl returns the URL only when it is http(s), protocol-relative,
   // root-relative, or a scheme-less relative path; otherwise '' (caller shows a
-  // placeholder). Blocks javascript:/data:/vbscript: portrait_url values. (H-1)
+  // placeholder). Blocks javascript:/data:/vbscript: portrait_url values.
   function safeImgUrl(u) {
     u = String(u == null ? '' : u).trim();
     if (!u) return '';
@@ -1268,7 +1267,7 @@
   // groupOf buckets a Draw Steel ability into the three list groups. Categories
   // (signature/heroic/freeStrike/villain) and a heroic-resource cost decide it;
   // everything else (maneuvers, free strikes, moves, utility actions) is the
-  // dimmed "Maneuvers" bucket. Tolerates sparse data.
+  // dimmed "Other" bucket. Tolerates sparse data.
   function groupOf(a) {
     var c = String((a && a.category) || '').toLowerCase();
     if (c === 'signature') return 'signature';
@@ -2095,9 +2094,9 @@
   }
 
   // ── empty-state placeholder ──────────────────────────────────────────────
-  // Every section ALWAYS renders (no content gating) so the sheet's
-  // structure, spacing, and chrome are visible even on a sparse hero. A section
-  // with no data shows this muted placeholder instead of vanishing.
+  // A section with no data shows this muted placeholder instead of vanishing,
+  // so the sheet keeps its shape on a sparse hero. Only the permission gates
+  // in buildSchema leave a box out.
   function ph(text) { return '<div class="cs-placeholder">' + esc(text) + '</div>'; }
 
   // ── schema builder ─────────────────────────────────────────────────
@@ -2183,7 +2182,7 @@
 
   // ── mount + ability overlay ────────────────────────────────────────
 
-  // appendBlockSlots emits the reserved Option-C slot points after the surface.
+  // appendBlockSlots adds the empty slot points named in the file header.
   function appendBlockSlots(el, data) {
     if (!data.entityId || !data.campaignId) return;
     var eid = esc(String(data.entityId));
@@ -3088,7 +3087,7 @@
     _tipbox.textContent = '';
   }
 
-  // attachTooltips wires ONE delegated mouseover/mouseout + focusin/focusout
+  // attachTooltips (below) wires ONE delegated mouseover/mouseout + focusin/focusout
   // pair (same "one listener on the mount root" approach as attachInteractions)
   // covering every current and future [data-tip]/.ds-ref in the sheet, so box
   // re-renders never need per-node rewiring.
@@ -8908,7 +8907,7 @@
       '.cs-reading__body { font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-size:17px; line-height:1.95; max-width:600px; margin:0 auto; white-space:pre-wrap; overflow-wrap:anywhere; }',
       '.cs-reading__body::first-letter { float:left; font-family:Georgia,serif; font-weight:700; font-size:52px; line-height:0.72; padding:7px 10px 0 0; color:#7c3aed; }',
       '.cs-reading-dark .cs-reading__body::first-letter { color:#bda6f4; }',
-      // ── Reserved Option-C block slots — hidden until Chronicle hydrates ──
+      // ── Block slots: hidden while empty ──
       '.cs-slot:empty { display:none; }',
       // ── Empty / error ──
       '.cs-empty { text-align:center; padding:48px 16px; }',
@@ -10383,7 +10382,7 @@
       var ds = el.dataset || {};
       var entityId = config.entity_id || config.entityId || ds.entityId || '';
       var campaignId = config.campaign_id || config.campaignId || ds.campaignId || '';
-      // csrfToken/ancestors are read for contract-compat; unused by the read-only sheet.
+      // csrfToken is part of the mount contract but unused: apiFetch sends its own.
       var csrfToken = ds.csrfToken || '';
       void csrfToken;
       var entityObj = parseJsonAttr(ds.fieldsData, null);

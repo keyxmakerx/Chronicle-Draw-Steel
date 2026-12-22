@@ -7,10 +7,10 @@
 //
 // Four idempotent transforms, all driven by CATEGORIES in
 // tools/_render-fields.mjs, pinned by tools/test-render-contract.mjs:
-//   1. properties.source -> root source (the detail header renders root Source).
-//   2. A derived one-line `summary` for the list table.
+//   1. properties.source -> root source (Chronicle reads only the root one).
+//   2. A derived one-line `summary` for Chronicle's lists.
 //   3. A scalar `<key>_display` twin for every nested column property, since
-//      propString formats an object as `map[…]`; plus `details_display` and
+//      Chronicle's tooltips print an object as `map[…]`; plus `details_display` and
 //      `provenance_display`.
 //   4. manifest.json's `categories`, regenerated from CATEGORIES so it can
 //      never name a key the data doesn't carry.

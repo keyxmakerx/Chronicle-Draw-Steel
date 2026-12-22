@@ -249,7 +249,7 @@ test('the From the AI note ends cleanly', () => {
   assert.match(st.origin || '', /are the published formulas\.$/);
 });
 
-// ── Second audit pass: levels, typed numbers, villain actions, book marks ───
+// ── Levels, typed numbers, villain actions, book marks ──────────────────────
 
 const LIBRARY = load('creature-abilities.json');
 const highest = (st) => Math.max(...['might', 'agility', 'reason', 'intuition', 'presence'].map((k) => st.c[k]));

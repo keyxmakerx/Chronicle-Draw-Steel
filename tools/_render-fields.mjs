@@ -1,11 +1,12 @@
 // _render-fields.mjs — defines what Chronicle's reference browser can
 // display, and how this package's structured data is flattened for it.
 //
-// Chronicle renders a property via propString(props, key) =
-// fmt.Sprintf("%v", props[key]), for every key in a manifest category's
+// Chronicle's tooltips and the Rulebook's generated lists read a property as
+// fmt.Sprintf("%v", props[key]), for the keys in a manifest category's
 // `fields`. A field key MUST exist in the data and hold a scalar: a missing
 // key renders as a silent blank, and a non-scalar prints Go syntax garbage
-// (`map[…]`, `<nil>`).
+// (`map[…]`, `<nil>`) or is dropped. An entry's own page draws the structured
+// value behind a `_display` twin instead.
 //
 // Where an entry's substance is nested, the structured value stays put
 // (widgets/Foundry sync read it) and this module derives a scalar
@@ -20,12 +21,12 @@
 //
 // This package's text fields carry `{@category term}` / `{@category
 // term|label}` cross-reference markup (CLAUDE.md -> "@Reference Syntax").
-// Widgets resolve it via reference-renderer.js into a tooltip span; Chronicle's
-// reference browser has no such step and prints it as literal text
-// (system_pages.templ's propString / item.Summary). So the STRUCTURED value
-// keeps its markers (widgets need them), and the generated `<key>_display`
-// twin — all Chronicle ever sees — carries the resolved text. A key whose
-// value contains a marker gets a twin even when already scalar.
+// Widgets resolve it via reference-renderer.js into a tooltip span, and
+// Chronicle's entry pages resolve it too, but its tooltips print it as it is.
+// So the STRUCTURED value keeps its markers (widgets need them), and the
+// generated `<key>_display` twin the manifest points at carries the resolved
+// text. A key whose value contains a marker gets a twin even when already
+// scalar.
 
 /**
  * REF_MARKER matches one reference marker. Must stay character-for-character
@@ -54,7 +55,7 @@ export function flattenRefs(text) {
   );
 }
 
-/** True when a value still carries markup Chronicle would print literally. */
+/** True when a value still carries markup some Chronicle pages print literally. */
 export function hasRefMarkers(v) {
   return typeof v === 'string' && v.includes('{@');
 }
@@ -230,8 +231,8 @@ export function foldEntries(properties, keys) {
 export const SUMMARY_MAX = 180;
 
 /**
- * deriveSummary produces the one-line `summary` the list table's Summary
- * column renders (system_pages.templ prints item.Summary for every row).
+ * deriveSummary produces the one-line `summary` Chronicle shows under an
+ * entry's name in its lists.
  * First sentence of the description, truncated on a word boundary, so it
  * cannot drift from the description it summarizes; an entry with its own
  * non-empty summary keeps it.
@@ -267,8 +268,8 @@ export function deriveSummary(description) {
  * search, tooltips and raw data file): the Monsters book is the Director's
  * book's content, and the book hides that chapter from players.
  *
- * Keep column counts low: the list table is `w-full` inside
- * `overflow-hidden`, so extra columns squeeze the rest instead of scrolling.
+ * Keep column counts low: every one is a line on the entry's page and in its
+ * tooltip.
  */
 export const CATEGORIES = [
   {
@@ -280,7 +281,7 @@ export const CATEGORIES = [
     // cost_amount / cost_resource are the machine-readable halves of `cost`
     // ("5 Wrath"), kept for widgets. Folding them into Details would print
     // "cost amount — 5 · cost resource — Wrath" under a Cost row that already
-    // says it, on 361 of 519 abilities.
+    // says it.
     foldExclude: ['cost_amount', 'cost_resource'],
     columns: [
       ['category', 'Granted By', 'string'],

@@ -73,7 +73,7 @@ var MonsterParty = (function () {
     return out;
   }
 
-  // deriveParty reduces the party's fields_data to a PartyProfile (redo §3.1).
+  // deriveParty reduces the party's fields_data to a PartyProfile.
   // Returns null for an empty/absent party so the builder shows manual mode.
   function deriveParty(heroes) {
     if (!heroes || !heroes.length) return null;
