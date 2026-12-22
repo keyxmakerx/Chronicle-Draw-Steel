@@ -33,6 +33,7 @@ from the published Draw Steel 1.0 ruleset (the *Heroes Book*):
 | `montages.json` | The montage test rules: scene, rounds, limits, the three difficulties with party-size adjustments, outcomes and Victories, and the sample montage | *Heroes Book* ch. 9 (Tests, Montage Tests) |
 | `downtime.json` | The downtime rules: respite and its activities, how projects are started and tracked, the project roll and breakthroughs, project events, and the crafting and research rules. The sample projects are in `projects.json` | *Heroes Book* ch. 1 and ch. 12 (Downtime Projects) |
 | `class-fights.json` | The class pop-up books' rules: for each of the eleven classes, its Heroic Resource, the quote and gain text from its class chapter, the start-of-fight and start-of-turn gains, the triggers with how often each pays and how much, the 3 and 5 costs of its 1st-level heroic abilities (the Beastheart's 3 and 5; the Summoner's 7, because its example fight plays a 3rd-level hero), and its own rules (the conduit's prayer, the shadow's edge discount, the talent's strain, the troubadour's death and return); plus the power roll and the winded and dying thresholds the fights use | *Heroes Book* ch. 1 (The Basics), ch. 5 (Classes), ch. 10 (Combat) |
+| `director-rules.json` | Nine rules for the Director: the Victories each kind of challenge is worth, when to award hero tokens, and how many retainers a party can have | *Heroes Book* ch. 15 (For the Director) |
 | `perks.json` | The forty-seven perks with their full text, including the abilities a few of them grant | *Heroes Book* ch. 7 (Perks) |
 | `titles.json` | The fifty-nine titles: echelon, prerequisite, benefits and special lines | *Heroes Book* ch. 13 (Rewards) |
 | `treasures.json` | The ninety-eight treasures (consumables, trinkets, leveled treasures and artifacts): keywords, crafting-project lines, effects and the benefits at 1st, 5th and 9th level | *Heroes Book* ch. 13 (Rewards) |
@@ -372,8 +373,10 @@ not agree with the published formulas now in `monster-building.json` — the
 published EV is `((2 × Level) + 4) × Organization Modifier`, not
 `ev_multiplier × Level`, and published Stamina depends on the creature's *role*,
 which the templates' organization-only model cannot express. These fields are
-kept as this package's own suggestions (`primary_stat` helps the party
-suggestion pick a role); no creature figure is computed from them. The widgets evaluate the published formulas only (`DrawSteelFormulas`
+kept as this package's own suggestions. The creature editor fills a new
+creature's speed, stability and lesser characteristics from the last four and
+says they are suggestions, and `primary_stat` helps the party suggestion pick a
+role; no figure a published formula covers is computed from them. The widgets evaluate the published formulas only (`DrawSteelFormulas`
 in `widgets/monster-engine.js`), and `creatures.json`'s EV, Stamina, free strike
 and highest characteristic are what those formulas give.
 

@@ -383,9 +383,9 @@ var DrawSteelCreatureEditor = (function () {
     st.spread = {};
     Object.keys(sp).forEach(function (k) { c[k] = sp[k]; st.spread[k] = true; });
     if (rt && rt.characteristics) {
-      return 'Characteristics: the published ' + c.role + ' spread, with ' + cap(rt.primary_stat) + ' at ' + S.signed(hc) + ', the published highest for this level.';
+      return 'Characteristics: this package’s suggested ' + c.role + ' spread, with ' + cap(rt.primary_stat) + ' at ' + S.signed(hc) + ', the published highest for this level.';
     }
-    return 'Characteristics: Might at ' + S.signed(hc) + ', the published highest for this level. Agility, Reason, Intuition and Presence are blank: no published spread covers a ' + (c.organization || 'creature without a role') + ', so set them yourself.';
+    return 'Characteristics: Might at ' + S.signed(hc) + ', the published highest for this level. Agility, Reason, Intuition and Presence are blank: nothing here covers them for a ' + (c.organization || 'creature without a role') + ', so set them yourself.';
   }
 
   // generate fills the editor with a new creature. opts: { what, kind, role,
@@ -398,7 +398,7 @@ var DrawSteelCreatureEditor = (function () {
     var org = o.kind && o.kind !== 'party' ? o.kind : '';
     var role = noRole(org) ? '' : (o.role || '');
     var s = (E && o.profile && (!org || !role)) ? E.suggest(o.profile, 'standard', { orgTemplates: st.refs.orgs, roleTemplates: st.refs.roles }) : null;
-    if (!org) { org = (s && s.organization) || 'platoon'; why.push(s && s.rationale.organization ? s.rationale.organization : 'Organization: platoon, the published default for a standard fight.'); }
+    if (!org) { org = (s && s.organization) || 'platoon'; why.push(s && s.rationale.organization ? s.rationale.organization : 'Organization: platoon, one for each hero in a standard fight.'); }
     else why.push('Organization: ' + org + ', your choice.');
     if (noRole(org)) role = '';
     else if (role) why.push('Role: ' + role + ', your choice.');
@@ -423,8 +423,8 @@ var DrawSteelCreatureEditor = (function () {
     var orgT = S.findBySlug(st.refs.orgs, org), sp = orgT ? Number(orgT.default_speed) : NaN, sb = orgT ? Number(orgT.default_stability) : NaN;
     if (isFinite(sp) && isFinite(sb) && orgT.default_speed != null && orgT.default_stability != null) {
       c.speed = sp; c.stability = sb;
-      why.push('Speed ' + sp + ' and stability ' + sb + ': the published defaults for a ' + org + '.');
-    } else why.push('No published speed or stability covers a ' + org + ', so set them yourself.');
+      why.push('Speed ' + sp + ' and stability ' + sb + ': this package’s suggestions for a ' + org + ', not from the book.');
+    } else why.push('No speed or stability is suggested for a ' + org + ', so set them yourself.');
     derive(st);
 
     var chWhy = setCharacteristics(st);
@@ -483,7 +483,7 @@ var DrawSteelCreatureEditor = (function () {
     } else {
       why.push('No ability in the library is made for this kind of creature yet. Add your own.');
     }
-    why.push('Every number comes from the published formulas, the same as building by hand.');
+    why.push('Encounter value, Stamina, free strike, damage and the highest characteristic come from the published formulas, the same as building by hand.');
     return why;
   }
 
@@ -857,9 +857,9 @@ var DrawSteelCreatureEditor = (function () {
       var r = st.pr[f[0]];
       notes.push(f[1] + ': the AI said ' + String(said).slice(0, 40) + '; ' + (r && r.sourced && r.value !== null ? 'the published formula gives ' + r.value + ', which is used.' : 'no published formula covers it, so set it yourself.'));
     });
-    if (o.characteristics != null) notes.push('The AI’s characteristics were dropped; they come from the published tables above.');
+    if (o.characteristics != null) notes.push('The AI’s characteristics were dropped; the highest comes from the published formula and the rest are this package’s suggestions.');
     derive(st);
-    st.origin = 'From the AI: its name, keywords, traits and abilities are marked until you save' + (Array.isArray(o.book_abilities) && o.book_abilities.length ? ', and the book abilities it picked say so' : '') + '. Check them first, distances and push or shift amounts included. Encounter value, Stamina, free strike, characteristics and damage are the published formulas.';
+    st.origin = 'From the AI: its name, keywords, traits and abilities are marked until you save' + (Array.isArray(o.book_abilities) && o.book_abilities.length ? ', and the book abilities it picked say so' : '') + '. Check them first, distances and push or shift amounts included. Encounter value, Stamina, free strike, the highest characteristic and damage are the published formulas.';
     return notes;
   }
 
@@ -1353,7 +1353,7 @@ var DrawSteelCreatureEditor = (function () {
       ? 'At level ' + esc(c.level) + (c.organization ? ', ' + (/^[aeiou]/i.test(c.organization) ? 'an ' : 'a ') + esc(c.organization) : ', this creature') + '’s highest characteristic is ' + SB().signed(pr.hc.value) + ' (published). Strikes add it to every tier, and so does its power roll.'
       : 'Set a level to see the published highest characteristic.') + '</p>';
     var blank = SB().CHARS.filter(function (k) { return c[k] === null || c[k] === undefined; });
-    if (blank.length) h += '<p class="sbe-hint sbe-miss">' + esc(blank.map(cap).join(', ')) + ' ' + (blank.length > 1 ? 'are' : 'is') + ' blank. ' + (/^(leader|solo)$/.test(c.organization || '') ? 'Leaders and solos have no role, so no published spread covers them: set ' + (blank.length > 1 ? 'these' : 'this') + ' yourself.' : 'Pick a role for its published spread, or set ' + (blank.length > 1 ? 'these' : 'this') + ' yourself.') + '</p>';
+    if (blank.length) h += '<p class="sbe-hint sbe-miss">' + esc(blank.map(cap).join(', ')) + ' ' + (blank.length > 1 ? 'are' : 'is') + ' blank. ' + (/^(leader|solo)$/.test(c.organization || '') ? 'Leaders and solos have no role, so nothing is suggested for them: set ' + (blank.length > 1 ? 'these' : 'this') + ' yourself.' : 'Pick a role for a suggested spread, or set ' + (blank.length > 1 ? 'these' : 'this') + ' yourself.') + '</p>';
     h += '<h4 class="sbe-h">Traits <button type="button" class="btn-ghost btn-sm" data-sbe-act="add-trait">Add trait</button></h4>' +
       '<div class="sbe-abs">' + listHtml(st, 't', ui) + '</div>';
     h += '<h4 class="sbe-h">Abilities <span class="sbe-h-acts"><button type="button" class="btn-secondary btn-sm" id="sbe-add-abs" data-sbe-act="drawer">Add abilities</button>' +

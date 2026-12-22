@@ -77,7 +77,7 @@ test('leaders and solos take no role and get three villain actions, none twice',
     assert.equal(st.c.villain_actions.length, 3);
     assert.deepEqual(st.c.villain_actions.map((v) => v.order), ['opener', 'crowd-control', 'ultimate']);
     assert.equal(new Set(st.c.villain_actions.map((v) => v.name)).size, 3);
-    // No published spread covers a leader or solo's other characteristics, so the checks say they are the director's.
+    // No spread covers a leader or solo's other characteristics, so the checks say they are the director's.
     const missing = Ed.checks(st).filter((r) => r.severity === 'miss');
     assert.equal(missing.length, 1, kind + ' misses only the characteristics');
     assert.match(missing[0].message, /five characteristics/);
@@ -224,13 +224,14 @@ test('reordering moves one item and ignores moves past either end', () => {
   assert.equal(Ed.moveItem(st, 'a', 2, 3), false);
 });
 
-test('a generated leader or solo gets the organization’s published speed and stability, and says what is left blank', () => {
+test('a generated leader or solo gets the package’s suggested speed and stability, and says what is left blank', () => {
   for (const kind of KINDS) {
     const t = REFS.orgs.find((o) => o.slug === kind);
     const { st, why } = make({ kind, role: noRole(kind) ? '' : 'brute' });
     assert.equal(st.c.speed, t.default_speed, kind);
     assert.equal(st.c.stability, t.default_stability, kind);
-    assert.ok(why.some((w) => /published defaults/.test(w)), kind);
+    assert.ok(why.some((w) => /this package’s suggestions/.test(w)), kind);
+    assert.ok(!why.some((w) => /^(Speed|Characteristics)/.test(w) && /published (defaults|\w+ spread)/.test(w)), kind + ': the package’s own numbers are not called published');
   }
   const { st, why } = make({ kind: 'leader' });
   assert.equal(st.c.might, st.pr.hc.value);
