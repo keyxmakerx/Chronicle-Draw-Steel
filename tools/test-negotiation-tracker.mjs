@@ -431,3 +431,9 @@ test('the panel shows the newest 3 log lines and keeps the rest behind Earlier',
   const short = await gmMount(Object.assign({}, live, { log: log.slice(0, 3) }));
   assert.ok(!/class="dsn-earlier"/.test(short.el.innerHTML), 'no Earlier word with three lines or fewer');
 });
+
+test('no tint is a fixed pale colour, which dark mode\'s white text would vanish on', () => {
+  const src = readFileSync(new URL('../widgets/negotiation-tracker.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /-light\s*,/);
+  assert.match(src, /\.dsn-chip\.found \{ background:color-mix\(/);
+});

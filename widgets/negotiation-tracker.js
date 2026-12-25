@@ -340,6 +340,8 @@
 
   // ── UI ──────────────────────────────────────────────────────
 
+  // A tint is mixed from its colour over the card, never a fixed pale one: the
+  // words on it take the theme's text colour, which is white in dark mode.
   var STYLES = [
     '.dsn { font-family:Inter,system-ui,-apple-system,sans-serif; font-size:14px; color:var(--color-text-primary,#111827); background:var(--color-card-bg,var(--bg-primary,#fff)); border:1px solid var(--color-border,#e5e7eb); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,0.05); padding:16px; margin:12px 0; }',
     '.dsn h3 { font-size:16px; font-weight:600; margin:0 0 12px; }',
@@ -362,8 +364,8 @@
     '.dsn-chip { display:inline-flex; align-items:center; border:1px solid var(--color-border,#d1d5db); border-radius:999px; overflow:hidden; font-size:13px; }',
     '.dsn-chip button { border:0; background:transparent; color:inherit; padding:3px 10px; }',
     '.dsn-chip button.x { padding:3px 8px 3px 2px; color:var(--color-text-secondary,#6b7280); }',
-    '.dsn-chip.found { background:var(--color-accent-light,#eef2ff); border-color:var(--color-accent,#6366f1); }',
-    '.dsn-chip.pit.found { background:var(--color-danger-light,#fef2f2); border-color:var(--color-danger,#dc2626); }',
+    '.dsn-chip.found { background:color-mix(in srgb, var(--color-accent,#6366f1) 16%, transparent); border-color:var(--color-accent,#6366f1); }',
+    '.dsn-chip.pit.found { background:color-mix(in srgb, var(--color-danger,#dc2626) 16%, transparent); border-color:var(--color-danger,#dc2626); }',
     '.dsn-chip small { color:var(--color-text-secondary,#6b7280); margin-left:4px; }',
     '.dsn-offer { padding:8px 12px; border-radius:8px; background:var(--color-bg-secondary,#f9fafb); margin-bottom:12px; }',
     '.dsn-btn { border:1px solid var(--color-border,#d1d5db); background:var(--color-card-bg,var(--bg-primary,#fff)); color:inherit; border-radius:6px; padding:5px 12px; }',
@@ -387,9 +389,9 @@
     '.dsn-how summary:focus-visible { outline:2px solid var(--color-accent,#6366f1); outline-offset:2px; border-radius:2px; }',
     '.dsn-how p { margin:6px 0 0; color:var(--color-text-secondary,#6b7280); line-height:1.5; }',
     '.dsn-end { display:flex; align-items:center; gap:12px; padding:10px 12px; margin:0 0 12px; border-radius:8px; border-left:3px solid; }',
-    '.dsn-end.bad { background:var(--color-danger-light,#fef2f2); border-color:var(--color-danger,#dc2626); }',
-    '.dsn-end.good { background:var(--color-success-light,#ecfdf5); border-color:var(--color-success,#059669); }',
-    '.dsn-end.mid { background:var(--color-warning-light,#fffbeb); border-color:var(--color-warning,#d97706); }',
+    '.dsn-end.bad { background:color-mix(in srgb, var(--color-danger,#dc2626) 16%, transparent); border-color:var(--color-danger,#dc2626); }',
+    '.dsn-end.good { background:color-mix(in srgb, var(--color-success,#059669) 16%, transparent); border-color:var(--color-success,#059669); }',
+    '.dsn-end.mid { background:color-mix(in srgb, var(--color-warning,#d97706) 16%, transparent); border-color:var(--color-warning,#d97706); }',
     '.dsn-end .dsn-btn { flex:none; }',
     '.dsn-row, .dsn-sec, .dsn-q { position:relative; }',
     '.dsn-term { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:help; text-decoration:underline dotted; text-decoration-color:var(--color-text-secondary,#9ca3af); text-underline-offset:3px; }',
