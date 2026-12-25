@@ -219,8 +219,7 @@ test('manifest registers the widget and the NPC panel', () => {
 
 // ── mounted behaviour ────────────────────────────────────────
 
-function mount({ isGm, status = 200, state, rulesOk = true }) {
-  const el = makeEl();
+function mount({ el = makeEl(), isGm, status = 200, state, rulesOk = true }) {
   el.dataset = { campaignId: 'c1', entityId: 'e1', isGm: String(isGm) };
   const urls = [];
   globalThis.Chronicle.apiFetch = (url) => {
@@ -436,4 +435,58 @@ test('no tint is a fixed pale colour, which dark mode\'s white text would vanish
   const src = readFileSync(new URL('../widgets/negotiation-tracker.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /-light\s*,/);
   assert.match(src, /\.dsn-chip\.found \{ background:color-mix\(/);
+});
+
+// ── where Chronicle runs talks ───────────────────────────────
+
+// withTalks runs fn on a page whose layout carries Chronicle's talk listener.
+async function withTalks(fn) {
+  const was = document.querySelector, mounted = [];
+  document.querySelector = (s) => (s === '[data-widget="npc-talk"]' ? makeEl() : null);
+  document.activeElement = null;
+  Chronicle.mountWidget = (el) => mounted.push(el);
+  Chronicle.destroyWidget = (el) => mounted.splice(mounted.indexOf(el), 1);
+  try { await fn(mounted); } finally {
+    document.querySelector = was;
+    delete Chronicle.mountWidget;
+    delete Chronicle.destroyWidget;
+  }
+}
+
+// cardEl is a widget root whose card's parts stay the same between renders.
+function cardEl() {
+  const part = () => Object.assign(makeEl(), { contains: () => false });
+  const top = part(), inner = part(), card = part(), el = part();
+  Object.defineProperty(top, 'firstChild', { get: () => (top.innerHTML ? {} : null) });
+  card.querySelector = (s) => ({ '.dsn-top': top, '.dsn-inner': inner }[s] || part());
+  el.querySelector = (s) => (s === '.dsn-talks' && /dsn-talks/.test(el.innerHTML.split('</style>')[1] || '') ? card : null);
+  return Object.assign(el, { top, inner });
+}
+
+test('with talks, the GM card holds Chronicle\'s box only while it is open, and none of this panel', async () => {
+  await withTalks(async (mounted) => {
+    const el = cardEl();
+    await mount({ el, isGm: true, state: { isGm: true, public: {}, gm: base() } });
+    const inst = el.__negotiationTracker;
+    assert.match(el.top.innerHTML, /Talk to them/);
+    assert.ok(!/Make the argument/.test(el.innerHTML + el.top.innerHTML));
+    assert.equal(mounted.length, 0, 'a closed card asks Chronicle for nothing');
+    inst.ui.open = true;
+    inst._render();
+    inst._render();
+    assert.equal(mounted.length, 1, 'one box, however often the card is drawn');
+    inst._seen({ interest: 4, patience: 1, over: false, live: true });
+    assert.match(el.top.innerHTML, /On the players' screens/);
+    assert.match(el.top.innerHTML, /<span>4<\/span>/, 'the closed line shows what the box shows');
+    inst._shutBox();
+    assert.equal(mounted.length, 0);
+  });
+});
+
+test('with talks, a player\'s card does not promise meters, and still lists what was found', async () => {
+  await withTalks(async () => {
+    const r = await mount({ isGm: false, state: { isGm: false, public: { shown: false, motivationsFound: ['Greed'], pitfallsFound: [] } } });
+    assert.match(r.el.innerHTML, /Greed/);
+    assert.ok(!/shown the meters yet/.test(r.el.innerHTML));
+  });
 });

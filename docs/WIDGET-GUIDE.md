@@ -88,6 +88,10 @@ Runs a negotiation on an NPC page. Every number comes from `data/negotiation.jso
   ever read `public`.
 - **Players** see a read-only card: the meters once the director shows them, and only the
   motivations and pitfalls the party has found.
+- **Where Chronicle runs talks** (its layout carries `data-widget="npc-talk"`), the
+  director's card holds Chronicle's `npc-talk-box` instead of this widget's panel. It works
+  on the same saved negotiation, reads the same `data/negotiation.json`, and can put the
+  NPC on the players' screens. This widget's own panel is what an older Chronicle shows.
 - A Chronicle without that route shows players nothing and the director one line.
 - An appeal to a motivation not used yet uses it up and marks it found, whatever the
   roll. The book counts such an appeal as successful when it has no pitfall and no lie.
