@@ -25,6 +25,14 @@ test('the declaration names number fields and properties the data has', () => {
   for (const f of levels.follow) assert.ok(numeric.has(f.field) && numeric.has(f.of), f.field);
 });
 
+// Without a level on its sheet, a hero offered level 3 would gain that level's
+// Stamina and none of level 2's.
+test('a new hero starts with level 1 on the sheet', () => {
+  const sum = preset.creator_numbers.sums.find((s) => s.fields.includes('level'));
+  assert.deepEqual(sum, { fields: ['level'], parts: [{ value: 1 }] });
+  assert.ok(numeric.has('level'));
+});
+
 test('every class raises its characteristics at 4th, 7th and 10th level', () => {
   const kind = 'characteristic increase';
   assert.ok(levels.feature_kinds.includes(kind));
