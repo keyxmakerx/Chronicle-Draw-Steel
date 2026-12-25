@@ -123,7 +123,6 @@ content apart, which the licensing position in `data/NOTICE.md` depends on.
 |------|-------------|
 | `rules-glossary.json` | 45 of its terms still need a book and chapter |
 | `skills.json` | Each skill needs a book and chapter |
-| `creature-keywords.json` | Whether each keyword is published or authored is unchecked |
 | `rulebook-frontpage.json` | Mostly authored page text, but some entries carry tier and modifier tables that may reproduce published numbers |
 
 These `properties` go with it:
@@ -509,6 +508,7 @@ feature's rules text is `description`; abilities stay in `abilities.json`.
 | `level` | number | Level the feature is gained |
 | `kind` | string | `feature`, `domain feature`, `option` (one of the picks a feature offers; left to the player), `choice`, `ability choice`, `characteristic increase` or `perk or skill` |
 | `grants_abilities` | array | `abilities.json` slugs the feature grants or offers a pick from |
+| `asks` | array | What the player chooses when a level-up reaches the feature's level: `{kind, count?, from?, groups?, pool?}`. `kind` is `perk`, `skill`, `ability` or `feature`; `groups` limits it to those perk or skill groups; `from` lists slugs, and an ability choice without it offers `grants_abilities`; items with one `pool` at a level are one choice between them. Level 1 has none, because the hero creator asks through `pick_grants` |
 | `increases` | array | What the feature adds to a hero's numbers: `{fields, by, to, max, choose, from, at}`, read by Chronicle through `creator_numbers.levels`. An ancestry's purchased trait can carry one too |
 
 `tools/test-class-features.mjs` pins the coverage and the slug references, and

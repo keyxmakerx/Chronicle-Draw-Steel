@@ -368,7 +368,17 @@
       "class": "beastheart",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -455,7 +465,12 @@
         "beastheart-fetch-5-ferocity",
         "beastheart-omnomnom-5-ferocity"
       ],
-      "grants_abilities_display": "beastheart-fetch-5-ferocity, beastheart-omnomnom-5-ferocity"
+      "grants_abilities_display": "beastheart-fetch-5-ferocity, beastheart-omnomnom-5-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -473,7 +488,12 @@
         "beastheart-jump-scare-5-ferocity",
         "beastheart-on-you-like-your-shadow-5-ferocity"
       ],
-      "grants_abilities_display": "beastheart-jump-scare-5-ferocity, beastheart-on-you-like-your-shadow-5-ferocity"
+      "grants_abilities_display": "beastheart-jump-scare-5-ferocity, beastheart-on-you-like-your-shadow-5-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -491,7 +511,12 @@
         "beastheart-foe-bowling-5-ferocity",
         "beastheart-one-roar-and-were-back-in-the-fight-5-ferocity"
       ],
-      "grants_abilities_display": "beastheart-foe-bowling-5-ferocity, beastheart-one-roar-and-were-back-in-the-fight-5-ferocity"
+      "grants_abilities_display": "beastheart-foe-bowling-5-ferocity, beastheart-one-roar-and-were-back-in-the-fight-5-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -509,7 +534,12 @@
         "beastheart-burning-lash-5-ferocity",
         "beastheart-howling-gale-5-ferocity"
       ],
-      "grants_abilities_display": "beastheart-burning-lash-5-ferocity, beastheart-howling-gale-5-ferocity"
+      "grants_abilities_display": "beastheart-burning-lash-5-ferocity, beastheart-howling-gale-5-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -542,7 +572,12 @@
         "beastheart-jaws-of-death-7-ferocity",
         "beastheart-shieldbreaker-7-ferocity"
       ],
-      "grants_abilities_display": "beastheart-death-and-violence-7-ferocity, beastheart-head-to-head-7-ferocity, beastheart-jaws-of-death-7-ferocity, beastheart-shieldbreaker-7-ferocity"
+      "grants_abilities_display": "beastheart-death-and-violence-7-ferocity, beastheart-head-to-head-7-ferocity, beastheart-jaws-of-death-7-ferocity, beastheart-shieldbreaker-7-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -577,7 +612,12 @@
       "class": "beastheart",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -603,7 +643,12 @@
       "class": "beastheart",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -688,7 +733,12 @@
         "beastheart-one-two-three-heave-9-ferocity",
         "beastheart-rip-them-apart-9-ferocity"
       ],
-      "grants_abilities_display": "beastheart-deadshot-9-ferocity, beastheart-dogpile-9-ferocity, beastheart-one-two-three-heave-9-ferocity, beastheart-rip-them-apart-9-ferocity"
+      "grants_abilities_display": "beastheart-deadshot-9-ferocity, beastheart-dogpile-9-ferocity, beastheart-one-two-three-heave-9-ferocity, beastheart-rip-them-apart-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -701,7 +751,17 @@
       "class": "beastheart",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -732,7 +792,12 @@
         "beastheart-sic-em-9-ferocity",
         "beastheart-stare-down-9-ferocity"
       ],
-      "grants_abilities_display": "beastheart-sic-em-9-ferocity, beastheart-stare-down-9-ferocity"
+      "grants_abilities_display": "beastheart-sic-em-9-ferocity, beastheart-stare-down-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -750,7 +815,12 @@
         "beastheart-soft-underbelly-9-ferocity",
         "beastheart-wraith-heart-9-ferocity"
       ],
-      "grants_abilities_display": "beastheart-soft-underbelly-9-ferocity, beastheart-wraith-heart-9-ferocity"
+      "grants_abilities_display": "beastheart-soft-underbelly-9-ferocity, beastheart-wraith-heart-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -768,7 +838,12 @@
         "beastheart-lead-the-pack-9-ferocity",
         "beastheart-rolling-thunder-9-ferocity"
       ],
-      "grants_abilities_display": "beastheart-lead-the-pack-9-ferocity, beastheart-rolling-thunder-9-ferocity"
+      "grants_abilities_display": "beastheart-lead-the-pack-9-ferocity, beastheart-rolling-thunder-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -786,7 +861,12 @@
         "beastheart-elements-unleashed-9-ferocity",
         "beastheart-killing-frost-9-ferocity"
       ],
-      "grants_abilities_display": "beastheart-elements-unleashed-9-ferocity, beastheart-killing-frost-9-ferocity"
+      "grants_abilities_display": "beastheart-elements-unleashed-9-ferocity, beastheart-killing-frost-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -851,7 +931,12 @@
       "class": "beastheart",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -916,7 +1001,12 @@
       "class": "beastheart",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -936,7 +1026,12 @@
         "beastheart-ride-or-die-11-ferocity",
         "beastheart-turn-the-world-to-ash-11-ferocity"
       ],
-      "grants_abilities_display": "beastheart-life-drinking-wound-11-ferocity, beastheart-on-the-razors-edge-11-ferocity, beastheart-ride-or-die-11-ferocity, beastheart-turn-the-world-to-ash-11-ferocity"
+      "grants_abilities_display": "beastheart-life-drinking-wound-11-ferocity, beastheart-on-the-razors-edge-11-ferocity, beastheart-ride-or-die-11-ferocity, beastheart-turn-the-world-to-ash-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -967,7 +1062,12 @@
         "beastheart-banshee-howl-11-ferocity",
         "beastheart-relentless-11-ferocity"
       ],
-      "grants_abilities_display": "beastheart-banshee-howl-11-ferocity, beastheart-relentless-11-ferocity"
+      "grants_abilities_display": "beastheart-banshee-howl-11-ferocity, beastheart-relentless-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -985,7 +1085,12 @@
         "beastheart-behold-the-face-of-chaos-11-ferocity",
         "beastheart-lets-take-this-outside-11-ferocity"
       ],
-      "grants_abilities_display": "beastheart-behold-the-face-of-chaos-11-ferocity, beastheart-lets-take-this-outside-11-ferocity"
+      "grants_abilities_display": "beastheart-behold-the-face-of-chaos-11-ferocity, beastheart-lets-take-this-outside-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -1003,7 +1108,12 @@
         "beastheart-battle-frenzy-11-ferocity",
         "beastheart-juggernaut-11-ferocity"
       ],
-      "grants_abilities_display": "beastheart-battle-frenzy-11-ferocity, beastheart-juggernaut-11-ferocity"
+      "grants_abilities_display": "beastheart-battle-frenzy-11-ferocity, beastheart-juggernaut-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -1021,7 +1131,12 @@
         "beastheart-for-the-pack-11-ferocity",
         "beastheart-wild-hunt-11-ferocity"
       ],
-      "grants_abilities_display": "beastheart-for-the-pack-11-ferocity, beastheart-wild-hunt-11-ferocity"
+      "grants_abilities_display": "beastheart-for-the-pack-11-ferocity, beastheart-wild-hunt-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -1082,7 +1197,17 @@
       "class": "beastheart",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -1121,7 +1246,12 @@
       "class": "beastheart",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "The Beastheart for Draw Steel (mcdm.beastheart.v1), via Steel Compendium"
   },
@@ -1538,7 +1668,17 @@
       "class": "censor",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1634,7 +1774,12 @@
         "censor-it-is-justice-you-fear-5-wrath",
         "censor-revelator-5-wrath"
       ],
-      "grants_abilities_display": "censor-it-is-justice-you-fear-5-wrath, censor-revelator-5-wrath"
+      "grants_abilities_display": "censor-it-is-justice-you-fear-5-wrath, censor-revelator-5-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1652,7 +1797,12 @@
         "censor-prescient-grace-5-wrath",
         "censor-with-my-blessing-5-wrath"
       ],
-      "grants_abilities_display": "censor-prescient-grace-5-wrath, censor-with-my-blessing-5-wrath"
+      "grants_abilities_display": "censor-prescient-grace-5-wrath, censor-with-my-blessing-5-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1670,7 +1820,12 @@
         "censor-blessing-of-the-faithful-5-wrath",
         "censor-sentenced-5-wrath"
       ],
-      "grants_abilities_display": "censor-blessing-of-the-faithful-5-wrath, censor-sentenced-5-wrath"
+      "grants_abilities_display": "censor-blessing-of-the-faithful-5-wrath, censor-sentenced-5-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1703,7 +1858,12 @@
         "censor-edict-of-purifying-pacifism-7-wrath",
         "censor-edict-of-stillness-7-wrath"
       ],
-      "grants_abilities_display": "censor-edict-of-disruptive-isolation-7-wrath, censor-edict-of-perfect-order-7-wrath, censor-edict-of-purifying-pacifism-7-wrath, censor-edict-of-stillness-7-wrath"
+      "grants_abilities_display": "censor-edict-of-disruptive-isolation-7-wrath, censor-edict-of-perfect-order-7-wrath, censor-edict-of-purifying-pacifism-7-wrath, censor-edict-of-stillness-7-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1751,7 +1911,15 @@
       "class": "censor",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        },
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -1982,7 +2150,12 @@
         "censor-righteous-judgment-9-wrath",
         "censor-shield-of-the-righteous-9-wrath"
       ],
-      "grants_abilities_display": "censor-gods-grant-thee-strength-9-wrath, censor-orison-of-victory-9-wrath, censor-righteous-judgment-9-wrath, censor-shield-of-the-righteous-9-wrath"
+      "grants_abilities_display": "censor-gods-grant-thee-strength-9-wrath, censor-orison-of-victory-9-wrath, censor-righteous-judgment-9-wrath, censor-shield-of-the-righteous-9-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2008,7 +2181,17 @@
       "class": "censor",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2026,7 +2209,12 @@
         "censor-begone-9-wrath",
         "censor-pain-of-your-own-making-9-wrath"
       ],
-      "grants_abilities_display": "censor-begone-9-wrath, censor-pain-of-your-own-making-9-wrath"
+      "grants_abilities_display": "censor-begone-9-wrath, censor-pain-of-your-own-making-9-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2044,7 +2232,12 @@
         "censor-burden-of-evil-9-wrath",
         "censor-edict-of-peace-9-wrath"
       ],
-      "grants_abilities_display": "censor-burden-of-evil-9-wrath, censor-edict-of-peace-9-wrath"
+      "grants_abilities_display": "censor-burden-of-evil-9-wrath, censor-edict-of-peace-9-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2062,7 +2255,12 @@
         "censor-congregation-9-wrath",
         "censor-intercede-9-wrath"
       ],
-      "grants_abilities_display": "censor-congregation-9-wrath, censor-intercede-9-wrath"
+      "grants_abilities_display": "censor-congregation-9-wrath, censor-intercede-9-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2114,7 +2312,12 @@
       "class": "censor",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2303,7 +2506,12 @@
       "class": "censor",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2362,7 +2570,12 @@
         "censor-pillar-of-holy-fire-11-wrath",
         "censor-your-allies-turn-on-you-11-wrath"
       ],
-      "grants_abilities_display": "censor-excommunication-11-wrath, censor-hand-of-the-gods-11-wrath, censor-pillar-of-holy-fire-11-wrath, censor-your-allies-turn-on-you-11-wrath"
+      "grants_abilities_display": "censor-excommunication-11-wrath, censor-hand-of-the-gods-11-wrath, censor-pillar-of-holy-fire-11-wrath, censor-your-allies-turn-on-you-11-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2393,7 +2606,12 @@
         "censor-banish-11-wrath",
         "censor-terror-manifest-11-wrath"
       ],
-      "grants_abilities_display": "censor-banish-11-wrath, censor-terror-manifest-11-wrath"
+      "grants_abilities_display": "censor-banish-11-wrath, censor-terror-manifest-11-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2411,7 +2629,12 @@
         "censor-blessing-and-a-curse-11-wrath",
         "censor-fulfill-your-destiny-11-wrath"
       ],
-      "grants_abilities_display": "censor-blessing-and-a-curse-11-wrath, censor-fulfill-your-destiny-11-wrath"
+      "grants_abilities_display": "censor-blessing-and-a-curse-11-wrath, censor-fulfill-your-destiny-11-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2429,7 +2652,12 @@
         "censor-apostate-11-wrath",
         "censor-edict-of-unyielding-resolve-11-wrath"
       ],
-      "grants_abilities_display": "censor-apostate-11-wrath, censor-edict-of-unyielding-resolve-11-wrath"
+      "grants_abilities_display": "censor-apostate-11-wrath, censor-edict-of-unyielding-resolve-11-wrath",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -2464,7 +2692,20 @@
       "class": "censor",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Lore",
+            "Supernatural"
+          ]
+        },
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3036,7 +3277,17 @@
       "class": "conduit",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3066,7 +3317,13 @@
       "grants_abilities": [
         "conduit-statue-of-power-5-piety"
       ],
-      "grants_abilities_display": "conduit-statue-of-power-5-piety"
+      "grants_abilities_display": "conduit-statue-of-power-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3083,7 +3340,13 @@
       "grants_abilities": [
         "conduit-reap-5-piety"
       ],
-      "grants_abilities_display": "conduit-reap-5-piety"
+      "grants_abilities_display": "conduit-reap-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3100,7 +3363,13 @@
       "grants_abilities": [
         "conduit-blessing-of-fate-and-destiny-5-piety"
       ],
-      "grants_abilities_display": "conduit-blessing-of-fate-and-destiny-5-piety"
+      "grants_abilities_display": "conduit-blessing-of-fate-and-destiny-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3117,7 +3386,13 @@
       "grants_abilities": [
         "conduit-the-gods-command-you-obey-5-piety"
       ],
-      "grants_abilities_display": "conduit-the-gods-command-you-obey-5-piety"
+      "grants_abilities_display": "conduit-the-gods-command-you-obey-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3134,7 +3409,13 @@
       "grants_abilities": [
         "conduit-wellspring-of-grace-5-piety"
       ],
-      "grants_abilities_display": "conduit-wellspring-of-grace-5-piety"
+      "grants_abilities_display": "conduit-wellspring-of-grace-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3151,7 +3432,13 @@
       "grants_abilities": [
         "conduit-our-hearts-your-strength-5-piety"
       ],
-      "grants_abilities_display": "conduit-our-hearts-your-strength-5-piety"
+      "grants_abilities_display": "conduit-our-hearts-your-strength-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3168,7 +3455,13 @@
       "grants_abilities": [
         "conduit-nature-judges-thee-5-piety"
       ],
-      "grants_abilities_display": "conduit-nature-judges-thee-5-piety"
+      "grants_abilities_display": "conduit-nature-judges-thee-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3185,7 +3478,13 @@
       "grants_abilities": [
         "conduit-sacred-bond-5-piety"
       ],
-      "grants_abilities_display": "conduit-sacred-bond-5-piety"
+      "grants_abilities_display": "conduit-sacred-bond-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3202,7 +3501,13 @@
       "grants_abilities": [
         "conduit-saints-tempest-5-piety"
       ],
-      "grants_abilities_display": "conduit-saints-tempest-5-piety"
+      "grants_abilities_display": "conduit-saints-tempest-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3219,7 +3524,13 @@
       "grants_abilities": [
         "conduit-morning-light-5-piety"
       ],
-      "grants_abilities_display": "conduit-morning-light-5-piety"
+      "grants_abilities_display": "conduit-morning-light-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3236,7 +3547,13 @@
       "grants_abilities": [
         "conduit-divine-comedy-5-piety"
       ],
-      "grants_abilities_display": "conduit-divine-comedy-5-piety"
+      "grants_abilities_display": "conduit-divine-comedy-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3253,7 +3570,13 @@
       "grants_abilities": [
         "conduit-blessing-of-insight-5-piety"
       ],
-      "grants_abilities_display": "conduit-blessing-of-insight-5-piety"
+      "grants_abilities_display": "conduit-blessing-of-insight-5-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3286,7 +3609,12 @@
         "conduit-soul-siphon-7-piety",
         "conduit-words-of-wrath-and-grace-7-piety"
       ],
-      "grants_abilities_display": "conduit-fear-of-the-gods-7-piety, conduit-saints-raiment-7-piety, conduit-soul-siphon-7-piety, conduit-words-of-wrath-and-grace-7-piety"
+      "grants_abilities_display": "conduit-fear-of-the-gods-7-piety, conduit-saints-raiment-7-piety, conduit-soul-siphon-7-piety, conduit-words-of-wrath-and-grace-7-piety",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3345,7 +3673,12 @@
       "class": "conduit",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3358,7 +3691,12 @@
       "class": "conduit",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3555,7 +3893,12 @@
         "conduit-sanctuary-9-piety",
         "conduit-vessel-of-retribution-9-piety"
       ],
-      "grants_abilities_display": "conduit-beacon-of-grace-9-piety, conduit-penance-9-piety, conduit-sanctuary-9-piety, conduit-vessel-of-retribution-9-piety"
+      "grants_abilities_display": "conduit-beacon-of-grace-9-piety, conduit-penance-9-piety, conduit-sanctuary-9-piety, conduit-vessel-of-retribution-9-piety",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3581,7 +3924,17 @@
       "class": "conduit",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3598,7 +3951,13 @@
       "grants_abilities": [
         "conduit-gods-machine-9-piety"
       ],
-      "grants_abilities_display": "conduit-gods-machine-9-piety"
+      "grants_abilities_display": "conduit-gods-machine-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3615,7 +3974,13 @@
       "grants_abilities": [
         "conduit-aura-of-souls-9-piety"
       ],
-      "grants_abilities_display": "conduit-aura-of-souls-9-piety"
+      "grants_abilities_display": "conduit-aura-of-souls-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3632,7 +3997,13 @@
       "grants_abilities": [
         "conduit-your-story-ends-here-9-piety"
       ],
-      "grants_abilities_display": "conduit-your-story-ends-here-9-piety"
+      "grants_abilities_display": "conduit-your-story-ends-here-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3649,7 +4020,13 @@
       "grants_abilities": [
         "conduit-invocation-of-undoing-9-piety"
       ],
-      "grants_abilities_display": "conduit-invocation-of-undoing-9-piety"
+      "grants_abilities_display": "conduit-invocation-of-undoing-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3666,7 +4043,13 @@
       "grants_abilities": [
         "conduit-revitalizing-grace-9-piety"
       ],
-      "grants_abilities_display": "conduit-revitalizing-grace-9-piety"
+      "grants_abilities_display": "conduit-revitalizing-grace-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3683,7 +4066,13 @@
       "grants_abilities": [
         "conduit-lauded-by-god-9-piety"
       ],
-      "grants_abilities_display": "conduit-lauded-by-god-9-piety"
+      "grants_abilities_display": "conduit-lauded-by-god-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3700,7 +4089,13 @@
       "grants_abilities": [
         "conduit-spirit-stampede-9-piety"
       ],
-      "grants_abilities_display": "conduit-spirit-stampede-9-piety"
+      "grants_abilities_display": "conduit-spirit-stampede-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3717,7 +4112,13 @@
       "grants_abilities": [
         "conduit-cuirass-of-the-gods-9-piety"
       ],
-      "grants_abilities_display": "conduit-cuirass-of-the-gods-9-piety"
+      "grants_abilities_display": "conduit-cuirass-of-the-gods-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3734,7 +4135,13 @@
       "grants_abilities": [
         "conduit-lightning-lord-9-piety"
       ],
-      "grants_abilities_display": "conduit-lightning-lord-9-piety"
+      "grants_abilities_display": "conduit-lightning-lord-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3751,7 +4158,13 @@
       "grants_abilities": [
         "conduit-blessing-of-the-midday-sun-9-piety"
       ],
-      "grants_abilities_display": "conduit-blessing-of-the-midday-sun-9-piety"
+      "grants_abilities_display": "conduit-blessing-of-the-midday-sun-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3768,7 +4181,13 @@
       "grants_abilities": [
         "conduit-invocation-of-mystery-9-piety"
       ],
-      "grants_abilities_display": "conduit-invocation-of-mystery-9-piety"
+      "grants_abilities_display": "conduit-invocation-of-mystery-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3785,7 +4204,13 @@
       "grants_abilities": [
         "conduit-blade-of-the-heavens-9-piety"
       ],
-      "grants_abilities_display": "conduit-blade-of-the-heavens-9-piety"
+      "grants_abilities_display": "conduit-blade-of-the-heavens-9-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -3837,7 +4262,12 @@
       "class": "conduit",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4014,7 +4444,12 @@
       "class": "conduit",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4047,7 +4482,12 @@
         "conduit-blessing-of-the-blade-11-piety",
         "conduit-drag-the-unworthy-11-piety"
       ],
-      "grants_abilities_display": "conduit-arise-11-piety, conduit-blessing-of-steel-11-piety, conduit-blessing-of-the-blade-11-piety, conduit-drag-the-unworthy-11-piety"
+      "grants_abilities_display": "conduit-arise-11-piety, conduit-blessing-of-steel-11-piety, conduit-blessing-of-the-blade-11-piety, conduit-drag-the-unworthy-11-piety",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4090,7 +4530,13 @@
       "grants_abilities": [
         "conduit-divine-dragon-11-piety"
       ],
-      "grants_abilities_display": "conduit-divine-dragon-11-piety"
+      "grants_abilities_display": "conduit-divine-dragon-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4107,7 +4553,13 @@
       "grants_abilities": [
         "conduit-word-of-final-redemption-11-piety"
       ],
-      "grants_abilities_display": "conduit-word-of-final-redemption-11-piety"
+      "grants_abilities_display": "conduit-word-of-final-redemption-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4124,7 +4576,13 @@
       "grants_abilities": [
         "conduit-bend-fate-11-piety"
       ],
-      "grants_abilities_display": "conduit-bend-fate-11-piety"
+      "grants_abilities_display": "conduit-bend-fate-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4141,7 +4599,13 @@
       "grants_abilities": [
         "conduit-word-of-weakening-11-piety"
       ],
-      "grants_abilities_display": "conduit-word-of-weakening-11-piety"
+      "grants_abilities_display": "conduit-word-of-weakening-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4158,7 +4622,13 @@
       "grants_abilities": [
         "conduit-radiance-of-grace-11-piety"
       ],
-      "grants_abilities_display": "conduit-radiance-of-grace-11-piety"
+      "grants_abilities_display": "conduit-radiance-of-grace-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4175,7 +4645,13 @@
       "grants_abilities": [
         "conduit-alacrity-of-the-heart-11-piety"
       ],
-      "grants_abilities_display": "conduit-alacrity-of-the-heart-11-piety"
+      "grants_abilities_display": "conduit-alacrity-of-the-heart-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4192,7 +4668,13 @@
       "grants_abilities": [
         "conduit-thorn-cage-11-piety"
       ],
-      "grants_abilities_display": "conduit-thorn-cage-11-piety"
+      "grants_abilities_display": "conduit-thorn-cage-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4209,7 +4691,13 @@
       "grants_abilities": [
         "conduit-blessing-of-the-fortress-11-piety"
       ],
-      "grants_abilities_display": "conduit-blessing-of-the-fortress-11-piety"
+      "grants_abilities_display": "conduit-blessing-of-the-fortress-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4226,7 +4714,13 @@
       "grants_abilities": [
         "conduit-godstorm-11-piety"
       ],
-      "grants_abilities_display": "conduit-godstorm-11-piety"
+      "grants_abilities_display": "conduit-godstorm-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4243,7 +4737,13 @@
       "grants_abilities": [
         "conduit-solar-flare-11-piety"
       ],
-      "grants_abilities_display": "conduit-solar-flare-11-piety"
+      "grants_abilities_display": "conduit-solar-flare-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4260,7 +4760,13 @@
       "grants_abilities": [
         "conduit-night-falls-11-piety"
       ],
-      "grants_abilities_display": "conduit-night-falls-11-piety"
+      "grants_abilities_display": "conduit-night-falls-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4277,7 +4783,13 @@
       "grants_abilities": [
         "conduit-righteous-phalanx-11-piety"
       ],
-      "grants_abilities_display": "conduit-righteous-phalanx-11-piety"
+      "grants_abilities_display": "conduit-righteous-phalanx-11-piety",
+      "asks": [
+        {
+          "kind": "ability",
+          "pool": "conduit-domain-ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4362,7 +4874,17 @@
       "class": "conduit",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4375,7 +4897,12 @@
       "class": "conduit",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4828,7 +5355,17 @@
       "class": "elementalist",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -4919,7 +5456,22 @@
         "elementalist-translated-through-flame-5-essence",
         "elementalist-volcanos-embrace-5-essence"
       ],
-      "grants_abilities_display": "elementalist-o-flower-aid-o-earth-defend-5-essence, elementalist-subvert-the-green-within-5-essence, elementalist-translated-through-flame-5-essence, elementalist-volcanos-embrace-5-essence"
+      "grants_abilities_display": "elementalist-o-flower-aid-o-earth-defend-5-essence, elementalist-subvert-the-green-within-5-essence, elementalist-translated-through-flame-5-essence, elementalist-volcanos-embrace-5-essence",
+      "asks": [
+        {
+          "kind": "ability",
+          "from": [
+            "elementalist-o-flower-aid-o-earth-defend-5-essence",
+            "elementalist-subvert-the-green-within-5-essence",
+            "elementalist-translated-through-flame-5-essence",
+            "elementalist-volcanos-embrace-5-essence",
+            "elementalist-conflagration-5-essence",
+            "elementalist-instantaneous-excavation-5-essence",
+            "elementalist-no-more-than-a-breeze-5-essence",
+            "elementalist-test-of-rain-5-essence"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5272,7 +5824,12 @@
         "elementalist-swarm-of-spirits-7-essence",
         "elementalist-wall-of-fire-7-essence"
       ],
-      "grants_abilities_display": "elementalist-erase-7-essence, elementalist-maw-of-earth-7-essence, elementalist-swarm-of-spirits-7-essence, elementalist-wall-of-fire-7-essence"
+      "grants_abilities_display": "elementalist-erase-7-essence, elementalist-maw-of-earth-7-essence, elementalist-swarm-of-spirits-7-essence, elementalist-wall-of-fire-7-essence",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5396,7 +5953,12 @@
       "class": "elementalist",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5409,7 +5971,12 @@
       "class": "elementalist",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5481,7 +6048,12 @@
         "elementalist-subverted-perception-of-space-9-essence",
         "elementalist-web-of-all-thats-come-before-9-essence"
       ],
-      "grants_abilities_display": "elementalist-combustion-deferred-9-essence, elementalist-storm-of-sands-9-essence, elementalist-subverted-perception-of-space-9-essence, elementalist-web-of-all-thats-come-before-9-essence"
+      "grants_abilities_display": "elementalist-combustion-deferred-9-essence, elementalist-storm-of-sands-9-essence, elementalist-subverted-perception-of-space-9-essence, elementalist-web-of-all-thats-come-before-9-essence",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5494,7 +6066,17 @@
       "class": "elementalist",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5527,7 +6109,22 @@
         "elementalist-meteor-9-essence",
         "elementalist-the-wode-remembers-and-returns-9-essence"
       ],
-      "grants_abilities_display": "elementalist-luminous-champion-aloft-9-essence, elementalist-magma-titan-9-essence, elementalist-meteor-9-essence, elementalist-the-wode-remembers-and-returns-9-essence"
+      "grants_abilities_display": "elementalist-luminous-champion-aloft-9-essence, elementalist-magma-titan-9-essence, elementalist-meteor-9-essence, elementalist-the-wode-remembers-and-returns-9-essence",
+      "asks": [
+        {
+          "kind": "ability",
+          "from": [
+            "elementalist-luminous-champion-aloft-9-essence",
+            "elementalist-magma-titan-9-essence",
+            "elementalist-meteor-9-essence",
+            "elementalist-the-wode-remembers-and-returns-9-essence",
+            "elementalist-combustion-deferred-9-essence",
+            "elementalist-storm-of-sands-9-essence",
+            "elementalist-subverted-perception-of-space-9-essence",
+            "elementalist-web-of-all-thats-come-before-9-essence"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5592,7 +6189,12 @@
       "class": "elementalist",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5605,7 +6207,12 @@
       "class": "elementalist",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5681,7 +6288,12 @@
         "elementalist-return-to-oblivion-11-essence",
         "elementalist-world-torn-asunder-11-essence"
       ],
-      "grants_abilities_display": "elementalist-heart-of-the-wode-11-essence, elementalist-muse-of-fire-11-essence, elementalist-return-to-oblivion-11-essence, elementalist-world-torn-asunder-11-essence"
+      "grants_abilities_display": "elementalist-heart-of-the-wode-11-essence, elementalist-muse-of-fire-11-essence, elementalist-return-to-oblivion-11-essence, elementalist-world-torn-asunder-11-essence",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5727,7 +6339,22 @@
         "elementalist-prism-11-essence",
         "elementalist-unquenchable-fire-11-essence"
       ],
-      "grants_abilities_display": "elementalist-earth-rejects-you-11-essence, elementalist-the-green-defends-its-servants-11-essence, elementalist-prism-11-essence, elementalist-unquenchable-fire-11-essence"
+      "grants_abilities_display": "elementalist-earth-rejects-you-11-essence, elementalist-the-green-defends-its-servants-11-essence, elementalist-prism-11-essence, elementalist-unquenchable-fire-11-essence",
+      "asks": [
+        {
+          "kind": "ability",
+          "from": [
+            "elementalist-earth-rejects-you-11-essence",
+            "elementalist-the-green-defends-its-servants-11-essence",
+            "elementalist-prism-11-essence",
+            "elementalist-unquenchable-fire-11-essence",
+            "elementalist-heart-of-the-wode-11-essence",
+            "elementalist-muse-of-fire-11-essence",
+            "elementalist-return-to-oblivion-11-essence",
+            "elementalist-world-torn-asunder-11-essence"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5864,7 +6491,17 @@
       "class": "elementalist",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -5877,7 +6514,12 @@
       "class": "elementalist",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6157,7 +6799,17 @@
       "class": "fury",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Exploration",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6214,7 +6866,12 @@
         "fury-special-delivery-5-ferocity",
         "fury-wrecking-ball-5-ferocity"
       ],
-      "grants_abilities_display": "fury-special-delivery-5-ferocity, fury-wrecking-ball-5-ferocity"
+      "grants_abilities_display": "fury-special-delivery-5-ferocity, fury-wrecking-ball-5-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6232,7 +6889,12 @@
         "fury-death-death-5-ferocity",
         "fury-phalanx-breaker-5-ferocity"
       ],
-      "grants_abilities_display": "fury-death-death-5-ferocity, fury-phalanx-breaker-5-ferocity"
+      "grants_abilities_display": "fury-death-death-5-ferocity, fury-phalanx-breaker-5-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6250,7 +6912,12 @@
         "fury-apex-predator-5-ferocity",
         "fury-visceral-roar-5-ferocity"
       ],
-      "grants_abilities_display": "fury-apex-predator-5-ferocity, fury-visceral-roar-5-ferocity"
+      "grants_abilities_display": "fury-apex-predator-5-ferocity, fury-visceral-roar-5-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6309,7 +6976,12 @@
         "fury-steelbreaker-7-ferocity",
         "fury-you-are-already-dead-7-ferocity"
       ],
-      "grants_abilities_display": "fury-demon-unleashed-7-ferocity, fury-face-the-storm-7-ferocity, fury-steelbreaker-7-ferocity, fury-you-are-already-dead-7-ferocity"
+      "grants_abilities_display": "fury-demon-unleashed-7-ferocity, fury-face-the-storm-7-ferocity, fury-steelbreaker-7-ferocity, fury-you-are-already-dead-7-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6370,7 +7042,12 @@
       "class": "fury",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6409,7 +7086,12 @@
       "class": "fury",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6468,7 +7150,12 @@
         "fury-rebounding-storm-9-ferocity",
         "fury-to-stone-9-ferocity"
       ],
-      "grants_abilities_display": "fury-debilitating-strike-9-ferocity, fury-my-turn-9-ferocity, fury-rebounding-storm-9-ferocity, fury-to-stone-9-ferocity"
+      "grants_abilities_display": "fury-debilitating-strike-9-ferocity, fury-my-turn-9-ferocity, fury-rebounding-storm-9-ferocity, fury-to-stone-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6507,7 +7194,17 @@
       "class": "fury",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Exploration",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6525,7 +7222,12 @@
         "fury-avalanche-impact-9-ferocity",
         "fury-force-of-storms-9-ferocity"
       ],
-      "grants_abilities_display": "fury-avalanche-impact-9-ferocity, fury-force-of-storms-9-ferocity"
+      "grants_abilities_display": "fury-avalanche-impact-9-ferocity, fury-force-of-storms-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6543,7 +7245,12 @@
         "fury-death-strike-9-ferocity",
         "fury-seek-and-destroy-9-ferocity"
       ],
-      "grants_abilities_display": "fury-death-strike-9-ferocity, fury-seek-and-destroy-9-ferocity"
+      "grants_abilities_display": "fury-death-strike-9-ferocity, fury-seek-and-destroy-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6561,7 +7268,12 @@
         "fury-pounce-9-ferocity",
         "fury-riders-on-the-storm-9-ferocity"
       ],
-      "grants_abilities_display": "fury-pounce-9-ferocity, fury-riders-on-the-storm-9-ferocity"
+      "grants_abilities_display": "fury-pounce-9-ferocity, fury-riders-on-the-storm-9-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6639,7 +7351,12 @@
       "class": "fury",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6652,7 +7369,12 @@
       "class": "fury",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6711,7 +7433,12 @@
         "fury-primordial-rage-11-ferocity",
         "fury-relentless-death-11-ferocity"
       ],
-      "grants_abilities_display": "fury-elemental-ferocity-11-ferocity, fury-overkill-11-ferocity, fury-primordial-rage-11-ferocity, fury-relentless-death-11-ferocity"
+      "grants_abilities_display": "fury-elemental-ferocity-11-ferocity, fury-overkill-11-ferocity, fury-primordial-rage-11-ferocity, fury-relentless-death-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6742,7 +7469,12 @@
         "fury-death-comes-for-you-all-11-ferocity",
         "fury-primordial-vortex-11-ferocity"
       ],
-      "grants_abilities_display": "fury-death-comes-for-you-all-11-ferocity, fury-primordial-vortex-11-ferocity"
+      "grants_abilities_display": "fury-death-comes-for-you-all-11-ferocity, fury-primordial-vortex-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6760,7 +7492,12 @@
         "fury-primordial-bane-11-ferocity",
         "fury-shower-of-blood-11-ferocity"
       ],
-      "grants_abilities_display": "fury-primordial-bane-11-ferocity, fury-shower-of-blood-11-ferocity"
+      "grants_abilities_display": "fury-primordial-bane-11-ferocity, fury-shower-of-blood-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6778,7 +7515,12 @@
         "fury-death-rattle-11-ferocity",
         "fury-deluge-11-ferocity"
       ],
-      "grants_abilities_display": "fury-death-rattle-11-ferocity, fury-deluge-11-ferocity"
+      "grants_abilities_display": "fury-death-rattle-11-ferocity, fury-deluge-11-ferocity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6839,7 +7581,17 @@
       "class": "fury",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Crafting",
+            "Exploration",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -6878,7 +7630,12 @@
       "class": "fury",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7172,7 +7929,17 @@
       "class": "null",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7229,7 +7996,12 @@
         "null-blur-5-discipline",
         "null-force-redirected-5-discipline"
       ],
-      "grants_abilities_display": "null-blur-5-discipline, null-force-redirected-5-discipline"
+      "grants_abilities_display": "null-blur-5-discipline, null-force-redirected-5-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7247,7 +8019,12 @@
         "null-entropic-field-5-discipline",
         "null-heat-sink-5-discipline"
       ],
-      "grants_abilities_display": "null-entropic-field-5-discipline, null-heat-sink-5-discipline"
+      "grants_abilities_display": "null-entropic-field-5-discipline, null-heat-sink-5-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7265,7 +8042,12 @@
         "null-gravitic-strike-5-discipline",
         "null-kinetic-shield-5-discipline"
       ],
-      "grants_abilities_display": "null-gravitic-strike-5-discipline, null-kinetic-shield-5-discipline"
+      "grants_abilities_display": "null-gravitic-strike-5-discipline, null-kinetic-shield-5-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7311,7 +8093,12 @@
         "null-stabilizing-field-7-discipline",
         "null-synapse-field-7-discipline"
       ],
-      "grants_abilities_display": "null-absorption-field-7-discipline, null-molecular-rearrangement-field-7-discipline, null-stabilizing-field-7-discipline, null-synapse-field-7-discipline"
+      "grants_abilities_display": "null-absorption-field-7-discipline, null-molecular-rearrangement-field-7-discipline, null-stabilizing-field-7-discipline, null-synapse-field-7-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7372,7 +8159,12 @@
       "class": "null",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7398,7 +8190,12 @@
       "class": "null",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7457,7 +8254,12 @@
         "null-phase-leap-9-discipline",
         "null-synaptic-reset-9-discipline"
       ],
-      "grants_abilities_display": "null-anticipating-strike-9-discipline, null-iron-grip-9-discipline, null-phase-leap-9-discipline, null-synaptic-reset-9-discipline"
+      "grants_abilities_display": "null-anticipating-strike-9-discipline, null-iron-grip-9-discipline, null-phase-leap-9-discipline, null-synaptic-reset-9-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7496,7 +8298,17 @@
       "class": "null",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7514,7 +8326,12 @@
         "null-interphase-9-discipline",
         "null-phase-step-9-discipline"
       ],
-      "grants_abilities_display": "null-interphase-9-discipline, null-phase-step-9-discipline"
+      "grants_abilities_display": "null-interphase-9-discipline, null-phase-step-9-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7532,7 +8349,12 @@
         "null-ice-pillars-9-discipline",
         "null-wall-of-ice-9-discipline"
       ],
-      "grants_abilities_display": "null-ice-pillars-9-discipline, null-wall-of-ice-9-discipline"
+      "grants_abilities_display": "null-ice-pillars-9-discipline, null-wall-of-ice-9-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7550,7 +8372,12 @@
         "null-gravitic-charge-9-discipline",
         "null-iron-body-9-discipline"
       ],
-      "grants_abilities_display": "null-gravitic-charge-9-discipline, null-iron-body-9-discipline"
+      "grants_abilities_display": "null-gravitic-charge-9-discipline, null-iron-body-9-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7719,7 +8546,12 @@
       "class": "null",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7732,7 +8564,12 @@
       "class": "null",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7791,7 +8628,12 @@
         "null-scalar-assault-11-discipline",
         "null-synaptic-anchor-11-discipline"
       ],
-      "grants_abilities_display": "null-arcane-purge-11-discipline, null-phase-hurl-11-discipline, null-scalar-assault-11-discipline, null-synaptic-anchor-11-discipline"
+      "grants_abilities_display": "null-arcane-purge-11-discipline, null-phase-hurl-11-discipline, null-scalar-assault-11-discipline, null-synaptic-anchor-11-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7830,7 +8672,12 @@
         "null-arrestor-cycle-11-discipline",
         "null-time-loop-11-discipline"
       ],
-      "grants_abilities_display": "null-arrestor-cycle-11-discipline, null-time-loop-11-discipline"
+      "grants_abilities_display": "null-arrestor-cycle-11-discipline, null-time-loop-11-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7848,7 +8695,12 @@
         "null-absolute-zero-11-discipline",
         "null-heat-drain-11-discipline"
       ],
-      "grants_abilities_display": "null-absolute-zero-11-discipline, null-heat-drain-11-discipline"
+      "grants_abilities_display": "null-absolute-zero-11-discipline, null-heat-drain-11-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7866,7 +8718,12 @@
         "null-inertial-absorption-11-discipline",
         "null-realitas-11-discipline"
       ],
-      "grants_abilities_display": "null-inertial-absorption-11-discipline, null-realitas-11-discipline"
+      "grants_abilities_display": "null-inertial-absorption-11-discipline, null-realitas-11-discipline",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7953,7 +8810,17 @@
       "class": "null",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -7966,7 +8833,12 @@
       "class": "null",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8236,7 +9108,17 @@
       "class": "shadow",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8286,14 +9168,19 @@
     "description": "In a Puff of Ash or Too Slow (5 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Black Ash",
       "level": 2,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-in-a-puff-of-ash-5-insight",
         "shadow-too-slow-5-insight"
       ],
-      "grants_abilities_display": "shadow-in-a-puff-of-ash-5-insight, shadow-too-slow-5-insight"
+      "grants_abilities_display": "shadow-in-a-puff-of-ash-5-insight, shadow-too-slow-5-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8304,14 +9191,19 @@
     "description": "Sticky Bomb or Stink Bomb (5 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Caustic Alchemy",
       "level": 2,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-sticky-bomb-5-insight",
         "shadow-stink-bomb-5-insight"
       ],
-      "grants_abilities_display": "shadow-sticky-bomb-5-insight, shadow-stink-bomb-5-insight"
+      "grants_abilities_display": "shadow-sticky-bomb-5-insight, shadow-stink-bomb-5-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8322,14 +9214,19 @@
     "description": "Machinations of Sound or So Gullible (5 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of the Harlequin Mask",
       "level": 2,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-machinations-of-sound-5-insight",
         "shadow-so-gullible-5-insight"
       ],
-      "grants_abilities_display": "shadow-machinations-of-sound-5-insight, shadow-so-gullible-5-insight"
+      "grants_abilities_display": "shadow-machinations-of-sound-5-insight, shadow-so-gullible-5-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8366,7 +9263,12 @@
         "shadow-pinning-shot-7-insight",
         "shadow-staggering-blow-7-insight"
       ],
-      "grants_abilities_display": "shadow-dancer-7-insight, shadow-misdirecting-strike-7-insight, shadow-pinning-shot-7-insight, shadow-staggering-blow-7-insight"
+      "grants_abilities_display": "shadow-dancer-7-insight, shadow-misdirecting-strike-7-insight, shadow-pinning-shot-7-insight, shadow-staggering-blow-7-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8442,7 +9344,12 @@
       "class": "shadow",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8455,7 +9362,12 @@
       "class": "shadow",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8527,7 +9439,12 @@
         "shadow-shadowfall-9-insight",
         "shadow-you-talk-too-much-9-insight"
       ],
-      "grants_abilities_display": "shadow-blackout-9-insight, shadow-into-the-shadows-9-insight, shadow-shadowfall-9-insight, shadow-you-talk-too-much-9-insight"
+      "grants_abilities_display": "shadow-blackout-9-insight, shadow-into-the-shadows-9-insight, shadow-shadowfall-9-insight, shadow-you-talk-too-much-9-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8540,7 +9457,12 @@
       "class": "shadow",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8564,14 +9486,19 @@
     "description": "Black Ash Eruption or Cinderstorm (9 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Black Ash",
       "level": 6,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-black-ash-eruption-9-insight",
         "shadow-cinderstorm-9-insight"
       ],
-      "grants_abilities_display": "shadow-black-ash-eruption-9-insight, shadow-cinderstorm-9-insight"
+      "grants_abilities_display": "shadow-black-ash-eruption-9-insight, shadow-cinderstorm-9-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8582,14 +9509,19 @@
     "description": "One Vial Makes You Better or One Vial Makes You Faster (9 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Caustic Alchemy",
       "level": 6,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-one-vial-makes-you-better-9-insight",
         "shadow-one-vial-makes-you-faster-9-insight"
       ],
-      "grants_abilities_display": "shadow-one-vial-makes-you-better-9-insight, shadow-one-vial-makes-you-faster-9-insight"
+      "grants_abilities_display": "shadow-one-vial-makes-you-better-9-insight, shadow-one-vial-makes-you-faster-9-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8600,14 +9532,19 @@
     "description": "Look! or Puppet Strings (9 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of the Harlequin Mask",
       "level": 6,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-look-9-insight",
         "shadow-puppet-strings-9-insight"
       ],
-      "grants_abilities_display": "shadow-look-9-insight, shadow-puppet-strings-9-insight"
+      "grants_abilities_display": "shadow-look-9-insight, shadow-puppet-strings-9-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8659,7 +9596,12 @@
       "class": "shadow",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8698,7 +9640,12 @@
       "class": "shadow",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8761,7 +9708,12 @@
         "shadow-speed-of-shadows-11-insight",
         "shadow-they-always-line-up-11-insight"
       ],
-      "grants_abilities_display": "shadow-assassinate-11-insight, shadow-shadowgrasp-11-insight, shadow-speed-of-shadows-11-insight, shadow-they-always-line-up-11-insight"
+      "grants_abilities_display": "shadow-assassinate-11-insight, shadow-shadowgrasp-11-insight, shadow-speed-of-shadows-11-insight, shadow-they-always-line-up-11-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8785,14 +9737,19 @@
     "description": "Cacophony of Cinders or Demon Door (11 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Black Ash",
       "level": 9,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-cacophony-of-cinders-11-insight",
         "shadow-demon-door-11-insight"
       ],
-      "grants_abilities_display": "shadow-cacophony-of-cinders-11-insight, shadow-demon-door-11-insight"
+      "grants_abilities_display": "shadow-cacophony-of-cinders-11-insight, shadow-demon-door-11-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8803,14 +9760,19 @@
     "description": "Chain Reaction or To the Stars (11 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of Caustic Alchemy",
       "level": 9,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-chain-reaction-11-insight",
         "shadow-to-the-stars-11-insight"
       ],
-      "grants_abilities_display": "shadow-chain-reaction-11-insight, shadow-to-the-stars-11-insight"
+      "grants_abilities_display": "shadow-chain-reaction-11-insight, shadow-to-the-stars-11-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8821,14 +9783,19 @@
     "description": "I Am You or It Was Me All Along (11 insight).",
     "properties": {
       "class": "shadow",
-      "subclass": "",
+      "subclass": "College of the Harlequin Mask",
       "level": 9,
       "kind": "ability choice",
       "grants_abilities": [
         "shadow-i-am-you-11-insight",
         "shadow-it-was-me-all-along-11-insight"
       ],
-      "grants_abilities_display": "shadow-i-am-you-11-insight, shadow-it-was-me-all-along-11-insight"
+      "grants_abilities_display": "shadow-i-am-you-11-insight, shadow-it-was-me-all-along-11-insight",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8887,7 +9854,12 @@
       "class": "shadow",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -8900,7 +9872,12 @@
       "class": "shadow",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -9396,7 +10373,17 @@
       "class": "summoner",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Intrigue",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9435,7 +10422,18 @@
       "class": "summoner",
       "subclass": "",
       "level": 3,
-      "kind": "feature"
+      "kind": "feature",
+      "asks": [
+        {
+          "kind": "feature",
+          "from": [
+            "summoner-conjured-ward",
+            "summoner-emergency-ward",
+            "summoner-howling-ward",
+            "summoner-snare-ward"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9521,7 +10519,12 @@
         "summoner-essence-funnel-7-essence",
         "summoner-lead-by-example-7-essence"
       ],
-      "grants_abilities_display": "summoner-blitz-tactics-7-essence, summoner-cavalry-call-7-essence, summoner-essence-funnel-7-essence, summoner-lead-by-example-7-essence"
+      "grants_abilities_display": "summoner-blitz-tactics-7-essence, summoner-cavalry-call-7-essence, summoner-essence-funnel-7-essence, summoner-lead-by-example-7-essence",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9606,7 +10609,12 @@
       "class": "summoner",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9619,7 +10627,12 @@
       "class": "summoner",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9749,7 +10762,17 @@
       "class": "summoner",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9775,7 +10798,18 @@
       "class": "summoner",
       "subclass": "",
       "level": 6,
-      "kind": "feature"
+      "kind": "feature",
+      "asks": [
+        {
+          "kind": "feature",
+          "from": [
+            "summoner-conjured-ward",
+            "summoner-emergency-ward",
+            "summoner-howling-ward",
+            "summoner-snare-ward"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9795,7 +10829,12 @@
         "summoner-the-champion-slams-the-earth-9-essence",
         "summoner-their-pall-shrouds-all-9-essence"
       ],
-      "grants_abilities_display": "summoner-a-champions-cry-9-essence, summoner-armys-idol-9-essence, summoner-the-champion-slams-the-earth-9-essence, summoner-their-pall-shrouds-all-9-essence"
+      "grants_abilities_display": "summoner-a-champions-cry-9-essence, summoner-armys-idol-9-essence, summoner-the-champion-slams-the-earth-9-essence, summoner-their-pall-shrouds-all-9-essence",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9886,7 +10925,12 @@
       "class": "summoner",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9951,7 +10995,12 @@
       "class": "summoner",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -9977,7 +11026,18 @@
       "class": "summoner",
       "subclass": "",
       "level": 9,
-      "kind": "feature"
+      "kind": "feature",
+      "asks": [
+        {
+          "kind": "feature",
+          "from": [
+            "summoner-conjured-ward",
+            "summoner-emergency-ward",
+            "summoner-howling-ward",
+            "summoner-snare-ward"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -10010,7 +11070,12 @@
         "summoner-i-abjure-thee-11-essence",
         "summoner-the-champions-wrath-11-essence"
       ],
-      "grants_abilities_display": "summoner-10-000-minions-11-essence, summoner-bodyguard-tactics-11-essence, summoner-i-abjure-thee-11-essence, summoner-the-champions-wrath-11-essence"
+      "grants_abilities_display": "summoner-10-000-minions-11-essence, summoner-bodyguard-tactics-11-essence, summoner-i-abjure-thee-11-essence, summoner-the-champions-wrath-11-essence",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -10108,7 +11173,17 @@
       "class": "summoner",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Intrigue",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -10121,7 +11196,12 @@
       "class": "summoner",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel: The Summoner (mcdm.summoner.v1), via Steel Compendium"
   },
@@ -10401,7 +11481,17 @@
       "class": "tactician",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10458,7 +11548,12 @@
         "tactician-fog-of-war-5-focus",
         "tactician-try-me-instead-5-focus"
       ],
-      "grants_abilities_display": "tactician-fog-of-war-5-focus, tactician-try-me-instead-5-focus"
+      "grants_abilities_display": "tactician-fog-of-war-5-focus, tactician-try-me-instead-5-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10476,7 +11571,12 @@
         "tactician-ive-got-your-back-5-focus",
         "tactician-targets-of-opportunity-5-focus"
       ],
-      "grants_abilities_display": "tactician-ive-got-your-back-5-focus, tactician-targets-of-opportunity-5-focus"
+      "grants_abilities_display": "tactician-ive-got-your-back-5-focus, tactician-targets-of-opportunity-5-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10494,7 +11594,12 @@
         "tactician-no-dying-on-my-watch-5-focus",
         "tactician-squad-on-me-5-focus"
       ],
-      "grants_abilities_display": "tactician-no-dying-on-my-watch-5-focus, tactician-squad-on-me-5-focus"
+      "grants_abilities_display": "tactician-no-dying-on-my-watch-5-focus, tactician-squad-on-me-5-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10527,7 +11632,12 @@
         "tactician-rout-7-focus",
         "tactician-stay-strong-and-focus-7-focus"
       ],
-      "grants_abilities_display": "tactician-frontal-assault-7-focus, tactician-hit-em-hard-7-focus, tactician-rout-7-focus, tactician-stay-strong-and-focus-7-focus"
+      "grants_abilities_display": "tactician-frontal-assault-7-focus, tactician-hit-em-hard-7-focus, tactician-rout-7-focus, tactician-stay-strong-and-focus-7-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10588,7 +11698,12 @@
       "class": "tactician",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10601,7 +11716,12 @@
       "class": "tactician",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10699,7 +11819,12 @@
         "tactician-win-this-day-9-focus",
         "tactician-youve-still-got-something-left-9-focus"
       ],
-      "grants_abilities_display": "tactician-squad-gear-check-9-focus, tactician-squad-remember-your-training-9-focus, tactician-win-this-day-9-focus, tactician-youve-still-got-something-left-9-focus"
+      "grants_abilities_display": "tactician-squad-gear-check-9-focus, tactician-squad-remember-your-training-9-focus, tactician-win-this-day-9-focus, tactician-youve-still-got-something-left-9-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10725,7 +11850,17 @@
       "class": "tactician",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10743,7 +11878,12 @@
         "tactician-coordinated-execution-9-focus",
         "tactician-panic-in-their-lines-9-focus"
       ],
-      "grants_abilities_display": "tactician-coordinated-execution-9-focus, tactician-panic-in-their-lines-9-focus"
+      "grants_abilities_display": "tactician-coordinated-execution-9-focus, tactician-panic-in-their-lines-9-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10761,7 +11901,12 @@
         "tactician-battle-plan-9-focus",
         "tactician-hustle-9-focus"
       ],
-      "grants_abilities_display": "tactician-battle-plan-9-focus, tactician-hustle-9-focus"
+      "grants_abilities_display": "tactician-battle-plan-9-focus, tactician-hustle-9-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10779,7 +11924,12 @@
         "tactician-instant-retaliation-9-focus",
         "tactician-to-me-squad-9-focus"
       ],
-      "grants_abilities_display": "tactician-instant-retaliation-9-focus, tactician-to-me-squad-9-focus"
+      "grants_abilities_display": "tactician-instant-retaliation-9-focus, tactician-to-me-squad-9-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10844,7 +11994,12 @@
       "class": "tactician",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10896,7 +12051,12 @@
       "class": "tactician",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10955,7 +12115,12 @@
         "tactician-go-now-and-speed-well-11-focus",
         "tactician-ill-open-and-youll-close-11-focus"
       ],
-      "grants_abilities_display": "tactician-finish-them-11-focus, tactician-floodgates-open-11-focus, tactician-go-now-and-speed-well-11-focus, tactician-ill-open-and-youll-close-11-focus"
+      "grants_abilities_display": "tactician-finish-them-11-focus, tactician-floodgates-open-11-focus, tactician-go-now-and-speed-well-11-focus, tactician-ill-open-and-youll-close-11-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -10986,7 +12151,12 @@
         "tactician-squad-hit-and-run-11-focus",
         "tactician-their-lack-of-focus-is-their-undoing-11-focus"
       ],
-      "grants_abilities_display": "tactician-squad-hit-and-run-11-focus, tactician-their-lack-of-focus-is-their-undoing-11-focus"
+      "grants_abilities_display": "tactician-squad-hit-and-run-11-focus, tactician-their-lack-of-focus-is-their-undoing-11-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11004,7 +12174,12 @@
         "tactician-blot-out-the-sun-11-focus",
         "tactician-counterstrategy-11-focus"
       ],
-      "grants_abilities_display": "tactician-blot-out-the-sun-11-focus, tactician-counterstrategy-11-focus"
+      "grants_abilities_display": "tactician-blot-out-the-sun-11-focus, tactician-counterstrategy-11-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11022,7 +12197,12 @@
         "tactician-no-escape-11-focus",
         "tactician-that-one-is-mine-11-focus"
       ],
-      "grants_abilities_display": "tactician-no-escape-11-focus, tactician-that-one-is-mine-11-focus"
+      "grants_abilities_display": "tactician-no-escape-11-focus, tactician-that-one-is-mine-11-focus",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11070,7 +12250,17 @@
       "class": "tactician",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Exploration",
+            "Interpersonal",
+            "Intrigue"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11083,7 +12273,12 @@
       "class": "tactician",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11541,7 +12736,17 @@
       "class": "talent",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11611,7 +12816,12 @@
         "talent-applied-chronometrics-5-clarity",
         "talent-slow-5-clarity"
       ],
-      "grants_abilities_display": "talent-applied-chronometrics-5-clarity, talent-slow-5-clarity"
+      "grants_abilities_display": "talent-applied-chronometrics-5-clarity, talent-slow-5-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11629,7 +12839,12 @@
         "talent-gravitic-burst-5-clarity",
         "talent-levity-and-gravity-5-clarity"
       ],
-      "grants_abilities_display": "talent-gravitic-burst-5-clarity, talent-levity-and-gravity-5-clarity"
+      "grants_abilities_display": "talent-gravitic-burst-5-clarity, talent-levity-and-gravity-5-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11647,7 +12862,12 @@
         "talent-overwhelm-5-clarity",
         "talent-synaptic-override-5-clarity"
       ],
-      "grants_abilities_display": "talent-overwhelm-5-clarity, talent-synaptic-override-5-clarity"
+      "grants_abilities_display": "talent-overwhelm-5-clarity, talent-synaptic-override-5-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11680,7 +12900,12 @@
         "talent-reflector-field-7-clarity",
         "talent-soul-burn-7-clarity"
       ],
-      "grants_abilities_display": "talent-fling-through-time-7-clarity, talent-force-orbs-7-clarity, talent-reflector-field-7-clarity, talent-soul-burn-7-clarity"
+      "grants_abilities_display": "talent-fling-through-time-7-clarity, talent-force-orbs-7-clarity, talent-reflector-field-7-clarity, talent-soul-burn-7-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11741,7 +12966,15 @@
       "class": "talent",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        },
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11852,7 +13085,12 @@
         "talent-mind-snare-9-clarity",
         "talent-soulbound-9-clarity"
       ],
-      "grants_abilities_display": "talent-exothermic-shield-9-clarity, talent-hypersonic-9-clarity, talent-mind-snare-9-clarity, talent-soulbound-9-clarity"
+      "grants_abilities_display": "talent-exothermic-shield-9-clarity, talent-hypersonic-9-clarity, talent-mind-snare-9-clarity, talent-soulbound-9-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -11865,7 +13103,17 @@
       "class": "talent",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12000,7 +13248,12 @@
         "talent-fate-9-clarity",
         "talent-stasis-field-9-clarity"
       ],
-      "grants_abilities_display": "talent-fate-9-clarity, talent-stasis-field-9-clarity"
+      "grants_abilities_display": "talent-fate-9-clarity, talent-stasis-field-9-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12018,7 +13271,12 @@
         "talent-gravitic-well-9-clarity",
         "talent-greater-kinetic-grip-9-clarity"
       ],
-      "grants_abilities_display": "talent-gravitic-well-9-clarity, talent-greater-kinetic-grip-9-clarity"
+      "grants_abilities_display": "talent-gravitic-well-9-clarity, talent-greater-kinetic-grip-9-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12036,7 +13294,12 @@
         "talent-synaptic-conditioning-9-clarity",
         "talent-synaptic-dissipation-9-clarity"
       ],
-      "grants_abilities_display": "talent-synaptic-conditioning-9-clarity, talent-synaptic-dissipation-9-clarity"
+      "grants_abilities_display": "talent-synaptic-conditioning-9-clarity, talent-synaptic-dissipation-9-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12114,7 +13377,12 @@
       "class": "talent",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12127,7 +13395,12 @@
       "class": "talent",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12233,7 +13506,12 @@
         "talent-steel-11-clarity",
         "talent-rejuvenate-11-clarity"
       ],
-      "grants_abilities_display": "talent-doubt-11-clarity, talent-mindwipe-11-clarity, talent-steel-11-clarity, talent-rejuvenate-11-clarity"
+      "grants_abilities_display": "talent-doubt-11-clarity, talent-mindwipe-11-clarity, talent-steel-11-clarity, talent-rejuvenate-11-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12277,7 +13555,12 @@
         "talent-acceleration-field-11-clarity",
         "talent-borrow-from-the-future-11-clarity"
       ],
-      "grants_abilities_display": "talent-acceleration-field-11-clarity, talent-borrow-from-the-future-11-clarity"
+      "grants_abilities_display": "talent-acceleration-field-11-clarity, talent-borrow-from-the-future-11-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12295,7 +13578,12 @@
         "talent-fulcrum-11-clarity",
         "talent-gravitic-nova-11-clarity"
       ],
-      "grants_abilities_display": "talent-fulcrum-11-clarity, talent-gravitic-nova-11-clarity"
+      "grants_abilities_display": "talent-fulcrum-11-clarity, talent-gravitic-nova-11-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12313,7 +13601,12 @@
         "talent-resonant-mind-spike-11-clarity",
         "talent-synaptic-terror-11-clarity"
       ],
-      "grants_abilities_display": "talent-resonant-mind-spike-11-clarity, talent-synaptic-terror-11-clarity"
+      "grants_abilities_display": "talent-resonant-mind-spike-11-clarity, talent-synaptic-terror-11-clarity",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12374,7 +13667,17 @@
       "class": "talent",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12400,7 +13703,12 @@
       "class": "talent",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12753,7 +14061,17 @@
       "class": "troubadour",
       "subclass": "",
       "level": 2,
-      "kind": "feature"
+      "kind": "feature",
+      "asks": [
+        {
+          "kind": "feature",
+          "from": [
+            "troubadour-allow-me-to-introduce-tonights-players",
+            "troubadour-formal-introductions",
+            "troubadour-my-reputation-precedes-me"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12805,7 +14123,17 @@
       "class": "troubadour",
       "subclass": "",
       "level": 2,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12823,7 +14151,12 @@
         "troubadour-guest-star-5-drama",
         "troubadour-twist-at-the-end-5-drama"
       ],
-      "grants_abilities_display": "troubadour-guest-star-5-drama, troubadour-twist-at-the-end-5-drama"
+      "grants_abilities_display": "troubadour-guest-star-5-drama, troubadour-twist-at-the-end-5-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12841,7 +14174,12 @@
         "troubadour-classic-chandelier-stunt-5-drama",
         "troubadour-en-garde-5-drama"
       ],
-      "grants_abilities_display": "troubadour-classic-chandelier-stunt-5-drama, troubadour-en-garde-5-drama"
+      "grants_abilities_display": "troubadour-classic-chandelier-stunt-5-drama, troubadour-en-garde-5-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12859,7 +14197,12 @@
         "troubadour-encore-5-drama",
         "troubadour-tough-crowd-5-drama"
       ],
-      "grants_abilities_display": "troubadour-encore-5-drama, troubadour-tough-crowd-5-drama"
+      "grants_abilities_display": "troubadour-encore-5-drama, troubadour-tough-crowd-5-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12923,7 +14266,12 @@
         "troubadour-star-solo-7-drama",
         "troubadour-we-meet-at-last-7-drama"
       ],
-      "grants_abilities_display": "troubadour-extensive-rewrites-7-drama, troubadour-infernal-gavotte-7-drama, troubadour-star-solo-7-drama, troubadour-we-meet-at-last-7-drama"
+      "grants_abilities_display": "troubadour-extensive-rewrites-7-drama, troubadour-infernal-gavotte-7-drama, troubadour-star-solo-7-drama, troubadour-we-meet-at-last-7-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12971,7 +14319,12 @@
       "class": "troubadour",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -12984,7 +14337,12 @@
       "class": "troubadour",
       "subclass": "",
       "level": 4,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13129,7 +14487,12 @@
         "troubadour-love-song-9-drama",
         "troubadour-patter-song-9-drama"
       ],
-      "grants_abilities_display": "troubadour-action-hero-9-drama, troubadour-continuity-error-9-drama, troubadour-love-song-9-drama, troubadour-patter-song-9-drama"
+      "grants_abilities_display": "troubadour-action-hero-9-drama, troubadour-continuity-error-9-drama, troubadour-love-song-9-drama, troubadour-patter-song-9-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13142,7 +14505,17 @@
       "class": "troubadour",
       "subclass": "",
       "level": 6,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13177,7 +14550,12 @@
         "troubadour-heres-how-your-story-ends-9-drama",
         "troubadour-youre-all-my-understudies-9-drama"
       ],
-      "grants_abilities_display": "troubadour-heres-how-your-story-ends-9-drama, troubadour-youre-all-my-understudies-9-drama"
+      "grants_abilities_display": "troubadour-heres-how-your-story-ends-9-drama, troubadour-youre-all-my-understudies-9-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13195,7 +14573,12 @@
         "troubadour-blood-on-the-stage-9-drama",
         "troubadour-fight-choreography-9-drama"
       ],
-      "grants_abilities_display": "troubadour-blood-on-the-stage-9-drama, troubadour-fight-choreography-9-drama"
+      "grants_abilities_display": "troubadour-blood-on-the-stage-9-drama, troubadour-fight-choreography-9-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13213,7 +14596,12 @@
         "troubadour-feedback-9-drama",
         "troubadour-legendary-drum-fill-9-drama"
       ],
-      "grants_abilities_display": "troubadour-feedback-9-drama, troubadour-legendary-drum-fill-9-drama"
+      "grants_abilities_display": "troubadour-feedback-9-drama, troubadour-legendary-drum-fill-9-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13278,7 +14666,12 @@
       "class": "troubadour",
       "subclass": "",
       "level": 7,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13291,7 +14684,12 @@
       "class": "troubadour",
       "subclass": "",
       "level": 8,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13355,7 +14753,12 @@
         "troubadour-saved-in-the-edit-11-drama",
         "troubadour-the-show-must-go-on-11-drama"
       ],
-      "grants_abilities_display": "troubadour-dramatic-reveal-11-drama, troubadour-power-ballad-11-drama, troubadour-saved-in-the-edit-11-drama, troubadour-the-show-must-go-on-11-drama"
+      "grants_abilities_display": "troubadour-dramatic-reveal-11-drama, troubadour-power-ballad-11-drama, troubadour-saved-in-the-edit-11-drama, troubadour-the-show-must-go-on-11-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13386,7 +14789,12 @@
         "troubadour-epic-11-drama",
         "troubadour-rising-tension-11-drama"
       ],
-      "grants_abilities_display": "troubadour-epic-11-drama, troubadour-rising-tension-11-drama"
+      "grants_abilities_display": "troubadour-epic-11-drama, troubadour-rising-tension-11-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13404,7 +14812,12 @@
         "troubadour-expert-fencer-11-drama",
         "troubadour-renegotiated-contract-11-drama"
       ],
-      "grants_abilities_display": "troubadour-expert-fencer-11-drama, troubadour-renegotiated-contract-11-drama"
+      "grants_abilities_display": "troubadour-expert-fencer-11-drama, troubadour-renegotiated-contract-11-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13422,7 +14835,12 @@
         "troubadour-jam-session-11-drama",
         "troubadour-melt-their-faces-11-drama"
       ],
-      "grants_abilities_display": "troubadour-jam-session-11-drama, troubadour-melt-their-faces-11-drama"
+      "grants_abilities_display": "troubadour-jam-session-11-drama, troubadour-melt-their-faces-11-drama",
+      "asks": [
+        {
+          "kind": "ability"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13496,7 +14914,17 @@
       "class": "troubadour",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "perk",
+          "groups": [
+            "Interpersonal",
+            "Lore",
+            "Supernatural"
+          ]
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },
@@ -13509,7 +14937,12 @@
       "class": "troubadour",
       "subclass": "",
       "level": 10,
-      "kind": "perk or skill"
+      "kind": "perk or skill",
+      "asks": [
+        {
+          "kind": "skill"
+        }
+      ]
     },
     "source": "Draw Steel Heroes Book, ch. 5 (mcdm.heroes.v1), via Steel Compendium"
   },

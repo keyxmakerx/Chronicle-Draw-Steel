@@ -2,139 +2,190 @@
   {
     "slug": "abyssal",
     "name": "Abyssal",
-    "summary": "Connected to abyssal planes or demonic forces.",
-    "description": "Connected to abyssal planes or demonic forces."
+    "summary": "Creatures with the Abyssal keyword, such as demons and gnolls, can trace their origins back to the Abyssal Wasteland—a chaotic manifold whose denizens hunger for the souls of mortals.",
+    "description": "Creatures with the Abyssal keyword, such as demons and gnolls, can trace their origins back to the Abyssal Wasteland—a chaotic manifold whose denizens hunger for the souls of mortals.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "accursed",
     "name": "Accursed",
-    "summary": "Afflicted by or radiating a supernatural curse.",
-    "description": "Afflicted by or radiating a supernatural curse."
+    "summary": "Accursed creatures, such as medusas and werewolves, are under the effect of powerful supernatural curses that change their essential nature.",
+    "description": "Accursed creatures, such as medusas and werewolves, are under the effect of powerful supernatural curses that change their essential nature.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "animal",
     "name": "Animal",
-    "summary": "A natural animal with no supernatural abilities.",
-    "description": "A natural animal with no supernatural abilities."
+    "summary": "The Animal keyword is an easy one! It covers bears, wolves, and really big spiders! Aside from the animals of the real world, fantasy creatures with a similar level of sapience and who are part of the natural world have the Animal keyword. Animals have only natural defenses.",
+    "description": "The Animal keyword is an easy one! It covers bears, wolves, and really big spiders! Aside from the animals of the real world, fantasy creatures with a similar level of sapience and who are part of the natural world have the Animal keyword. Animals have only natural defenses.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "beast",
     "name": "Beast",
-    "summary": "A large or monstrous creature with animal-like traits.",
-    "description": "A large or monstrous creature with animal-like traits."
+    "summary": "Creatures with the Beast keyword have animal-level sapience, but also possess supernatural abilities or traits. Basilisks and chimeras are examples of beasts. They don't have a society, but one has eye beams that can turn you into a statue, while the other has three heads—each belonging to a different species and one of which breathes fire!",
+    "description": "Creatures with the Beast keyword have animal-level sapience, but also possess supernatural abilities or traits. Basilisks and chimeras are examples of beasts. They don't have a society, but one has eye beams that can turn you into a statue, while the other has three heads—each belonging to a different species and one of which breathes fire!",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "construct",
     "name": "Construct",
-    "summary": "An artificial creature animated by magic or technology.",
-    "description": "An artificial creature animated by magic or technology."
+    "summary": "Construct creatures, such as the ashen hoarder and valok, are manufactured, with magic or psionics playing a role in giving them life. A construct's level of sapience is determined by the will and skill of their creator. Some function entirely on their own, while others serve as mindless drones who take action only if given orders. Unless otherwise noted, constructs don't need to eat, drink water, sleep, or breathe to survive.",
+    "description": "Construct creatures, such as the ashen hoarder and valok, are manufactured, with magic or psionics playing a role in giving them life. A construct's level of sapience is determined by the will and skill of their creator. Some function entirely on their own, while others serve as mindless drones who take action only if given orders. Unless otherwise noted, constructs don't need to eat, drink water, sleep, or breathe to survive.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "devil",
     "name": "Devil",
     "summary": "A fiendish creature from infernal planes.",
-    "description": "A fiendish creature from infernal planes."
+    "description": "A fiendish creature from infernal planes.",
+    "source": "custom"
   },
   {
     "slug": "dragon",
     "name": "Dragon",
-    "summary": "A draconic creature, typically with breath weapons and flight.",
-    "description": "A draconic creature, typically with breath weapons and flight."
+    "summary": "Dragons, the giant reptilian creatures with breath weapons, wings, claws, and jaws, aren't the only creatures who take the Dragon keyword. Creatures related to dragons, such as draconians, also have this keyword.",
+    "description": "Dragons, the giant reptilian creatures with breath weapons, wings, claws, and jaws, aren't the only creatures who take the Dragon keyword. Creatures related to dragons, such as draconians, also have this keyword.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "dwarf",
     "name": "Dwarf",
     "summary": "Of dwarven ancestry or origin.",
-    "description": "Of dwarven ancestry or origin."
+    "description": "Of dwarven ancestry or origin.",
+    "source": "custom"
   },
   {
     "slug": "elemental",
     "name": "Elemental",
-    "summary": "A creature composed of or powered by elemental forces.",
-    "description": "A creature composed of or powered by elemental forces."
+    "summary": "If a creature can trace their origin back to Quintessence, the Manifold of Elements, they have the Elemental keyword. This includes creatures of raw elemental power, such as the crux of fire, and creatures who merely trace some part of their origin back to Quintessence, such as meteor dragons.",
+    "description": "If a creature can trace their origin back to Quintessence, the Manifold of Elements, they have the Elemental keyword. This includes creatures of raw elemental power, such as the crux of fire, and creatures who merely trace some part of their origin back to Quintessence, such as meteor dragons.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "elf",
     "name": "Elf",
     "summary": "Of elven ancestry or origin.",
-    "description": "Of elven ancestry or origin."
+    "description": "Of elven ancestry or origin.",
+    "source": "custom"
   },
   {
     "slug": "fey",
     "name": "Fey",
-    "summary": "Connected to the fey realms or faerie courts.",
-    "description": "Connected to the fey realms or faerie courts."
+    "summary": "Fey creatures can trace their origin back to Arcadia, a manifold of nature and magic that is the place of origin of all elves. Creatures from this plane often have an innate connection to nature, magic, or both.",
+    "description": "Fey creatures can trace their origin back to Arcadia, a manifold of nature and magic that is the place of origin of all elves. Creatures from this plane often have an innate connection to nature, magic, or both.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "giant",
     "name": "Giant",
-    "summary": "An enormous humanoid creature.",
-    "description": "An enormous humanoid creature."
+    "summary": "Creatures with the Giant keyword include ogres and trolls, as well as fire giants, frost giants, hill giants, and stone giants. Giants have similar body shapes to humanoids, but they're much larger. Despite that similar appearance, these creatures have no relation to most humanoids (other than the mighty hakaan).",
+    "description": "Creatures with the Giant keyword include ogres and trolls, as well as fire giants, frost giants, hill giants, and stone giants. Giants have similar body shapes to humanoids, but they're much larger. Despite that similar appearance, these creatures have no relation to most humanoids (other than the mighty hakaan).",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "goblin",
     "name": "Goblin",
     "summary": "A small, cunning creature of goblinoid ancestry.",
-    "description": "A small, cunning creature of goblinoid ancestry."
+    "description": "A small, cunning creature of goblinoid ancestry.",
+    "source": "custom"
+  },
+  {
+    "slug": "horror",
+    "name": "Horror",
+    "summary": "Horror creatures, including overminds and voiceless talkers, are creatures who appear unnatural on most worlds, particularly Orden. Everything about them is alien, and most have potent psionic abilities.",
+    "description": "Horror creatures, including overminds and voiceless talkers, are creatures who appear unnatural on most worlds, particularly Orden. Everything about them is alien, and most have potent psionic abilities.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "humanoid",
     "name": "Humanoid",
-    "summary": "A creature of roughly human shape and intelligence.",
-    "description": "A creature of roughly human shape and intelligence."
+    "summary": "Humanoid creatures, such as dwarves and time raiders, are size 1 creatures who have similar limb arrangements to and sapience on par with humans. Humanoids often gather in communities and form societies to survive and prosper.",
+    "description": "Humanoid creatures, such as dwarves and time raiders, are size 1 creatures who have similar limb arrangements to and sapience on par with humans. Humanoids often gather in communities and form societies to survive and prosper.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "infernal",
     "name": "Infernal",
-    "summary": "Connected to infernal planes.",
-    "description": "Connected to infernal planes."
+    "summary": "Infernal creatures, such as devils and hobgoblins, can trace their origins back to the Seven Cities of Hell—an ordered manifold where the natives make plans to tempt mortals into contracts for their souls.",
+    "description": "Infernal creatures, such as devils and hobgoblins, can trace their origins back to the Seven Cities of Hell—an ordered manifold where the natives make plans to tempt mortals into contracts for their souls.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "insect",
     "name": "Insect",
     "summary": "A creature with insectoid features.",
-    "description": "A creature with insectoid features."
+    "description": "A creature with insectoid features.",
+    "source": "custom"
   },
   {
     "slug": "monstrous",
     "name": "Monstrous",
     "summary": "A creature that defies natural categorization.",
-    "description": "A creature that defies natural categorization."
+    "description": "A creature that defies natural categorization.",
+    "source": "custom"
+  },
+  {
+    "slug": "ooze",
+    "name": "Ooze",
+    "summary": "Ooze creatures, such as the gummy brick, are semisolid masses of moisture and malice who take shape in dark, damp environments. Their forms range from loosely congealed puddles to more hardened and calcified shapes.",
+    "description": "Ooze creatures, such as the gummy brick, are semisolid masses of moisture and malice who take shape in dark, damp environments. Their forms range from loosely congealed puddles to more hardened and calcified shapes.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "orc",
     "name": "Orc",
     "summary": "Of orcish ancestry or origin.",
-    "description": "Of orcish ancestry or origin."
-  },
-  {
-    "slug": "plant",
-    "name": "Plant",
-    "summary": "A creature with plant-like biology.",
-    "description": "A creature with plant-like biology."
+    "description": "Of orcish ancestry or origin.",
+    "source": "custom"
   },
   {
     "slug": "planar",
     "name": "Planar",
     "summary": "Native to or strongly connected to another plane.",
-    "description": "Native to or strongly connected to another plane."
+    "description": "Native to or strongly connected to another plane.",
+    "source": "custom"
+  },
+  {
+    "slug": "plant",
+    "name": "Plant",
+    "summary": "Plant creatures, such as the shambling mound, are made of vegetation. Like other creatures (and unlike plant objects), they can move and interact with their environment.",
+    "description": "Plant creatures, such as the shambling mound, are made of vegetation. Like other creatures (and unlike plant objects), they can move and interact with their environment.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "revenant",
     "name": "Revenant",
     "summary": "A creature returned from death with purpose.",
-    "description": "A creature returned from death with purpose."
+    "description": "A creature returned from death with purpose.",
+    "source": "custom"
   },
   {
     "slug": "shapechanger",
     "name": "Shapechanger",
     "summary": "A creature that can alter its physical form.",
-    "description": "A creature that can alter its physical form."
+    "description": "A creature that can alter its physical form.",
+    "source": "custom"
+  },
+  {
+    "slug": "soulless",
+    "name": "Soulless",
+    "summary": "Soulless creatures do not have a soul, and are generally those who are created by another creature, such as many Construct creatures, Undead creatures, and war dogs. There are a few abilities or other rules in the game that can only affect creatures with souls. Soulless creatures are immune to these effects. Likewise, if a rule only affects a creature without a soul, soulless creatures are the only valid targets for such effects.",
+    "description": "Soulless creatures do not have a soul, and are generally those who are created by another creature, such as many Construct creatures, Undead creatures, and war dogs. There are a few abilities or other rules in the game that can only affect creatures with souls. Soulless creatures are immune to these effects. Likewise, if a rule only affects a creature without a soul, soulless creatures are the only valid targets for such effects.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
+  },
+  {
+    "slug": "swarm",
+    "name": "Swarm",
+    "summary": "Swarm creatures are actually more than one creature! When a whole bunch of creatures get together, whether a swarm of spiders or a swarm of minotaurs, they move and act together as if they were one creature.",
+    "description": "Swarm creatures are actually more than one creature! When a whole bunch of creatures get together, whether a swarm of spiders or a swarm of minotaurs, they move and act together as if they were one creature.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   },
   {
     "slug": "undead",
     "name": "Undead",
-    "summary": "An animated corpse or spirit of a deceased creature.",
-    "description": "An animated corpse or spirit of a deceased creature."
+    "summary": "Undead creatures, such as ghosts and zombies, are the reanimated flesh and spirits of once-living creatures who have died. Their level of sapience is determined by the creator or effect that brought them back from the dead. Some undead function entirely on their own, while others mindlessly seek to harm the living if given no other instructions. Unless otherwise noted, undead don't need to eat, drink water, sleep, or breathe to survive.",
+    "description": "Undead creatures, such as ghosts and zombies, are the reanimated flesh and spirits of once-living creatures who have died. Their level of sapience is determined by the creator or effect that brought them back from the dead. Some undead function entirely on their own, while others mindlessly seek to harm the living if given no other instructions. Unless otherwise noted, undead don't need to eat, drink water, sleep, or breathe to survive.",
+    "source": "Draw Steel Monsters Book, ch. 1 (Monster Basics) (mcdm.monsters.v1), via Steel Compendium"
   }
 ]

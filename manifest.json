@@ -82,7 +82,8 @@
     "field": "features_json",
     "class_field": "class",
     "subclass_field": "subclass",
-    "kinds": ["feature"]
+    "kinds": ["feature"],
+    "abilities_property": "grants_abilities"
   },
   "crits": [
     {
@@ -549,7 +550,8 @@
     {
       "slug": "creature-keywords",
       "name": "Creature Keywords",
-      "icon": "fa-hashtag"
+      "icon": "fa-hashtag",
+      "director": true
     }
   ],
   "director_data": [
@@ -641,7 +643,8 @@
               ],
               "lists": {
                 "skill": "skills",
-                "perk": "perks"
+                "perk": "perks",
+                "ability": "abilities"
               }
             }
           }
