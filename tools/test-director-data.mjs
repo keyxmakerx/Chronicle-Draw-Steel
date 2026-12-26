@@ -14,7 +14,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
 const data = (slug) => JSON.parse(readFileSync(join(root, 'data', slug + '.json'), 'utf8'));
 
-const DIRECTOR = ['creatures', 'monsters', 'creature-abilities', 'malice-features', 'animal-traits', 'monster-building', 'encounter-building'];
+const DIRECTOR = ['creatures', 'monsters', 'creature-abilities', 'malice-features', 'animal-traits', 'creature-keywords', 'monster-building', 'encounter-building'];
 
 test('the monster datasets are Director-only', () => {
   const marked = manifest.categories.filter((c) => c.director === true).map((c) => c.slug).sort();

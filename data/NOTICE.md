@@ -25,6 +25,7 @@ from the published Draw Steel 1.0 ruleset (the *Heroes Book*):
 | `monster-building.json` | The monster-making formulas: role/damage and organization modifier tables, the EV, Stamina, and damage-tier equations, characteristics and potency, target-count adjustment, Instant Solo Creature, reskinning, and the animal-trait point budget | *Monsters Book* ch. 1 (Monster Basics), ch. 2 (Monsters — Animals) |
 | `encounter-building.json` | The six-step encounter-building procedure: the five difficulty tiers with their budget bands and Victory awards, encounter strength and its table, budget spending rules, creature level and count limits, initiative groups, and Quick Encounter Building | *Monsters Book* ch. 1 (Monster Basics) |
 | `monsters.json` | 394 creature stat blocks from the bestiary: each creature's level, organization, role, EV, size, Stamina, speed, stability, free strike, characteristics, immunities, weaknesses and movement, with its traits, abilities and villain actions as printed | *Monsters Book* ch. 2 (Monsters) |
+| `creature-keywords.json` | The seventeen creature keywords the book defines, with their text. Ten more are this package's own (below) | *Monsters Book* ch. 1 (Monster Basics) |
 | `creature-abilities.json` | 1,555 creature abilities, traits and villain actions from the bestiary, each with keywords, type, distance, target, power-roll tiers and effect text, alongside 51 of this package's own templates | *Monsters Book* ch. 2 (Monsters) |
 | `malice-features.json` | 188 Director's Malice features: the 2 every monster can use and each monster group's own "[Creature] Malice" block (45 groups), with cost, action type, keywords, distance, target and power-roll tiers where printed | *Monsters Book* ch. 1 (Monster Basics — Malice) and ch. 2 (Monsters), the group Malice features |
 | `animal-traits.json` | The thirty-five animal traits with their point costs, upgrades, and optional lines | *Monsters Book* ch. 2 (Monsters — Animals) |
@@ -407,6 +408,12 @@ generic tags for operator-authored content. The other twenty-five entries are
 published definitions and carry their real provenance. Two published elements —
 Air and Water — are deliberately absent: Draw Steel 1.0 ships no elementalist
 specialization for them, so no ability in this package carries those keywords.
+
+**`creature-keywords.json` contains ten custom entries**, each flagged
+`"source": "custom"`. Devil, Dwarf, Goblin and Orc are printed on *Monsters* stat
+blocks, but the book has no definition for them, so the wording is ours. Elf,
+Insect, Monstrous, Planar, Revenant and Shapechanger are not on any published stat
+block in this package and are kept as tags for a Director's own creatures.
 
 **`negotiation.json` contains no custom content.** Every entry is published
 rules text and carries its real provenance in its root `source`. The non-published

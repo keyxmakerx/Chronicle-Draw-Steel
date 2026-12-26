@@ -759,6 +759,7 @@ export const CATEGORIES = [
     slug: 'creature-keywords',
     name: 'Creature Keywords',
     icon: 'fa-hashtag',
+    director: true,
     // No properties at all: name + the derived summary + the root description
     // on the detail page are the entire entry.
     columns: [],
@@ -805,6 +806,5 @@ export const WIDGET_ONLY = new Set([
 export const SOURCE_PENDING = new Set([
   'rules-glossary.json',
   'skills.json',
-  'creature-keywords.json',
   'rulebook-frontpage.json',
 ]);
