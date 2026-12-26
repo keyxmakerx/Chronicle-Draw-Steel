@@ -149,6 +149,7 @@ test('the starting numbers come from the class and kit, as the book sets them', 
   for (const s of n.sums) {
     for (const k of s.fields) assert.equal(field(k)?.type, 'number', k);
     for (const part of s.parts) {
+      if (part.step === undefined) { assert.ok(Number.isInteger(part.value), s.fields.join()); continue; }
       assert.ok(hero.creator_order.includes(part.step), part.step);
       const rows = part.step === 'class' ? classes : kits;
       for (const r of rows) assert.ok(Number.isInteger(r.properties[part.property]), r.name + ' ' + part.property);

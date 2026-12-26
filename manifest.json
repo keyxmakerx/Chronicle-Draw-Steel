@@ -581,7 +581,8 @@
         "sums": [
           { "fields": ["stamina_max", "stamina_current"], "parts": [{ "step": "class", "property": "starting_stamina" }, { "step": "kit", "property": "stamina_bonus" }] },
           { "fields": ["winded"], "parts": [{ "step": "class", "property": "starting_stamina" }, { "step": "kit", "property": "stamina_bonus" }], "half": true },
-          { "fields": ["recoveries", "recoveries_max"], "parts": [{ "step": "class", "property": "recoveries" }] }
+          { "fields": ["recoveries", "recoveries_max"], "parts": [{ "step": "class", "property": "recoveries" }] },
+          { "fields": ["level"], "parts": [{ "value": 1 }] }
         ],
         "levels": {
           "max": 10,
