@@ -5,6 +5,11 @@
  * the negotiation (meters, motivations, arguments, log); players only ever
  * see the `public` half the GM widget derives from the `gm` half.
  *
+ * Where Chronicle can run a negotiation as a talk (its `npc-talk-box` widget),
+ * the GM's card holds that box instead of the panel drawn here: the same
+ * document, with the talk on the players' screens. This file's own panel is
+ * what an older Chronicle shows.
+ *
  * Every number comes from data/negotiation.json (read via the systems data
  * route), never from tables in this file. The pure rules live in `Logic`
  * below and are exported for tools/test-negotiation-tracker.mjs.
@@ -340,6 +345,8 @@
 
   // ── UI ──────────────────────────────────────────────────────
 
+  // A tint is mixed from its colour over the card, never a fixed pale one: the
+  // words on it take the theme's text colour, which is white in dark mode.
   var STYLES = [
     '.dsn { font-family:Inter,system-ui,-apple-system,sans-serif; font-size:14px; color:var(--color-text-primary,#111827); background:var(--color-card-bg,var(--bg-primary,#fff)); border:1px solid var(--color-border,#e5e7eb); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,0.05); padding:16px; margin:12px 0; }',
     '.dsn h3 { font-size:16px; font-weight:600; margin:0 0 12px; }',
@@ -362,8 +369,8 @@
     '.dsn-chip { display:inline-flex; align-items:center; border:1px solid var(--color-border,#d1d5db); border-radius:999px; overflow:hidden; font-size:13px; }',
     '.dsn-chip button { border:0; background:transparent; color:inherit; padding:3px 10px; }',
     '.dsn-chip button.x { padding:3px 8px 3px 2px; color:var(--color-text-secondary,#6b7280); }',
-    '.dsn-chip.found { background:var(--color-accent-light,#eef2ff); border-color:var(--color-accent,#6366f1); }',
-    '.dsn-chip.pit.found { background:var(--color-danger-light,#fef2f2); border-color:var(--color-danger,#dc2626); }',
+    '.dsn-chip.found { background:color-mix(in srgb, var(--color-accent,#6366f1) 16%, transparent); border-color:var(--color-accent,#6366f1); }',
+    '.dsn-chip.pit.found { background:color-mix(in srgb, var(--color-danger,#dc2626) 16%, transparent); border-color:var(--color-danger,#dc2626); }',
     '.dsn-chip small { color:var(--color-text-secondary,#6b7280); margin-left:4px; }',
     '.dsn-offer { padding:8px 12px; border-radius:8px; background:var(--color-bg-secondary,#f9fafb); margin-bottom:12px; }',
     '.dsn-btn { border:1px solid var(--color-border,#d1d5db); background:var(--color-card-bg,var(--bg-primary,#fff)); color:inherit; border-radius:6px; padding:5px 12px; }',
@@ -387,9 +394,9 @@
     '.dsn-how summary:focus-visible { outline:2px solid var(--color-accent,#6366f1); outline-offset:2px; border-radius:2px; }',
     '.dsn-how p { margin:6px 0 0; color:var(--color-text-secondary,#6b7280); line-height:1.5; }',
     '.dsn-end { display:flex; align-items:center; gap:12px; padding:10px 12px; margin:0 0 12px; border-radius:8px; border-left:3px solid; }',
-    '.dsn-end.bad { background:var(--color-danger-light,#fef2f2); border-color:var(--color-danger,#dc2626); }',
-    '.dsn-end.good { background:var(--color-success-light,#ecfdf5); border-color:var(--color-success,#059669); }',
-    '.dsn-end.mid { background:var(--color-warning-light,#fffbeb); border-color:var(--color-warning,#d97706); }',
+    '.dsn-end.bad { background:color-mix(in srgb, var(--color-danger,#dc2626) 16%, transparent); border-color:var(--color-danger,#dc2626); }',
+    '.dsn-end.good { background:color-mix(in srgb, var(--color-success,#059669) 16%, transparent); border-color:var(--color-success,#059669); }',
+    '.dsn-end.mid { background:color-mix(in srgb, var(--color-warning,#d97706) 16%, transparent); border-color:var(--color-warning,#d97706); }',
     '.dsn-end .dsn-btn { flex:none; }',
     '.dsn-row, .dsn-sec, .dsn-q { position:relative; }',
     '.dsn-term { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:help; text-decoration:underline dotted; text-decoration-color:var(--color-text-secondary,#9ca3af); text-underline-offset:3px; }',
@@ -426,6 +433,7 @@
     '.dsn.open .dsn-body { grid-template-rows:1fr; }',
     '.dsn-body > div { overflow:hidden; min-height:0; }',
     '.dsn-inner { padding-top:12px; }',
+    '.dsn-talks { padding:12px 16px; }',
     '@media (prefers-reduced-motion: reduce) { .dsn-pip, .dsn-chev, .dsn-body { transition:none; } }'
   ].join('\n');
 
@@ -475,7 +483,14 @@
     return out + pickerHtml(rules, gm, kind, disabled) + '</div>';
   }
 
-  function playerHtml(rules, pub) {
+  // talksHere is true when this Chronicle runs talks in this campaign: its
+  // layout then carries the listener that puts one on screen.
+  function talksHere() {
+    return typeof document !== 'undefined' && !!document.querySelector &&
+      !!document.querySelector('[data-widget="npc-talk"]') && typeof Chronicle.mountWidget === 'function';
+  }
+
+  function playerHtml(pub, talks) {
     var chips = function (list, cls) {
       return list.map(function (n) { return '<span class="dsn-chip ' + cls + ' found"><button type="button" disabled>' + esc(n) + '</button></span>'; }).join('');
     };
@@ -486,7 +501,7 @@
         '<span class="dsn-meter"><span class="dsn-label">Patience</span>' +
         pipsHtml(pub.patience, 'patience', 'Patience', false) + '</span></div>';
       if (pub.response) out += '<div class="dsn-offer">If they answered now: <strong>' + esc(pub.response) + '</strong></div>';
-    } else {
+    } else if (!talks) {
       out += '<p class="dsn-note">The GM hasn\'t shown the meters yet.</p>';
     }
     if (pub.motivationsFound.length) out += '<div class="dsn-label">Motivations found</div><div class="dsn-chips">' + chips(pub.motivationsFound, 'mot') + '</div>';
@@ -716,8 +731,8 @@
 
   // headHtml is the one-line bar the GM sees by default: the meters at a
   // glance, so the page isn't led by a full tracker on every visit.
-  function headHtml(gm, open) {
-    var state = gm.over ? 'Over' : (gm.shown ? 'Shown to players' : 'Hidden from players');
+  function headHtml(gm, open, state) {
+    state = state || (gm.over ? 'Over' : (gm.shown ? 'Shown to players' : 'Hidden from players'));
     return '<button type="button" class="dsn-head" data-act="toggle" data-k="toggle" aria-expanded="' + !!open +
       '" aria-controls="dsn-body"><h3>Negotiation</h3><span class="dsn-sum">' +
       '<span class="dsn-meter"><span>Interest</span>' + pipsHtml(gm.interest, 'interest', 'Interest', false) + '<span>' + gm.interest + '</span></span>' +
@@ -748,6 +763,7 @@
       this.rules = null;
       this.gm = null;
       this.ui = { sel: '', tier: 0, repeat: false, natural: false, status: '', open: false, tip: '', how: false, earlier: false };
+      this.box = null;
       this.busy = false;
       this.dirty = false;
       this.timer = null;
@@ -759,6 +775,12 @@
       el.addEventListener('click', this._onClick);
       el.addEventListener('change', this._onChange);
       el.addEventListener('keydown', this._onKey);
+      // The box says what it shows, so the closed line above it stays true;
+      // while it is closed, or for a player, the page is read again.
+      this._onView = function (e) { self._seen(e.detail || {}); };
+      this._onTalk = function () { if (!self.box) self._load(); };
+      el.addEventListener('npc-talk-view', this._onView);
+      if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('chronicle:talk-changed', this._onTalk);
 
       if (!this.campaignId || !this.entityId) {
         // Without ids there is nothing to load; only the GM gets a hint.
@@ -775,6 +797,9 @@
       if (this._onClick) el.removeEventListener('click', this._onClick);
       if (this._onChange) el.removeEventListener('change', this._onChange);
       if (this._onKey) el.removeEventListener('keydown', this._onKey);
+      if (this._onView) el.removeEventListener('npc-talk-view', this._onView);
+      if (typeof window !== 'undefined' && window.removeEventListener) window.removeEventListener('chronicle:talk-changed', this._onTalk);
+      this._shutBox();
       el.innerHTML = '';
     },
 
@@ -835,7 +860,52 @@
       });
     },
 
+    // _renderTalk draws the card round Chronicle's box. The box is only there
+    // while the card is open, so a page nobody negotiates on asks for nothing.
+    _renderTalk: function () {
+      var open = this.ui.open, head = headHtml(this.gm, open, this.ui.live ? 'On the players\' screens' : this.gm.over ? 'Over' : 'Talk to them');
+      var card = this.el.querySelector('.dsn-talks');
+      if (!card) {
+        this.el.innerHTML = '<style class="dsn-styles">' + STYLES + '</style><div class="dsn dsn-talks' + (open ? ' open' : '') +
+          '" role="region" aria-label="Negotiation"><div class="dsn-top"></div><div class="dsn-body" id="dsn-body"><div' + (open ? '' : ' inert') + '><div class="dsn-inner"></div></div></div></div>';
+        card = this.el.querySelector('.dsn-talks');
+      }
+      var top = card.querySelector('.dsn-top');
+      if (this.headShown !== head || !top.firstChild) {
+        this.headShown = head;
+        var had = top.contains(document.activeElement);
+        top.innerHTML = head;
+        if (had) top.querySelector('.dsn-head').focus();
+      }
+      if (open && !this.box) {
+        this.box = document.createElement('div');
+        this.box.setAttribute('data-widget', 'npc-talk-box');
+        this.box.setAttribute('data-campaign-id', this.campaignId);
+        this.box.setAttribute('data-entity-id', this.entityId);
+        card.querySelector('.dsn-inner').appendChild(this.box);
+        Chronicle.mountWidget(this.box);
+      }
+    },
+
+    _shutBox: function () {
+      if (!this.box) return;
+      if (Chronicle.destroyWidget) Chronicle.destroyWidget(this.box);
+      if (this.box.remove) this.box.remove();
+      this.box = null;
+    },
+
+    // _seen takes the numbers the box is showing into the line above it.
+    _seen: function (v) {
+      if (this.dead || !this.gm) return;
+      this.gm.interest = clamp(v.interest, 0, METER_MAX);
+      this.gm.patience = clamp(v.patience, 0, METER_MAX);
+      this.gm.over = v.over === true;
+      this.ui.live = v.live === true;
+      this._renderTalk();
+    },
+
     _render: function () {
+      if (this.isGm && talksHere()) { this._renderTalk(); return; }
       var active = (typeof document !== 'undefined' && document.activeElement) || null;
       var key = active && active.getAttribute ? active.getAttribute('data-k') : null;
       var html;
@@ -847,7 +917,7 @@
           this.el.innerHTML = '';
           return;
         }
-        html = playerHtml(this.rules, p);
+        html = playerHtml(p, talksHere());
       }
       this.el.innerHTML = '<style class="dsn-styles">' + STYLES + '</style>' + html;
       if (key && this.el.querySelector) {
@@ -869,6 +939,12 @@
       if (head) head.setAttribute('aria-expanded', String(open));
       var inner = card.querySelector('.dsn-body > div');
       if (inner) { if (open) inner.removeAttribute('inert'); else inner.setAttribute('inert', ''); }
+      if (this.isGm && talksHere()) {
+        this._renderTalk();
+        // Gone once the card has folded, not while it folds.
+        var self = this;
+        if (!open) setTimeout(function () { if (!self.ui.open) self._shutBox(); }, 240);
+      }
     },
 
     // _key closes a pinned rule hint on Escape; nothing else listens for keys.

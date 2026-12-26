@@ -2100,7 +2100,7 @@
     {
       "slug": "negotiation-tracker",
       "name": "Negotiation Tracker",
-      "description": "Runs a Draw Steel negotiation on an NPC page: interest and patience, motivations and pitfalls, arguments and a log. Players see only what the GM chooses to show.",
+      "description": "Runs a Draw Steel negotiation on an NPC page: interest and patience, motivations and pitfalls, arguments and a log. Players see only what the GM chooses to show. Where Chronicle runs talks, the box also puts the NPC on the players' screens.",
       "icon": "fa-handshake",
       "script_file": "widgets/negotiation-tracker.js",
       "on_sight": true,
