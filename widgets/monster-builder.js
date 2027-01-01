@@ -1154,7 +1154,11 @@ var DrawSteelCreatureEditor = (function () {
     c.traits = (c.traits || []).filter(function (t) { return t.name || t.description; });
     c.level = clampLevel(c.level);
     // "From the AI" marks the editor's own review state, never the page.
-    c.abilities.concat(c.traits, c.villain_actions || []).forEach(function (a) { delete a.from_ai; delete a.from_book; });
+    c.abilities.concat(c.traits, c.villain_actions || []).forEach(function (a) {
+      delete a.from_ai; delete a.from_book;
+      // Names starting with _ are the monster maker's own notes on a part.
+      Object.keys(a).forEach(function (k) { if (k.charAt(0) === '_') delete a[k]; });
+    });
     var fields = {}, own = S.toFields(c);
     // Foundry's fields are the page's to keep: the copy read when the editor
     // opened may be older than what Foundry sent since.
@@ -1540,7 +1544,7 @@ var DrawSteelCreatureEditor = (function () {
 
   function newPics(entity) {
     var p = SB().pictures(entity);
-    return { art: p.art, token: p.token, art0: p.art, busy: '', msg: '', msgKind: '' };
+    return { art: p.art, token: p.token, art0: p.art, token0: p.token, busy: '', msg: '', msgKind: '' };
   }
 
   // What the token maker handed back waits in p.extra until the save. A form
@@ -1637,8 +1641,41 @@ var DrawSteelCreatureEditor = (function () {
     return out;
   }
 
+  // What the director reads for a field another person changed. Several fields
+  // can share one word, which is then said once.
+  var FIELD_WORDS = {
+    name: 'the name', level: 'the level', organization: 'the organization', role: 'the role', ev: 'the encounter value', size: 'the size',
+    keywords: 'the keywords', faction: 'the faction', stamina: 'Stamina', winded: 'Stamina', speed: 'the speed', stability: 'the stability', immunities: 'the immunities',
+    weaknesses: 'the weaknesses', movement: 'the movement', free_strike: 'the free strike', with_captain: 'the captain’s line', traits: 'the traits',
+    abilities_json: 'the abilities', villain_actions_json: 'the villain actions', might: 'Might', agility: 'Agility', reason: 'Reason',
+    intuition: 'Intuition', presence: 'Presence'
+  };
+
+  // changedSince names what someone else changed between `opened`, the page as
+  // the editor read it, and `now`. It compares the fields themselves, not the
+  // page's time, which Foundry's Stamina moves too. Fields the editor doesn't
+  // own are kept as they are on save, so they never count.
+  function changedSince(opened, now) {
+    var S = SB(), out = [];
+    function same(a, b) { return JSON.stringify(a === undefined || a === null ? '' : a) === JSON.stringify(b === undefined || b === null ? '' : b); }
+    var was = S.toFields(S.normalize(opened.fields || {})), is = S.toFields(S.normalize(now.fields || {}));
+    if (opened.name && now.name && String(opened.name) !== String(now.name)) out.push(FIELD_WORDS.name);
+    Object.keys(is).forEach(function (k) {
+      var word = FIELD_WORDS[k];
+      if (word && !same(was[k], is[k]) && out.indexOf(word) < 0) out.push(word);
+    });
+    if (!same((opened.fields || {})[S.TOKEN_KEY], (now.fields || {})[S.TOKEN_KEY])) out.push('the token picture');
+    return out;
+  }
+
+  // sayList joins words as a sentence does: "a, b and c".
+  function sayList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
   // save writes the stat block to the entity, or creates the creature when this
   // editor has none. Only a fixed message is ever shown for a server failure.
+  // With ctx.opened ({ name, fields }, the page as it was read), a page someone
+  // else changed since is not written over: the promise fails with `changed`
+  // naming what moved and `page` holding the page as it is now.
   function save(st, ctx) {
     var out = toSave(st);
     if (!out.name) return Promise.reject(new Error('Give the creature a name first.'));
@@ -1649,13 +1686,27 @@ var DrawSteelCreatureEditor = (function () {
       // A save replaces the page's fields, so fields the editor doesn't own
       // (Stamina and conditions sent back from Foundry) are read fresh and kept.
       var url = base + '/entities/' + encodeURIComponent(ctx.entityId);
-      req = apiCall(url).then(function (res) {
-        if (!res.ok) { var e = new Error('Could not save this stat block. Try again.'); e.status = res.status; throw e; }
-        return res.json();
-      }).then(function (current) {
-        body.fields_data = keepOtherFields((current && current.fields_data) || {}, out.fields);
-        return apiCall(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      });
+      var write = function (tries) {
+        return apiCall(url).then(function (res) {
+          if (!res.ok) { var e = new Error('Could not save this stat block. Try again.'); e.status = res.status; throw e; }
+          return res.json();
+        }).then(function (current) {
+          var now = { name: (current && current.name) || '', fields: (current && current.fields_data) || {} };
+          var moved = ctx.opened ? changedSince(ctx.opened, now) : [];
+          if (moved.length) {
+            var c = new Error('Someone else changed ' + sayList(moved) + ' while you were editing. Save again to replace it with yours.');
+            c.changed = moved; c.page = current; throw c;
+          }
+          body.fields_data = keepOtherFields(now.fields, out.fields);
+          // The time of the copy just compared, so a save that lands in
+          // between is refused and compared again instead of written over.
+          if (ctx.opened && current && current.updated_at) body.expected_updated_at = current.updated_at;
+          return apiCall(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        }).then(function (res) {
+          return res.status === 409 && tries > 0 ? write(tries - 1) : res;
+        });
+      };
+      req = write(2);
     } else {
       req = SB().creatureType(ctx.campaignId).then(function (type) {
         if (!type) throw new Error('This campaign has no Creature type. Enable the Draw Steel package, then try again.');
@@ -1748,13 +1799,22 @@ var DrawSteelCreatureEditor = (function () {
     });
   }
 
+  // pageAsRead keeps the page as it was when the editor read it, to compare
+  // with the page as it is when saving.
+  function pageAsRead(entity) {
+    var e = entity || {};
+    return { name: e.name || '', fields: clone(e.fields_data || e.custom_fields || {}) };
+  }
+
   // mount opens the editor in `host`. opts: { campaignId, entityId, entity,
   // refs, ref, onClose(savedEntity|null), onDraft(out) }. onDraft hears what
   // Save would write ({ name, fields }) after each change, so a stat block
   // beside the editor can follow it. Returns { state, isDirty, discard,
   // destroy }. A creature's other form opens with opts.form ({ heading,
   // nameLabel, dirtyKey }) and opts.saveAs(out, pictures), which saves it in
-  // place of the page.
+  // place of the page. With opts.embedded the monster maker holds this form as
+  // its Form tab: the bar is hidden, and the maker saves, leaves and undoes
+  // through the extra calls on what mount returns.
   function mount(host, opts) {
     var o = opts || {};
     var doc = host.ownerDocument || document;
@@ -1767,10 +1827,10 @@ var DrawSteelCreatureEditor = (function () {
       ai: { open: false, vocab: null, vocabP: null, timer: null, stream: null, lib: null, book: newBookFilter() },
       from: { open: false, ctl: null }, blank: { open: false },
       pics: newPics(entity), heading: o.form ? o.form.heading : '', nameLabel: o.form ? o.form.nameLabel : '', saveAs: o.saveAs || null };
-    var ctx = { campaignId: String(o.campaignId || ''), entityId: o.entityId ? String(o.entityId) : '' };
+    var ctx = { campaignId: String(o.campaignId || ''), entityId: o.entityId ? String(o.entityId) : '', opened: o.entityId && !o.saveAs ? pageAsRead(entity) : null };
     var dirtyKey = (o.form && o.form.dirtyKey) || 'monster-builder:' + (ctx.entityId || 'new');
     var root = doc.createElement('div');
-    root.className = 'sbe-wrap' + (motion(doc) === 'off' ? '' : ' sbe-entering');
+    root.className = 'sbe-wrap' + (o.embedded ? ' is-embedded' : '') + (motion(doc) === 'off' ? '' : ' sbe-entering');
     root.innerHTML = '<div class="sbe card"></div><aside class="sbe-side" aria-label="Party, budget and checks"></aside>';
     host.innerHTML = '';
     host.appendChild(root);
@@ -2446,9 +2506,13 @@ var DrawSteelCreatureEditor = (function () {
       });
     }
 
+    // settled tells the monster maker, when it holds this form, how a save went.
+    var settled = null;
+    function told(saved, err) { var f = settled; settled = null; if (f) f(saved, err); }
+
     function doSave() {
       var problem = !String(st.name || '').trim() ? (ui.saveAs ? 'Give the form a name first.' : 'Give the creature a name first.') : (!ctx.campaignId ? 'This editor has no campaign, so it cannot save.' : '');
-      if (problem) { ui.msg = problem; ui.msgKind = 'error'; draw('sbe-name'); return; }
+      if (problem) { ui.msg = problem; ui.msgKind = 'error'; if (settled) { draw(); told(null, new Error(problem)); } else draw('sbe-name'); return; }
       ui.saving = true; ui.msg = ''; draw();
       st.base[SB().TOKEN_KEY] = ui.pics.token || '';
       var extra = ui.pics.extra || {};
@@ -2466,14 +2530,21 @@ var DrawSteelCreatureEditor = (function () {
         ui.saving = false; clean();
         clearAIMarks(st);
         if (saved && saved.id) ctx.entityId = String(saved.id);
+        ctx.opened = pageAsRead(saved);
+        ui.pics.art0 = ui.pics.art; ui.pics.extra = null; ui.pics.token0 = ui.pics.token;
+        if (settled) { ui.isNew = false; ui.msg = ''; draw(); told(saved); return; }
         if (ui.onClose) { close(saved); return; }
         ui.isNew = false; ui.msg = 'Saved.'; ui.msgKind = 'ok'; draw();
       }).catch(function (err) {
         if (typeof console !== 'undefined') console.warn('Monster builder: save failed', err);
         ui.saving = false;
         if (err && err.artOnly) { ui.isNew = false; clean(); }
+        // Said once, the next save is the director's answer: theirs replaces it.
+        // The monster maker asks instead, and answers through seen().
+        if (err && err.changed && !o.embedded) ctx.opened = pageAsRead(err.page);
         ui.msg = (err && !err.status && err.message) ? err.message : 'Could not save this stat block. Try again.';
         ui.msgKind = 'error'; draw();
+        told(null, err && err.changed ? err : new Error(ui.msg));
       });
     }
 
@@ -2484,12 +2555,15 @@ var DrawSteelCreatureEditor = (function () {
       }).then(function (saved) {
         ui.saving = false; clean();
         clearAIMarks(st);
+        ui.pics.art0 = ui.pics.art; ui.pics.extra = null; ui.pics.token0 = ui.pics.token;
+        if (settled) { ui.msg = ''; draw(); told(saved || null); return; }
         if (ui.onClose) { close(saved || null); return; }
         ui.msg = 'Saved.'; ui.msgKind = 'ok'; draw();
       }).catch(function (err) {
         if (typeof console !== 'undefined') console.warn('Monster builder: form save failed', err);
         ui.saving = false;
         ui.msg = (err && err.user) ? err.message : 'Could not save this form. Try again.'; ui.msgKind = 'error'; draw();
+        told(null, new Error(ui.msg));
       });
     }
 
@@ -2559,7 +2633,17 @@ var DrawSteelCreatureEditor = (function () {
       // discard drops unsaved work and closes like Cancel, leaving the editor
       // drawn so a closing animation still has something to show.
       discard: function () { if (ui.drawer) ui.drawer.close(); clean(); close(null); },
-      destroy: function () { if (ui.drawer) ui.drawer.close(); clean(); unbind(); host.innerHTML = ''; }
+      destroy: function () { if (ui.drawer) ui.drawer.close(); clean(); unbind(); host.innerHTML = ''; },
+      // For the monster maker, which draws the same state on the stat block.
+      redraw: function () { if (!closed) draw(); },
+      close: function () { if (ui.drawer) ui.drawer.close(); clean(); if (!closed) unbind(); },
+      setDirty: function (on) { if (on) { ui.dirty = true; try { if (typeof Chronicle !== 'undefined' && Chronicle.markDirty) Chronicle.markDirty(dirtyKey); } catch (e) { /* optional */ } } else clean(); },
+      picturesChanged: function () { var p = ui.pics; return p.art !== p.art0 || p.token !== p.token0 || !!(p.extra && Object.keys(p.extra).length); },
+      party: function () { return ui.party; },
+      // The director has seen `page` and chose what to do about it.
+      seen: function (page) { ctx.opened = pageAsRead(page); },
+      openWay: function (name) { if (openWay(ui) !== name) toggleFold(name, true); },
+      save: function () { return new Promise(function (ok, no) { if (ui.saving) { no(new Error('Still saving.')); return; } settled = function (saved, err) { if (err) no(err); else ok(saved); }; doSave(); }); }
     };
   }
 
@@ -2946,6 +3030,7 @@ var DrawSteelCreatureEditor = (function () {
     '.sbe{padding:16px 18px;display:flex;flex-direction:column;gap:12px;color:var(--color-text-body,#374151);font-size:14px;min-width:0}',
     '.sbe-part{display:contents}',
     '.sbe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
+    '.sbe-wrap.is-embedded .sbe-bar{display:none}',
     '.sbe-bar-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary,#4b5563);margin-right:4px}',
     '.sbe-sp{flex:1}',
     '.sbe-msg{margin:0;font-size:14px}.sbe-msg:empty{display:none}.sbe-msg.is-ok{color:var(--sbe-ok)}.sbe-msg.is-error{color:color-mix(in srgb,rgb(var(--color-bad-rgb,220 38 38)) 80%,var(--color-text-primary,#111827))}',
@@ -3174,7 +3259,7 @@ var DrawSteelCreatureEditor = (function () {
     editorHtml: editorHtml, sideHtml: sideHtml, applyField: applyField, newAbility: newAbility, save: save,
     applySuggestion: applySuggestion, withoutDamage: withoutDamage, generate: generate, fits: fits, fromLibrary: fromLibrary, KINDS: KINDS, mount: mount,
     usable: usable, libraryRows: libraryRows, shapeAbility: shapeAbility, addFromLibrary: addFromLibrary, restore: restore, moveItem: moveItem, removeItem: removeItem, addVillain: addVillain, applyAbility: applyAbility,
-    openAbilityDrawer: openAbilityDrawer, drawerCard: drawerCard, drawerMine: drawerMine, DTYPES: DTYPES, RIDERS: RIDERS, openStartFrom: openStartFrom, injectStyles: injectStyles, CSS: CSS,
+    openAbilityDrawer: openAbilityDrawer, drawerCard: drawerCard, drawerMine: drawerMine, DTYPES: DTYPES, RIDERS: RIDERS, openStartFrom: openStartFrom, injectStyles: injectStyles, CSS: CSS, motion: motion, changedSince: changedSince,
     vocabulary: vocabulary, guideFor: guideFor, readAnswer: readAnswer, fromAI: fromAI, keepKnownRefs: keepKnownRefs, clearAIMarks: clearAIMarks,
     setCharacteristics: setCharacteristics, partyLine: partyLine, aiHtml: aiHtml, aiNotesHtml: aiNotesHtml, tabTarget: tabTarget, AI_EXAMPLE: AI_EXAMPLE,
     BOOK_LIMITS: BOOK_LIMITS, newBookFilter: newBookFilter, bookGroup: bookGroup, inflicts: inflicts, shortlist: shortlist, shortCounts: shortCounts, bookLine: bookLine,
