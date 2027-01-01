@@ -189,6 +189,26 @@ var DrawSteelMonsterMaker = (function () {
     return true;
   }
 
+  // ownWords gives a campaign's ability back what its page says: its damage as
+  // written, its Malice, and any part the book's abilities don't have. Only the
+  // kind and order it was given here stay, and the roll follows this creature.
+  // On the same level and kind it still follows the formula, if it did there.
+  function ownWords(a, raw, same) {
+    var w = JSON.parse(JSON.stringify(raw)),
+      follows =
+        same &&
+        !!w.auto_damage &&
+        ['tier1', 'tier2', 'tier3'].every(function (x) {
+          return (w[x] || '') === (a[x] || '');
+        });
+    Object.keys(w).forEach(function (x) {
+      if (x.charAt(0) !== '_' && ['name', 'type', 'order', 'power_roll', 'auto_roll', 'auto_damage'].indexOf(x) < 0) a[x] = w[x];
+    });
+    if (w.power_roll && !(w.tier1 || w.tier2 || w.tier3)) a.power_roll = w.power_roll;
+    if ('auto_damage' in a) a.auto_damage = follows;
+    return a;
+  }
+
   // keptWords says which words of `now` were already there in `was`, by their
   // longest common run, as { index: 1 }.
   function keptWords(was, now) {
@@ -275,6 +295,13 @@ var DrawSteelMonsterMaker = (function () {
       st,
       lib = null,
       mons = null,
+      // src is where both lists look: the book, or this campaign's own pages,
+      // read the first time someone looks there.
+      src = 'book',
+      ours = null,
+      ownAbs = [],
+      ownState = '',
+      ownLeft = 0,
       art = [],
       failed = false,
       tab = 'ab',
@@ -1944,7 +1971,7 @@ var DrawSteelMonsterMaker = (function () {
         '</div>' +
         (openRow === i
           ? '<div class="mk-open">' +
-            S.abilityHtml(q.type === 'trait' ? { name: t.name, type: 'trait', description: q.effect } : ED.shapeAbility(st, t), { ref: ref }) +
+            S.abilityHtml(q.type === 'trait' ? { name: t.name, type: 'trait', description: q.effect } : shaped(t), { ref: ref }) +
             '</div>'
           : '')
       );
@@ -2038,12 +2065,32 @@ var DrawSteelMonsterMaker = (function () {
       SRC = {};
       var c = st.c,
         who = 'level ' + c.level + (c.organization ? ' ' + c.organization : c.role ? '' : ' creature') + (c.role ? ' ' + c.role : '');
-      if (tab !== 'tw' && !(tab === 'ab' ? lib : mons)) {
-        h = '<p class="mk-none">' + (failed ? 'The list didn’t load. <button type="button" class="mk-word" data-retry>Try again</button>' : 'Loading…') + '</p>';
+      var mine = src === 'own',
+        from =
+          '<div class="sbe-tabs mk-src" role="tablist" aria-label="Where to look">' +
+          [
+            ['book', 'The book'],
+            ['own', 'This campaign']
+          ]
+            .map(function (x) {
+              return '<button type="button" role="tab" data-src="' + x[0] + '" aria-selected="' + (src === x[0]) + '">' + x[1] + '</button>';
+            })
+            .join('') +
+          '</div>';
+      if (tab !== 'tw' && !(mine ? ours : tab === 'ab' ? lib : mons)) {
+        h = from + '<p class="mk-none">' + ((mine ? ownState === 'failed' : failed) ? 'The list didn’t load. <button type="button" class="mk-word" data-retry>Try again</button>' : 'Loading…') + '</p>';
       } else if (tab === 'ab') {
-        var rows = ED.libraryRows(st, lib, { q: f.q, type: f.type, all: f.all, kw: '', org: '' }).filter(function (r) {
-            return does(r.t);
-          }),
+        var rows = mine
+            ? ownAbs
+                .map(function (t, i) {
+                  return { t: t, i: i };
+                })
+                .filter(function (r) {
+                  return (!f.type || p(r.t).type === f.type) && found(r.t) && does(r.t);
+                })
+            : ED.libraryRows(st, lib, { q: f.q, type: f.type, all: f.all, kw: '', org: '' }).filter(function (r) {
+                return does(r.t);
+              }),
           nq = f.q.toLowerCase();
         if (nq) {
           var rank = function (r) {
@@ -2054,6 +2101,7 @@ var DrawSteelMonsterMaker = (function () {
           });
         }
         h =
+          from +
           '<div class="mk-find"><input class="input" id="mk-q" type="search" placeholder="Search abilities" aria-label="Search abilities" value="' +
           esc(f.q) +
           '"><kbd title="Press / to search">/</kbd></div><div class="mk-kinds" role="group" aria-label="Kind">' +
@@ -2062,21 +2110,23 @@ var DrawSteelMonsterMaker = (function () {
           }).join('') +
           '</div><div class="mk-kinds mk-say"><span>' +
           rows.length.toLocaleString() +
-          (f.all ? ' in the library' : ' fit a ' + esc(who)) +
+          (mine ? ' in this campaign' : f.all ? ' in the library' : ' fit a ' + esc(who)) +
           ', ' +
           doesSel() +
-          '</span><button type="button" class="mk-word" data-all>' +
-          (f.all ? 'Only what fits' : 'Show all') +
-          '</button></div>' +
+          '</span>' +
+          (mine ? '' : '<button type="button" class="mk-word" data-all>' + (f.all ? 'Only what fits' : 'Show all') + '</button>') +
+          '</div>' +
           '<div class="mk-list">' +
           (rows.length
             ? rows
                 .slice(0, shown)
                 .map(function (r) {
-                  return row(r.t, 'l' + r.i);
+                  return mine ? row(r.t, 'o' + r.i, kindOf(r.t) + ' · ' + r.t._from.name) : row(r.t, 'l' + r.i);
                 })
                 .join('')
-            : '<p class="mk-none">Nothing matches. <button type="button" class="mk-word" data-clear>Clear the filters</button>' +
+            : mine && !ownAbs.length
+              ? '<p class="mk-none">' + NONE + '</p>'
+              : '<p class="mk-none">Nothing matches. <button type="button" class="mk-word" data-clear>Clear the filters</button>' +
               (f.all ? '' : ' or press Show all.') +
               '</p>') +
           '</div>';
@@ -2093,10 +2143,11 @@ var DrawSteelMonsterMaker = (function () {
           '</div></div>';
       } else if (!mon) {
         var q = f.q.toLowerCase(),
-          ms = mons.filter(function (m) {
-            return !q || (m.name + ' ' + (p(m).group || '') + ' ' + (p(m).role || '') + ' ' + p(m).organization).toLowerCase().indexOf(q) >= 0;
+          ms = monsters().filter(function (m) {
+            return !q || (m.name + ' ' + (p(m).group || '') + ' ' + (p(m).role || '') + ' ' + (p(m).organization || '')).toLowerCase().indexOf(q) >= 0;
           });
         h =
+          from +
           '<div class="mk-find"><input class="input" id="mk-q" type="search" placeholder="Search monsters to borrow from" aria-label="Search monsters" value="' +
           esc(f.q) +
           '"></div><div class="mk-list">' +
@@ -2112,33 +2163,27 @@ var DrawSteelMonsterMaker = (function () {
                     token(m) +
                     '<span><b>' +
                     esc(m.name) +
-                    '</b><small>Level ' +
-                    p(m).level +
-                    ' ' +
-                    esc(p(m).organization) +
-                    ' ' +
-                    esc(p(m).role || '') +
+                    '</b><small>' +
+                    esc(rankOf(m)) +
                     '</small></span><small class="mk-n">' +
                     counts(a) +
                     '</small></div>'
                   );
                 })
                 .join('')
-            : '<p class="mk-none">No monster matches.</p>') +
+            : '<p class="mk-none">' + (mine && !ours.length ? NONE : 'No monster matches.') + '</p>') +
           '</div>';
       } else {
         h =
           '<div class="mk-find"><button type="button" class="mk-word" data-back>‹ All monsters</button></div><div class="mk-who"><b>' +
           esc(mon.name) +
-          '</b><small>Level ' +
-          p(mon).level +
-          ' ' +
-          esc(p(mon).organization) +
-          ' ' +
-          esc(p(mon).role || '') +
-          '</small><button type="button" class="mk-word" data-start>Start from it</button></div><div class="mk-kinds"><span>Pull any line across. Damage the published formula covers is refitted for a ' +
-          esc(who) +
-          '. Anything else comes as written, marked for you to check.</span></div><div class="mk-list">' +
+          '</b><small>' +
+          esc(rankOf(mon)) +
+          '</small><button type="button" class="mk-word" data-start>Start from it</button></div><div class="mk-kinds"><span>' +
+          (mine
+            ? 'Pull any line across. Your own numbers come as written, marked for you to check when the level or kind differs.'
+            : 'Pull any line across. Damage the published formula covers is refitted for a ' + esc(who) + '. Anything else comes as written, marked for you to check.') +
+          '</span></div><div class="mk-list">' +
           parts(mon)
             .map(function (t, i) {
               return row(t, 'm' + i);
@@ -2146,6 +2191,9 @@ var DrawSteelMonsterMaker = (function () {
             .join('') +
           '</div>';
       }
+      // Never a silent cut-off: pages past the reader's limit are counted.
+      if (mine && ownLeft && tab !== 'tw' && !mon)
+        h = h.replace(/<\/div>$/, '<p class="mk-none">' + ownLeft.toLocaleString() + ' more pages in this campaign were not read.</p></div>');
       body.innerHTML = h;
       var nl = $('.mk-list', body);
       if (nl) {
@@ -2169,6 +2217,45 @@ var DrawSteelMonsterMaker = (function () {
         }
       }
     }
+    var NONE = 'No other page here has a stat block yet. Write one and its parts show up in this list.';
+    function monsters() {
+      return src === 'own' ? ours || [] : mons;
+    }
+    function rankOf(m) {
+      var q = S.normalize(p(m));
+      return [q.level === null ? '' : 'Level ' + q.level, S.cap(q.organization), S.cap(q.role)].filter(Boolean).join(' ');
+    }
+    // found looks for the words in a campaign ability and in the name of its page.
+    function found(t) {
+      var q = p(t);
+      return [t.name, t._from.name, q.effect, q.tier1, list(q.keywords).join(' ')].join(' ').toLowerCase().indexOf(f.q.toLowerCase()) >= 0;
+    }
+    function readOwn() {
+      ownState = 'loading';
+      ED.campaignRows(o.campaignId).then(
+        function (rows) {
+          if (gone) return;
+          ours = rows
+            .filter(function (r) {
+              return !o.entityId || String(r.id) !== String(o.entityId);
+            })
+            .map(function (r) {
+              return { slug: String(r.id), name: r.name, own: true, properties: r.fields_data || {} };
+            });
+          ownAbs = ours.reduce(function (a, m) {
+            return a.concat(parts(m));
+          }, []);
+          ownState = '';
+          ownLeft = rows.unloaded || 0;
+          paint();
+        },
+        function () {
+          if (gone) return;
+          ownState = 'failed';
+          paint();
+        }
+      );
+    }
     function counts(a) {
       var t = a.filter(function (x) {
           return p(x).type === 'trait';
@@ -2185,6 +2272,16 @@ var DrawSteelMonsterMaker = (function () {
           // nothing to check until the level or organization changes.
           var was = S.normalize(p(m)).abilities;
           ED.startFrom(st, '', p(m), null);
+          // A campaign's own figures come too, where its Director set them.
+          if (m.own) {
+            var src0 = ED.newState('', p(m), refs);
+            ['ev', 'stamina', 'winded', 'free_strike'].forEach(function (x) {
+              if (src0.own[x]) {
+                st.c[x] = src0.c[x];
+                st.own[x] = true;
+              }
+            });
+          }
           st.c.abilities.forEach(function (a, i) {
             if (was[i] && was[i].name === a.name) asPrinted(a, was[i]);
           });
@@ -2201,10 +2298,16 @@ var DrawSteelMonsterMaker = (function () {
       if (m._p) return m._p;
       var q = p(m),
         all = ED.ORGS.slice();
-      function mk(a, type) {
+      // _from says where a campaign part is written: its page, the field, and its
+      // place among parts of the same name there. _raw is the part itself.
+      var nth = {};
+      function mk(a, type, field) {
+        var n = (nth[field + a.name] = (nth[field + a.name] || 0) + 1);
         return {
           slug: m.slug + '-' + a.name,
-          name: a.name,
+          name: String(a.name || 'Unnamed'),
+          _from: m.own ? { page: m.slug, name: m.name, field: field, nth: n } : null,
+          _raw: m.own ? a : null,
           source: m.source,
           _of: q,
           properties: {
@@ -2224,14 +2327,14 @@ var DrawSteelMonsterMaker = (function () {
       }
       return (m._p = S.parseObjects(q.traits)
         .map(function (t) {
-          return mk(t, 'trait');
+          return mk(t, 'trait', 'traits');
         })
         .concat(
           S.parseObjects(q.abilities_json).map(function (a) {
-            return mk(a);
+            return mk(a, '', 'abilities_json');
           }),
           S.parseObjects(q.villain_actions_json).map(function (a) {
-            return mk(a, 'villain-action');
+            return mk(a, 'villain-action', 'villain_actions_json');
           })
         ));
     }
@@ -2244,6 +2347,12 @@ var DrawSteelMonsterMaker = (function () {
       if (ty === 'villain-action' && c.organization !== 'leader' && c.organization !== 'solo') return 'Only leaders and solos take villain actions';
       if (ty === 'villain-action' && c.villain_actions.length >= 3) return 'All three villain actions are filled';
       return '';
+    }
+    // shaped is a part as it would land here, for an opened line.
+    function shaped(t) {
+      var a = ED.shapeAbility(st, t);
+      if (t._raw) ownWords(a, t._raw, samePrint(t, st.c));
+      return a;
     }
     // add puts the part on the creature at a place in its list and lands it.
     function add(t, at, pt) {
@@ -2262,8 +2371,9 @@ var DrawSteelMonsterMaker = (function () {
         from = L.length - 1;
       if (at !== undefined && at < from) ED.moveItem(st, k, from, at);
       else at = from;
-      var got = item(k + at),
-        printed = got && samePrint(t, st.c);
+      var got = item(k + at);
+      if (t._raw && got) ownWords(got, t._raw, samePrint(t, st.c));
+      var printed = got && samePrint(t, st.c);
       if (printed) {
         printed = asPrinted(got, p(t));
         ED.derive(st);
@@ -2713,7 +2823,7 @@ var DrawSteelMonsterMaker = (function () {
       if (!r || e.target.closest('button') || e.button) return;
       var m =
           r.dataset.mon &&
-          mons.filter(function (x) {
+          monsters().filter(function (x) {
             return x.slug === r.dataset.mon;
           })[0],
         t = m ? { name: m.name, whole: m, _el: 'steel', properties: { type: 'monster' } } : SRC[r.dataset.r];
@@ -2768,6 +2878,17 @@ var DrawSteelMonsterMaker = (function () {
         if (tab === 'det' && PH.matches) setH('full');
         return;
       }
+      if (b && b.dataset.src) {
+        if (armed) disarm();
+        src = b.dataset.src;
+        mon = openRow = null;
+        shown = 60;
+        if (src === 'own' && !ours && ownState !== 'loading') readOwn();
+        paint(false);
+        var sb = $('[data-src="' + src + '"]', body);
+        if (sb) sb.focus({ preventScroll: true });
+        return;
+      }
       if (b && 'kind' in b.dataset) {
         f.type = b.dataset.kind;
         shown = 60;
@@ -2819,7 +2940,10 @@ var DrawSteelMonsterMaker = (function () {
         return;
       }
       if (b && 'retry' in b.dataset) {
-        load();
+        if (src === 'own' && tab !== 'tw') {
+          readOwn();
+          paint(false);
+        } else load();
         return;
       }
       if (b && 'undo' in b.dataset) {
@@ -2831,7 +2955,7 @@ var DrawSteelMonsterMaker = (function () {
         return;
       }
       if (r && r.dataset.mon) {
-        mon = mons.filter(function (m) {
+        mon = monsters().filter(function (m) {
           return m.slug === r.dataset.mon;
         })[0];
         openRow = null;
@@ -3202,6 +3326,8 @@ var DrawSteelMonsterMaker = (function () {
     '.mk-top{display:flex;align-items:center;gap:8px}',
     '.mk-top b{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}',
     '.mk-top span{flex:1}',
+    '.mk-src{margin:0 0 2px}',
+    '.mk-src button{font-size:13px;padding:4px 2px 7px;margin-right:12px}',
     '.mk-find{display:flex;gap:8px;align-items:center}',
     '.mk-find .input{flex:1;min-width:0}',
     '.mk-kinds{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;align-items:center}',
@@ -3452,6 +3578,7 @@ var DrawSteelMonsterMaker = (function () {
     texts: texts,
     samePrint: samePrint,
     asPrinted: asPrinted,
+    ownWords: ownWords,
     keptWords: keptWords,
     MINION_NOTE: MINION_NOTE,
     CSS: CSS

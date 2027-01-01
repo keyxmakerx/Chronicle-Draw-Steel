@@ -176,8 +176,13 @@ Foundry module reads the same state and gives the NPC's actor that stat block.
 block where it stands. Every underlined word and number is a field, and a list beside it
 holds what can be added:
 
-- **Abilities** (the library), **Monsters** (the book's, whole or by the part), **Twists** (a
-  damage type or a condition put on an ability) and **Form**, the whole form below.
+- **Abilities**, **Monsters** (whole or by the part), **Twists** (a damage type or a condition
+  put on an ability) and **Form**, the whole form below.
+- Abilities and Monsters each look in **The book** or **This campaign**. The campaign's list
+  is every creature page with a stat block or a part of one, and every NPC page with a stat
+  block, read through Chronicle's own page list (`campaignRows`), so it holds only what this
+  person may open. It is read when its tab is first opened, and says how many pages it did
+  not read.
 - A line is dragged across, or added with its +. On a phone the list is a sheet under the
   page: a line is held and then dragged, and the sheet folds to one line.
 - The state is the form's own (`DrawSteelCreatureEditor.mount` with `embedded`), so both
@@ -193,7 +198,10 @@ holds what can be added:
 
 **Damage.** Damage the published formula covers is worked out for this creature. Anything else
 comes as written, and is marked until the Director presses **Looks right** or rewrites it; a new
-level or organization marks it again. A part from a monster of the same level, organization
+level or organization marks it again. A campaign's own ability always keeps the damage its page
+has, Malice and added words included (`ownWords`), and is marked when the level, organization
+or role differs. Each of its parts carries `_from` (`page`, `field`, `name`, `nth`) in the
+list, and the saved creature does not. A part from a monster of the same level, organization
 and role keeps its printed damage, and so does a monster taken whole. An ability changed by
 a twist says **Changed by you**.
 
