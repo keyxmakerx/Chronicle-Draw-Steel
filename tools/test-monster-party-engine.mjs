@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Unit tests for the PURE logic in `widgets/monster-party.js` and
- * `widgets/monster-engine.js` — the party-profile derivation and the grounded
+ * Unit tests for the PURE logic in the party and encounter sections of
+ * `widgets/monster-engine.js`: the party-profile derivation and the grounded
  * EV budget math that drive the party-aware monster builder.
  *
  * Both modules are browser globals off which the widget reads; off-browser they
@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
-const Party = require('../widgets/monster-party.js');
+const Party = require('../widgets/monster-engine.js').Party;
 const Engine = require('../widgets/monster-engine.js');
 
 // The real shipped org templates — the budget math must ground in THESE values.

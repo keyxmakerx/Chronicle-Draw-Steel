@@ -1982,7 +1982,7 @@
       "icon": "fa-dragon",
       "script_file": "widgets/monster-builder.js",
       "on_sight": true,
-      "needs": ["rules-reference", "monster-engine", "monster-party", "statblock-renderer"],
+      "needs": ["rules-reference", "monster-engine", "statblock-renderer"],
       "config": [
         {
           "key": "entity_id",
@@ -2009,7 +2009,7 @@
       "icon": "fa-scroll",
       "script_file": "widgets/statblock-renderer.js",
       "on_sight": true,
-      "needs": ["rules-reference", "monster-engine", "monster-party", "monster-builder"],
+      "needs": ["rules-reference", "monster-engine", "monster-builder"],
       "loads_with": ["import-sheet-check", "homebrew-drawer"],
       "config": [
         {
@@ -2031,7 +2031,7 @@
       "icon": "fa-book-skull",
       "script_file": "widgets/bestiary-browser.js",
       "on_sight": true,
-      "needs": ["rules-reference", "monster-engine", "monster-party", "monster-builder", "statblock-renderer"],
+      "needs": ["rules-reference", "monster-engine", "monster-builder", "statblock-renderer"],
       "config": [
         {
           "key": "layout",
@@ -2217,15 +2217,7 @@
       "file": "widgets/monster-engine.js",
       "entry_point": "MonsterEngine",
       "on_sight": true,
-      "description": "Encounter math for the monster builder, evaluated through the DrawSteelFormulas section of monster-engine.js. Loaded as a global before widget scripts; no visible UI."
-    },
-    {
-      "slug": "monster-party",
-      "name": "Monster Party",
-      "file": "widgets/monster-party.js",
-      "entry_point": "MonsterParty",
-      "on_sight": true,
-      "description": "Pure party read + PartyProfile derivation for the monster builder. Loaded as a global before widget scripts; no visible UI."
+      "description": "Encounter math for the monster builder, evaluated through the DrawSteelFormulas section of monster-engine.js, and the campaign's heroes read into a party. Loaded as a global before widget scripts; no visible UI."
     },
     {
       "slug": "rulebook-fold-engine",

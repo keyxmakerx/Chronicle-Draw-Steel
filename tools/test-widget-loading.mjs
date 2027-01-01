@@ -20,7 +20,7 @@ const OWNER = {
   DrawSteelRefRenderer: 'rules-reference',
   DrawSteelFormulas: 'monster-engine',
   MonsterEngine: 'monster-engine',
-  MonsterParty: 'monster-party',
+  MonsterParty: 'monster-engine',
   RulebookFoldEngine: 'rulebook-fold-engine',
   RulebookExamplePlayer: 'rulebook-example-player',
   DrawSteelCreatureEditor: 'monster-builder',

@@ -22,7 +22,7 @@ const require = createRequire(import.meta.url);
 const Engine = require('../widgets/monster-engine.js');
 globalThis.DrawSteelFormulas = Engine.Formulas;
 globalThis.MonsterEngine = Engine;
-globalThis.MonsterParty = require('../widgets/monster-party.js');
+globalThis.MonsterParty = require('../widgets/monster-engine.js').Party;
 globalThis.DrawSteelStatblock = require('../widgets/statblock-renderer.js');
 const Ed = require('../widgets/monster-builder.js');
 

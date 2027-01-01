@@ -78,7 +78,7 @@ for (const c of CREATURES) {
 // to 2.4x from the published ones.
 test('no other creature widget evaluates the published formulas itself', () => {
   const dir = new URL('../widgets/', import.meta.url);
-  const creatureWidgets = ['monster-builder.js', 'statblock-renderer.js', 'bestiary-browser.js', 'monster-party.js'];
+  const creatureWidgets = ['monster-builder.js', 'statblock-renderer.js', 'bestiary-browser.js'];
   const tells = [
     /organization_modifier\s*\*/, /\*\s*\w*\.?organization_modifier/,
     /stamina_organization_modifier\s*\*/, /role_modifier\s*\)/,
