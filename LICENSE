@@ -49,6 +49,7 @@ Creative Commons Attribution 4.0 International (CC-BY-4.0):
   - tools/*.mjs    — the build and test tooling
   - docs/*         — the design, schema, and handoff documentation
   - manifest.json  — the package manifest and its schema declarations
+  - pictures/*     — the class pictures, made for this package
   - the data entries flagged "source": "custom", and the specific fields
     named in an entry's properties.custom_fields
 

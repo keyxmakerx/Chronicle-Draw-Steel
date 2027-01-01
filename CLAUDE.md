@@ -72,6 +72,16 @@ says which. This package invents no creature numbers.
 - `data/creatures.json`'s figures must be what the formulas give (swarms excepted).
 - Pinned by `tools/test-monster-formulas.mjs` (module vs. shipped `monster-building.json` / `encounter-building.json`), `tools/test-monster-builder-honesty.mjs` (the editor's claims), `tools/test-statblock-renderer.mjs` (the marks), `tools/test-creature-examples.mjs` (the examples, and no second evaluation site), `tools/test-creature-review-check.mjs` (the AI Import review's check, `Chronicle.sheetChecks.creature`) and `tools/test-creature-ai-figures.mjs` (the preset's notes telling the AI to leave figures to the formulas). Design: `docs/monster-builder.md`.
 
+## The hero creator's suggestions and pictures
+
+`creator_build` on the character preset (what a class, culture or career brings along in
+Chronicle's hands-on hero creator, and the signs in its lists) is generated from the data's
+quick builds: after changing those, run `node tools/build-hero-build.mjs`. `hero_pictures`
+names the class pictures in `pictures/` and how they move; the sheet shows one (from
+`data-hero-picture`) only for a hero with no picture of its own. Chronicle's
+`docs/system-hero-builder.md` and `docs/system-hero-pictures.md` hold both formats.
+`tools/test-hero-build.mjs` pins them.
+
 ## @Reference Syntax
 
 `{@category term}` in text fields marks a rule cross-reference; categories are `condition`, `movement`, `duration`, `resource`, `action`, `combat`. (The glossary also files entries under `keyword` and `subclass`.) Every term needs a matching entry in `data/rules-glossary.json`. Display override: `{@condition taunted|taunts}` renders as "taunts". `widgets/reference-renderer.js` resolves it in the widgets; Chronicle resolves it on its own pages.

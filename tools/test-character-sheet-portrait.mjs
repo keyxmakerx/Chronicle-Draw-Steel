@@ -148,3 +148,35 @@ test('the quiet look shows the portrait and its Editor tab at every width', { sk
   const paper = await see(own, 390, 'parchment');
   assert.deepEqual([paper.frame, paper.word], [false, 1], 'a paper style keeps its face, with the word as the way in');
 });
+
+// Chronicle hands over the picture of the hero's class, for a hero with none.
+const FURY = { url: '/campaigns/c/systems/drawsteel/pictures/fury.webp', small: '/s.webp', motion: { sparks: 1 } };
+const paper = (d) => cs.paperSheetHtml(d).match(/<header class="sh-top[^"]*">([^]*?)<\/header>/)[1];
+
+test('the class picture comes last, and is taken only as Chronicle wrote it', () => {
+  assert.equal(cs.portraitSrc({ classPicture: FURY, fields: {} }), FURY.url);
+  assert.equal(cs.portraitSrc({ classPicture: FURY, standInPath: MEDIA, fields: {} }), '/media/' + MEDIA);
+  assert.deepEqual(cs.readPicture(JSON.stringify(FURY)), FURY);
+  for (const bad of ['', undefined, '{', '[]', '{"url":5}']) assert.equal(cs.readPicture(bad), null);
+  assert.equal(cs.portraitSrc({ classPicture: { url: 'javascript:alert(1)' }, fields: {} }), '');
+  assert.ok(paper({ name: 'Ada', classPicture: FURY, fields: { class: 'Fury' } }).includes('fury.webp'));
+});
+
+test('only the class picture moves', () => {
+  const mounted = [], attrs = {};
+  const el = { querySelector: () => ({ setAttribute: (k, v) => { attrs[k] = v; } }) };
+  globalThis.window.Chronicle.mountWidget = (b) => mounted.push(b);
+  cs.movePortrait(el, { classPicture: FURY, imagePath: MEDIA, fields: {} });
+  cs.movePortrait(el, { fields: {} });
+  assert.equal(mounted.length, 0);
+  cs.movePortrait(el, { classPicture: FURY, fields: {} });
+  assert.equal(mounted.length, 1);
+  assert.equal(attrs['data-widget'], 'hero-portrait');
+  assert.deepEqual(JSON.parse(attrs['data-picture']), FURY);
+  delete globalThis.window.Chronicle.mountWidget;
+});
+
+test('in the hero creator the sheet leaves the picture to the hero above it', () => {
+  assert.doesNotMatch(paper({ name: 'Ada', inCreator: true, classPicture: FURY, fields: { class: 'Fury' } }), /sh-dport|fury\.webp/);
+});
+

@@ -11,7 +11,7 @@
  *   Chronicle.register('character-sheet', { init, destroy })
  *   init reads el.dataset.{fieldsData,entityId,campaignId,csrfToken,children,
  *   isGm,isOwner,visibility,canEditIdentity,canChangeImage,foundryLinked,
- *   armoryItems,sheetHistory,standinImage}
+ *   armoryItems,sheetHistory,standinImage,heroPicture,heroPreview}
  *
  * When Chronicle.sheetMotion exists the sheet is laid out as paper (see the
  * "Paper sheet" section): a data-sheet root, one .paper of parts, each part
@@ -342,9 +342,27 @@
   }
   function portraitSrc(data) {
     // Last comes the page's first tag's picture (data-standin-image), the
-    // stand-in for a page with no art of its own.
+    // stand-in for a page with no art of its own, then the class's picture.
+    return ownPortrait(data) || safeImgUrl(classPicture(data).url);
+  }
+  function ownPortrait(data) {
     return mediaSrc(data && data.imagePath) || safeImgUrl(f(data, 'portrait_url', '')) ||
       mediaSrc(data && data.standInPath);
+  }
+  // The package's picture for the hero's class, as Chronicle hands it over
+  // (data-hero-picture: url, small, motion).
+  function classPicture(data) { return (data && data.classPicture) || {}; }
+  function readPicture(raw) {
+    try { var p = raw ? JSON.parse(raw) : null; return p && typeof p.url === 'string' ? p : null; } catch (e) { return null; }
+  }
+  // Chronicle moves the class's picture where it stands large; a hero's own
+  // picture, and the frame in every other state, is left as it is.
+  function movePortrait(el, data) {
+    var box = el.querySelector('.sh-dport'), pic = classPicture(data), C = window.Chronicle;
+    if (!box || !pic.motion || ownPortrait(data) || !(C && typeof C.mountWidget === 'function')) return;
+    box.setAttribute('data-widget', 'hero-portrait');
+    box.setAttribute('data-picture', JSON.stringify(pic));
+    C.mountWidget(box);
   }
 
   // editorReady: Chronicle's Editor (token, picture, effects) can be opened for
@@ -4355,6 +4373,7 @@
   // empty frame is left out for a viewer who can't add a picture (has-port),
   // since it would only push the stats further down.
   function dashPortrait(data) {
+    if (data.inCreator) return '';
     var name = data.name || 'Unnamed Hero';
     var src = portraitSrc(data);
     var pic = src
@@ -7284,7 +7303,7 @@
     }).join('');
     var uid = ++dashSeq;
     var sheet = '<article class="paper sh-sheet" aria-label="' + escAttr(name + "'s sheet") + '">' +
-      pHead(data) + '<header class="sh-top' + (portraitSrc(data) || data.canChangeImage ? ' has-port' : '') + '">' + dashPortrait(data) + pIdentity(data) + '</header>' +
+      pHead(data) + '<header class="sh-top' + (!data.inCreator && (portraitSrc(data) || data.canChangeImage) ? ' has-port' : '') + '">' + dashPortrait(data) + pIdentity(data) + '</header>' +
       pChanges(data) + dashPin(data) + dashBoxes(data) + pTurn(data) +
       '<div class="sh-dgrid"><aside class="sh-drail sh-dq" aria-label="Skills, languages and kit" data-cs-drail>' + dashRailInner(data) + '</aside>' +
       '<div class="sh-dmain" data-cs-dmain data-dtab="abilities">' + dashUnder(data) + dashTabs(data, uid) +
@@ -8557,6 +8576,7 @@
     if (root) sm.mount(root);
     if (root) shutCommonFolds(root, kept);
     portraitFallback(el);
+    movePortrait(el, data);
     attachInteractions(inst, el, data);
     if (root) attachPaperPanels(inst, el, root);
     if (root) attachProgression(inst, el, data);
@@ -10481,6 +10501,9 @@
           name: (entity && entity.name) || 'Unnamed Hero',
           imagePath: (entity && entity.image_path) || '',
           standInPath: ds.standinImage || '',
+          classPicture: readPicture(ds.heroPicture),
+          // The hero creator's sheet so far: the picture stands right above it.
+          inCreator: ds.heroPreview != null,
           campaignId: campaignId,
           entityId: entityId,
           children: Array.isArray(children) ? children : [],
@@ -10609,7 +10632,7 @@
       classifyFeature: classifyFeature, htmlToText: htmlToText,
       stripEnrichers: stripEnrichers, cleanFoundryText: cleanFoundryText,
       cleanFoundryProse: cleanFoundryProse, SKILL_TO_GROUP: SKILL_TO_GROUP,
-      esc: esc, escAttr: escAttr, safeImgUrl: safeImgUrl, portraitSrc: portraitSrc, headingCss: headingCss, rIdentity: rIdentity, buildSchema: buildSchema, rVitals: rVitals, rAbilities: rAbilities, rKit: rKit,
+      esc: esc, escAttr: escAttr, safeImgUrl: safeImgUrl, portraitSrc: portraitSrc, readPicture: readPicture, movePortrait: movePortrait, headingCss: headingCss, rIdentity: rIdentity, buildSchema: buildSchema, rVitals: rVitals, rAbilities: rAbilities, rKit: rKit,
       clampTooltipPos: clampTooltipPos, fetchEntity: fetchEntity,
       paperAvailable: paperAvailable, paperSheetHtml: paperSheetHtml, paperPanels: paperPanels,
       pIdentity: pIdentity, pIdentityInner: pIdentityInner, pTurn: pTurn, pAbilities: pAbilities, actionKind: actionKind, isCommonAbility: isCommonAbility, COMMON_ABILITIES: COMMON_ABILITIES, heroBest: heroBest, heroResult: heroResult, pKitPanel: pKitPanel, kitObject: kitObject,
