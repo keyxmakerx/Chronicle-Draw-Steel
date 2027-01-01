@@ -252,3 +252,44 @@ test('a copy keeps the figures no formula covers, and works out the rest', () =>
     for (const k of ['ev', 'stamina', 'winded', 'free_strike']) assert.equal(st.c[k] === OWN[k], kept, `${kind.organization || 'own'}: ${k}`);
   }
 });
+
+test('a campaign ability comes across with its own damage and Malice', () => {
+  const raw = { name: 'Howl', type: 'signature', keywords: 'Strike, Sorrow', tier1: '2 sorrow damage', tier2: '3 sorrow damage', tier3: '4 sorrow damage', power_roll: '+1', auto_damage: true, spend_vp: 2, spend_effect: 'The burst is 4.', flavor: 'It weeps.' };
+  const fitted = () => ({ name: 'Howl', type: 'action', tier1: '8 sorrow damage', tier2: '12 sorrow damage', tier3: '15 sorrow damage', power_roll: '2d10 + 2', auto_damage: true, auto_roll: true });
+  for (const same of [true, false]) {
+    const a = M.ownWords(fitted(), raw, same);
+    assert.deepEqual([a.tier1, a.tier2, a.tier3], [raw.tier1, raw.tier2, raw.tier3]);
+    assert.deepEqual([a.auto_damage, a.type, a.power_roll], [false, 'action', '2d10 + 2']);
+    assert.deepEqual([a.spend_vp, a.spend_effect, a.flavor], [2, 'The burst is 4.', 'It weeps.']);
+  }
+  const onFormula = { ...raw, tier1: '8 sorrow damage', tier2: '12 sorrow damage', tier3: '15 sorrow damage' };
+  assert.equal(M.ownWords(fitted(), onFormula, true).auto_damage, true, 'still follows the formula on the same level and kind');
+  assert.equal(M.ownWords(fitted(), onFormula, false).auto_damage, false);
+  const trait = M.ownWords({ name: 'Veil', description: '' }, { name: 'Veil', description: 'Hidden.' }, true);
+  assert.deepEqual(trait, { name: 'Veil', description: 'Hidden.' });
+});
+
+test('the campaign’s list reads every page of every kind that carries a stat block', async () => {
+  const fields = ['organization', 'abilities_json'].map((key) => ({ key }));
+  const types = [{ id: 1, preset_category: 'creature', fields }, { id: 2, slug: 'character', preset_category: 'character', fields: [] }, { id: 3, slug: 'place', fields: [] }];
+  const block = { level: 1, organization: 'elite' };
+  const pages = { 1: [...Array(130)].map((_, i) => ({ id: 'c' + i, name: 'C' + String(i).padStart(3, '0'), fields_data: i ? block : {} })), 2: [{ id: 'n', name: 'Ada', fields_data: block }, { id: 'm', name: 'Plain', fields_data: { abilities_json: '[{"name":"Hop"}]' } }] };
+  const asked = [];
+  let cut = Infinity;
+  globalThis.Chronicle = { apiFetch: async (u) => {
+    asked.push(u);
+    const q = new URL(u, 'http://x').searchParams;
+    if (/entity-types$/.test(u)) return { ok: true, json: async () => types };
+    const all = pages[q.get('type_id')], n = Number(q.get('page'));
+    return { ok: true, json: async () => ({ data: n > cut ? [] : all.slice((n - 1) * 100, n * 100), total: all.length }) };
+  } };
+  try {
+    const rows = await ED.campaignRows('c');
+    assert.equal(rows.length, 130, '129 creatures with a stat block and the one NPC with a stat block');
+    assert.equal(rows[0].name, 'Ada');
+    assert.equal(rows.unloaded, 0);
+    assert.ok(!asked.some((u) => /type_id=3/.test(u)), 'a kind with no stat block fields is not read');
+    cut = 1;
+    assert.equal((await ED.campaignRows('c')).unloaded, 30, 'pages not read are counted');
+  } finally { delete globalThis.Chronicle; }
+});

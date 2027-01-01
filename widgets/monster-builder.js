@@ -2702,21 +2702,47 @@ var DrawSteelCreatureEditor = (function () {
     return page(1);
   }
 
+  // holdsAny says whether a page has anything to borrow: a stat block, or one
+  // ability or trait written before the rest.
+  function holdsAny(f) {
+    var c;
+    if (SB().hasStatblock(f)) return true;
+    c = SB().normalize(f || {});
+    return !!(c.abilities.length || c.traits.length || c.villain_actions.length);
+  }
+
+  // campaignRows reads this campaign's pages that hold a stat block: creatures,
+  // and any other kind whose pages carry one (an NPC). Chronicle answers only
+  // with pages this person may open.
   function campaignRows(cid) {
-    return SB().creatureType(cid).then(function (type) {
-      if (!type) return [];
-      var acc = [];
-      function page(n) {
-        return SB().getJSON('/api/v1/campaigns/' + encodeURIComponent(cid) + '/entities?type_id=' + encodeURIComponent(type.id) + '&per_page=100&page=' + n).then(function (b) {
-          var rows = SB().unwrap(b);
-          acc = acc.concat(rows);
-          var total = (b && typeof b.total === 'number') ? b.total : acc.length;
-          if (rows.length && acc.length < total && n < 40) return page(n + 1);
-          acc.unloaded = Math.max(0, total - acc.length);
-          return acc;
-        });
+    var base = '/api/v1/campaigns/' + encodeURIComponent(cid);
+    return SB().getJSON(base + '/entity-types').then(function (d) {
+      var types = SB().unwrap(d).filter(function (t) {
+        var keys = ((t && t.fields) || []).map(function (f) { return f && f.key; });
+        return t && (t.preset_category === 'creature' || t.preset_category === 'character' || t.slug === 'drawsteel-creature' || (keys.indexOf('organization') >= 0 && keys.indexOf('abilities_json') >= 0));
+      });
+      var acc = [], left = 0;
+      function kind(type) {
+        var seen = 0;
+        // An NPC's own abilities are not a monster's; only its stat block counts.
+        var has = type.preset_category === 'character' ? SB().hasStatblock : holdsAny;
+        function page(n) {
+          return SB().getJSON(base + '/entities?type_id=' + encodeURIComponent(type.id) + '&per_page=100&page=' + n).then(function (b) {
+            var rows = SB().unwrap(b);
+            seen += rows.length;
+            acc = acc.concat(rows.filter(function (r) { return r && r.name && has(r.fields_data); }));
+            var total = (b && typeof b.total === 'number') ? b.total : seen;
+            if (rows.length && seen < total && n < 40) return page(n + 1);
+            left += Math.max(0, total - seen);
+          });
+        }
+        return page(1);
       }
-      return page(1);
+      return types.reduce(function (p, t) { return p.then(function () { return kind(t); }); }, Promise.resolve()).then(function () {
+        acc.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+        acc.unloaded = left;
+        return acc;
+      });
     });
   }
 
@@ -3295,7 +3321,7 @@ var DrawSteelCreatureEditor = (function () {
     editorHtml: editorHtml, sideHtml: sideHtml, applyField: applyField, newAbility: newAbility, save: save,
     applySuggestion: applySuggestion, withoutDamage: withoutDamage, generate: generate, fits: fits, fromLibrary: fromLibrary, KINDS: KINDS, mount: mount,
     usable: usable, libraryRows: libraryRows, shapeAbility: shapeAbility, addFromLibrary: addFromLibrary, restore: restore, moveItem: moveItem, removeItem: removeItem, addVillain: addVillain, applyAbility: applyAbility,
-    openAbilityDrawer: openAbilityDrawer, drawerCard: drawerCard, drawerMine: drawerMine, DTYPES: DTYPES, RIDERS: RIDERS, openStartFrom: openStartFrom, injectStyles: injectStyles, CSS: CSS, motion: motion, changedSince: changedSince, withOwn: withOwn,
+    openAbilityDrawer: openAbilityDrawer, drawerCard: drawerCard, drawerMine: drawerMine, DTYPES: DTYPES, RIDERS: RIDERS, openStartFrom: openStartFrom, campaignRows: campaignRows, injectStyles: injectStyles, CSS: CSS, motion: motion, changedSince: changedSince, withOwn: withOwn,
     vocabulary: vocabulary, guideFor: guideFor, readAnswer: readAnswer, fromAI: fromAI, keepKnownRefs: keepKnownRefs, clearAIMarks: clearAIMarks,
     setCharacteristics: setCharacteristics, partyLine: partyLine, aiHtml: aiHtml, aiNotesHtml: aiNotesHtml, tabTarget: tabTarget, AI_EXAMPLE: AI_EXAMPLE,
     BOOK_LIMITS: BOOK_LIMITS, newBookFilter: newBookFilter, bookGroup: bookGroup, inflicts: inflicts, shortlist: shortlist, shortCounts: shortCounts, bookLine: bookLine,
