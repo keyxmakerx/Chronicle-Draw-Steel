@@ -86,6 +86,11 @@ checks it at load and serves it at `/campaigns/:id/systems/drawsteel/rules-block
 older than the rules block reads only that. `tools/test-rules-block.mjs` pins the
 two against each other, the `crits` block, the book and the glossary.
 
+`fight_practice` names what can run in a practice fight, which keeps and tells nothing:
+`private_rolls` (widgets that write and post nothing there), `hero_view` (the widget that
+draws a hero's line) and `hero_stamina` / `hero_stamina_now` (the hero fields for the
+most and current Stamina). See `docs/WIDGET-GUIDE.md`.
+
 ### Generated fields
 
 | Key | What it is |
