@@ -346,9 +346,11 @@
   // ── UI ──────────────────────────────────────────────────────
 
   // A tint is mixed from its colour over the card, never a fixed pale one: the
-  // words on it take the theme's text colour, which is white in dark mode.
+  // words on it take the theme's text colour, which is white in dark mode. The
+  // panel takes the page's own face and Chronicle's shape tokens, so it wears
+  // whichever style kit the campaign picked.
   var STYLES = [
-    '.dsn { font-family:Inter,system-ui,-apple-system,sans-serif; font-size:14px; color:var(--color-text-primary,#111827); background:var(--color-card-bg,var(--bg-primary,#fff)); border:1px solid var(--color-border,#e5e7eb); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,0.05); padding:16px; margin:12px 0; }',
+    '.dsn { font-family:inherit; font-size:14px; color:var(--color-text-primary,#111827); background:var(--color-card-bg,var(--bg-primary,#fff)); border:var(--shape-edge,1px) solid var(--color-border,#e5e7eb); border-radius:var(--shape-r-panel,12px); box-shadow:var(--elev-resting,0 1px 2px rgba(0,0,0,0.05)); padding:16px; margin:12px 0; }',
     '.dsn h3 { font-size:16px; font-weight:600; margin:0 0 12px; }',
     '.dsn-note { color:var(--color-text-secondary,#6b7280); font-size:13px; margin:0; }',
     '.dsn-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-bottom:12px; }',
