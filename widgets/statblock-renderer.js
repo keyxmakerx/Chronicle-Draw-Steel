@@ -2202,12 +2202,92 @@ var DrawSteelPracticeHero = (function () {
     return !type && !!(f && f['class']) && !DrawSteelStatblock.hasStatblock(f);
   }
 
+  // The campaign's own ancestries and complications join the pack's, first,
+  // as on the character sheet, so a homemade one grants its abilities here too.
+  var OWN = { ancestries: 'ancestry', complications: 'complication' };
+
   function loadRefs(cid) {
     var S = DrawSteelStatblock, base = '/campaigns/' + encodeURIComponent(cid) + '/systems/drawsteel/data/';
     var refs = {};
     return Promise.all(FILES.map(function (n) {
-      return S.getJSON(base + n + '.json').then(S.unwrap).catch(function () { return []; }).then(function (l) { refs[n] = l; });
+      return Promise.all([
+        S.getJSON(base + n + '.json').then(S.unwrap).catch(function () { return []; }),
+        OWN[n] ? loadOwn(cid, OWN[n]) : []
+      ]).then(function (l) { refs[n] = l[1].concat(Array.isArray(l[0]) ? l[0] : []); });
     })).then(function () { return refs; });
+  }
+
+  // loadOwn reads the campaign's accepted entries for a field, as the
+  // character sheet does; a refusal or failure gives none.
+  function loadOwn(cid, field) {
+    var url = '/campaigns/' + encodeURIComponent(cid) + '/system-entries?fieldKey=' + encodeURIComponent(field);
+    return DrawSteelStatblock.getJSON(url).then(function (body) {
+      var list = body && Array.isArray(body.entries) ? body.entries : [];
+      return list.filter(function (e) { return e && e.name && (!e.status || e.status === 'accepted'); })
+        .map(function (e) { return { slug: e.slug, name: e.name, properties: e.properties || {}, own: true }; });
+    }).catch(function () { return []; });
+  }
+
+  // loadLayers reads the hero's transformations. With the add-on off, or any
+  // failure, there are none and the page's own fields stand.
+  function loadLayers(cid, eid) {
+    var url = '/campaigns/' + encodeURIComponent(cid) + '/pages/' + encodeURIComponent(eid) + '/layers';
+    return DrawSteelStatblock.getJSON(url).then(function (b) { return b && Array.isArray(b.layers) ? b.layers : []; })
+      .catch(function () { return []; });
+  }
+
+  // layered is the hero's fields with every layer applied, oldest first, as
+  // the character sheet's Layers.apply works them out (the test pins the
+  // two together). The page's own fields are never changed.
+  function layered(fields, layers) {
+    var out = {};
+    Object.keys(fields || {}).forEach(function (k) { out[k] = fields[k]; });
+    function isObj(v) { return v != null && typeof v === 'object' && !Array.isArray(v); }
+    function parse(v) {
+      if (typeof v !== 'string') return v;
+      var t = v.trim();
+      if (t.charAt(0) !== '[' && t.charAt(0) !== '{') return v;
+      try { return JSON.parse(t); } catch (e) { return v; }
+    }
+    function numberOf(v) {
+      if (isObj(v) && v.value !== undefined) v = v.value;
+      var n = typeof v === 'number' ? v : parseFloat(v);
+      return isFinite(n) ? n : 0;
+    }
+    function copy(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+    function resolve(v) {
+      if (typeof v === 'string' && /^@[a-z][a-z0-9_]*$/.test(v)) return numberOf(out[v.slice(1)]);
+      if (isObj(v)) { var o = {}; Object.keys(v).forEach(function (k) { o[k] = resolve(v[k]); }); return o; }
+      return v;
+    }
+    function entryName(e) { return e == null ? '' : typeof e === 'string' ? e : e.name != null ? String(e.name) : ''; }
+    (Array.isArray(layers) ? layers : []).forEach(function (layer) {
+      (layer && Array.isArray(layer.changes) ? layer.changes : []).forEach(function (c) {
+        if (!c || typeof c.field !== 'string' || !/^[a-z][a-z0-9_]*$/.test(c.field)) return;
+        var k = c.field, list;
+        if (c.op === 'set') {
+          if (isObj(c.value)) {
+            var base = parse(out[k]), merged = isObj(base) ? copy(base) : {}, val = resolve(c.value);
+            Object.keys(val).forEach(function (x) { merged[x] = val[x]; });
+            out[k] = merged;
+          } else out[k] = resolve(c.value);
+        } else if (c.op === 'add') {
+          out[k] = numberOf(out[k]) + numberOf(c.value);
+        } else if (c.op === 'append') {
+          list = parse(out[k]);
+          list = Array.isArray(list) ? list.slice() : [];
+          list.push(copy(c.value));
+          out[k] = list;
+        } else if (c.op === 'remove') {
+          list = parse(out[k]);
+          if (!Array.isArray(list)) return;
+          var low = String(c.value).trim().toLowerCase();
+          var keep = list.filter(function (e) { return String(entryName(e)).trim().toLowerCase() !== low; });
+          if (keep.length !== list.length) out[k] = keep;
+        }
+      });
+    });
+    return out;
   }
 
   // Foundry writes some numbers as { value, … }.
@@ -2398,7 +2478,8 @@ var DrawSteelPracticeHero = (function () {
 
   function html(hero, name, ref) {
     var S = DrawSteelStatblock, esc = S.esc;
-    var who = [hero.cls, hero.level !== null ? 'Level ' + hero.level : ''].filter(Boolean).join(' · ');
+    var who = [hero.cls, hero.level !== null ? 'Level ' + hero.level : '',
+      hero.changedBy && hero.changedBy.length ? 'Changed by ' + hero.changedBy.join(', ') : ''].filter(Boolean).join(' · ');
     var cell = function (label, value) { return '<div class="sbx-cell"><span class="sbx-v">' + value + '</span><span class="sbx-l">' + esc(label) + '</span></div>'; };
     var rec = hero.recoveries === null ? '—' : esc(hero.recoveries + (hero.recoveriesMax !== null ? ' / ' + hero.recoveriesMax : ''));
     var h = '<article class="sbx sbx-hero" aria-label="' + esc(name) + ' hero">' +
@@ -2424,7 +2505,7 @@ var DrawSteelPracticeHero = (function () {
     return h + '</article>';
   }
 
-  return { isHero: isHero, loadRefs: loadRefs, read: read, html: html };
+  return { isHero: isHero, loadRefs: loadRefs, loadLayers: loadLayers, layered: layered, read: read, html: html };
 })();
 
 DrawSteelStatblock.PracticeHero = DrawSteelPracticeHero;
@@ -3337,7 +3418,8 @@ StatblockPanel.prototype.baseName = function () {
 // form shows no strip to players; the director always has the dashed slot.
 StatblockPanel.prototype.tabsHtml = function () {
   var esc = DrawSteelStatblock.esc, fm = this.forms;
-  if (!fm.list.length && !(this.isGM && fm.loaded && !fm.error)) return '';
+  var edits = this.isGM && !this.readOnly();
+  if (!fm.list.length && !(edits && fm.loaded && !fm.error)) return '';
   var tabs = [{ id: '', name: this.baseName() }].concat(fm.list);
   var h = '<div class="sbx-forms" role="tablist" aria-label="Forms">' + tabs.map(function (x, i) {
     var on = (fm.tab || '') === x.id;
@@ -3345,7 +3427,7 @@ StatblockPanel.prototype.tabsHtml = function () {
       '<span class="sbx-tab-n">' + (i + 1) + '</span>' + esc(x.name) +
       (this.isGM && x.id && fm.shown.indexOf(x.id) === -1 ? '<span class="sbx-sr"> (not shown to players)</span><i class="fa-solid fa-eye-slash sbx-tab-hid" aria-hidden="true" title="Not shown to players yet"></i>' : '') + '</button>';
   }, this).join('');
-  if (this.isGM && fm.list.length < DrawSteelForms.MAX_FORMS) {
+  if (edits && fm.list.length < DrawSteelForms.MAX_FORMS) {
     h += '<button type="button" class="sbx-forms-add" data-sbx-act="form-add"' + (fm.saving ? ' disabled' : '') + '>Add a form</button>';
   }
   return h + '</div>' + (fm.error && this.isGM ? '<p class="sbx-msg is-error">Could not load this creature’s other forms. Reload to try again.</p>' : '');
@@ -3360,7 +3442,8 @@ StatblockPanel.prototype.formNoteHtml = function (form, v) {
   var also = Object.keys(v.changed).filter(function (k) { return !cells[k]; }).map(F.label);
   var h = '<div class="sbx-formnote"><p class="sbx-line"><b>' + esc(form.name) + '</b> changes ' + esc(F.summary(form)) + '.' +
     (also.length ? ' Also changed: ' + esc(also.join(', ')) + '.' : '') + '</p>';
-  if (!this.isGM) return h + '</div>';
+  // A practice shows what the form changes and none of its settings.
+  if (!this.isGM || this.readOnly()) return h + '</div>';
   var shown = fm.shown.indexOf(form.id) !== -1;
   h += '<p class="sbx-line sbx-formnote-h">When it starts is up to each encounter, or you by hand from the token in Foundry.</p>' +
     '<div class="sbx-formnote-acts"><label class="sbx-fstam"><span>When it takes this form</span><select class="input" data-sbx-fstam' + (fm.saving ? ' disabled' : '') + '>' +
@@ -3376,7 +3459,7 @@ StatblockPanel.prototype.formNoteHtml = function (form, v) {
 
 // tagFor captions each figure and item of a form with where it comes from.
 StatblockPanel.prototype.tagFor = function (v) {
-  var esc = DrawSteelStatblock.esc, base = this.baseName(), gm = this.isGM;
+  var esc = DrawSteelStatblock.esc, base = this.baseName(), gm = this.isGM && !this.readOnly();
   var from = 'From ' + base;
   return function (kind, key) {
     if (kind === 'fig') {
@@ -3886,8 +3969,7 @@ StatblockPanel.prototype.bind = function () {
   // The form tabs move with the arrow keys, Home and End, as tabs do.
   this.el.addEventListener('keydown', function (e) {
     var t = e.target;
-    if (self.readOnly()) return;
-    if (e.key === 'Escape' && t && t.hasAttribute && t.hasAttribute('data-sbx-match-q')) { self.matchAct('close'); return; }
+    if (!self.readOnly() && e.key === 'Escape' && t && t.hasAttribute && t.hasAttribute('data-sbx-match-q')) { self.matchAct('close'); return; }
     if (!t || !t.getAttribute || t.getAttribute('role') !== 'tab') return;
     var tabs = Array.prototype.slice.call(self.el.querySelectorAll('.sbx-tab'));
     var i = tabs.indexOf(t), to = -1;
@@ -4604,7 +4686,12 @@ StatblockPanel.prototype.startPractice = function () {
     var ref = self.ref ? self.ref.load() : null;
     var ready;
     if (H.isHero(type, self.fields())) {
-      ready = Promise.all([H.loadRefs(self.cid), ref]).then(function (x) { self.hero = H.read(self.fields(), x[0]); });
+      // A transformed hero practises as the sheet shows them.
+      ready = Promise.all([H.loadRefs(self.cid), H.loadLayers(self.cid, self.eid), ref]).then(function (x) {
+        self.hero = H.read(H.layered(self.fields(), x[1]), x[0]);
+        self.hero.changedBy = x[1].filter(function (l) { return l && l.name && Array.isArray(l.changes) && l.changes.length; })
+          .map(function (l) { return String(l.name); });
+      });
     } else {
       ready = Promise.all([S.loadRefs(self.cid, self.isGM), ref,
         self.isGM && !self.creaturePage ? self.loadFightsAs() : null]).then(function (x) { self.refs = x[0]; });
@@ -4612,6 +4699,8 @@ StatblockPanel.prototype.startPractice = function () {
     return ready.then(function () {
       if (self.ref && self.ref.injectStyles) self.ref.injectStyles();
       self.render();
+      // Its forms are read only; an NPC borrowing a stat block has none here.
+      if (!self.hero && S.hasStatblock(self.fields())) return self.loadForms();
     });
   }).catch(function (err) {
     if (typeof console !== 'undefined') console.warn('Stat block: could not load this page for practice', err);
@@ -4624,7 +4713,7 @@ StatblockPanel.prototype.startPractice = function () {
 StatblockPanel.prototype.renderPractice = function () {
   var S = DrawSteelStatblock, esc = S.esc, f = this.fields();
   var name = (this.entity && this.entity.name) || '';
-  var src = f, title = name, lead = '', body = '', borrowed = null;
+  var src = f, title = name, lead = '', body = '', borrowed = null, form = null;
   S.injectStyles(this.el.ownerDocument);
   this.el.hidden = false;
   if (!this.el.classList || !this.el.classList.contains('ds-statblock-panel')) this.el.className = 'ds-statblock-panel';
@@ -4642,9 +4731,17 @@ StatblockPanel.prototype.renderPractice = function () {
       }
       lead = '<p class="sbx-fa">Fights as <b>' + esc(title) + '</b></p>';
     }
-    if (src && S.hasStatblock(src)) {
+    // A creature's other forms practise too: the tabs switch what is shown,
+    // and nothing here can add, change or show a form to players.
+    form = borrowed ? null : this.form();
+    if (form && S.hasStatblock(src)) {
+      var v = DrawSteelForms.view(src, S.pictures(this.entity), form);
+      this.shownFields = v.fields;
+      body = this.tabsHtml() + this.formNoteHtml(form, v) + this.withRules(title, S.html(title, v.fields, { ref: this.ref, refs: this.refs,
+        picture: { art: v.art, token: v.token, page: v.art || v.token }, tag: this.tagFor(v), key: this.isGM, roll: true })) + this.goneHtml(v);
+    } else if (src && S.hasStatblock(src)) {
       this.shownFields = src;
-      body = this.withRules(title, S.html(title, src, { ref: this.ref, refs: this.refs, book: borrowed ? null : this.bookProps(),
+      body = (borrowed ? '' : this.tabsHtml()) + this.withRules(title, S.html(title, src, { ref: this.ref, refs: this.refs, book: borrowed ? null : this.bookProps(),
         picture: S.pictures(this.entity), key: this.isGM, roll: true })) + (borrowed ? '' : this.maliceHtml());
     } else {
       this.shownFields = {};
@@ -4657,7 +4754,7 @@ StatblockPanel.prototype.renderPractice = function () {
   this.arrive();
   this.bind();
   if (this.ref && this.ref.bindCards && !this._unbindCards) this._unbindCards = this.ref.bindCards(this.el);
-  if (!this.hero && !borrowed && src && S.hasStatblock(src)) { this.loadBook(); this.loadMalice(); }
+  if (!this.hero && !borrowed && !form && src && S.hasStatblock(src)) { this.loadBook(); this.loadMalice(); }
 };
 
 // practiceClick answers only what changes nothing: a roll and the rules folds.
@@ -4672,6 +4769,7 @@ StatblockPanel.prototype.practiceClick = function (e) {
   else if ((x = hit('[data-sbx-rah-row]'))) this.unfoldRule(x.getAttribute('data-sbx-rah-row'));
   else if (hit('[data-sbx-act="rah"]')) this.toggleRules();
   else if (hit('[data-sbx-act="malice"]')) this.toggleMalice();
+  else if ((x = hit('[data-sbx-form]'))) this.pickForm(x.getAttribute('data-sbx-form'), e.detail !== 0 && x.getAttribute('aria-selected') !== 'true');
 };
 
 // rollHere is a practice's power roll: same tiers and same critical hit (a
