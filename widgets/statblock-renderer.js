@@ -1171,8 +1171,9 @@ var DrawSteelStatblock = (function () {
     '.sbx-pub{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--color-border,#e5e7eb);border-radius:var(--shape-r-ctl,8px);background:var(--color-bg-tertiary,#f3f4f6);font-size:14px}',
     '.sbx-msg{font-size:13px;color:var(--color-text-secondary,#4b5563)}',
     '.sbx-msg:empty{display:none}',
-    // A practice roll's line stays in view however far down the press was.
-    '.sbx-practice>.sbx-msg{position:sticky;bottom:0;padding:8px 0;font-weight:600;background:var(--color-bg-primary,#f9fafb)}',
+    // A practice roll's line stays in view however far down the press was,
+    // flush across the host's block in its colour; the host names both.
+    '.sbx-practice>.sbx-msg,.sbx-practice>.sbx-msg.is-ok{position:sticky;bottom:0;z-index:1;margin:0 calc(-1 * var(--cf-pad-x,0px));padding:8px var(--cf-pad-x,0px);font-weight:600;color:var(--color-text-primary,#111827);background:var(--cf-bg,var(--color-bg-primary,#f9fafb));border-top:1px solid var(--color-border,#e5e7eb)}',
     '.sbx-prac-note{font-size:12px;color:var(--color-text-secondary,#4b5563)}',
     '.sbx-strip.sbx-strip-hero{grid-template-columns:repeat(2,minmax(0,1fr))}',
     // Variants are rows on the page under a tab, not a box: hairlines, quiet
