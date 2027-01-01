@@ -173,6 +173,23 @@ test('synced tiers are worked out for the hero, and text is escaped', () => {
   assertNoInjection(assert, S.PracticeHero.html(hero, XSS, null), 'practice hero');
 });
 
+test('an ability saved the stat block way reads with its roll, tiers and action', () => {
+  const XSS = '<img src=x onerror=alert(1)>';
+  const hero = S.PracticeHero.read({ might: 2, agility: 1, abilities_json: JSON.stringify([
+    { name: 'Brutal Slam', type: 'signature', power_roll: 'Might', action_type: 'Main action',
+      tier1: '3 + M damage; {@movement push} 1', tier2: '6 + M damage; {@movement push|pushes} 2', tier3: XSS },
+    { name: 'Back!', power_roll: 'Agility', action_type: 'Maneuver', cost_amount: 3, tier1: 'a', tier2: 'b', tier3: 'c' }]) }, REFS);
+  const [slam, back] = hero.abilities;
+  assert.equal(slam.kind, 'main');
+  assert.equal(slam.signature, true);
+  assert.equal(slam.bonus, 2);
+  assert.deepEqual(slam.tiers.slice(0, 2), ['3 + M damage; push 1', '6 + M damage; pushes 2']);
+  assert.equal(back.kind, 'maneuver');
+  assert.equal(back.cost, 3);
+  assert.equal(back.bonus, 1);
+  assertNoInjection(assert, S.PracticeHero.html(hero, 'Tyne', null), 'flat practice hero');
+});
+
 test('a natural 19 on a main action is a critical hit, and only there', async () => {
   serve(true);
   const m = await mount('m1', true);

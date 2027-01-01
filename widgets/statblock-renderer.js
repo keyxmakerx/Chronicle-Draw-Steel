@@ -2261,7 +2261,31 @@ var DrawSteelPracticeHero = (function () {
   // a one takes the book's rules. Anything more is somebody's own version.
   var RULES = ['type', 'category', 'cost', 'keywords', 'distance', 'distanceType', 'target', 'targetType', 'targetCustom',
     'powerRollChars', 'tiers', 'trigger', 'effects', 'effectBefore', 'effectAfter', 'effect', 'description', 'story'];
+  // plain drops {@category term|shown} markup to the words a reader sees.
+  function plain(t) {
+    return String(t == null ? '' : t).replace(/\{@\w+\s+([^}|]*)(?:\|([^}]*))?\}/g, function (m, term, shown) { return shown || term; });
+  }
+
+  // flat is an ability saved the way the stat block's lines are (power_roll,
+  // tier1 to tier3, action_type): Chronicle-written and some synced heroes
+  // keep this shape, so it reads as the same ability the sheet's shape would.
+  function flat(a) {
+    if (typeof a.power_roll !== 'string' && a.tier1 == null) return null;
+    var act = lower(a.action_type || a.action), t = lower(a.type);
+    var cost = Number(a.cost_amount || a.cost) > 0 ? Number(a.cost_amount || a.cost) : 0;
+    return {
+      name: String(a.name || '').replace(/\s*\([^)]*\)\s*$/, ''), from: a.from || '', cost: cost,
+      type: act.indexOf('trigger') !== -1 ? 'triggered' : act.indexOf('maneuver') !== -1 ? 'maneuver' : act.indexOf('move') !== -1 ? 'move' : 'main',
+      category: cost ? 'heroic' : t === 'signature' ? 'signature' : t === 'free-strike' ? 'freeStrike' : '',
+      powerRollChars: rollChars(a.power_roll), distance: a.distance || '', target: a.target || '',
+      printed: a.tier1 == null ? null : [plain(a.tier1), plain(a.tier2), plain(a.tier3)],
+      effect: plain(a.effect || '')
+    };
+  }
+
   function own(a, refs, cls) {
+    var fl = flat(a);
+    if (fl) return fl;
     var bare = !RULES.some(function (k) { var v = a[k]; return Array.isArray(v) ? v.length > 0 : v != null && v !== ''; });
     if (!bare) return a;
     var list = (refs.abilities || []).filter(function (e) { return e && e.name && key(e.name) === key(a.name); });
@@ -3711,7 +3735,8 @@ StatblockPanel.prototype.toggleCondition = function (id) {
 StatblockPanel.prototype.rollAbility = function (key) {
   var self = this, S = DrawSteelStatblock, p = this.play;
   // Asked at the moment of the roll: a practice roll never leaves the browser.
-  if (inPractice(this.el)) { this.rollHere(key); return; }
+  // A mount that was ever a practice stays one, so a lost mark never rolls at the Table.
+  if (this.readOnly()) { this.rollHere(key); return; }
   if (p.rolling || typeof Chronicle === 'undefined' || !Chronicle || typeof Chronicle.apiFetch !== 'function') return;
   var a = S.abilityByKey(S.normalize(this.shownFields || this.fields()), key);
   var bonus = a ? S.rollBonus(a.power_roll) : null;
