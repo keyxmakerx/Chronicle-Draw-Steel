@@ -472,6 +472,17 @@ the one this pass corrects. Renaming them changes slugs that `bestiary-browser.j
 `monster-builder.js` and any campaign that imported a creature already reference, so
 it is a content decision for the maintainers rather than a licensing correction.
 
+## pictures/ and the hero creator's suggestions
+
+`pictures/*.webp` are this package's own class pictures, made for it with an
+image generator. No MCDM art was copied or used as a source, and they fall under
+section 2 of `LICENSE`.
+
+`creator_build.suggest` in `manifest.json` repeats the book's quick builds by
+name. `tools/build-hero-build.mjs` reads them from `class-features.json`,
+`classes.json`, `cultures.json` and `careers.json`, so they stand under the same
+position as those files. The signs beside it (`icons`) are this package's own.
+
 ## credits.json holds names, not rules text
 
 `credits.json` feeds the Handbook's Credits chapter (the `handbook-credits`

@@ -77,6 +77,35 @@
       "source": "Project source"
     }
   },
+  "hero_pictures": {
+    "field": "class",
+    "none": { "file": "pictures/none.webp", "small": "pictures/none-small.webp",
+      "motion": { "drift": [[0.5, 0.9, 0.45, 0.9], [0.15, 0.5, 0.25, 0.7]], "glow": [[0.83, 0.34, 0.2, 1]], "fog": [0.24, 0.22, 0.18, 0.6], "spark": [0.9, 0.75, 0.45], "sparks": 0.2 } },
+    "pictures": {
+      "Beastheart": { "file": "pictures/beastheart.webp", "small": "pictures/beastheart-small.webp",
+        "motion": { "drift": [[0.84, 0.33, 0.3, 1], [0.87, 0.67, 0.17, 1.2], [0.6, 0.1, 0.25, 0.7]], "glow": [[0.61, 0.285, 0.07, 1.6]], "fog": [0.16, 0.3, 0.1, 0.5], "spark": [0.75, 0.7, 0.25], "sparks": 0.5 } },
+      "Censor": { "file": "pictures/censor.webp", "small": "pictures/censor-small.webp",
+        "motion": { "drift": [[0.25, 0.64, 0.2, 1.5]], "glow": [[0.25, 0.68, 0.42, 0.8]], "fog": [0.25, 0.18, 0.1, 0.3], "spark": [1, 0.7, 0.3], "sparks": 0.6 } },
+      "Conduit": { "file": "pictures/conduit.webp", "small": "pictures/conduit-small.webp",
+        "motion": { "drift": [[0.5, 0.3, 0.3, 1.6], [0.5, 0.45, 0.16, 0.9]], "glow": [[0.5, 0.4, 0.5, 0.4]], "fog": [0.3, 0.24, 0.14, 0.35], "spark": [1, 0.85, 0.55], "sparks": 0.8 } },
+      "Elementalist": { "file": "pictures/elementalist.webp", "small": "pictures/elementalist-small.webp",
+        "motion": { "drift": [[0.84, 0.25, 0.3, 1.2], [0.26, 0.28, 0.24, 1.2], [0.85, 0.78, 0.25, 0.9]], "glow": [[0.33, 0.55, 0.35, 0.8], [0.68, 0.42, 0.35, 0.7]], "fog": [0.12, 0.2, 0.3, 0.45], "spark": [1, 0.5, 0.15], "spark2": [0.5, 0.8, 1], "sparks": 0.9 } },
+      "Fury": { "file": "pictures/fury.webp", "small": "pictures/fury-small.webp",
+        "motion": { "drift": [[0.84, 0.22, 0.3, 1.2], [0.2, 0.2, 0.22, 0.8], [0.5, 0.9, 0.3, 0.7]], "glow": [[0.8, 0.22, 0.4, 0.9], [0.35, 0.55, 0.15, 0.5]], "fog": [0.4, 0.05, 0.02, 0.5], "spark": [1, 0.32, 0.1], "sparks": 1.2 } },
+      "Null": { "file": "pictures/null.webp", "small": "pictures/null-small.webp",
+        "motion": { "glow": [[0.5, 0.3, 0.6, 0.45]], "fog": [0.1, 0.22, 0.28, 0.35], "spark": [0.6, 0.85, 1], "sparks": 0.35, "rings": true } },
+      "Shadow": { "file": "pictures/shadow.webp", "small": "pictures/shadow-small.webp",
+        "motion": { "drift": [[0.15, 0.25, 0.3, 1], [0.85, 0.25, 0.3, 1], [0.5, 0.95, 0.35, 0.7]], "glow": [[0.49, 0.25, 0.05, 2], [0.5, 0.3, 0.55, 0.35]], "fog": [0.2, 0.1, 0.3, 0.6], "spark": [0.5, 0.3, 0.7], "sparks": 0.7 } },
+      "Summoner": { "file": "pictures/summoner.webp", "small": "pictures/summoner-small.webp",
+        "motion": { "drift": [[0.52, 0.25, 0.34, 1.7], [0.5, 0.5, 0.18, 1]], "glow": [[0.5, 0.62, 0.4, 0.9], [0.15, 0.58, 0.1, 0.9], [0.77, 0.52, 0.1, 0.9]], "fog": [0.4, 0.03, 0.04, 0.55], "spark": [1, 0.25, 0.15], "sparks": 0.8 } },
+      "Tactician": { "file": "pictures/tactician.webp", "small": "pictures/tactician-small.webp",
+        "motion": { "drift": [[0.25, 0.88, 0.35, 1.1], [0.85, 0.3, 0.25, 0.9], [0.25, 0.3, 0.2, 0.6]], "glow": [[0.5, 0.3, 0.6, 0.3]], "fog": [0.2, 0.28, 0.34, 0.55], "spark": [0.6, 0.75, 0.9], "rain": true } },
+      "Talent": { "file": "pictures/talent.webp", "small": "pictures/talent-small.webp",
+        "motion": { "glow": [[0.72, 0.465, 0.13, 1.5], [0.29, 0.7, 0.16, 0.9], [0.41, 0.4, 0.16, 0.8]], "fog": [0.14, 0.08, 0.24, 0.4], "spark": [0.75, 0.55, 1], "sparks": 0.6 } },
+      "Troubadour": { "file": "pictures/troubadour.webp", "small": "pictures/troubadour-small.webp",
+        "motion": { "drift": [[0.2, 0.68, 0.22, 1.4], [0.12, 0.45, 0.18, 1]], "glow": [[0.25, 0.8, 0.45, 0.9]], "fog": [0.3, 0.16, 0.04, 0.35], "spark": [1, 0.6, 0.2], "sparks": 0.8 } }
+    }
+  },
   "creator_features": {
     "file": "class-features.json",
     "field": "features_json",
@@ -570,6 +599,82 @@
       "category": "character",
       "foundry_actor_type": "hero",
       "creator_order": ["ancestry", "culture", "culture_environment", "culture_organization", "culture_upbringing", "career", "class", "subclass", "kit", "complication"],
+      "creator_build": {
+        "sheet": "character-sheet",
+        "suggest": {
+          "class": {
+            "Beastheart": { "subclass": [ "Punisher" ], "ability": [ "Come On!", "Hungry Like the Wolf", "I Feed On Your Pain!" ], "skill": [ "Navigate", "Track" ] },
+            "Censor": { "subclass": [ "Paragon" ], "kit": [ "Warrior Priest" ], "ability": [ "Your Allies Cannot Save You!", "The Gods Punish and Defend", "Purifying Fire" ], "skill": [ "Intimidate", "Religion" ] },
+            "Conduit": { "subclass": [ "Life", "Protection" ], "ability": [ "Blessed Light", "Staggering Curse", "Violence Will Not Aid Thee", "Curse of Terror" ], "skill": [ "Read Person", "Religion" ] },
+            "Elementalist": { "subclass": [ "Fire" ], "ability": [ "Bifurcated Incineration", "Viscous Fire", "The Flesh, a Crucible", "Conflagration" ], "skill": [ "Alchemy", "Blacksmithing", "History", "Magic" ] },
+            "Fury": { "subclass": [ "Berserker" ], "kit": [ "Panther" ], "ability": [ "To the Death!", "Back!", "Blood for Blood!" ], "skill": [ "Alertness", "Jump" ] },
+            "Null": { "subclass": [ "Chronokinetic" ], "ability": [ "Faster Than the Eye", "Inertial Step", "Chronal Spike", "A Squad Unto Myself" ], "skill": [ "Psionics", "Read Person", "Timescape", "Monsters" ] },
+            "Shadow": { "subclass": [ "College of Black Ash" ], "kit": [ "Cloak and Dagger" ], "ability": [ "Teamwork Has Its Place", "Get In Get Out", "Coup de Grace" ], "skill": [ "Criminal Underworld", "Hide", "Lie", "Pick Lock", "Pick Pocket", "Sabotage", "Sneak" ] },
+            "Summoner": { "subclass": [ "Graves" ], "ability": [ "Rallying Cry" ], "skill": [ "Eavesdrop", "Magic", "Monsters", "Strategy" ] },
+            "Tactician": { "subclass": [ "Vanguard" ], "kit": [ "Shining Armor", "Sniper" ], "ability": [ "Inspiring Strike", "Hammer and Anvil" ], "skill": [ "Monsters", "Strategy" ] },
+            "Talent": { "subclass": [ "Telekinesis" ], "ability": [ "Incinerate", "Kinetic Grip", "Choke", "Inertia Soak" ], "skill": [ "Empathize", "Psionics", "Read Person", "Timescape" ] },
+            "Troubadour": { "subclass": [ "Virtuoso" ], "kit": [ "Swashbuckler" ], "ability": [ "Witty Banter", "Harsh Critic", "Dramatic Reversal" ], "skill": [ "Brag", "Flirt", "Read Person", "Rumors" ] }
+          },
+          "culture": {
+            "Devil (typical ancestry culture)": { "skill": [ "Alertness", "Persuade", "History" ] },
+            "Dragon knight (typical ancestry culture)": { "skill": [ "Read Person", "Persuade", "Intimidate" ] },
+            "Dwarf (typical ancestry culture)": { "skill": [ "Read Person", "Persuade", "Perform" ] },
+            "Wode elf (typical ancestry culture)": { "skill": [ "Endurance", "Persuade", "Intimidate" ] },
+            "High elf (typical ancestry culture)": { "skill": [ "Read Person", "Persuade", "Intimidate" ] },
+            "Hakaan (typical ancestry culture)": { "skill": [ "Nature", "Jump", "Lift" ] },
+            "Human (typical ancestry culture)": { "skill": [ "Alertness", "Jump", "Lift" ] },
+            "Memonek (typical ancestry culture)": { "skill": [ "Navigate", "Jump", "History" ] },
+            "Orc (typical ancestry culture)": { "skill": [ "Endurance", "Jump", "Perform" ] },
+            "Polder (typical ancestry culture)": { "skill": [ "Alertness", "Jump", "Perform" ] },
+            "Time raider (typical ancestry culture)": { "skill": [ "Navigate", "Jump", "Intimidate" ] },
+            "Artisan guild": { "skill": [ "Alertness", "Persuade", "Perform" ] },
+            "Borderland homestead": { "skill": [ "Endurance", "Jump", "Lift" ] },
+            "College conclave": { "skill": [ "Alertness", "Persuade", "History" ] },
+            "Criminal gang": { "skill": [ "Alertness", "Jump", "Sneak" ] },
+            "Farming village": { "skill": [ "Nature", "Persuade", "Lift" ] },
+            "Herding community": { "skill": [ "Navigate", "Jump", "Lift" ] },
+            "Knightly order": { "skill": [ "Read Person", "Persuade", "Intimidate" ] },
+            "Laborer neighborhood": { "skill": [ "Alertness", "Jump", "Lift" ] },
+            "Mercenary band": { "skill": [ "Navigate", "Persuade", "Intimidate" ] },
+            "Merchant caravan": { "skill": [ "Navigate", "Persuade", "Perform" ] },
+            "Monastic order": { "skill": [ "Read Person", "Persuade", "History" ] },
+            "Noble house": { "skill": [ "Alertness", "Persuade", "Lead" ] },
+            "Outlaw band": { "skill": [ "Endurance", "Jump", "Sneak" ] },
+            "Pirate crew": { "skill": [ "Navigate", "Jump", "Sneak" ] },
+            "Telepathic hive": { "skill": [ "Read Person", "Jump", "Perform" ] },
+            "Traveling entertainers": { "skill": [ "Navigate", "Jump", "Perform" ] }
+          },
+          "career": {
+            "Agent": { "skill": [ "Disguise", "Lie", "Sneak" ], "perk": [ "Forgettable Face" ] },
+            "Aristocrat": { "skill": [ "Brag", "Society" ], "perk": [ "I've Read About This Place" ] },
+            "Artisan": { "skill": [ "Blacksmithing", "Carpentry" ], "perk": [ "Area of Expertise" ] },
+            "Beggar": { "skill": [ "Empathize", "Endurance" ], "perk": [ "Spot the Tell" ] },
+            "Criminal": { "skill": [ "Pick Lock", "Pick Pocket" ], "perk": [ "Criminal Contacts" ] },
+            "Disciple": { "skill": [ "Culture", "Magic", "Religion" ], "perk": [ "Ritualist" ] },
+            "Explorer": { "skill": [ "Climb", "Heal", "Navigate" ], "perk": [ "Wood Wise" ] },
+            "Farmer": { "skill": [ "Drive", "Lift" ], "perk": [ "Monster Whisperer" ] },
+            "Gladiator": { "skill": [ "Gymnastics", "Jump" ], "perk": [ "Friend Catapult" ] },
+            "Laborer": { "skill": [ "Blacksmithing", "Endurance", "Lift" ], "perk": [ "Brawny" ] },
+            "Mage's Apprentice": { "skill": [ "Magic", "Monsters", "Timescape" ], "perk": [ "Arcane Trick" ] },
+            "Performer": { "skill": [ "Flirt", "Music", "Perform" ], "perk": [ "Harmonizer" ] },
+            "Politician": { "skill": [ "Lead", "Lie" ], "perk": [ "Engrossing Monologue" ] },
+            "Sage": { "skill": [ "History", "Magic" ], "perk": [ "Expert Sage" ] },
+            "Sailor": { "skill": [ "Climb", "Gymnastics", "Swim" ], "perk": [ "Put Your Back Into It!" ] },
+            "Soldier": { "skill": [ "Alertness", "Endurance" ], "perk": [ "Teamwork" ] },
+            "Warden": { "skill": [ "Navigate", "Track" ], "perk": [ "Camouflage Hunter" ] },
+            "Watch Officer": { "skill": [ "Alertness", "Search", "Track" ], "perk": [ "Team Leader" ] }
+          }
+        },
+        "icons": {
+          "ancestry": { "Devil": "fire-flame-curved", "Dragon Knight": "dragon", "Dwarf": "gem", "Hakaan": "mountain", "High Elf": "star", "Human": "eye", "Memonek": "gears", "Orc": "hand-fist", "Polder": "seedling", "Revenant": "skull", "Time Raider": "hourglass-half", "Wode Elf": "leaf" },
+          "career": { "Agent": "user-secret", "Aristocrat": "crown", "Artisan": "hammer", "Beggar": "hand-holding", "Criminal": "mask", "Disciple": "hands-praying", "Explorer": "compass", "Farmer": "wheat-awn", "Gladiator": "khanda", "Laborer": "person-digging", "Mage's Apprentice": "hat-wizard", "Performer": "masks-theater", "Politician": "landmark", "Sage": "book", "Sailor": "anchor", "Soldier": "shield-halved", "Warden": "tree", "Watch Officer": "bell" },
+          "subclass": { "Guardian": "shield-halved", "Prowler": "paw", "Punisher": "gavel", "Spark": "bolt", "Exorcist": "ghost", "Oracle": "eye", "Paragon": "flag", "Creation": "hammer", "Death": "skull", "Fate": "hourglass-half", "Knowledge": "book-open", "Life": "heart-pulse", "Love": "heart", "Nature": "leaf", "Protection": "shield-halved", "Storm": "cloud-bolt", "Sun": "sun", "Trickery": "masks-theater", "War": "khanda", "Earth": "mountain", "Fire": "fire", "Green": "seedling", "Void": "circle-notch", "Berserker": "hand-fist", "Reaver": "wind", "Stormwight": "paw", "Chronokinetic": "stopwatch", "Cryokinetic": "snowflake", "Metakinetic": "person-running", "College of Black Ash": "smog", "College of Caustic Alchemy": "flask", "College of the Harlequin Mask": "mask", "Blight": "biohazard", "Graves": "skull", "Spring": "seedling", "Storms": "cloud-bolt", "Insurgent": "fire-flame-curved", "Mastermind": "chess", "Vanguard": "flag", "Chronopathy": "stopwatch", "Telekinesis": "hand-sparkles", "Telepathy": "brain", "Auteur": "feather-pointed", "Duelist": "khanda", "Virtuoso": "music" },
+          "culture": { "Devil (typical ancestry culture)": "city", "Dragon knight (typical ancestry culture)": "place-of-worship", "Dwarf (typical ancestry culture)": "place-of-worship", "Wode elf (typical ancestry culture)": "tree", "High elf (typical ancestry culture)": "place-of-worship", "Hakaan (typical ancestry culture)": "wheat-awn", "Human (typical ancestry culture)": "city", "Memonek (typical ancestry culture)": "route", "Orc (typical ancestry culture)": "tree", "Polder (typical ancestry culture)": "city", "Time raider (typical ancestry culture)": "route", "Artisan guild": "city", "Borderland homestead": "tree", "College conclave": "city", "Criminal gang": "city", "Farming village": "wheat-awn", "Herding community": "route", "Knightly order": "place-of-worship", "Laborer neighborhood": "city", "Mercenary band": "route", "Merchant caravan": "route", "Monastic order": "place-of-worship", "Noble house": "city", "Outlaw band": "tree", "Pirate crew": "route", "Telepathic hive": "place-of-worship", "Traveling entertainers": "route", "Build your own culture": "landmark-dome" },
+          "culture_environment": { "Urban environment": "city", "Rural environment": "wheat-awn", "Nomadic environment": "route", "Secluded environment": "place-of-worship", "Wilderness environment": "tree" },
+          "culture_organization": { "Bureaucratic organization": "scale-balanced", "Communal organization": "people-group" },
+          "culture_upbringing": { "Academic upbringing": "book", "Creative upbringing": "palette", "Labor upbringing": "hammer", "Lawless upbringing": "mask", "Martial upbringing": "shield-halved", "Noble upbringing": "crown" }
+        }
+      },
       "creator_numbers": {
         "characteristics": {
           "label": "Characteristics",
