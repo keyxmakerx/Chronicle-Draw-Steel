@@ -21,7 +21,10 @@ Data format: `docs/DATA-SCHEMA.md`. What reaches Foundry:
   so. Nothing is estimated. This is CLAUDE.md, "The builder's math must carry its own
   provenance".
 - A number the Director typed is never overwritten. Opening the editor never rewrites one
-  either.
+  either, whoever wrote it: a figure or an ability's damage that isn't the formula's stays,
+  with the formula one press away.
+- An organization or role the book doesn't have keeps its name and its figures. No formula
+  covers it, and every ability but a villain action is offered for it.
 - The checks say whether a stat block is filled in, never whether a fight is balanced.
 - The package never runs an AI. "With an AI" uses the Director's own AI chat.
 - Everyone who can see the page sees its stat block. Editing, publishing, forms not yet
@@ -48,7 +51,7 @@ creature's fields. Three of them hold JSON as text:
 | `tier1`, `tier2`, `tier3` | Results for 11 or lower, 12 to 16, 17 or higher |
 | `effect`, `trigger` | Text |
 | `spend_vp`, `spend_effect` | Malice the Director spends, and what it buys |
-| `auto_damage` | The tiers' leading damage follows the published formula |
+| `auto_damage` | The tiers' leading damage follows the published formula. If the stored damage isn't the formula's when the editor opens, the stored damage stays and this turns off |
 
 A list holds at most 50 items. Sizes are `1T`, `1S`, `1M`, `1L`, `2` and up. Levels run 1
 to 20.

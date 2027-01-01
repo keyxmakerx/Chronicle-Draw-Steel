@@ -199,3 +199,49 @@ test('its pieces can be used in an older script engine', () => {
   const src = readFileSync(join(root, 'widgets', 'monster-maker.js'), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replace(/'(?:\\.|[^'\\\n])*'/g, "''");
   assert.doesNotMatch(src, /^\s*(let|const)\s|=>/m);
 });
+
+// ── A campaign's own creatures ─────────────────────────────────────────────
+
+const OWN = { level: 3, organization: 'War Band', role: 'Mourner', ev: 21, stamina: 133, winded: 66, free_strike: '9 damage', might: 2 };
+const reopened = (fields, refs) => ED.toSave(ED.newState('Grief Hound', fields, refs || REFS)).fields;
+const lines = (fields) => JSON.parse(reopened(fields).abilities_json);
+
+test('an organization the book doesn’t have keeps its name and its figures', () => {
+  for (const organization of ['War Band', '']) {
+    const out = reopened({ ...OWN, organization });
+    for (const k of ['ev', 'stamina', 'winded', 'free_strike', 'role']) assert.equal(out[k], OWN[k], `${organization || 'none'}: ${k}`);
+    assert.equal(out.organization, organization);
+  }
+  assert.equal(reopened({ ...OWN, organization: 'Elite' }).organization, 'elite', 'the book’s own word is still read in any case');
+});
+
+test('figures stay when the templates did not load', () => {
+  const out = reopened({ ...OWN, organization: 'elite', role: 'brute' }, { orgs: [], roles: [] });
+  for (const k of ['ev', 'stamina', 'winded', 'free_strike']) assert.equal(out[k], OWN[k], k);
+});
+
+test('an own organization is offered in its list, and abilities are offered for it', () => {
+  assert.deepEqual(ED.withOwn(['elite'], 'War Band'), ['elite', 'War Band']);
+  assert.deepEqual(ED.withOwn(['elite'], 'elite'), ['elite']);
+  const st = ED.newState('X', OWN, REFS), rows = ED.libraryRows(st, LIB, {});
+  assert.ok(rows.length > 1000, String(rows.length));
+  assert.ok(rows.every((r) => r.t.properties.type !== 'villain-action'));
+});
+
+test('opening keeps damage and a power roll that are not the formula’s', () => {
+  const bite = { name: 'Bite', type: 'signature', keywords: 'Melee, Strike', power_roll: '2d10 + 5', tier1: '2 damage', tier2: '3 damage', tier3: '4 cold damage; R<2 slowed', auto_damage: true };
+  const at = { level: 1, organization: 'platoon', role: 'support', might: 2, abilities_json: JSON.stringify([bite]) };
+  const [a] = lines(at);
+  assert.deepEqual([a.tier1, a.tier2, a.tier3, a.power_roll], [bite.tier1, bite.tier2, bite.tier3, bite.power_roll]);
+  assert.deepEqual([a.auto_damage, a.auto_roll], [false, false]);
+  const leader = { ...at, organization: 'leader', role: '', abilities_json: '[]', villain_actions_json: JSON.stringify([{ ...bite, order: 'opener' }]) };
+  assert.equal(JSON.parse(reopened(leader).villain_actions_json)[0].tier1, '2 damage', 'a villain action too');
+});
+
+test('opening fills blank tiers from the formula, and opening what it saved changes nothing', () => {
+  const at = { level: 1, organization: 'platoon', role: 'support', might: 2, abilities_json: JSON.stringify([{ name: 'Bite', type: 'signature', keywords: 'Strike', tier1: '', tier2: '', tier3: '', auto_damage: true }]) };
+  const once = reopened(at);
+  assert.match(JSON.parse(once.abilities_json)[0].tier1, /^\d+ damage$/);
+  assert.equal(JSON.parse(once.abilities_json)[0].auto_damage, true);
+  assert.deepEqual(reopened(once), once);
+});

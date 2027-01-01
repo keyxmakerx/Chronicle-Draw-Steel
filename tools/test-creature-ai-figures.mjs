@@ -90,11 +90,25 @@ test('a creature the AI left without figures opens with each one the published f
   for (const k of ['ev', 'stamina', 'free_strike']) assert.equal(pr[k].state, 'formula', k + ' carries the formula’s tick once saved');
 });
 
-test('an auto_damage ability takes the formula’s damage and keeps its words', () => {
+test('an auto_damage ability keeps damage that isn’t the formula’s, and stops following it', () => {
   const { out } = opened(asLeft());
+  const [strike] = JSON.parse(out.abilities_json);
+  assert.deepEqual([strike.tier1, strike.tier2, strike.tier3], [STRIKE.tier1, STRIKE.tier2, STRIKE.tier3]);
+  assert.equal(strike.auto_damage, false);
+  assert.equal(strike._typed, undefined, 'the editor’s own note is not saved');
+});
+
+test('an auto_damage ability on the formula’s damage follows a new level and keeps its words', () => {
   const o = org('elite'), r = role('brute');
-  const d = F.damageTiers(3, o, r).value, hc = F.highestCharacteristic(3, o).value;
-  const [strike, shove] = JSON.parse(out.abilities_json);
+  const at = (l) => ({ d: F.damageTiers(l, o, r).value, hc: F.highestCharacteristic(l, o).value });
+  const was = at(3), { d, hc } = at(7);
+  const on = Object.assign({}, STRIKE, { tier1: (was.d.tier1 + was.hc) + ' damage', tier2: (was.d.tier2 + was.hc) + ' damage; push 1', tier3: (was.d.tier3 + was.hc) + ' fire damage; push 2' });
+  const { st } = opened(asLeft({ abilities_json: JSON.stringify([on, SHOVE]) }));
+  assert.equal(st.c.abilities[0].auto_damage, true);
+  st.c.level = 7;
+  S.CHARS.forEach((k) => { st.c[k] = null; });
+  Ed.derive(st);
+  const [strike, shove] = JSON.parse(Ed.toSave(st).fields.abilities_json);
   assert.equal(strike.tier1, (d.tier1 + hc) + ' damage');
   assert.equal(strike.tier2, (d.tier2 + hc) + ' damage; push 1');
   assert.equal(strike.tier3, (d.tier3 + hc) + ' fire damage; push 2');
