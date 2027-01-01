@@ -46,14 +46,37 @@ var DrawSteelCreatureEditor = (function () {
     var pr = S.provenance(c, st.refs, book || null);
     ['ev', 'stamina', 'free_strike'].forEach(function (k) {
       var stored = k === 'free_strike' ? S.freeStrikeNumber(c.free_strike) : c[k];
-      if (stored !== null && pr[k] && pr[k].state !== 'formula') st.own[k] = true;
+      // With no result to measure against (an organization the book doesn't
+      // have, or templates that didn't load) the page's figure stands too.
+      if (stored !== null && (!pr[k] || pr[k].state !== 'formula')) st.own[k] = true;
       // A book creature's printed figure is the book's, not the director's.
       if (pr[k] && pr[k].state === 'book') st.fromBook[k] = true;
     });
     if (c.winded !== null && c.stamina !== null && c.winded !== Math.floor(c.stamina / 2)) st.own.winded = true;
-    derive(st);
+    deriveKeeping(st);
     followSpread(st);
     return st;
+  }
+
+  // deriveKeeping is the first derive of a page just opened. An ability marked
+  // to follow the formula keeps the page's own damage and power roll where the
+  // formula gives others (an AI or a person wrote them), and stops following.
+  function deriveKeeping(st) {
+    var all = st.c.abilities.concat(st.c.villain_actions), T = ['tier1', 'tier2', 'tier3'];
+    function lead(v) { var m = /^\s*(\d+)/.exec(String(v || '')); return m ? Number(m[1]) : null; }
+    function bonus(v) { var m = /([+\-\u2212])\s*(\d+)\s*$/.exec(String(v || '')); return m ? (m[1] === '+' ? 1 : -1) * Number(m[2]) : null; }
+    var was = all.map(function (a) { return { tier1: a.tier1, tier2: a.tier2, tier3: a.tier3, power_roll: a.power_roll }; });
+    derive(st);
+    all.forEach(function (a, i) {
+      var w = was[i];
+      if (a.auto_damage && T.some(function (k) { return lead(w[k]) !== null && lead(w[k]) !== lead(a[k]); })) {
+        T.forEach(function (k) { if (w[k] === undefined) delete a[k]; else a[k] = w[k]; });
+        a.auto_damage = false;
+        a._typed = true;
+        if (a.auto_roll === undefined) a.auto_roll = true;
+      }
+      if (bonus(w.power_roll) !== null && bonus(w.power_roll) !== bonus(a.power_roll)) { a.power_roll = w.power_roll; a.auto_roll = false; }
+    });
   }
 
   // The editor's levels run 1 to 20, whole numbers.
@@ -139,7 +162,8 @@ var DrawSteelCreatureEditor = (function () {
     var org = S.findBySlug(st.refs.orgs, c.organization);
     var role = S.findBySlug(st.refs.roles, c.role);
     var none = function (why) { return { value: null, sourced: false, source: null, notes: [why] }; };
-    var why = Fm ? 'Pick an organization to use the published formulas.' : 'The published formulas did not load.';
+    var why = !Fm ? 'The published formulas did not load.'
+      : c.organization ? 'No published formula covers this organization.' : 'Pick an organization to use the published formulas.';
     var pr = {
       org: org, role: role,
       ev: (Fm && org) ? Fm.encounterValue(c.level, org) : none(why),
@@ -227,7 +251,15 @@ var DrawSteelCreatureEditor = (function () {
     if (srcName && (!String(st.name || '').trim() || st.autoName)) { st.name = srcName + ' (copy)'; st.autoName = true; }
     st.aiName = false;
     st.editAb = null;
+    var figs = { ev: c.ev, stamina: c.stamina, winded: c.winded, free_strike: c.free_strike };
     derive(st);
+    // A figure no formula covers (a swarm's, or a homebrew organization's)
+    // comes as the source has it: nothing else could fill the box.
+    ['ev', 'stamina', 'free_strike'].forEach(function (k) {
+      if (st.pr[k].value !== null || figs[k] === null || figs[k] === '') return;
+      c[k] = figs[k]; st.own[k] = true;
+      if (k === 'stamina' && figs.winded !== null) { c.winded = figs.winded; st.own.winded = figs.winded !== Math.floor(figs.stamina / 2); }
+    });
     followSpread(st);
     return st;
   }
@@ -1027,7 +1059,7 @@ var DrawSteelCreatureEditor = (function () {
   function refusal(t, c) {
     var made, is;
     if (!c.organization) return t.name + ' is a villain action, which only a leader or solo takes, so it was left off.';
-    if (c.organization !== 'swarm' && fits(t, c.organization, null)) { made = listProp(props(t).roles); is = c.role; }
+    if (c.organization !== 'swarm' && ORGS.indexOf(c.organization) >= 0 && fits(t, c.organization, null)) { made = listProp(props(t).roles); is = c.role; }
     else { made = listProp(props(t).organizations).map(plural); is = c.organization; }
     return t.name + ' is made for ' + made.join(', ') + ', not ' + article(is) + ' ' + is + ', so it was left off.';
   }
@@ -1037,7 +1069,7 @@ var DrawSteelCreatureEditor = (function () {
   // organization chosen yet, anything but a villain action is open to it.
   function usable(t, c) {
     if (!c.organization) return props(t).type !== 'villain-action';
-    if (c.organization === 'swarm') return props(t).type !== 'villain-action';
+    if (c.organization === 'swarm' || ORGS.indexOf(c.organization) < 0) return props(t).type !== 'villain-action';
     return fits(t, c.organization, c.role);
   }
 
@@ -1178,6 +1210,10 @@ var DrawSteelCreatureEditor = (function () {
     var cur = String(v == null ? '' : v), known = list.some(function (x) { return String(x[0]).toLowerCase() === cur.toLowerCase(); });
     return options(list, v) + (cur && !known ? '<option value="' + esc(cur) + '" selected>' + esc(cur) + ' (as stored)</option>' : '');
   }
+
+  // withOwn adds a page's own value (a homebrew organization, say) to a list
+  // that lacks it, so a select never shows another in its place.
+  function withOwn(list, v) { return !v || list.indexOf(v) >= 0 ? list : list.concat(v); }
 
   function options(list, v, label) {
     var cur = String(v == null ? '' : v).toLowerCase();
@@ -1336,8 +1372,8 @@ var DrawSteelCreatureEditor = (function () {
         : field('sbe-name', ui.nameLabel || 'Name', st.name, 'data-sbe-k="name" maxlength="200"', true)) +
       '<label class="sbe-f"><span class="sbe-lbl">Level</span><input class="input sbe-num" id="sbe-level" data-sbe-k="level" type="number" min="1" max="20" value="' + esc(c.level) + '"></label>' +
       '<label class="sbe-f"><span class="sbe-lbl">Size</span><select class="input" id="sbe-size" data-sbe-k="size">' + optionsKeeping(SIZES, c.size) + '</select></label>' +
-      '<label class="sbe-f"><span class="sbe-lbl">Organization</span><select class="input" id="sbe-org" data-sbe-k="organization"><option value="">Choose…</option>' + options(ORGS, c.organization) + '</select></label>' +
-      '<label class="sbe-f"><span class="sbe-lbl">Role</span><select class="input" id="sbe-role" data-sbe-k="role"' + (noRole ? ' disabled' : '') + '><option value="">Choose…</option>' + options(ROLES, c.role) + '</select>' +
+      '<label class="sbe-f"><span class="sbe-lbl">Organization</span><select class="input" id="sbe-org" data-sbe-k="organization"><option value="">Choose…</option>' + options(withOwn(ORGS, c.organization), c.organization) + '</select></label>' +
+      '<label class="sbe-f"><span class="sbe-lbl">Role</span><select class="input" id="sbe-role" data-sbe-k="role"' + (noRole ? ' disabled' : '') + '><option value="">Choose…</option>' + options(withOwn(ROLES, c.role), c.role) + '</select>' +
       (noRole ? '<span class="sbe-hint">' + esc(cap(c.organization)) + 's have no role. Their own row in the published table stands in for one.</span>' : '') + '</label>' +
       field('sbe-keywords', 'Keywords', c.keywords.join(', '), 'data-sbe-k="keywords" placeholder="Humanoid, Goblin"', true) +
       field('sbe-faction', 'Faction', c.faction, 'data-sbe-k="faction"', true) +
@@ -3259,7 +3295,7 @@ var DrawSteelCreatureEditor = (function () {
     editorHtml: editorHtml, sideHtml: sideHtml, applyField: applyField, newAbility: newAbility, save: save,
     applySuggestion: applySuggestion, withoutDamage: withoutDamage, generate: generate, fits: fits, fromLibrary: fromLibrary, KINDS: KINDS, mount: mount,
     usable: usable, libraryRows: libraryRows, shapeAbility: shapeAbility, addFromLibrary: addFromLibrary, restore: restore, moveItem: moveItem, removeItem: removeItem, addVillain: addVillain, applyAbility: applyAbility,
-    openAbilityDrawer: openAbilityDrawer, drawerCard: drawerCard, drawerMine: drawerMine, DTYPES: DTYPES, RIDERS: RIDERS, openStartFrom: openStartFrom, injectStyles: injectStyles, CSS: CSS, motion: motion, changedSince: changedSince,
+    openAbilityDrawer: openAbilityDrawer, drawerCard: drawerCard, drawerMine: drawerMine, DTYPES: DTYPES, RIDERS: RIDERS, openStartFrom: openStartFrom, injectStyles: injectStyles, CSS: CSS, motion: motion, changedSince: changedSince, withOwn: withOwn,
     vocabulary: vocabulary, guideFor: guideFor, readAnswer: readAnswer, fromAI: fromAI, keepKnownRefs: keepKnownRefs, clearAIMarks: clearAIMarks,
     setCharacteristics: setCharacteristics, partyLine: partyLine, aiHtml: aiHtml, aiNotesHtml: aiNotesHtml, tabTarget: tabTarget, AI_EXAMPLE: AI_EXAMPLE,
     BOOK_LIMITS: BOOK_LIMITS, newBookFilter: newBookFilter, bookGroup: bookGroup, inflicts: inflicts, shortlist: shortlist, shortCounts: shortCounts, bookLine: bookLine,

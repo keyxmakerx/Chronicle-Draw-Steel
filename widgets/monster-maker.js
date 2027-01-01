@@ -647,13 +647,13 @@ var DrawSteelMonsterMaker = (function () {
         sel(
           'organization',
           (c.organization ? [] : ['']).concat(
-            ED.ORGS.filter(function (o) {
+            ED.withOwn(ED.ORGS, c.organization).filter(function (o) {
               return o !== 'swarm' || c.organization === o;
             })
           ),
           c.organization || ''
         ) +
-        (nr ? '' : ' ' + sel('role', (c.role ? [] : ['']).concat(ED.ROLES), c.role || ''));
+        (nr ? '' : ' ' + sel('role', (c.role ? [] : ['']).concat(ED.withOwn(ED.ROLES, c.role)), c.role || ''));
       $$('select', L).forEach(function (s) {
         s.onchange = function () {
           var k = s.name,
@@ -1315,7 +1315,13 @@ var DrawSteelMonsterMaker = (function () {
         vals
           .map(function (x) {
             return (
-              '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + (x === '' ? (n === 'role' ? 'Role' : 'Organization') : S.cap(String(x))) + '</option>'
+              '<option value="' +
+              esc(x) +
+              '"' +
+              (x === v ? ' selected' : '') +
+              '>' +
+              (x === '' ? (n === 'role' ? 'Role' : 'Organization') : esc(S.cap(String(x)))) +
+              '</option>'
             );
           })
           .join('') +

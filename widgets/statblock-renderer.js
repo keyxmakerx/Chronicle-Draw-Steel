@@ -90,6 +90,11 @@ var DrawSteelStatblock = (function () {
   }
 
   function slug(v) { return String(v || '').trim().toLowerCase(); }
+  // bookWord reads the book's own organizations and roles in any case; a
+  // campaign's own word keeps the capitals it was written with.
+  var BOOK_WORDS = ['minion', 'horde', 'platoon', 'elite', 'leader', 'solo', 'swarm',
+    'ambusher', 'artillery', 'brute', 'controller', 'defender', 'harrier', 'hexer', 'mount', 'support'];
+  function bookWord(v) { var s = slug(v); return BOOK_WORDS.indexOf(s) >= 0 ? s : String(v || '').trim(); }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 
   // normalize reads either shape a creature arrives in: an entity's fields_data
@@ -102,8 +107,8 @@ var DrawSteelStatblock = (function () {
     var c = {
       name: f.name ? String(f.name) : '',
       level: num(f.level),
-      organization: slug(f.organization),
-      role: slug(f.role),
+      organization: bookWord(f.organization),
+      role: bookWord(f.role),
       ev: num(f.ev),
       stamina: num(f.stamina),
       winded: num(f.winded),
