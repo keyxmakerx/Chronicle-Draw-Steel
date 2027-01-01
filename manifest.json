@@ -2221,6 +2221,14 @@
       "description": "Encounter math for the monster builder, evaluated through the DrawSteelFormulas section of monster-engine.js, and the campaign's heroes read into a party. Loaded as a global before widget scripts; no visible UI."
     },
     {
+      "slug": "monster-maker",
+      "name": "Monster Maker",
+      "file": "widgets/monster-maker.js",
+      "entry_point": "DrawSteelMonsterMaker",
+      "on_sight": true,
+      "description": "Edits a creature on its own stat block, with abilities, monsters and twists to drag in from a list beside it. No widget needs it: the stat block fetches it when a Director opens the editor."
+    },
+    {
       "slug": "rulebook-fold-engine",
       "name": "Rulebook Fold Engine",
       "file": "widgets/rulebook-fold-engine.js",

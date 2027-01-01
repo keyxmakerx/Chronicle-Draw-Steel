@@ -177,8 +177,8 @@ the widgets that name them in `needs`. None has a page of its own.
 | File | Global | What it does |
 |---|---|---|
 | `reference-renderer.js` | `DrawSteelRefRenderer` | Turns `{@category term}` into tips and hover cards |
-| `monster-engine.js` | `MonsterEngine`, `DrawSteelFormulas` | `DrawSteelFormulas` is the only place published formulas are evaluated |
-| `monster-party.js` | `MonsterParty` | Reads the campaign's heroes into a party profile; a stat a hero lacks is skipped, never counted as zero |
+| `monster-engine.js` | `MonsterEngine`, `DrawSteelFormulas`, `MonsterParty` | `DrawSteelFormulas` is the only place published formulas are evaluated. `MonsterParty` reads the campaign's heroes into a party profile; a stat a hero lacks is skipped, never counted as zero |
+| `monster-maker.js` | `DrawSteelMonsterMaker`, `DrawSteelDropFx` | Edits a creature on its stat block. No widget names it in `needs`, so nobody is sent it with a page; the stat block fetches it when a Director opens the editor |
 | `rulebook-fold-engine.js` | `RulebookFoldEngine` | The fold-open cards, rows and sheets |
 | `rulebook-example-player.js` | `RulebookExamplePlayer` | Plays a worked example |
 
