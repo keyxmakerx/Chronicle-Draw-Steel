@@ -45,6 +45,10 @@ const HERO = { id: 'h1', name: 'Bren', entity_type_id: 2, fields_data: {
   abilities_json: JSON.stringify([{ name: 'Arrest' }]), perks_json: '["Arcane Trick"]', titles_json: '["Knight"]'
 } };
 
+// What the stand-in server holds beyond the pages: a creature's forms, the
+// hero's layers and the campaign's own entries. Each test sets what it needs.
+const EXTRA = { forms: null, layers: null, own: {} };
+
 // Records every request. With `strict`, one that writes or rolls fails.
 function serve(strict) {
   const calls = [];
@@ -63,7 +67,11 @@ function serve(strict) {
     else if (/entity-types$/.test(url)) body = TYPES;
     else if (data) body = REFS[data[1]] || [];
     else if (/\/rolls$/.test(url)) body = { total: 14, dice: [{ value: 6 }, { value: 6 }] };
+    else if (/system-state\/drawsteel\/forms$/.test(url) && EXTRA.forms) body = { gm: { order: Object.keys(EXTRA.forms) }, public: { shown: [] } };
+    else if (/system-state\/drawsteel\/form-(\w+)$/.test(url) && EXTRA.forms) body = { gm: EXTRA.forms[/form-(\w+)$/.exec(url)[1]] };
     else if (/system-state/.test(url)) body = { gm: {}, public: {} };
+    else if (/\/pages\/h1\/layers$/.test(url)) body = { layers: EXTRA.layers || [], canEdit: true };
+    else if (/system-entries\?fieldKey=(\w+)/.test(url)) body = { entries: EXTRA.own[/fieldKey=(\w+)/.exec(url)[1]] || [] };
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))) });
   };
   // Nothing may go around Chronicle.apiFetch either.
@@ -129,7 +137,8 @@ test('a practice creature rolls in the browser and asks for nothing that writes'
   assert.match(m.panel.practiceLine, /Spit/);
   m.panel.render();
   assert.match(m.el.innerHTML, /role="status"[^>]*>Practice roll, Spit: Tier/);
-  assert.ok(!calls.some((c) => /system-state|foundry-match|\/rolls/.test(c.url)), calls.map((c) => c.url).join('\n'));
+  // Its forms are read; the play state, Foundry's match and the Table are not.
+  assert.ok(!calls.some((c) => /system-state\/drawsteel\/(?!forms$|form-)|foundry-match|\/rolls/.test(c.url)), calls.map((c) => c.url).join('\n'));
 });
 
 test('every Roll shows on a plain monster no player holds', async () => {
@@ -272,4 +281,71 @@ test('outside practice a hero page is as it was: a player sees nothing', async (
   assert.equal(m.el.hidden, true);
   const gm = await mount('h1', false, true);
   assert.ok(!/sbx-practice|data-sbx-roll/.test(gm.el.innerHTML));
+});
+
+test('a creature’s other forms can be looked at and rolled, never changed', async () => {
+  const calls = serve(true);
+  EXTRA.forms = { f1: { id: 'f1', name: 'Enraged', changes: { speed: 8 }, lists: { abilities_json: { drop: ['Spit'], add: [{ name: 'Lunge', power_roll: '2d10 + 2', tier1: '2 damage', tier2: '3 damage', tier3: '4 damage' }] } } } };
+  try {
+    const m = await mount('m1', true);
+    let html = m.el.innerHTML;
+    assert.match(html, /data-sbx-form="f1"[^>]*>.*Enraged/);
+    assert.ok(!/form-add|Add a form/.test(html), html);
+    await m.fire('click', 'data-sbx-form', 'f1');
+    html = m.el.innerHTML;
+    assert.equal(m.panel.forms.tab, 'f1');
+    assert.match(html, /<b>Enraged<\/b> changes/);
+    assert.match(html, /Not in this form[\s\S]*Spit/, 'what the form leaves out is listed');
+    assert.ok(!/data-sbx-fstam|form-show|form-remove|data-sbx-reset|data-sbx-putback|Put back|Edit form/.test(html), html);
+    assert.ok(!CONTROLS.test(html), html);
+    assert.match(html, /data-sbx-roll="a0"/);
+    await m.press('a0');
+    assert.match(m.panel.practiceLine, LINE);
+    assert.ok(calls.every((c) => c.method === 'GET'));
+  } finally { EXTRA.forms = null; }
+});
+
+test('a transformed hero practises as the sheet shows them', async () => {
+  serve(true);
+  EXTRA.layers = [{ name: 'Revenant', changes: [
+    { field: 'recoveries_max', op: 'add', value: -2 },
+    { field: 'abilities_json', op: 'append', value: { name: 'Back Blasphemer!' } }] }];
+  try {
+    const m = await mount('h1', true);
+    const html = m.el.innerHTML;
+    for (const want of ['Changed by Revenant', '9 / 10', 'Back Blasphemer!', 'Arrest']) assert.ok(html.includes(want), want + ' missing\n' + html);
+    assert.equal(JSON.parse(HERO.fields_data.abilities_json).length, 1, 'the page itself is untouched');
+  } finally { EXTRA.layers = null; }
+});
+
+test('a campaign’s own complication grants its abilities in practice', async () => {
+  serve(true);
+  const had = HERO.fields_data.complication;
+  HERO.fields_data.complication = 'Borrowed Mentor';
+  EXTRA.own.complication = [{ slug: 'own-mentor', name: 'Borrowed Mentor', status: 'accepted',
+    properties: { grants_abilities: ['complication-corrupted-mentor-corrupt-spirit'] } },
+  { slug: 'own-draft', name: 'Draft Idea', status: 'pending', properties: { grants_abilities: ['complication-lost-your-head-share-head'] } }];
+  try {
+    const m = await mount('h1', true);
+    const html = m.el.innerHTML;
+    assert.ok(html.includes('Corrupt Spirit') && html.includes('From Borrowed Mentor'), html);
+    assert.ok(!html.includes('Share Head'), 'an entry not yet accepted grants nothing');
+  } finally { HERO.fields_data.complication = had; EXTRA.own = {}; }
+});
+
+test('the practice reads layers the way the character sheet applies them', () => {
+  const fields = { level: 4, recoveries_max: '12', might: { value: 2 }, ancestry: 'Human',
+    features_json: '[{"name":"Tough"},{"name":"Old"}]', immunities: '{"fire":2}', notes: 'x' };
+  const cases = [
+    [{ name: 'A', changes: [{ field: 'recoveries_max', op: 'add', value: -2 }, { field: 'ancestry', op: 'set', value: 'Revenant' }] }],
+    [{ name: 'B', changes: [{ field: 'features_json', op: 'append', value: { name: 'Withered' } }, { field: 'features_json', op: 'remove', value: 'old' }] }],
+    [{ name: 'C', changes: [{ field: 'immunities', op: 'set', value: { cold: '@level', fire: 1 } }, { field: 'might', op: 'add', value: 1 }] }],
+    [{ name: 'D', changes: [{ field: 'BAD KEY', op: 'set', value: 1 }, { field: 'notes', op: 'remove', value: 'x' }, { field: 'new_list', op: 'append', value: 'a' }] },
+      { name: 'E', changes: [{ field: 'level', op: 'set', value: 7 }, { field: 'immunities', op: 'set', value: { holy: '@level' } }] }]
+  ];
+  for (const layers of cases) {
+    const before = JSON.stringify(fields);
+    assert.deepEqual(S.PracticeHero.layered(fields, layers), sheet.Layers.apply(fields, layers).fields, JSON.stringify(layers));
+    assert.equal(JSON.stringify(fields), before, 'the fields are never changed');
+  }
 });
