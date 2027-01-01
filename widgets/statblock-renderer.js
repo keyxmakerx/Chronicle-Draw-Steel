@@ -1173,7 +1173,7 @@ var DrawSteelStatblock = (function () {
     '.sbx-msg:empty{display:none}',
     // A practice roll's line stays in view however far down the press was,
     // flush across the host's block in its colour; the host names both.
-    '.sbx-practice>.sbx-msg,.sbx-practice>.sbx-msg.is-ok{position:sticky;bottom:0;z-index:1;margin:0 calc(-1 * var(--cf-pad-x,0px));padding:8px var(--cf-pad-x,0px);font-weight:600;color:var(--color-text-primary,#111827);background:var(--cf-bg,var(--color-bg-primary,#f9fafb));border-top:1px solid var(--color-border,#e5e7eb)}',
+    '.sbx-practice>.sbx-msg.sbx-msg{position:sticky;bottom:0;z-index:1;margin:0 calc(-1 * var(--cf-pad-x,0px));padding:8px var(--cf-pad-x,0px);font-weight:600;color:var(--color-text-primary,#111827);background:var(--cf-bg,var(--color-bg-primary,#f9fafb));border-top:1px solid color-mix(in srgb,var(--color-text-primary,#111827) 16%,transparent)}',
     '.sbx-prac-note{font-size:12px;color:var(--color-text-secondary,#4b5563)}',
     '.sbx-strip.sbx-strip-hero{grid-template-columns:repeat(2,minmax(0,1fr))}',
     // Variants are rows on the page under a tab, not a box: hairlines, quiet
@@ -1204,6 +1204,8 @@ var DrawSteelStatblock = (function () {
     '@media (max-width:640px){.sbx-var-row{grid-template-columns:1fr auto}.sbx-var-row .sbx-var-s{grid-column:1 / -1}}',
     '.sbx-msg.is-ok{color:#15803d}.sbx-msg.is-error{color:#b91c1c}',
     '.dark .sbx-msg.is-ok{color:#4ade80}.dark .sbx-msg.is-error{color:#f87171}',
+    // After the dark colours: a practice roll line reads in the ink.
+    '.sbx-practice>.sbx-msg.sbx-msg{color:var(--color-text-primary,#111827)}',
     '.sbx-start{gap:8px}',
     'p.sbx-quiet{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary,#4b5563);text-decoration:none;cursor:auto}',
     'p.sbx-quiet b{color:var(--color-text-body,#374151);font-weight:600}',
