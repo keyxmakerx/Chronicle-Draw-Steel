@@ -5,9 +5,9 @@ How a creature's stat block is drawn, edited, checked and stored.
 | Start in | For |
 |---|---|
 | `widgets/statblock-renderer.js` | The stat block on the page, forms, variants, "In Foundry", fighting as a monster, the AI Import check |
-| `widgets/monster-builder.js` | The editor |
-| `widgets/monster-engine.js` | The published formulas (`DrawSteelFormulas`) and the party suggestion |
-| `widgets/monster-party.js` | Reading the campaign's heroes |
+| `widgets/monster-maker.js` | Editing on the stat block: the lists, dragging, twists, the burst |
+| `widgets/monster-builder.js` | The editor's state, its full form, and saving |
+| `widgets/monster-engine.js` | The published formulas (`DrawSteelFormulas`), the party suggestion, and reading the campaign's heroes (`MonsterParty`) |
 
 Data format: `docs/DATA-SCHEMA.md`. What reaches Foundry:
 [FOUNDRY-SYNC-MAP.md §8](./FOUNDRY-SYNC-MAP.md#8-creatures-npc-actors).
@@ -169,11 +169,51 @@ Foundry module reads the same state and gives the NPC's actor that stat block.
 
 ### 5.2 Editor
 
-`DrawSteelCreatureEditor`, opened by **Edit stat block** through `DrawSteelStatblock.foldOut`:
+**Edit stat block** opens the monster maker (`DrawSteelMonsterMaker`), which edits the stat
+block where it stands. Every underlined word and number is a field, and a list beside it
+holds what can be added:
 
-- It docks beside the page when the page can keep 740 pixels, and the stat block on the page
-  shows each change as it is typed (`onDraft`). With less room it opens as a full-screen
-  sheet.
+- **Abilities** (the library), **Monsters** (the book's, whole or by the part), **Twists** (a
+  damage type or a condition put on an ability) and **Form**, the whole form below.
+- A line is dragged across, or added with its +. On a phone the list is a sheet under the
+  page: a line is held and then dragged, and the sheet folds to one line.
+- The state is the form's own (`DrawSteelCreatureEditor.mount` with `embedded`), so both
+  show the same creature and only one of them saves. Undo and Redo cover both, and the
+  figures are worked out again after each.
+- The list docks when the page can keep 480 pixels, and goes under it when a resize takes
+  that room away.
+- A page's other forms and a recipe's sample creature open in it too. Each saves through its
+  own `saveAs`, never to the page.
+- No page is sent the maker with its widgets. The stat block fetches it, and the library,
+  the book and the pictures, when a Director opens the editor. If it can't load, the form
+  opens by itself (`foldOut`), docked where the page can keep 740 pixels.
+
+**Damage.** Damage the published formula covers is worked out for this creature. Anything else
+comes as written, and is marked until the Director presses **Looks right** or rewrites it; a new
+level or organization marks it again. A part from a monster of the same level, organization
+and role keeps its printed damage, and so does a monster taken whole. An ability changed by
+a twist says **Changed by you**.
+
+**Minions.** The published rule as we hold it adds the highest characteristic to every strike.
+Most of the book's minions are printed without it. The formula stands, and a minion's strike
+carries a note saying so. `tools/test-monster-maker.mjs` counts them, and fails if the note
+stops being true.
+
+**Two Directors.** A save compares the page with what the editor opened (`changedSince`), field
+by field and not by time, because Foundry's Stamina moves the page's time in every fight. If
+someone else changed a field the editor owns, it says which and asks: keep editing, take
+theirs, or save over it. The save then carries the time of the page it compared with
+(`expected_updated_at`), so one that lands in between is refused and compared again.
+
+**Pictures.** `data/ability-pictures.json` holds 96 paintings shared by every ability.
+`pictureFor` picks one by a word in the ability's name, then its damage type, then its rules
+text, then its kind.
+
+**The burst** (`DrawSteelDropFx`) uses Chronicle's own ink marks and one WebGL canvas. Calm and
+Off show none, and so does a browser without WebGL.
+
+**The form** has every field on one page:
+
 - Closing or changing page with unsaved work asks first.
 - Chronicle replaces a page's fields wholesale on save, so fields the editor doesn't own are
   carried through untouched (`st.base`).

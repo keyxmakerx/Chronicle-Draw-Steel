@@ -59,7 +59,8 @@ The rules that follow from it:
    `encounter-building`); set it in `tools/_render-fields.mjs`.
 5. **A widget-only file players must not read goes in the manifest's top-level
    `director_data` list**, which keeps the raw file from players the same way
-   (`organization-templates.json`, `role-templates.json`, `transformations.json`).
+   (`organization-templates.json`, `role-templates.json`, `transformations.json`,
+   `ability-pictures.json`).
 
 `tools/test-render-contract.mjs` checks 1 to 3 and `tools/test-director-data.mjs`
 pins the lists in 4 and 5. Chronicle refuses a manifest with more than 40
@@ -551,6 +552,7 @@ them from the data route.
 | `rulebook-examples.json` | Rulebook Front Page, Example Player | Staged scripts: `stage`, `lines[]`, optional `scene` |
 | `rulebook-frontpage.json` | Rulebook Front Page | Blocks by `kind`: `hero`, `characteristic`, `conditions`, `worked-scene` |
 | `organization-templates.json`, `role-templates.json` | Creature editor and generator | See their sections. Directors only |
+| `ability-pictures.json` | Monster maker | One entry per sheet: `image`, a `data:image/webp` picture of a four by four grid, and `pictures`, its sixteen in reading order (`name`, and what each stands for: `words` in an ability's name, `element`, `text` in its rules, `kinds`). Under 500 KB in all. Directors only |
 | `transformations.json` | Character Sheet's Changes drawer | Ready-made hero changes: `kind`, `from` (`<file>#<slug>`), `changes` (`{field, op, value, label?}`), `choices`. Directors only |
 
 ## @Reference Syntax

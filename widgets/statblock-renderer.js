@@ -2261,6 +2261,8 @@ StatblockPanel.prototype.fields = function () {
 };
 
 StatblockPanel.prototype.render = function () {
+  // The monster maker draws this panel while it edits here.
+  if (this.maker) return;
   var S = DrawSteelStatblock, esc = S.esc;
   S.injectStyles(this.el.ownerDocument);
   var f = this.fields();
@@ -3302,7 +3304,6 @@ StatblockPanel.prototype.editForm = function (form) {
   var isNew = !form;
   var cur = form || { id: F.newId(), name: 'Form ' + (fm.list.length + 2), stamina: 'carry', changes: {}, lists: {}, art: '', token: '' };
   var v = F.view(this.fields(), S.pictures(this.entity), cur);
-  var host = this.el.ownerDocument.createElement('div');
   var C = (typeof Chronicle !== 'undefined') ? Chronicle : null;
   // The form editor opens the same way as the page's editor (docked, or a
   // full sheet on a phone), never inside the page column, where its pickers
@@ -3314,7 +3315,7 @@ StatblockPanel.prototype.editForm = function (form) {
     if (self.fold) { self.fold.close(); self.fold = null; }
     self.focus('.sbx-tab[aria-selected="true"]');
   }
-  this.editor = Ed.mount(host, {
+  var opts = {
     campaignId: this.cid,
     entityId: this.eid,
     entity: { name: cur.name, image_path: v.art, fields_data: v.fields },
@@ -3331,9 +3332,9 @@ StatblockPanel.prototype.editForm = function (form) {
         if (!isNew) return null;
         return self.writeIndex(function (x) { if (x.order.indexOf(cur.id) === -1) x.order = x.order.concat([cur.id]); return x; });
       }).then(function () {
-        if (isNew) fm.list.push(next);
+        if (fm.list.every(function (f) { return f.id !== next.id; })) fm.list.push(next);
         else fm.list = fm.list.map(function (f) { return f.id === next.id ? next : f; });
-        fm.tab = next.id;
+        fm.tab = next.id; cur = next;
         fm.msg = isNew ? 'Added ' + next.name + '. Players don’t see it until you show it to them.' : 'Saved.';
         fm.msgKind = 'ok';
         return next;
@@ -3343,10 +3344,23 @@ StatblockPanel.prototype.editForm = function (form) {
     onDraft: function (out) {
       if (self.fold && self.fold.docked) self.drawDraft(title, out.fields, pic, null);
     }
+  };
+  this.withMaker(function (Maker) {
+    if (!Maker) { self.formBeside(Ed, opts, title, v, pic, closeForm); return; }
+    opts.title = title;
+    opts.picture = function () { return pic; };
+    self.make(Maker, opts, 'Form ' + cur.name, function () { self.render(); self.focus('.sbx-tab[aria-selected="true"]'); });
   });
+};
+
+// formBeside opens a form in the builder's whole form, as editBeside does the page.
+StatblockPanel.prototype.formBeside = function (Ed, opts, title, v, pic, closeForm) {
+  var self = this, C = (typeof Chronicle !== 'undefined') ? Chronicle : null, name = opts.entity.name;
+  var host = this.el.ownerDocument.createElement('div');
+  this.editor = Ed.mount(host, opts);
   this.fold = DrawSteelStatblock.foldOut(this.el, host, {
     chronicle: C,
-    label: cur.name ? 'Form ' + cur.name : 'Form',
+    label: name ? 'Form ' + name : 'Form',
     isDirty: function () { return !!(self.editor && self.editor.isDirty && self.editor.isDirty()); },
     detail: 'Your changes to this form haven’t been saved.',
     leave: function () {
@@ -3662,15 +3676,39 @@ StatblockPanel.prototype.publish = function (visibility) {
     });
 };
 
-// edit opens the builder from the stat block (foldOut): docked beside the page
-// on a computer, where the stat block follows each change, or as a full sheet
-// on a phone; without a document to lay it over, the editor takes the panel's
-// place. The builder lives in monster-builder.js and is looked up now, not at
+// edit opens the editor on this stat block: the monster maker, which edits it
+// where it stands, or without it the builder's whole form (foldOut): docked
+// beside the page on a computer, where the stat block follows each change, or
+// as a full sheet on a phone; without a document to lay it over, the editor
+// takes the panel's place. The builder lives in monster-builder.js and is looked up now, not at
 // load: widget scripts load in manifest order and this one may run first.
 StatblockPanel.prototype.edit = function () {
-  var self = this, doc = this.el.ownerDocument, S = DrawSteelStatblock;
+  var self = this;
   var Ed = (typeof DrawSteelCreatureEditor !== 'undefined') ? DrawSteelCreatureEditor : null;
   if (!Ed) { this.say('The stat block editor did not load. Reload the page to try again.', 'error'); return; }
+  this.withMaker(function (Maker) { if (Maker) self.editHere(Maker); else self.editBeside(Ed); });
+};
+
+// editHere edits this page's stat block where it stands.
+StatblockPanel.prototype.editHere = function (Maker) {
+  var self = this, S = DrawSteelStatblock, name = (this.entity && this.entity.name) || '';
+  this.make(Maker, {
+    entityId: this.eid,
+    entity: this.entity,
+    book: this.bookProps(),
+    picture: function () { return S.pictures(self.entity); },
+    onSaved: function (saved) { if (saved) self.entity = saved; }
+  }, name ? 'Stat block for ' + name : 'Stat block', function (saved) {
+    self.render();
+    self.focus('[data-sbx-act="edit"]');
+    if (saved && self.isGM) self.refreshKids();
+  });
+};
+
+// editBeside opens the whole form beside or over the page, for a Chronicle
+// that can't fetch the monster maker.
+StatblockPanel.prototype.editBeside = function (Ed) {
+  var self = this, doc = this.el.ownerDocument, S = DrawSteelStatblock;
   var C = (typeof Chronicle !== 'undefined') ? Chronicle : null;
   var host = doc.createElement('div');
   // The panel is redrawn before the editor shrinks, so it shrinks into the
@@ -3710,6 +3748,85 @@ StatblockPanel.prototype.edit = function () {
   });
   if (!this.fold) { this.el.innerHTML = ''; this.el.appendChild(host); }
   else if (this.fold.docked) this.drawDraft(name, this.fields(), S.pictures(this.entity), this.bookProps());
+};
+
+// fetchMaker adds the monster maker's script to the page once and resolves when
+// it has loaded or failed. No widget lists it in `needs`, which would send it
+// to every player who opens a creature; its address is this package's own
+// widget address, with the version the page already carries.
+var makerScript = null;
+function fetchMaker(doc, cid) {
+  if (!makerScript) {
+    makerScript = new Promise(function (done) {
+      var v = '', s = doc.createElement('script');
+      [].forEach.call(doc.querySelectorAll('script[src*="/systems/drawsteel/widgets/"]'), function (x) { v = (/\?v=[\w.+%-]+$/.exec(x.getAttribute('src') || '') || [v])[0]; });
+      s.src = '/campaigns/' + encodeURIComponent(cid) + '/systems/drawsteel/widgets/monster-maker.js' + v;
+      s.onload = function () { done(); };
+      // Forgotten, so the next press asks again.
+      s.onerror = function () { makerScript = null; done(); };
+      doc.head.appendChild(s);
+    });
+  }
+  return makerScript;
+}
+
+// withMaker calls `then` with the monster maker (monster-maker.js), or with
+// null where it can't run: without a page, or when its script didn't load.
+StatblockPanel.prototype.withMaker = function (then) {
+  var self = this, doc = this.el.ownerDocument;
+  function now() { return typeof DrawSteelMonsterMaker !== 'undefined' ? DrawSteelMonsterMaker : null; }
+  if (now()) { then(now()); return; }
+  if (!doc || !doc.body || !doc.body.animate || !doc.head || !this.cid) { then(null); return; }
+  if (this.fetching) return;
+  this.fetching = true;
+  fetchMaker(doc, this.cid).then(function () {
+    self.fetching = false;
+    if (self.el.isConnected !== false && !self.editor) then(now());
+  });
+};
+
+// The maker beside the page keeps this much of it in view, in CSS pixels.
+var MAKER_SIZE = { max: 444, page: 480 };
+
+// make opens the monster maker on this stat block: beside the page where there
+// is room, else as a sheet under it. o is what DrawSteelMonsterMaker.mount
+// takes; back(saved) runs once it has closed, before the panel is drawn again.
+StatblockPanel.prototype.make = function (Maker, o, label, back) {
+  var self = this, S = DrawSteelStatblock, doc = this.el.ownerDocument;
+  var room = dockRoom(doc, this.el, MAKER_SIZE), m;
+  function done(saved) {
+    var fold = self.fold;
+    self.editor = null; self.maker = null; self.fold = null;
+    back(saved);
+    if (fold) fold.close();
+    else if (m.el.parentNode) m.el.parentNode.removeChild(m.el);
+  }
+  o.campaignId = this.cid; o.refs = this.refs; o.ref = this.ref; o.stage = this.el; o.sheet = !room; o.onClose = done;
+  m = Maker.mount(o);
+  this.editor = this.maker = m;
+  // A sheet of its own: a page change that takes the stat block away leaves at
+  // once, as the docked panel does (Chronicle asked before it went).
+  function onSheet() {
+    doc.body.appendChild(m.el);
+    function swap() { if (self.maker === m && self.el.isConnected !== false) return; doc.removeEventListener('htmx:afterSwap', swap); doc.removeEventListener('htmx:historyRestore', swap); if (self.maker === m) m.discard(); }
+    doc.addEventListener('htmx:afterSwap', swap);
+    doc.addEventListener('htmx:historyRestore', swap);
+  }
+  if (!room) { onSheet(); return; }
+  this.fold = S.foldOut(this.el, m.el, {
+    chronicle: (typeof Chronicle !== 'undefined') ? Chronicle : null,
+    label: label,
+    size: MAKER_SIZE,
+    // The maker asks about unsaved work itself, under its own top line.
+    leave: m.leave,
+    onNarrow: function () {
+      var fold = self.fold;
+      self.fold = null;
+      onSheet();
+      m.toSheet(true);
+      if (fold) fold.close();
+    }
+  });
 };
 
 // drawDraft shows the stat block as the docked editor has it, in the panel's
@@ -4064,10 +4181,7 @@ StatblockPanel.prototype.authorRecipe = function (existing) {
   var sampleName = existing ? existing.sampleName : ((this.entity && this.entity.name) || '');
   var start = V.apply(Ed.roundTrip(sampleName, sampleFields, this.refs), recipe.steps);
   var title = recipe.part === 'addon' ? recipe.name + ': ' + recipe.label : recipe.name;
-  this.el.innerHTML = '';
-  var host = this.el.ownerDocument.createElement('div');
-  this.el.appendChild(host);
-  this.editor = Ed.mount(host, {
+  var opts = {
     campaignId: this.cid,
     entityId: existing ? existing.sampleId : this.eid,
     entity: { name: sampleName, image_path: '', fields_data: start },
@@ -4102,6 +4216,19 @@ StatblockPanel.prototype.authorRecipe = function (existing) {
       });
     },
     onClose: function () { self.editor = null; self.render(); self.focus('.sbx-var-msg a, [data-sbx-var="new"]'); }
+  };
+  this.withMaker(function (Maker) {
+    if (!Maker) {
+      self.el.innerHTML = '';
+      var host = self.el.ownerDocument.createElement('div');
+      self.el.appendChild(host);
+      self.editor = Ed.mount(host, opts);
+      return;
+    }
+    // One save makes the recipe's page, so the maker closes on it.
+    opts.title = sampleName;
+    opts.closeOnSave = true;
+    self.make(Maker, opts, title + ' recipe', opts.onClose);
   });
 };
 
@@ -4183,7 +4310,7 @@ DrawSteelStatblock.foldOut = function (fromEl, content, o) {
   var doc = fromEl && fromEl.ownerDocument;
   if (!doc || !doc.body || !fromEl.getBoundingClientRect) return null;
   injectFoldStyles(doc);
-  var room = dockRoom(doc, fromEl);
+  var room = dockRoom(doc, fromEl, o.size);
   if (room) return dockOut(doc, C, fromEl, content, o, room);
   var layer = doc.createElement('div'), bg = doc.createElement('div'), panel = doc.createElement('div');
   layer.className = 'sbx-fold';
@@ -4267,15 +4394,17 @@ var DOCK_MIN = 420, DOCK_MAX = 600, DOCK_PAGE = 740;
 // be the full sheet: in a narrow window, outside Chronicle's page column
 // (#main-content), or with pages already open beside this one, whose row the
 // panel would cover. base is the room something else docked on the right,
-// such as the notes, already takes from the page.
-function dockRoom(doc, fromEl) {
+// such as the notes, already takes from the page. size ({ max, page }) is for
+// an editor that edits the page's own stat block: it is narrower, and the page
+// puts its side column under the stat block to make the room.
+function dockRoom(doc, fromEl, size) {
   var win = doc.defaultView;
   var main = doc.getElementById ? doc.getElementById('main-content') : null;
   if (!win || !win.getComputedStyle || !main || !main.parentElement || !main.contains || !main.contains(fromEl)) return null;
   var row = main.parentElement.getBoundingClientRect(), m = main.getBoundingClientRect();
   var base = parseFloat(win.getComputedStyle(main).marginRight) || 0;
   if (row.right - m.right - base > 2) return null;
-  var w = Math.floor(Math.min(DOCK_MAX, m.width - DOCK_PAGE));
+  var w = Math.floor(Math.min((size && size.max) || DOCK_MAX, m.width - ((size && size.page) || DOCK_PAGE)));
   if (w < DOCK_MIN) return null;
   return { main: main, w: w, base: base };
 }
@@ -4305,6 +4434,12 @@ function dockOut(doc, C, fromEl, content, o, room) {
     s.height = Math.max(0, m.bottom - top) + 'px';
   }
   place();
+  if (o.size && main.classList) main.classList.add('mk-beside');
+  function onSize() {
+    place();
+    // Too little page left beside it: the editor goes under the page instead.
+    if (o.onNarrow && main.getBoundingClientRect().width < DOCK_MIN) o.onNarrow();
+  }
   var prevFocus = doc.activeElement;
   doc.body.appendChild(panel);
   var ms = foldMs(doc, '--dur-standard', 200), ease = foldToken(doc, '--ease-out', 'ease-out');
@@ -4347,7 +4482,7 @@ function dockOut(doc, C, fromEl, content, o, room) {
   doc.addEventListener('keydown', onKey);
   doc.addEventListener('htmx:afterSwap', onSwap);
   doc.addEventListener('htmx:historyRestore', onSwap);
-  win.addEventListener('resize', place);
+  win.addEventListener('resize', onSize);
 
   var api = {
     leave: leave,
@@ -4358,7 +4493,8 @@ function dockOut(doc, C, fromEl, content, o, room) {
       doc.removeEventListener('keydown', onKey);
       doc.removeEventListener('htmx:afterSwap', onSwap);
       doc.removeEventListener('htmx:historyRestore', onSwap);
-      win.removeEventListener('resize', place);
+      win.removeEventListener('resize', onSize);
+      if (main.classList) main.classList.remove('mk-beside');
       if (C && C.askSlip && C.askSlip.close) C.askSlip.close(panel);
       var anim = dockMove(doc, C, panel, main, was.margin, ms, ease, true, fromEl.isConnected === false);
       var gone = false;

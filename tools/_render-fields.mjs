@@ -786,6 +786,7 @@ export const WIDGET_ONLY = new Set([
   'role-templates.json',
   // Ready-made hero layers, read by the character sheet's Changes drawer.
   'transformations.json',
+  'ability-pictures.json',
   // Rulebook UI content: layout blocks and a scripted example, consumed by the
   // rulebook-frontpage widget and the example player.
   'rulebook-frontpage.json',

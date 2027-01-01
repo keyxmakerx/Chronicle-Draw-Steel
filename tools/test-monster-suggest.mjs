@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const Engine = require('../widgets/monster-engine.js');
-const Party = require('../widgets/monster-party.js');
+const Party = require('../widgets/monster-engine.js').Party;
 
 // Real shipped reference data — the suggestion math must ground in THESE values.
 const load = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));

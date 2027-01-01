@@ -386,6 +386,11 @@ and highest characteristic are what those formulas give.
 Organization Modifier table has rows for minion, horde, platoon, leader, elite,
 and solo only. The `swarm` entry carries `"source": "custom"` and null modifiers.
 
+**`ability-pictures.json` is this package's own.** Its 96 small paintings of weapons,
+beasts and elements were generated for this package with an image model, from prompts
+that name no Draw Steel art, character or creature. They copy no published picture, and
+every entry carries `"source": "custom"`.
+
 **`abilities.json` contains no custom content.** Every one of the 634 entries is
 published rules text and carries its real provenance in its root `source`
 (ch. 5 for the nine Heroes book classes' abilities, the Beastheart and Summoner books for theirs, ch. 6 for kit signature abilities, ch. 10 for the

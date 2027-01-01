@@ -20,7 +20,7 @@ const OWNER = {
   DrawSteelRefRenderer: 'rules-reference',
   DrawSteelFormulas: 'monster-engine',
   MonsterEngine: 'monster-engine',
-  MonsterParty: 'monster-party',
+  MonsterParty: 'monster-engine',
   RulebookFoldEngine: 'rulebook-fold-engine',
   RulebookExamplePlayer: 'rulebook-example-player',
   DrawSteelCreatureEditor: 'monster-builder',
@@ -55,4 +55,12 @@ test('a script that adds to a Chronicle widget loads with it', () => {
       if (re.test(s.src)) assert.ok((s.def.loads_with || []).includes(host), `${s.slug} needs loads_with "${host}"`);
     }
   }
+});
+
+// Anything in `needs` goes to everyone who sees the widget. The monster maker
+// is a Director's tool, so the stat block fetches it when one opens the editor.
+test('no page is sent the monster maker before a Director asks for it', () => {
+  for (const s of all) assert.ok(!(s.def.needs || []).includes('monster-maker'), s.slug);
+  assert.ok(manifest.text_renderers.some((t) => t.slug === 'monster-maker'), 'Chronicle only serves scripts the manifest names');
+  assert.match(read('widgets/statblock-renderer.js'), /\/systems\/drawsteel\/widgets\/monster-maker\.js/);
 });
