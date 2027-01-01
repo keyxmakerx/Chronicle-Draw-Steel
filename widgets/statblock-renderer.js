@@ -2481,7 +2481,8 @@ var DrawSteelPracticeHero = (function () {
     var who = [hero.cls, hero.level !== null ? 'Level ' + hero.level : '',
       hero.changedBy && hero.changedBy.length ? 'Changed by ' + hero.changedBy.join(', ') : ''].filter(Boolean).join(' · ');
     var cell = function (label, value) { return '<div class="sbx-cell"><span class="sbx-v">' + value + '</span><span class="sbx-l">' + esc(label) + '</span></div>'; };
-    var rec = hero.recoveries === null ? '—' : esc(hero.recoveries + (hero.recoveriesMax !== null ? ' / ' + hero.recoveriesMax : ''));
+    // As on the sheet: the count is never clamped, and a maximum of 0 isn't shown.
+    var rec = hero.recoveries === null ? '—' : esc(hero.recoveries + (hero.recoveriesMax ? ' / ' + hero.recoveriesMax : ''));
     var h = '<article class="sbx sbx-hero" aria-label="' + esc(name) + ' hero">' +
       '<header class="sbx-head"><div class="sbx-title"><h3 class="sbx-name">' + esc(name) + '</h3>' +
       (who ? '<p class="sbx-kw">' + esc(who) + '</p>' : '') + '</div></header>' +
@@ -3478,11 +3479,12 @@ StatblockPanel.prototype.tagFor = function (v) {
 // goneHtml lists, for the director, what the first form has and this one drops.
 StatblockPanel.prototype.goneHtml = function (v) {
   if (!this.isGM) return '';
-  var esc = DrawSteelStatblock.esc, rows = [];
+  // A practice lists what the form leaves out but can't put it back.
+  var esc = DrawSteelStatblock.esc, rows = [], edits = !this.readOnly();
   [['t', 'Trait'], ['a', 'Ability'], ['v', 'Villain action']].forEach(function (k) {
     (v.gone[k[0]] || []).forEach(function (x) {
       rows.push('<li><span>' + esc(x.name || 'Untitled') + ' <span class="sbx-kind">' + k[1] + '</span></span>' +
-        '<button type="button" class="sbx-link" data-sbx-putback="' + k[0] + '" data-sbx-name="' + esc(x.name || '') + '">Put back</button></li>');
+        (edits ? '<button type="button" class="sbx-link" data-sbx-putback="' + k[0] + '" data-sbx-name="' + esc(x.name || '') + '">Put back</button>' : '') + '</li>');
     });
   });
   if (!rows.length) return '';

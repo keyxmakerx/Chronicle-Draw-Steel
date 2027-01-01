@@ -285,7 +285,7 @@ test('outside practice a hero page is as it was: a player sees nothing', async (
 
 test('a creature’s other forms can be looked at and rolled, never changed', async () => {
   const calls = serve(true);
-  EXTRA.forms = { f1: { id: 'f1', name: 'Enraged', changes: { speed: 8 } } };
+  EXTRA.forms = { f1: { id: 'f1', name: 'Enraged', changes: { speed: 8 }, lists: { abilities_json: { drop: ['Spit'], add: [{ name: 'Lunge', power_roll: '2d10 + 2', tier1: '2 damage', tier2: '3 damage', tier3: '4 damage' }] } } } };
   try {
     const m = await mount('m1', true);
     let html = m.el.innerHTML;
@@ -295,7 +295,8 @@ test('a creature’s other forms can be looked at and rolled, never changed', as
     html = m.el.innerHTML;
     assert.equal(m.panel.forms.tab, 'f1');
     assert.match(html, /<b>Enraged<\/b> changes/);
-    assert.ok(!/data-sbx-fstam|form-show|form-remove|data-sbx-reset|Edit form/.test(html), html);
+    assert.match(html, /Not in this form[\s\S]*Spit/, 'what the form leaves out is listed');
+    assert.ok(!/data-sbx-fstam|form-show|form-remove|data-sbx-reset|data-sbx-putback|Put back|Edit form/.test(html), html);
     assert.ok(!CONTROLS.test(html), html);
     assert.match(html, /data-sbx-roll="a0"/);
     await m.press('a0');
