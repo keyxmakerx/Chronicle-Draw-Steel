@@ -2308,6 +2308,12 @@
       "description": "System-agnostic binding: render the Draw Steel hero sheet on ANY entity type whose preset_category is 'character' (e.g. a 'hero' or 'character' slug type adopted by the player-character addon), not only the bespoke drawsteel-character slug."
     }
   ],
+  "fight_practice": {
+    "private_rolls": ["statblock-renderer"],
+    "hero_view": "statblock-renderer",
+    "hero_stamina": "stamina_max",
+    "hero_stamina_now": "stamina_current"
+  },
   "text_renderers": [
     {
       "slug": "rules-reference",

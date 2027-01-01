@@ -76,6 +76,24 @@ hover cards all use it.
 - In page-layout mode the panel appears only where the layout has the **Game System
   Panels** block.
 
+### In a practice fight
+
+A practice fight is a Director playing a fight alone: nothing is kept and nobody is told.
+The manifest's `fight_practice` block tells Chronicle that this widget keeps that promise
+(`private_rolls`), that it also draws a hero's line (`hero_view`), and which hero fields
+hold Stamina (`hero_stamina`, `hero_stamina_now`). Chronicle marks the mount
+`data-practice`.
+
+- Every power roll has a Roll button, on creatures and heroes. The dice are rolled in the
+  browser and the result shows only in the panel; a natural 19 or 20 on a main action is a
+  critical hit. The mark is read as the button is pressed.
+- The panel sends no request that writes. Edit, publish, forms, variants, the Foundry box,
+  Compare with the book and the At the table section are left out; Chronicle's fight line
+  holds Stamina and conditions.
+- A hero page shows class, level, Recoveries, heroic resource and the hero's abilities,
+  granted ones included. It shows the page's own numbers, without transformations.
+- An NPC that fights as a monster shows that monster's stat block.
+
 ## Negotiation Tracker
 
 **Slug:** `negotiation-tracker`
