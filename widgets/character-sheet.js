@@ -117,19 +117,52 @@
   function loadAbilityDefs(campaignId) {
     if (abilityDefs) return Promise.resolve();
     return loadRefFile(campaignId, 'abilities.json').then(function (arr) {
-      var m = {};
-      arr.forEach(function (e) { if (e && e.name && !m[abilityKey(e.name)]) m[abilityKey(e.name)] = e; });
-      abilityDefs = m;
+      abilityDefs = indexAbilities(arr);
+    });
+  }
+  function indexAbilities(arr) {
+    var m = {};
+    arr.forEach(function (e) {
+      if (!e || !e.name) return;
+      var k = abilityKey(e.name);
+      (m[k] = m[k] || []).push(e);
+    });
+    return m;
+  }
+  // abilityDef finds an ability by name. Two classes can print one under the
+  // same name (the Censor's and the Conduit's Faithful Friend), so the hero's
+  // own class is tried first.
+  function abilityDef(name, cls) {
+    var list = (abilityDefs && abilityDefs[abilityKey(name)]) || [];
+    var c = String(cls || '').trim().toLowerCase();
+    return list.filter(function (e) { return c && String((e.properties || {})['class'] || '').toLowerCase() === c; })[0] || list[0] || null;
+  }
+
+  // An ability picked in Chronicle's hero builder is saved as its name alone.
+  // Anything more, from Foundry or from a player's own writing, is somebody's
+  // version of the ability, and its rules are not mixed with the book's.
+  var ABILITY_RULES = ['type', 'category', 'cost', 'keywords', 'distance', 'distanceType', 'target', 'targetType', 'targetCustom',
+    'powerRollChars', 'tiers', 'trigger', 'effects', 'effectBefore', 'effectAfter', 'effect', 'description', 'story'];
+  function nameOnly(a) {
+    return !ABILITY_RULES.some(function (k) {
+      var v = a[k];
+      return Array.isArray(v) ? v.length > 0 : v != null && v !== '';
     });
   }
 
   // fillFromPackage fills only what the synced ability leaves empty, so
   // Foundry's own text always wins. The common actions have no effect line
   // in the package, only their rules text, which stands in for it.
-  function fillFromPackage(a) {
-    var e = abilityDefs && a && abilityDefs[abilityKey(a.name)];
+  // A bare name takes the rest of the book's ability too: its action, cost,
+  // distance, target and roll. This is for drawing only and is never saved.
+  function fillFromPackage(a, cls) {
+    var e = a && abilityDef(a.name, cls);
     if (!e || !e.properties) return a;
     var p = e.properties;
+    if (nameOnly(a)) {
+      var book = abilityFromEntry(e);
+      ['type', 'category', 'cost', 'keywords', 'distance', 'target', 'powerRollChars', 'tiers'].forEach(function (k) { a[k] = book[k]; });
+    }
     if (!cleanFoundryText(a.effectAfter) && !cleanFoundryText(a.effectBefore)) {
       var eff = p.effect || (p.category === 'common' ? e.description : '');
       if (eff) a.effectAfter = eff;
@@ -751,9 +784,9 @@
   // in-box cards' data-ds-ability and the overlay handler MUST agree).
   function parseAbilities(data) {
     var arr = parseJson(f(data, 'abilities_json', ''), []);
-    var hr = f(data, 'heroic_resource_name', '');
+    var hr = f(data, 'heroic_resource_name', ''), cls = f(data, 'class', '');
     var own = Array.isArray(arr) ? arr.map(function (a) {
-      return a && typeof a === 'object' ? fillFromPackage(fromEffectList(a, hr)) : a;
+      return a && typeof a === 'object' ? fillFromPackage(fromEffectList(a, hr), cls) : a;
     }) : [];
     return Array.isArray(arr) ? own.concat(grantedAbilities(data, own)) : own;
   }
@@ -802,19 +835,47 @@
   }
 
   // A reference ability entry as the sheet draws one: the cost leaves the name,
-  // the tiers become flat tier text and `grantedFrom` names the source.
+  // and `grantedFrom` names the source.
   function abilityFromEntry(e, source) {
     var p = e.properties, act = String(p.action_type || '').toLowerCase();
     var type = act.indexOf('trigger') !== -1 ? 'triggered' : act.indexOf('free maneuver') !== -1 ? 'freeManeuver'
       : act.indexOf('maneuver') !== -1 ? 'maneuver' : act.indexOf('move') !== -1 ? 'move' : 'main';
     var cost = Number(p.cost_amount) > 0 ? Number(p.cost_amount) : 0;
-    var tier = {};
-    [1, 2, 3].forEach(function (n) { var t = p['tier' + n + '_display'] || p['tier' + n]; if (t) tier['tier' + n] = t; });
+    var chars = rollChars(p.power_roll);
     return {
-      name: String(e.name || '').replace(/\s*\([^)]*\)\s*$/, ''), type: type, cost: cost, category: cost ? 'heroic' : '',
+      name: String(e.name || '').replace(/\s*\([^)]*\)\s*$/, ''), type: type, cost: cost,
+      category: cost ? 'heroic' : p.type === 'signature' ? 'signature' : p.type === 'free-strike' ? 'freeStrike' : '',
+      keywords: Array.isArray(p.keywords) ? p.keywords.slice() : [], powerRollChars: chars,
       distance: p.distance || '', target: p.target || '', trigger: p.trigger_display || p.trigger || '',
-      effectAfter: p.effect_display || p.effect || '', tiers: Object.keys(tier).length ? [tier] : [], grantedFrom: source
+      effectAfter: p.effect_display || p.effect || '', tiers: bookTiers(p, chars), grantedFrom: source
     };
+  }
+
+  // The characteristics a printed power roll may use. "Your Highest
+  // Characteristic Score" is any of the five.
+  function rollChars(text) {
+    var t = String(text || '').toLowerCase(), all = Object.keys(CHAR_LABELS);
+    return t.indexOf('highest characteristic') !== -1 ? all : all.filter(function (k) { return t.indexOf(k) !== -1; });
+  }
+
+  // The printed tiers ("6 + M holy damage; push 2") in Foundry's shape, so the
+  // sheet works out the damage for this hero as it does for a synced one. When
+  // any tier does not read that way, all three stay as printed.
+  var PRINTED_DAMAGE = /^(\d+)(?: \+ ([MARIP](?:(?:, or |, | or )[MARIP])*))? (?:([a-z]+) )?damage(?:; (.+))?$/;
+  function bookTiers(p, chars) {
+    var letters = chars.map(function (k) { return POTENCY_LETTERS[k]; }).sort().join('');
+    var words = {}, damage = {}, rest = {}, read = true;
+    [1, 2, 3].forEach(function (n) {
+      var key = 'tier' + n, t = p[key + '_display'] || p[key];
+      if (t) words[key] = t;
+      var m = PRINTED_DAMAGE.exec(String(t || ''));
+      if (!m || (m[2] && m[2].replace(/[^MARIP]/g, '').split('').sort().join('') !== letters)) { read = false; return; }
+      damage[key] = { value: m[1] + (m[2] ? ' + @chr' : ''), types: m[3] ? [m[3]] : [] };
+      if (m[4]) rest[key] = m[4];
+    });
+    if (!Object.keys(words).length) return [];
+    if (!read) return [words];
+    return Object.keys(rest).length ? [{ damage: damage }, rest] : [{ damage: damage }];
   }
 
   // Draw Steel 1.1 and later keep an ability's rules text as a list of
@@ -3490,7 +3551,7 @@
     var sig = 0, costs = {};
     (Array.isArray(list) ? list : []).forEach(function (a) {
       if (!a || typeof a !== 'object') return;
-      var e = abilityDefs[abilityKey(a.name)], p = (e && e.properties) || {};
+      var e = abilityDef(a.name, cls), p = (e && e.properties) || {};
       var ours = String(p['class'] || '').toLowerCase() === cls;
       if (ours && p.type === 'signature') sig += 1;
       var cost = ours && p.type === 'heroic' ? Number(p.cost_amount) : (!e && a.category === 'heroic' ? Number(a.cost) : 0);
@@ -10540,7 +10601,7 @@
     module.exports = {
       setRefRenderer: function (r) { refRenderer = r; }, dashAbRow: dashAbRow, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
       statCardHtml: statCardHtml, statSources: statSources, saveSources: saveSources, saveText: saveText, saveRollText: saveRollText, formulaText: formulaText, canRollStats: canRollStats,
-      loadAbilityDefs: loadAbilityDefs, setAbilityDefs: function (arr) { abilityDefs = null; if (arr) { var m = {}; arr.forEach(function (e) { if (e && e.name && !m[abilityKey(e.name)]) m[abilityKey(e.name)] = e; }); abilityDefs = m; } }, abilitiesShort: abilitiesShort, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
+      loadAbilityDefs: loadAbilityDefs, setAbilityDefs: function (arr) { abilityDefs = arr ? indexAbilities(arr) : null; }, abilitiesShort: abilitiesShort, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,
       jumpTop: jumpTop, groupOf: groupOf, charLabel: charLabel, firstName: firstName, slugify: slugify,
       humanizeId: humanizeId, powerRollLabel: powerRollLabel, distanceLabel: distanceLabel,
       targetLabel: targetLabel, costLabel: costLabel, safeEvalArith: safeEvalArith,
