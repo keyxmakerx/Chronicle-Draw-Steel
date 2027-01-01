@@ -245,3 +245,10 @@ test('opening fills blank tiers from the formula, and opening what it saved chan
   assert.equal(JSON.parse(once.abilities_json)[0].auto_damage, true);
   assert.deepEqual(reopened(once), once);
 });
+
+test('a copy keeps the figures no formula covers, and works out the rest', () => {
+  for (const [kind, kept] of [[{}, true], [{ organization: 'swarm', role: '' }, true], [{ organization: 'elite', role: 'brute' }, false]]) {
+    const st = ED.startFrom(ED.newState('Copy', null, REFS), '', { ...OWN, ...kind });
+    for (const k of ['ev', 'stamina', 'winded', 'free_strike']) assert.equal(st.c[k] === OWN[k], kept, `${kind.organization || 'own'}: ${k}`);
+  }
+});

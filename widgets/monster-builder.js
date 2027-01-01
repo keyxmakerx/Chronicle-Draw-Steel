@@ -251,7 +251,15 @@ var DrawSteelCreatureEditor = (function () {
     if (srcName && (!String(st.name || '').trim() || st.autoName)) { st.name = srcName + ' (copy)'; st.autoName = true; }
     st.aiName = false;
     st.editAb = null;
+    var figs = { ev: c.ev, stamina: c.stamina, winded: c.winded, free_strike: c.free_strike };
     derive(st);
+    // A figure no formula covers (a swarm's, or a homebrew organization's)
+    // comes as the source has it: nothing else could fill the box.
+    ['ev', 'stamina', 'free_strike'].forEach(function (k) {
+      if (st.pr[k].value !== null || figs[k] === null || figs[k] === '') return;
+      c[k] = figs[k]; st.own[k] = true;
+      if (k === 'stamina' && figs.winded !== null) { c.winded = figs.winded; st.own.winded = figs.winded !== Math.floor(figs.stamina / 2); }
+    });
     followSpread(st);
     return st;
   }
