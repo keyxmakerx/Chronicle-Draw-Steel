@@ -130,9 +130,9 @@ var EncounterBudget = (function () {
       id: row.id, name: row.name || '', count: Math.max(1, num(row.count) || 1), group: row.group || 'A',
       state: 'missing', reason: '', level: null, organization: '', unitEv: null, evFrom: '', note: ''
     };
+    // Chronicle passes on what Foundry says of the monster this row is there.
+    var fo = row.foundry || {}, foEv = num(fo.ev);
     if (!row.entityId) {
-      // Chronicle passes on what Foundry says of a monster typed by name.
-      var fo = row.foundry || {}, foEv = num(fo.ev);
       if (foEv === null || foEv <= 0) {
         out.reason = 'No page, so no EV. Add its creature page to count it.';
         return out;
@@ -156,6 +156,11 @@ var EncounterBudget = (function () {
       if (formula && formula.sourced && formula.value !== stored) {
         out.note = 'EV ' + stored + ' is set on the page; the published formula gives ' + formula.value + '.';
       }
+    } else if (foEv !== null && foEv > 0) {
+      // The matched monster's own organization says how its EV is counted.
+      out.organization = slug(fo.organization) || out.organization;
+      out.unitEv = foEv; out.evFrom = 'foundry'; out.state = 'priced';
+      out.note = 'No EV on the page; this is the EV of the Foundry monster it is matched to.';
     } else if (formula && formula.sourced) {
       out.unitEv = formula.value; out.evFrom = 'formula'; out.state = 'priced';
       out.note = 'No EV on the page; this is the published formula for level ' + out.level + ' ' + out.organization + '.';

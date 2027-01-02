@@ -242,6 +242,18 @@ test("a creature with no page is priced from what Foundry says of it", () => {
   assert.match(m.creatures[2].reason, /No page, so no EV/);
 });
 
+test('a page with no EV takes its matched monster\'s, before the formula; its own EV still wins', () => {
+  const matched = (fields, count, foundry) => { const r = row('P', 'p', count, 'A', ok(fields)); r.row.foundry = foundry; return r; };
+  const fo = { level: '1', organization: 'Minion', ev: '5' };
+  const m = compute(four, [
+    matched({ level: 1, organization: 'platoon' }, 5, fo),
+    matched({ level: 1, organization: 'platoon', ev: 6 }, 2, fo),
+    matched({ level: 1, organization: 'minion' }, 4, { level: '', organization: '', ev: '7' })
+  ]);
+  assert.deepEqual(m.creatures.map((c) => c.evFrom), ['foundry', 'page', 'foundry']);
+  assert.equal(m.total, 2 * 5 + 2 * 6 + 7);
+});
+
 test('creatures still loading are not called missing', () => {
   const m = compute(four, [row('Slow', 's', 1, 'A', null)]);
   assert.equal(m.creatures[0].state, 'loading');
