@@ -2010,6 +2010,18 @@
       { "label": "Heroic resource", "label_field": "heroic_resource_name", "current": "heroic_resource_current" }
     ],
     "hero_subtitle": "class",
+    "ready": {
+      "hero": [
+        { "field": "stamina_max", "label": "Stamina" },
+        { "field": "class", "label": "class" },
+        { "field": "ancestry", "label": "ancestry" },
+        { "field": "career", "label": "career" },
+        { "field": "skills_json", "label": "skills" }
+      ],
+      "creature": [
+        { "field": "stamina", "label": "Stamina" }
+      ]
+    },
     "hero_conditions": "conditions_json",
     "conditions": { "category": "rules-glossary", "property": "category", "value": "condition", "also": ["winded", "dying"] },
     "fight": {
