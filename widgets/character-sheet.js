@@ -3747,11 +3747,12 @@
   // it: a box to type the new value with minus and plus beside it, and for
   // Stamina a damage or healing amount, for Recoveries one press that spends
   // one and heals. Anyone else sees the number alone.
+  // uses lists what a change to the number is worked out from.
   var VT = {
-    stamina: { field: 'stamina_current', label: 'Stamina' },
-    hr: { field: 'heroic_resource_current' },
-    surges: { field: 'surges', label: 'Surges' },
-    rec: { field: 'recoveries', label: 'Recoveries' }
+    stamina: { field: 'stamina_current', label: 'Stamina', uses: ['stamina_current', 'stamina_temporary', 'stamina_max'] },
+    hr: { field: 'heroic_resource_current', uses: ['heroic_resource_current'] },
+    surges: { field: 'surges', label: 'Surges', uses: ['surges'] },
+    rec: { field: 'recoveries', label: 'Recoveries', uses: ['recoveries', 'recoveries_max', 'stamina_current', 'stamina_max'] }
   };
   function vtLabel(data, k) { return k === 'hr' ? (f(data, 'heroic_resource_name', '') || 'Heroic Resource') : VT[k].label; }
   function vtShown(k, v) { return signed(v); }
@@ -8152,9 +8153,13 @@
       if (vt.run) showRun();
     }
     var VT_READ = ['stamina_current', 'stamina_temporary', 'stamina_max', 'winded', 'heroic_resource_current', 'surges', 'recoveries', 'recoveries_max'];
-    // A field a transformation changes keeps the value the sheet shows.
-    function took(fields) {
-      VT_READ.forEach(function (fk) { if (!Layers.changed(data.layerDiff, fk)) data.fields[fk] = fields[fk]; });
+    // A field a transformation changes keeps the value the sheet shows. So
+    // does one that is no longer sent, as when the Director hides it; a change
+    // that needs it is refused, since it would count from 0.
+    function took(k, fields) {
+      function gone(fk) { return isNum(data, fk) && !isNum({ fields: fields }, fk); }
+      if (VT[k].uses.some(gone)) throw new Error('save 409');
+      VT_READ.forEach(function (fk) { if (!gone(fk) && !Layers.changed(data.layerDiff, fk)) data.fields[fk] = fields[fk]; });
     }
     // change saves what make says of the hero: { patch, done, toast }, or
     // { none } with the reason nothing changes. Unless opts.exact, for a typed
@@ -8179,7 +8184,7 @@
       // One save at a time, in the order made, so a later change always lands
       // last. The line is the mount's, so a redraw doesn't start a second one.
       var mine = (el._csVtChain || Promise.resolve()).then(function () {
-        return opts.exact ? null : readFields(data).then(took);
+        return opts.exact ? null : readFields(data).then(function (now) { took(k, now); });
       }).then(function () {
         // A save whose answer never came may have landed: then it isn't made twice.
         var lost = opts.lost;

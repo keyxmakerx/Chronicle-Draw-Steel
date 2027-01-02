@@ -640,3 +640,18 @@ test('in a browser: a save that landed but whose answer was lost isn\u2019t made
   assert.equal((await puts(p)).length, 1);
   assert.ok((await shownText(p, 'stamina')).every((t) => t === '22'));
 }));
+
+test('in a browser: a change whose number Chronicle no longer sends isn\u2019t saved as if it were 0; the others still are', { skip }, () => sheet(S, async (p) => {
+  await vis(p, '[data-cs-vt="stamina"]').click();
+  await p.evaluate(() => { delete window.SERVER.stamina_current; });
+  await press(p, -1, 3);
+  await msg(p, /Not saved\..*still 25\. Reload the page/);
+  assert.deepEqual(await puts(p), []);
+  assert.deepEqual([...new Set(await shownText(p, 'stamina'))], ['25']);
+  await p.keyboard.press('Escape');
+  await vis(p, '[data-cs-vt="surges"]').click();
+  await p.click('[data-cs-vt-step="1"]');
+  await msg(p, /Saved/);
+  assert.equal((await puts(p)).length, 1, 'Surges don\u2019t need Stamina');
+  assert.deepEqual([...new Set(await shownText(p, 'stamina'))], ['25'], 'and the Stamina shown stays');
+}));
