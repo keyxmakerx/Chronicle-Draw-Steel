@@ -2370,6 +2370,7 @@ var DrawSteelMonsterMaker = (function () {
           slug: m.slug + '-' + a.name,
           name: String(a.name || 'Unnamed'),
           _from: m.own ? { page: m.slug, name: m.name, field: field, nth: n } : null,
+          _at: m.own ? null : { book: m.slug, field: field, name: String(a.name || ''), nth: n },
           _raw: m.own ? a : null,
           source: m.source,
           _of: q,
@@ -3768,9 +3769,11 @@ var DrawSteelMonsterMaker = (function () {
     return ('0000000' + a.toString(16)).slice(-8) + ('0000000' + b.toString(16)).slice(-8);
   }
 
-  // whereFrom says where a part is written, never what it says: the book's id,
-  // or a page, its field, and the part's name, place and fingerprint there.
+  // whereFrom says where a part is written, never what it says: the book's id
+  // (a book monster's own part adds its field, name and place there), or a page,
+  // its field, and the part's name, place and fingerprint there.
   function whereFrom(t) {
+    if (t._at) return t._at;
     if (!t._from) return { book: t.slug };
     return { page: t._from.page, field: t._from.field, name: t.name, nth: t._from.nth, print: printOf(t._raw) };
   }

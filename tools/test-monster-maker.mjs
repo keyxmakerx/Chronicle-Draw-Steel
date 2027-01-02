@@ -404,6 +404,8 @@ test('a fingerprint ignores the order of keys and nothing else', () => {
 
 test('a dragged piece says where it is written, never what it says', () => {
   assert.deepEqual(M.whereFrom(libPart('quick-strike')), { book: 'quick-strike' });
+  const at = { book: 'angulotl-cleaver', field: 'abilities_json', name: 'Hop and Chop', nth: 1 };
+  assert.deepEqual(M.whereFrom({ slug: 'angulotl-cleaver-Hop and Chop', name: 'Hop and Chop', _from: null, _at: at }), at, 'a book monster\'s own part is found in the monster');
   const raw = { name: 'Hex', tier1: '3 damage' };
   const own = { slug: 'p1-Hex', name: 'Hex', _raw: raw, _from: { page: 'p1', name: 'Hag', field: 'abilities_json', nth: 2 } };
   assert.deepEqual(M.whereFrom(own), { page: 'p1', field: 'abilities_json', name: 'Hex', nth: 2, print: M.printOf(raw) });
