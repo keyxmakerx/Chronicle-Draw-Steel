@@ -1771,7 +1771,7 @@ var DrawSteelCreatureEditor = (function () {
           // between is refused and compared again instead of written over.
           if (ctx.opened && current && current.updated_at) body.expected_updated_at = current.updated_at;
           if (SB().inFrame()) {
-            body.fields_data = SB().changedOnly(now.fields, out.fields);
+            body.fields_data = SB().changedOnly(now.fields, body.fields_data);
             body.expected_updated_at = current.updated_at;
           }
           return apiCall(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
