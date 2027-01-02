@@ -131,7 +131,16 @@ var EncounterBudget = (function () {
       state: 'missing', reason: '', level: null, organization: '', unitEv: null, evFrom: '', note: ''
     };
     if (!row.entityId) {
-      out.reason = 'No page, so no EV. Add its creature page to count it.';
+      // Chronicle passes on what Foundry says of a monster typed by name.
+      var fo = row.foundry || {}, foEv = num(fo.ev);
+      if (foEv === null || foEv <= 0) {
+        out.reason = 'No page, so no EV. Add its creature page to count it.';
+        return out;
+      }
+      out.level = num(fo.level);
+      out.organization = slug(fo.organization);
+      out.unitEv = foEv; out.evFrom = 'foundry'; out.state = 'priced';
+      out.note = 'No page here; this is the EV Foundry gives it.';
       return out;
     }
     if (!entry || entry.status === 'loading') { out.state = 'loading'; out.reason = 'Reading its page'; return out; }
