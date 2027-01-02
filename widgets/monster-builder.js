@@ -1390,7 +1390,8 @@ var DrawSteelCreatureEditor = (function () {
       field('sbe-keywords', 'Keywords', c.keywords.join(', '), 'data-sbe-k="keywords" placeholder="Humanoid, Goblin"', true) +
       field('sbe-faction', 'Faction', c.faction, 'data-sbe-k="faction"', true) +
       field('sbe-immunities', 'Immunities', c.immunities.join(', '), 'data-sbe-k="immunities" placeholder="Fire 5, poison"', true) + '</div>';
-    if (ui.pics) h += picsHtml(ui.pics);
+    // Pictures are uploaded on the site; another app's window has no way to.
+    if (ui.pics && !SB().inFrame()) h += picsHtml(ui.pics);
     h += '<h4 class="sbe-h">Figures</h4><div class="sbe-grid sbe-g4">' +
       figureBox(st, 'ev', 'Encounter value', pr.ev, 'encounter value') +
       figureBox(st, 'stamina', 'Stamina', pr.stamina, 'Stamina') +
@@ -1452,7 +1453,7 @@ var DrawSteelCreatureEditor = (function () {
     var p = ui.party;
     if (!p || !p.profile) {
       return '<section class="sbe-side-card"><h4 class="sbe-side-h">Your party</h4><p class="sbe-small sbe-dim">' +
-        (ui.partyLoading ? 'Reading your heroes…' : 'No hero pages found in this campaign, so there is no party to build against.') + '</p></section>';
+        (ui.partyLoading ? 'Reading your heroes…' : SB().inFrame() ? 'Your heroes and the encounter budget are on the Chronicle site.' : 'No hero pages found in this campaign, so there is no party to build against.') + '</p></section>';
     }
     var prof = p.profile;
     var h = '<section class="sbe-side-card"><h4 class="sbe-side-h">Your party</h4><ul class="sbe-heroes">' + p.heroes.slice(0, 8).map(function (x) {
@@ -1769,6 +1770,10 @@ var DrawSteelCreatureEditor = (function () {
           // The time of the copy just compared, so a save that lands in
           // between is refused and compared again instead of written over.
           if (ctx.opened && current && current.updated_at) body.expected_updated_at = current.updated_at;
+          if (SB().inFrame()) {
+            body.fields_data = SB().changedOnly(now.fields, body.fields_data);
+            body.expected_updated_at = current.updated_at;
+          }
           return apiCall(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         }).then(function (res) {
           return res.status === 409 && tries > 0 ? write(tries - 1) : res;
@@ -2681,7 +2686,7 @@ var DrawSteelCreatureEditor = (function () {
     // The party never blocks the editor: it fills in when it arrives, and any
     // failure leaves "no party" in its place.
     var P = (typeof MonsterParty !== 'undefined') ? MonsterParty : null;
-    if (P && ctx.campaignId) {
+    if (P && ctx.campaignId && !SB().inFrame()) {
       P.fetchParty(ctx.campaignId).then(function (heroes) {
         var profile = heroes && heroes.length ? P.deriveParty(heroes) : null;
         var levels = (heroes || []).map(function (x) { return Number((x.fields_data || {}).level); }).filter(function (n) { return isFinite(n) && n >= 1; });
@@ -2801,7 +2806,7 @@ var DrawSteelCreatureEditor = (function () {
     var move = (into && into.move) || function (fn) { fn(); };
     var tab = 'book', cache = {}, loaded = {};
     host.innerHTML = '<div class="sbe-gen"><p class="sbe-hint">Copies its stat block into this one, level included. Encounter value, Stamina and formula damage are worked out again for that level, and again if you change it.</p>' +
-      '<div class="sbe-tabs" role="tablist" aria-label="Where to look"><button type="button" role="tab" data-sf-tab="book" aria-selected="true">The book</button><button type="button" role="tab" data-sf-tab="bestiary" aria-selected="false">Community bestiary</button><button type="button" role="tab" data-sf-tab="campaign" aria-selected="false">This campaign</button></div>' +
+      '<div class="sbe-tabs" role="tablist" aria-label="Where to look"><button type="button" role="tab" data-sf-tab="book" aria-selected="true">The book</button>' + (SB().inFrame() ? '' : '<button type="button" role="tab" data-sf-tab="bestiary" aria-selected="false">Community bestiary</button>') + '<button type="button" role="tab" data-sf-tab="campaign" aria-selected="false">This campaign</button></div>' +
       '<input class="input" type="search" id="sbe-sf-q" placeholder="Search creatures" autocomplete="off" aria-label="Search creatures"><ul class="sbe-sf-list" id="sbe-sf-list"></ul>' +
       '<div class="sbe-gen-go"><span class="sbe-sp"></span><button type="button" class="sbe-word" data-sbe-act="start">Close</button></div></div>';
     var list = host.querySelector('#sbe-sf-list'), q = host.querySelector('#sbe-sf-q');
@@ -3369,6 +3374,20 @@ var DrawSteelCreatureEditor = (function () {
   return api;
 })();
 
+// inAppFrame fills another app's window with the monster maker, which also
+// answers that app's asks. It reads the page itself.
+function inAppFrame(el, cid, eid, view) {
+  var S = DrawSteelStatblock;
+  var ref = typeof DrawSteelRefRenderer !== 'undefined' ? new DrawSteelRefRenderer('', cid) : null;
+  el._dsGone = false;
+  Promise.all([S.loadRefs(cid), S.fetchMaker(el.ownerDocument, cid), ref ? ref.load().catch(function () { return null; }) : null]).then(function (r) {
+    if (el._dsGone) return;
+    if (typeof DrawSteelMonsterMaker === 'undefined') { el.textContent = 'The monster builder did not load. Close this window and open it again.'; return; }
+    if (ref && ref.injectStyles) ref.injectStyles();
+    el._dsEditor = DrawSteelMonsterMaker.frame(el, { campaignId: cid, entityId: eid, refs: r[0], ref: ref, view: view });
+  });
+}
+
 // The placeable widget: the same editor wherever a layout puts it. On a
 // Creature page whose panel already shows the stat block it steps aside, so the
 // page never carries two editors for one creature; with no page it builds a
@@ -3380,11 +3399,22 @@ if (typeof Chronicle !== 'undefined' && Chronicle && Chronicle.register) {
       var cid = cfg.campaignId ? String(cfg.campaignId) : '';
       var eid = cfg.entityId ? String(cfg.entityId) : '';
       var S = (typeof DrawSteelStatblock !== 'undefined') ? DrawSteelStatblock : null;
-      if (!S) { el.textContent = 'The Draw Steel stat block did not load. Reload the page to try again.'; return; }
+      if (!S) {
+        // The package's scripts run in the manifest's order, so the stat
+        // block's can come just after this one.
+        var self = this, left = (el._dsTries || 0) + 1;
+        el._dsGone = false;
+        el._dsTries = left;
+        if (left > 100) el.textContent = 'The Draw Steel stat block did not load. Reload the page to try again.';
+        else setTimeout(function () { if (!el._dsGone) self.init(el, config); }, 100);
+        return;
+      }
       if (eid && el.ownerDocument.querySelector('[data-ds-statblock-entity="' + eid.replace(/"/g, '') + '"]')) {
         el.innerHTML = '<p class="sbe-hint">This creature’s stat block is at the top of the page. Use Edit stat block there.</p>';
         return;
       }
+      // The whole window of another app (Foundry) is the monster maker itself.
+      if (cfg.appFrame) { inAppFrame(el, cid, eid, String(cfg.view || '')); return; }
       var load = eid && cid
         ? S.getJSON('/api/v1/campaigns/' + encodeURIComponent(cid) + '/entities/' + encodeURIComponent(eid))
         : Promise.resolve(null);

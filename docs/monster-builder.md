@@ -197,6 +197,12 @@ holds what can be added:
 - No page is sent the maker with its widgets. The stat block fetches it, and the library,
   the book and the pictures, when a Director opens the editor. If it can't load, the form
   opens by itself (`foldOut`), docked where the page can keep 740 pixels.
+- In Foundry the maker is a whole window (`DrawSteelMonsterMaker.frame`, from the widget marked
+  `"makes": "creature"`). A save there sends only the fields that changed and the page's time.
+  Pictures, the community bestiary and the party's budget stay on the site. The view `pieces` is
+  the list alone: a line carried out of it is told to Foundry as where it is written
+  (`whereFrom`) with a fingerprint, never as its words, and the only figures it gives are the
+  kind, the roll's bonus and each tier's damage (`figuresOf`).
 
 **Damage.** Damage the published formula covers is worked out for this creature. Anything else
 comes as written, and is marked until the Director presses **Looks right** or rewrites it; a new
