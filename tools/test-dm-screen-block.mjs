@@ -74,6 +74,21 @@ test('conditions also names real entries, Winded and Dying among them', () => {
   for (const s of ['winded', 'dying']) assert.ok(c.also.includes(s), `${s} is missing from the rules list`);
 });
 
+// Chronicle's "Waiting for you" says a page is unfinished while one of these is
+// blank. Mirrors validateReady in Chronicle's manifest_ready.go.
+test('what a hero and a creature need before play names real fields', () => {
+  const creature = (manifest.entity_presets || []).find((p) => p.category === 'creature');
+  const has = { hero: sheetFields, creature: new Set((creature?.fields || []).map((f) => f.key)) };
+  assert.deepEqual(Object.keys(block.ready).sort(), ['creature', 'hero']);
+  for (const [kind, needs] of Object.entries(block.ready)) {
+    assert.ok(needs.length > 0, kind);
+    for (const n of needs) {
+      assert.ok(n.label, `${kind}: ${n.field} has no label`);
+      assert.ok(has[kind].has(n.field), `${kind}: "${n.field}" is not a field of its preset`);
+    }
+  }
+});
+
 // Mirrors Chronicle's validateFight: the Fight tab runs Draw Steel's round
 // from this block, so it must name rules Chronicle knows and fields the hero
 // and creature presets really have.
