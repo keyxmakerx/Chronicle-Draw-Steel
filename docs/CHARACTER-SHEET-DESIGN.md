@@ -107,6 +107,31 @@ A characteristic's card rolls a test for the hero's player and the Director only
 carries the hero's page id (`characterId`), so Foundry can post it as the hero's linked
 actor; Chronicle keeps that id only for the hero's player or the Director.
 
+### Playing from the sheet
+
+- **Roll and pay** (`useBarHtml`, `attachUse`): an ability's card rolls it and takes its cost
+  in one press, for the hero's player and the Director. The roll goes first; the cost is a
+  second save (`vt.pay`) made only once the roll lands, so a failed roll costs nothing. With
+  too little to pay it rolls unpaid and says so. Undo gives the cost back on top of the
+  number the hero has by then. A save whose answer is lost is looked up before the sheet
+  says what was paid.
+- **Conditions** (`attachConditions`): each tap reads the hero again and changes that one
+  condition, so what someone else set stays, and so does anything the list doesn't offer.
+  Chronicle takes only its listed conditions from a player, so a hero holding another says
+  the Director has to change them (`condStuck`).
+- **On a phone** the numbers a fight needs come before the picks, which fold into one line.
+  The pinned strip's numbers open the same controls as the boxes.
+
+### A hero made only in Chronicle
+
+Foundry works out speed, stability and the like for a linked hero. For any other,
+`fillFromBook` fills the blanks from the package: the ancestry, its traits and the kit, and
+the class's resource. `data.fromBook` lists them; the sheet marks them with a small book and
+the stat card shows the sum. They are never saved, never shown on a linked hero, and a
+number the hero holds always wins. `rebook` works them out again after a new pick.
+`classAbilities` and the kit's signature ability join the list the same way; where the class
+offers a choice, nothing is guessed.
+
 ### Abilities
 
 - **Grouping** (`actionKind`): Main action, Maneuver, Triggered, Free strike, from

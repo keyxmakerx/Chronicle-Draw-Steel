@@ -738,6 +738,78 @@
     return data;
   }
 
+  // ── A hero no Foundry world fills in ──────────────────────────────────────
+  // Foundry works out Speed, Stability and the rest and syncs them. A hero
+  // made only in Chronicle has nobody to do that, so the sheet reads what the
+  // package's own entries print for their picks. Nothing here is saved, a
+  // number the hero already holds always wins, and a linked hero is left to
+  // Foundry.
+
+  // An ancestry trait the hero has that sets or adds to a figure, read from
+  // its printed words: "You have speed 6", "+1 bonus to stability".
+  var TRAIT_FIGURES = {
+    speed: { sets: /(?:you have speed|your speed is) (\d+)/i },
+    stability: { adds: /\+(\d+) bonus to (?:your )?(?:\{@combat )?stability/i },
+    disengage: { adds: /\+(\d+) bonus to the distance you can (?:\{@movement )?shift\}? when you take the/i }
+  };
+  function traitFigures(data, key) {
+    var how = TRAIT_FIGURES[key], anc = findEntry(editRefs['ancestries.json'], originVal(data, 'ancestry'));
+    if (!how || !anc || !anc.properties) return [];
+    var have = {};
+    (anc.properties.signature_traits || []).forEach(function (t) { if (t && t.name) have[String(t.name).toLowerCase()] = true; });
+    boughtTraits(data).forEach(function (n) { have[String(n).toLowerCase()] = true; });
+    return (anc.properties.signature_traits || []).concat(anc.properties.purchased_traits || []).map(function (t) {
+      if (!t || !have[String(t.name).toLowerCase()]) return null;
+      var m = (how.sets || how.adds).exec(String(t.description || ''));
+      return m ? { name: String(t.name), sets: !!how.sets, n: Number(m[1]) } : null;
+    }).filter(Boolean);
+  }
+
+  // Where a figure comes from: the ancestry's base, its traits and the kit.
+  // value is null when the ancestry's base isn't known.
+  function bookFigure(data, key) {
+    var anc = findEntry(editRefs['ancestries.json'], originVal(data, 'ancestry'));
+    var ap = (anc && anc.properties) || {}, rows = [], sum = null;
+    if (key === 'disengage') { sum = 1; rows.push(['Base', '1']); }
+    else if (anc && ap[key] != null && isFinite(Number(ap[key]))) { sum = Number(ap[key]); rows.push(['Ancestry', esc(String(anc.name || '')) + ' ' + sum]); }
+    traitFigures(data, key).forEach(function (t) {
+      rows.push(['Trait', esc(t.name) + ' ' + (t.sets ? t.n : signedStat(t.n))]);
+      if (sum != null) sum = t.sets ? Math.max(sum, t.n) : sum + t.n;
+    });
+    var k = kitObject(data), kv = k ? Number(k[key]) : 0;
+    if (kv) {
+      rows.push(['Kit', esc((k.from && k.from[key]) || k.name || kitNames(data)[0] || '') + ' ' + signedStat(kv)]);
+      if (sum != null) sum += kv;
+    }
+    return { value: sum, rows: rows };
+  }
+
+  // The hero's fields with the blanks filled; data.fromBook lists which.
+  function fillFromBook(data) {
+    data.fromBook = {};
+    if (foundryLinked(data)) return data;
+    var cls = findEntry(editRefs['classes.json'], originVal(data, 'class')), cp = (cls && cls.properties) || {};
+    var anc = findEntry(editRefs['ancestries.json'], originVal(data, 'ancestry')), ap = (anc && anc.properties) || {};
+    var add = {};
+    ['speed', 'stability'].forEach(function (k) { add[k] = bookFigure(data, k).value; });
+    if (/^\d/.test(String(ap.size || ''))) add.size = ap.size;
+    if (cls) {
+      if (cp.heroic_resource) add.heroic_resource_name = humanizeId(String(cp.heroic_resource));
+      add.disengage = bookFigure(data, 'disengage').value;
+      add.surges = 0;
+      add.save_threshold = 6;
+    }
+    var fields = {};
+    Object.keys(data.fields || {}).forEach(function (k) { fields[k] = data.fields[k]; });
+    Object.keys(add).forEach(function (k) {
+      if (add[k] == null || f(data, k, null) != null) return;
+      fields[k] = add[k];
+      data.fromBook[k] = true;
+    });
+    data.fields = fields;
+    return data;
+  }
+
   // wasHtml is the struck-through old value before a field a layer changed,
   // or '' when no layer changed it. show turns a value into the text the
   // sheet would have shown for it. While the Director previews, a field the
@@ -836,18 +908,27 @@
     var seen = {};
     (have || []).forEach(function (a) { if (a && a.name) seen[abilityKey(a.name)] = true; });
     var out = [];
+    function take(e, src) {
+      if (!e || !e.properties) return;
+      var a = abilityFromEntry(e, src);
+      var k = abilityKey(a.name);
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push(a);
+    }
     function grant(src, entry) {
       var slugs = entry && entry.properties && entry.properties.grants_abilities;
       if (!Array.isArray(slugs)) return;
-      slugs.forEach(function (s) {
-        var e = bySlug[s];
-        if (!e || !e.properties) return;
-        var a = abilityFromEntry(e, src);
-        var k = abilityKey(a.name);
-        if (seen[k]) return;
-        seen[k] = true;
-        out.push(a);
+      slugs.forEach(function (s) { take(bySlug[s], src); });
+    }
+    // Foundry puts the kit's signature ability and the class's own ones on a
+    // linked hero; nobody does on a hero made only here.
+    if (!foundryLinked(data)) {
+      kitFieldNames(data).forEach(function (n) {
+        var kit = findEntry(editRefs['kits.json'], n), sig = kit && kit.properties && kit.properties.signature_ability;
+        if (sig && sig.name) take({ name: sig.name, properties: sig }, kit.name);
       });
+      classAbilities(data, defs).forEach(function (e) { take(e, f(data, 'class', '')); });
     }
     [['perks_json', 'perks.json'], ['titles_json', 'titles.json'], ['treasures_json', 'treasures.json']].forEach(function (p) {
       listNames(data, p[0]).forEach(function (n) { var e = findEntry(editRefs[p[1]], n); if (e) grant(e.name, e); });
@@ -865,6 +946,29 @@
       });
     }
     return out;
+  }
+
+  // The abilities a class gives without a pick, up to the hero's level. Where
+  // the class offers several of one kind to choose from, the sheet can't know
+  // the choice, so none are listed. A Censor's and a Conduit's subclass
+  // entries hang on a domain, which is a choice of its own.
+  var DOMAIN_CLASSES = { censor: true, conduit: true };
+  function classAbilities(data, defs) {
+    var cls = String(originVal(data, 'class') || '').trim().toLowerCase(), lv = num(data, 'level', 1);
+    var sub = String(f(data, 'subclass', '') || '').toLowerCase();
+    if (!cls) return [];
+    var own = defs.filter(function (e) {
+      var p = e && e.properties;
+      if (!p || p.type !== 'ability' || String(p.class || '').toLowerCase() !== cls || (Number(p.level) || 1) > lv) return false;
+      if (/^no action/i.test(String(p.action_type || ''))) return false;
+      if (!p.subclass) return true;
+      return !DOMAIN_CLASSES[cls] && sub.indexOf(String(p.subclass).toLowerCase()) !== -1;
+    });
+    return own.filter(function (e) {
+      var p = e.properties, act = String(p.action_type || '').toLowerCase();
+      if (p.subclass || act.indexOf('main') === 0) return true;
+      return own.filter(function (o) { return !o.properties.subclass && o.properties.level === p.level && String(o.properties.action_type || '').toLowerCase() === act; }).length === 1;
+    });
   }
 
   // A reference ability entry as the sheet draws one: the cost leaves the name,
@@ -2562,6 +2666,7 @@
         if (key === 'ancestry' && res.value !== f(data, 'ancestry', '')) delete data.fields.ancestry_choices_json;
         data.fields[key] = res.value;
         if (key === 'kit') refreshKit();
+        rebook(inst, el, data);
         // On paper the identity is drawn again: a first choice leaves the
         // "Still to choose" line and takes its place among the values.
         var idin = inst._paper ? el.querySelector('[data-cs-idin]') : null;
@@ -2742,6 +2847,7 @@
         wroteHere(inst, el);
         Object.keys(got.patch).forEach(function (k) { data.fields[k] = got.patch[k]; });
         redrawAfterSave(kind, btn);
+        rebook(inst, el, data);
       }, function () {
         btn.disabled = false;
         if (msg) msg.textContent = 'That did not save. Try again in a moment.';
@@ -2879,7 +2985,7 @@
       var open = btn.getAttribute('aria-expanded') !== 'true';
       [].forEach.call(sec.querySelectorAll('[data-cs-devery]'), function (b) { b.setAttribute('aria-expanded', 'false'); });
       if (open) {
-        card.innerHTML = '<h4 class="sh-devname">' + esc(a.name || 'Untitled') + '</h4>' + dashAbCard(a, data);
+        card.innerHTML = '<h4 class="sh-devname">' + esc(a.name || 'Untitled') + '</h4>' + dashAbCard(a, data, abilities.indexOf(a));
         btn.setAttribute('aria-expanded', 'true');
       }
       card.hidden = !open;
@@ -2921,6 +3027,12 @@
     inst._onAbilityClick = function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      var idf = t.closest('[data-cs-idfold]');
+      if (idf) {
+        var idOn = idf.getAttribute('aria-expanded') !== 'true';
+        idf.setAttribute('aria-expanded', idOn ? 'true' : 'false');
+        return;
+      }
       var dtab = t.closest('[data-cs-dtab]');
       if (dtab) { e.preventDefault(); pickDashTab(dtab.getAttribute('data-cs-dtab')); return; }
       var dar = t.closest('[data-cs-dar]');
@@ -3729,8 +3841,14 @@
     var chip = edHere
       ? '<button type="button" class="sh-idpick sh-fq" data-cs-hero-editor aria-label="' + escAttr('Open the editor for ' + (data.name || 'this hero') + ': token, picture and effects') + '">Editor</button>'
       : data.canChangeImage ? '<button type="button" class="sh-idpick sh-fq" data-cs-change-image>Change picture</button>' : '';
-    return '<p class="sh-idline sh-id-l">' + line + '</p>' + who + set + dashTodoTags(data, canPick) + pIdentityTodo(data, canPick) + choiceNotesHtml(data) + pTraits(data) + pWindow(data) +
-      '<div class="sh-idmore">' + more + chip + (hint ? '<span class="sh-sub sh-idhint sh-fq' + (more ? ' sh-id-q' : '') + '">' + hint + '</span>' : '') + '</div>';
+    // On a phone the picks fold to one line that names them, so the numbers a
+    // fight needs come first; wider, the wrapper does nothing.
+    var brief = ORIGIN_SLOTS.filter(function (s) { return has(s.key); }).map(function (s) { return esc(originVal(data, s.key)); }).join(' \u00b7 ');
+    return '<p class="sh-idline sh-id-l">' + line + '</p>' + who +
+      (brief ? '<button type="button" class="sh-idfold" data-cs-idfold aria-expanded="false"><span>' + brief + '</span>' + fa('chevron-down') + '</button>' : '') +
+      '<div class="sh-idrest">' + set + '</div>' + dashTodoTags(data, canPick) + pIdentityTodo(data, canPick) + choiceNotesHtml(data) +
+      '<div class="sh-idrest">' + pTraits(data) + pWindow(data) +
+      '<div class="sh-idmore">' + more + chip + (hint ? '<span class="sh-sub sh-idhint sh-fq' + (more ? ' sh-id-q' : '') + '">' + hint + '</span>' : '') + '</div></div>';
   }
 
   function pIdentity(data) {
@@ -3864,6 +3982,10 @@
   }
 
   function pConditions(data) {
+    return '<div class="sh-cond" data-cs-cond-host><span class="sh-k lbl">Conditions</span><span class="sh-cndl" data-cs-cond-chips>' + condChips(data) + '</span>' +
+      (progCanEdit(data) ? '<button type="button" class="sh-link sh-cndgo" data-cs-cond aria-expanded="false">Change<span class="sh-sr"> conditions</span></button>' : '') + '</div>';
+  }
+  function condChips(data) {
     var conds = parseJson(f(data, 'conditions_json', ''), []);
     var chips = (Array.isArray(conds) ? conds : []).map(function (c) {
       var raw = (c && (c.name || c)) || '';
@@ -3873,14 +3995,14 @@
       else if (/slow|weak|daz|frighten|restrain|prone|grab|taunt/i.test(raw + ' ' + sev)) cls += ' sh-cnd--warn';
       return '<span class="' + cls + '">' + esc(humanizeId(raw)) + '</span>';
     }).join('');
-    return '<div class="sh-cond"><span class="sh-k lbl">Conditions</span>' + (chips || '<span class="sh-sub">None</span>') + '</div>';
+    return chips || '<span class="sh-sub">None</span>';
   }
 
   // The static combat scalars. Disengage, Size and Save show only when synced.
   function pStats(data) {
     function stat(label, key) {
       var v = f(data, key, null);
-      return '<span>' + label + '<b>' + wasHtml(data, key) + ((v == null || v === '') ? '–' : esc(String(scalar(v)))) + '</b></span>';
+      return '<span>' + label + '<b>' + wasHtml(data, key) + ((v == null || v === '') ? '–' : esc(String(scalar(v)))) + bookMark(data, key) + '</b></span>';
     }
     var out = stat('Speed', 'speed') + stat('Stability', 'stability');
     if (isNum(data, 'disengage') || f(data, 'disengage', '') !== '') out += stat('Disengage', 'disengage');
@@ -3891,7 +4013,7 @@
     }
     if (isNum(data, 'save_threshold')) {
       var sbl = saveBonusLine(data);
-      out += '<span>Save<b>' + saveText(data) + '</b>' + (sbl ? ' <small class="num">' + sbl + '</small>' : '') + '</span>';
+      out += '<span>Save<b>' + saveText(data) + bookMark(data, 'save_threshold') + '</b>' + (sbl ? ' <small class="num">' + sbl + '</small>' : '') + '</span>';
     }
     var modes = parseStrList(f(data, 'movement_types', '')).map(function (m) { return String(m).toLowerCase(); })
       .filter(function (m) { return m && m !== 'walk'; });
@@ -4022,13 +4144,14 @@
     var tiers = tierLinesHtml(a, best);
     // The full card unfolds in the same line, in place of the short one, so it
     // appears where it was asked for. It is built when first asked for.
-    var body = '<div data-cs-short>' + (tiers ? '<div class="sx-tiers">' + tiers + '</div>' : '') +
+    var body = (idx >= 0 ? useBarHtml(a, data, idx) : '') + '<div data-cs-short>' + (tiers ? '<div class="sx-tiers">' + tiers + '</div>' : '') +
       (trig ? '<p class="sx-eff"><span class="ds-big__block-k">Trigger</span>' + refSynced(trig) + '</p>' : '') +
       (eff ? '<p class="sx-eff">' + refSynced(teaser(eff, 420)) + '</p>' : '') +
       ((!tiers && !cleanFoundryText(a.effectAfter) && !cleanFoundryText(a.effectBefore)) ? '<p class="sx-eff ds-muted">' + NO_EFFECT_WORDS + '</p>' : '') + '</div>' +
       (idx >= 0 ? '<div class="sx-full" data-cs-full hidden></div>' +
         '<button type="button" class="sh-link" data-cs-fullcard="' + idx + '" aria-expanded="false">Full card</button>' : '');
-    return foldHtml('sx-line' + (short ? ' sx-no' : ''), head, body, false);
+    return foldHtml('sx-line' + (short ? ' sx-no' : ''), head, body, false)
+      .replace('data-sheet-fold', 'data-sheet-fold data-cs-line="' + escAttr(abilityKey(name)) + '"');
   }
 
   // Every kit Foundry synced details for, as raw values. When the kit field
@@ -4040,6 +4163,7 @@
     var list = (Array.isArray(arr) ? arr : arr && typeof arr === 'object' ? [arr] : [])
       .filter(function (k) { return k && typeof k === 'object'; });
     var named = kitFieldNames(data);
+    if (!list.length && !foundryLinked(data)) return bookKits(named);
     if (!named.length || !list.length) return list;
     var lows = named.map(function (n) { return n.toLowerCase(); });
     var matches = list.some(function (k) {
@@ -4047,6 +4171,20 @@
       return !n || n === 'kit' || n === 'new kit' || lows.indexOf(n) !== -1;
     });
     return matches ? list : [];
+  }
+  // The package's kits by name, in the shape Foundry syncs them.
+  function bookKits(names) {
+    return names.map(function (n) {
+      var e = findEntry(editRefs['kits.json'], n), p = e && e.properties;
+      if (!p) return null;
+      var out = { name: String(e.name || n), stamina: p.stamina_bonus, speed: p.speed_bonus, stability: p.stability_bonus, disengage: p.disengage_bonus,
+        meleeDistance: p.melee_distance_bonus, rangedDistance: p.ranged_distance_bonus };
+      ['melee', 'ranged'].forEach(function (k) {
+        var t = String(p[k + '_damage_bonus'] || '').split('/').map(Number);
+        if (t.length === 3 && t.every(isFinite) && t.some(Boolean)) t.forEach(function (v, i) { out[k + 'DamageT' + (i + 1)] = v; });
+      });
+      return out;
+    }).filter(Boolean);
   }
   // The kits the kit field names; a tactician's two are joined with commas.
   function kitFieldNames(data) {
@@ -4326,7 +4464,7 @@
     if (!card) return;
     var open = card.hidden;
     var a = abilities[parseInt(btn.getAttribute('data-cs-dar'), 10)];
-    if (open && !card.firstChild && a) card.innerHTML = dashAbCard(a, data);
+    if (open && !card.firstChild && a) card.innerHTML = dashAbCard(a, data, abilities.indexOf(a));
     card.hidden = !open;
     item.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -4343,6 +4481,8 @@
       tab: tab === 'dock' ? 'abilities' : tab,
       filter: abs ? abs.getAttribute('data-dfilter') : null,
       afford: abs ? abs.hasAttribute('data-dafford') : true,
+      lines: [].map.call(!el.querySelectorAll ? [] : el.querySelectorAll('details[data-cs-line][open]'), function (n) { return n.getAttribute('data-cs-line'); }),
+      picks: !!el.querySelector('[data-cs-idfold][aria-expanded="true"]'),
       open: abs ? [].map.call(abs.querySelectorAll('.sh-dar[aria-expanded="true"] .sh-dan'), function (n) { return n.textContent; }) : []
     };
   }
@@ -4382,7 +4522,16 @@
     if (!v) return;
     if (v.tab && v.tab !== 'abilities') setDashTab(el, v.tab);
     if (v.filter && v.filter !== 'all') setDashFilter(el, v.filter);
-    if (v.afford === false) setDashAfford(el, false);
+    if (v.lines && v.lines.length) [].forEach.call(el.querySelectorAll('details[data-cs-line]'), function (n) {
+      if ( v.lines.indexOf(n.getAttribute('data-cs-line')) === -1) return;
+      n.setAttribute('open', '');
+      n.classList.add('is-in');
+      var bar = n.querySelector('[data-cs-use]'), a = bar && parseAbilities(data)[parseInt(bar.getAttribute('data-cs-use'), 10)];
+      if (a) drawUse(bar, a, data);
+    });
+    var picks = v.picks && el.querySelector('[data-cs-idfold]');
+    if (picks) picks.setAttribute('aria-expanded', 'true');
+    if (v.afford === false || v.afford === true) setDashAfford(el, v.afford);
     var abs = v.open && v.open.length ? el.querySelector('[data-cs-dabs]') : null;
     if (!abs) return;
     var abilities = parseAbilities(data);
@@ -4452,6 +4601,10 @@
 
   // A number box. With a stat key it is a button that opens the stat's small
   // card; die marks the five that roll, for a viewer who may roll them.
+  // Marks a figure the sheet added up from the book, not one the hero holds.
+  function bookMark(data, key) {
+    return data.fromBook && data.fromBook[key] ? '<span class="sh-bookm" title="Added up from the rulebook">' + fa('book') + '<span class="sh-sr">, from the rulebook</span></span>' : '';
+  }
   function dashBox(label, value, cls, stat, die, sub) {
     var inner = '<span class="sh-dk">' + label + '</span><span class="sh-dbig num">' + value + '</span>' +
       (sub ? '<span class="sh-dsub num">' + sub + '</span>' : '');
@@ -4587,12 +4740,12 @@
     }).join('');
     var stat = function (label, key) {
       var v = f(data, key, null);
-      return dashBox(label, wasHtml(data, key) + ((v == null || v === '') ? '–' : esc(String(scalar(v)))), '', key);
+      return dashBox(label, wasHtml(data, key) + ((v == null || v === '') ? '–' : esc(String(scalar(v)))) + bookMark(data, key), '', key);
     };
     var combat = stat('Speed', 'speed') + stat('Stability', 'stability');
     if (isNum(data, 'disengage') || f(data, 'disengage', '') !== '') combat += stat('Disengage', 'disengage');
     if (f(data, 'size', '') !== '') combat += stat('Size', 'size');
-    if (isNum(data, 'save_threshold')) combat += dashBox('Save', saveText(data), '', 'save', false, saveBonusLine(data));
+    if (isNum(data, 'save_threshold')) combat += dashBox('Save', saveText(data) + bookMark(data, 'save_threshold'), '', 'save', false, saveBonusLine(data));
     var modes = moveModes(data).map(function (m) { return esc(humanizeId(m)); });
     if (modes.length) combat += dashBox('Moves', modes.join(', '), 'sh-dwords', 'moves');
     return '<section class="sh-dboxes sh-dq" aria-label="Characteristics, movement and Stamina">' +
@@ -4663,6 +4816,9 @@
     var ancName = anc ? String(anc.name || '') : '';
     if (key === 'size') {
       return { rows: anc && /^\d/.test(String(ap.size || '')) ? [['Ancestry', esc(ancName + ' ' + ap.size)]] : [], note: '' };
+    }
+    if (data.fromBook && data.fromBook[key]) {
+      return { rows: bookFigure(data, key).rows, note: 'Added up from the rulebook. A feature, a title or a treasure that changes it isn\u2019t counted here.' };
     }
     var k = kitObject(data) || {};
     var kd = originDef(data, 'kit');
@@ -4985,6 +5141,159 @@
     }).filter(Boolean);
   }
 
+  function condWords(data) { return esc(dashConditions(data).join(', ')) || 'None'; }
+
+  // ── Conditions, set from the sheet ────────────────────────────────────────
+  // The hero's player and the Director press the box and tap conditions on or
+  // off; each tap saves. These are the ones the manifest's conditions field
+  // takes, the book's nine first; Chronicle refuses a list holding any other.
+  var COND_OPTIONS = ['bleeding', 'dazed', 'frightened', 'grabbed', 'prone', 'restrained', 'slowed', 'taunted', 'weakened',
+    'burning', 'charmed', 'hidden', 'surprised'];
+  function condId(c) { return String((c && (c.name || c)) || '').trim().toLowerCase(); }
+  function condIds(fields) {
+    var v = parseJson(fields && fields.conditions_json, []), seen = {};
+    return (Array.isArray(v) ? v : []).map(condId)
+      .filter(function (c) { if (COND_OPTIONS.indexOf(c) === -1 || seen[c]) return false; seen[c] = true; return true; });
+  }
+  // The hero's list with one condition put on or taken off. Everything else in
+  // it stays as it was stored: Foundry keeps conditions this list doesn't offer.
+  function condPut(stored, c, on) {
+    var v = parseJson(stored, []), list = (Array.isArray(v) ? v : []).filter(function (x) { return condId(x) !== c; });
+    return JSON.stringify(on ? list.concat([c]) : list);
+  }
+  // What keeps a player from saving the list: Chronicle takes only plain
+  // conditions the system lists from them, and any list from the Director.
+  function condStuck(data, stored) {
+    if (data.isGm) return '';
+    var v = parseJson(stored, []);
+    var odd = (Array.isArray(v) ? v : []).filter(function (x) { return typeof x !== 'string' || COND_OPTIONS.indexOf(condId(x)) === -1; })[0];
+    return odd == null ? '' : 'This hero also has ' + humanizeId(condId(odd) || 'something else') + ', which only the Director can change here, so the Director has to set the others too.';
+  }
+  function condCardHtml(data, note) {
+    var on = condIds(data.fields);
+    var rules = on.map(function (c) {
+      var en = glossaryEntry(c);
+      return en ? '<p><b>' + esc(en.name || humanizeId(c)) + '.</b> ' + refText(en.summary || en.description || '') + '</p>' : '';
+    }).join('');
+    return '<span class="sh-sc-notch" aria-hidden="true"></span><p class="sh-sc-h"><b>Conditions</b> <span class="sh-sc-f">Tap to put on or take off</span></p>' +
+      '<div class="sh-cdp" role="group" aria-label="Conditions">' + COND_OPTIONS.map(function (c) {
+        return '<button type="button" class="sh-cdb" data-cs-cond-set="' + c + '" aria-pressed="' + (on.indexOf(c) !== -1) + '">' + esc(humanizeId(c)) + '</button>';
+      }).join('') + '</div>' +
+      (note ? '<p class="sh-sc-note is-err" role="alert">' + esc(note) + '</p>' : '') +
+      (rules ? '<hr><div class="sh-sc-body">' + rules + '</div>' : '') +
+      '<p class="sh-cdmore"><button type="button" class="sh-link" data-sheet-open="turn" aria-expanded="false">All the rules at hand</button></p>';
+  }
+  function detachConditions(inst, el) {
+    if (inst._closeCond) inst._closeCond(false);
+    if (inst._onCondClick) el.removeEventListener('click', inst._onCondClick);
+    if (inst._onCondKey) el.removeEventListener('keydown', inst._onCondKey, true);
+    if (inst._onCondDown && typeof document !== 'undefined') document.removeEventListener('pointerdown', inst._onCondDown, true);
+    inst._cd = inst._closeCond = inst._onCondClick = inst._onCondKey = inst._onCondDown = null;
+  }
+
+  function attachConditions(inst, el, data) {
+    detachConditions(inst, el);
+    if (typeof document === 'undefined' || !progCanEdit(data)) return;
+    function paint(note) {
+      [].forEach.call(el.querySelectorAll('[data-cs-cond-v]'), function (n) { n.innerHTML = condWords(data); });
+      [].forEach.call(el.querySelectorAll('[data-cs-cond-chips]'), function (n) { n.innerHTML = condChips(data); });
+      var cd = inst._cd;
+      if (!cd) return;
+      var at = document.activeElement, id = at && at.getAttribute && at.getAttribute('data-cs-cond-set');
+      cd.card.innerHTML = condCardHtml(data, note);
+      var back = id && cd.card.querySelector('[data-cs-cond-set="' + id + '"]');
+      if (back) back.focus({ preventScroll: true });
+    }
+    // The sheet shows the last list Chronicle had with the taps on their way
+    // put on top, so a tap that fails takes only itself back.
+    var base = data.fields.conditions_json, taps = [];
+    function show(note) {
+      data.fields.conditions_json = taps.reduce(function (list, t) { return condPut(list, t.c, t.on); }, base);
+      paint(note);
+    }
+    function toggle(c) {
+      var tap = { c: c, on: condIds(data.fields).indexOf(c) === -1 }, saved;
+      if (!taps.length) base = data.fields.conditions_json;
+      taps.push(tap);
+      show();
+      // The hero is read again first, so a condition someone else put on in
+      // the meantime stays. Saves go one at a time, in the order tapped.
+      var mine = (el._csVtChain || Promise.resolve()).then(function () { return readFields(data); }).then(function (fresh) {
+        // A list no longer sent can't be added to without losing it.
+        if (fresh.conditions_json == null && condIds({ conditions_json: base }).length) throw new Error('save 409');
+        var stuck = condStuck(data, fresh.conditions_json);
+        if (stuck) throw { stuck: stuck };
+        saved = condPut(fresh.conditions_json, c, tap.on);
+        return saveFields(data, { conditions_json: saved });
+      });
+      inst._condLeft = (inst._condLeft || 0) + 1;
+      el._csVtChain = mine.then(null, function () {});
+      function over() { inst._condLeft--; taps.splice(taps.indexOf(tap), 1); }
+      mine.then(function () {
+        over();
+        base = saved;
+        show();
+        wroteHere(inst, el);
+      }, function (err) {
+        over();
+        var w = progWhy(progFailKind(err)), why = humanizeId(c) + ' wasn\u2019t saved. ' + (err && err.stuck ? err.stuck : w.why + '. ' + w.fix);
+        show(why);
+        if (!inst._cd && Chronicle.notify) Chronicle.notify(why, 'error');
+      });
+    }
+    function close(refocus) {
+      var cd = inst._cd;
+      if (!cd) return;
+      inst._cd = null;
+      cd.btn.setAttribute('aria-expanded', 'false');
+      if (refocus && cd.btn.isConnected) cd.btn.focus({ preventScroll: true });
+      if (cd.card.parentNode) cd.card.parentNode.removeChild(cd.card);
+    }
+    inst._closeCond = close;
+    function open(btn, fromKeys) {
+      var host = btn.closest('[data-cs-cond-host]');
+      if (!host) return;
+      var card = document.createElement('div');
+      card.className = 'sh-sc sh-cdc';
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-label', 'Conditions');
+      card.tabIndex = -1;
+      card.innerHTML = condCardHtml(data);
+      host.appendChild(card);
+      placeStatCard(card, btn, host);
+      btn.setAttribute('aria-expanded', 'true');
+      inst._cd = { btn: btn, card: card };
+      if (fromKeys) card.classList.add('is-open'); else growIn(card);
+      card.focus({ preventScroll: true });
+    }
+    inst._onCondClick = function (e) {
+      var t = e.target, btn = t && t.closest ? t.closest('[data-cs-cond]') : null;
+      if (btn && el.contains(btn)) {
+        e.preventDefault();
+        var mine = inst._cd && inst._cd.btn === btn;
+        close(false);
+        if (!mine) open(btn, e.detail === 0);
+        return;
+      }
+      if (!inst._cd || !inst._cd.card.contains(t)) return;
+      var set = t.closest('[data-cs-cond-set]');
+      if (set) toggle(set.getAttribute('data-cs-cond-set'));
+      else if (t.closest('[data-sheet-open]')) close(false);
+    };
+    el.addEventListener('click', inst._onCondClick);
+    inst._onCondKey = function (e) {
+      if ((e.key !== 'Escape' && e.key !== 'Esc') || !inst._cd) return;
+      e.preventDefault();
+      e.stopPropagation();
+      close(true);
+    };
+    el.addEventListener('keydown', inst._onCondKey, true);
+    inst._onCondDown = function (e) {
+      if (inst._cd && !inst._cd.card.contains(e.target) && !inst._cd.btn.contains(e.target)) close(false);
+    };
+    document.addEventListener('pointerdown', inst._onCondDown, true);
+  }
+
   // The resource, surges, potency, damage and conditions: what a player looks
   // at while choosing an ability, so they sit directly above the list.
   function dashUnder(data) {
@@ -5010,10 +5319,11 @@
       '<dt>Immune</dt><dd>' + wasHtml(data, 'immunities', shown) + (d.imm.length ? esc(d.imm.join(' · ')) : 'None') + '</dd>' +
       '<dt>Weak to</dt><dd>' + wasHtml(data, 'weaknesses', shown) + (d.weak.length ? esc(d.weak.join(' · ')) : 'None') + '</dd>' +
       (d.status.length ? '<dt>Never</dt><dd>' + esc(d.status.join(' · ')) + '</dd>' : '') + '</dl></button>';
-    var conds = dashConditions(data);
-    out += '<button type="button" class="sh-dbox sh-dcond" data-sheet-open="turn" aria-expanded="false"><span class="sh-dk">Conditions</span>' +
-      '<span class="sh-dval">' + (conds.length ? esc(conds.join(', ')) : 'None') + '</span></button>';
-    return '<section class="sh-dunder sh-dq" aria-label="Resources and defenses">' + out + '</section>';
+    var cond = '<span class="sh-dk">Conditions</span><span class="sh-dval" data-cs-cond-v>' + condWords(data) + '</span>';
+    out += progCanEdit(data)
+      ? '<div class="sh-dbox sh-dcond"><button type="button" class="sh-cdopen" data-cs-cond aria-expanded="false">' + cond + '</button></div>'
+      : '<button type="button" class="sh-dbox sh-dcond" data-sheet-open="turn" aria-expanded="false">' + cond + '</button>';
+    return '<section class="sh-dunder sh-dq" data-cs-cond-host aria-label="Resources and defenses">' + out + '</section>';
   }
 
   // Skills grouped as the official sheet groups them, the largest group first.
@@ -5186,14 +5496,15 @@
     var hrName = f(data, 'heroic_resource_name', '') || 'Heroic Resource';
     var src = portraitSrc(data);
     var rec = num(data, 'recoveries', 0), recMax = num(data, 'recoveries_max', 0);
-    return '<div class="sh-dpin sh-dq" aria-hidden="true"><div class="sh-dpin-in">' +
-      (src ? '<span class="sh-dpin-port"><img src="' + escAttr(src) + '" alt=""></span>' : '') +
-      '<span class="sh-dpin-who">' + esc(data.name || 'Unnamed Hero') + '</span>' +
-      '<span class="sh-dpin-st"><span class="sh-dpin-v num"><span class="sh-dk">Stamina</span>' + cur + ' <small>/ ' + max + '</small></span>' +
-        barHtml('span', cur, max, winded, tempOf(data)) + '</span>' +
-      '<span class="sh-dpin-v num"><span class="sh-dk">' + esc(hrName) + '</span>' + signed(num(data, 'heroic_resource_current', 0)) + '</span>' +
-      (isNum(data, 'surges') ? '<span class="sh-dpin-v num"><span class="sh-dk">Surges</span>' + num(data, 'surges', 0) + '</span>' : '') +
-      '<span class="sh-dpin-v num sh-dpin-rec"><span class="sh-dk">Recoveries</span>' + rec + (recMax ? ' <small>/ ' + recMax + '</small>' : '') + '</span>' +
+    var box = function (k, label, cls) {
+      return '<span class="sh-dpin-v num' + (cls || '') + '"><span class="sh-dk">' + label + '</span><span class="sh-dpin-n">' + vtNum(data, k, '<span data-v="' + k + '">' + (k === 'stamina' ? signed(cur) : k === 'rec' ? rec : signed(num(data, VT[k].field, 0))) + '</span>') +
+        (k === 'stamina' ? ' <small>/ ' + max + '</small>' : k === 'rec' && recMax ? ' <small>/ ' + recMax + '</small>' : '') + '</span>' +
+        (k === 'stamina' ? barHtml('span', cur, max, winded, tempOf(data)) : '') + '</span>';
+    };
+    return '<div class="sh-dpin sh-dq" role="group" aria-label="Numbers in play"><div class="sh-dpin-in">' +
+      (src ? '<span class="sh-dpin-port" aria-hidden="true"><img src="' + escAttr(src) + '" alt=""></span>' : '') +
+      '<span class="sh-dpin-who" aria-hidden="true">' + esc(data.name || 'Unnamed Hero') + '</span>' +
+      box('stamina', 'Stamina', ' sh-dpin-st') + box('hr', esc(hrName)) + (isNum(data, 'surges') ? box('surges', 'Surges') : '') + box('rec', 'Recoveries', ' sh-dpin-rec') +
       '</div></div>';
   }
 
@@ -5335,16 +5646,212 @@
       '</button><div class="sh-dacard is-one" id="' + id + '" hidden><div class="sh-darules">' + p.body + '</div></div></div>';
   }
 
+  // ── Using an ability from its own card ────────────────────────────────────
+  // Roll and pay in one press: the roll goes to the Table as the stat cards'
+  // tests do, and only once it lands is the cost taken, so a failed roll
+  // never costs anything. What each ability's bar holds (edge or bane, the
+  // last result) is kept by hero and name, so a redraw doesn't lose it.
+  var useStates = {};
+  function useState(a, data) {
+    var k = String(data.entityId || '') + '/' + abilityKey(a.name);
+    return useStates[k] || (useStates[k] = { step: 0, busy: false, tier: 0, result: '', paid: '', error: '' });
+  }
+  function canUse(a, data) {
+    return !!a && canRollStats(data) && !!(Chronicle && Chronicle.powerRoll) && (heroBest(a, data) != null || abCost(a) > 0);
+  }
+  function edgeSegHtml(step, attr) {
+    return '<div class="sh-sc-seg" role="group" aria-label="Edge or bane">' + ROLL_STEPS.map(function (s) {
+      return '<button type="button" ' + attr + '="' + s[0] + '" aria-pressed="' + (step === s[0]) + '" aria-label="' + s[1] + '">' + s[2] + '</button>';
+    }).join('') + '</div>';
+  }
+  function useBarHtml(a, data, idx) {
+    return canUse(a, data) ? '<div class="sh-use" data-cs-use="' + idx + '"><div data-cs-use-in>' + useInner(a, data) + '</div><span class="sh-sr" role="status" data-cs-use-live></span></div>' : '';
+  }
+  function useInner(a, data) {
+    var st = useState(a, data), rolls = heroBest(a, data) != null, cost = abCost(a);
+    var short = cost > 0 && cantPay(a, data);
+    var pays = cost > 0 && !short && progCanEdit(data);
+    var what = rolls ? 'Roll' : 'Use';
+    var label = pays ? what + ', pay ' + costLabel(a, data) : rolls ? (cost ? 'Roll without paying' : 'Roll') : '';
+    var note = st.error ? '<span class="sh-sc-note is-err">' + esc(st.error) + '</span>'
+      : st.result || st.paid ? '<span class="sh-sc-note is-res">' + esc([st.result, st.paid].filter(Boolean).join('. ')) + '.' +
+          (st.undo ? ' <button type="button" class="sh-link" data-cs-use-undo>Undo the cost</button>' : '') + '</span>'
+      : rolls ? '<span class="sh-sc-note">' + esc(ROLL_NOTE) + '</span>' : '';
+    return (rolls ? edgeSegHtml(st.step, 'data-cs-use-step') : '') +
+      '<div class="sh-sc-go">' + (label ? '<button type="button" class="' + (cost && !pays ? 'sh-vt-act sh-use-bare' : 'sh-edsave sh-sc-roll') + '" data-cs-use-go' + (st.busy ? ' aria-disabled="true"' : '') + '>' + esc(label) + '</button>' : '') +
+      note + '</div>';
+  }
+
+  // Redraws what depends on the resource after it changes: open bars and
+  // cost lines, which rows are out of reach, and the lines that fold them.
+  function paintUse(el, data) {
+    if (!el || !el.querySelectorAll) return;
+    var all = parseAbilities(data);
+    [].forEach.call(el.querySelectorAll('[data-cs-use]'), function (bar) {
+      var a = all[parseInt(bar.getAttribute('data-cs-use'), 10)];
+      if (a) drawUse(bar, a, data);
+    });
+    var own = all.filter(function (a) { return a && typeof a === 'object' && !isEveryHero(a); });
+    [].forEach.call(el.querySelectorAll('.sh-dar[data-cs-dar]'), function (b) {
+      var a = all[parseInt(b.getAttribute('data-cs-dar'), 10)];
+      if (a && b.parentNode) b.parentNode.classList.toggle('is-short', cantPay(a, data));
+    });
+    [].forEach.call(el.querySelectorAll('[data-cs-dafford]'), function (b) {
+      b.hidden = !own.some(function (a) { return cantPay(a, data); });
+      var w = b.querySelector('[data-cs-dafford-w]');
+      if (w) w.innerHTML = affordWords(own, data);
+    });
+    [].forEach.call(el.querySelectorAll('[data-cs-cut]'), function (n) {
+      var kind = n.parentNode.getAttribute('data-dgroup'), open = n.parentNode.classList.contains('is-all');
+      n.innerHTML = dashCut(sortOwn(kind, own.filter(function (a) { return actionKind(a) === kind; })), data);
+      var b = open && n.querySelector('[data-cs-dshow]');
+      if (b) { b.setAttribute('aria-expanded', 'true'); b.textContent = 'Fold them away'; }
+    });
+  }
+  // One bar, its cost line and the tier the last roll landed on. Focus stays
+  // on the control it was on.
+  function drawUse(bar, a, data) {
+    var st = useState(a, data), inn = bar.querySelector('[data-cs-use-in]');
+    var act = document.activeElement, sel = null;
+    if (inn && act && inn.contains(act)) {
+      sel = act.hasAttribute('data-cs-use-step') ? '[data-cs-use-step="' + act.getAttribute('data-cs-use-step') + '"]' : '[data-cs-use-go]';
+    }
+    if (inn) inn.innerHTML = useInner(a, data);
+    var back = sel && inn.querySelector(sel);
+    if (back) back.focus({ preventScroll: true });
+    var host = bar.closest('.sh-dacard,.fold-in');
+    if (!host) return;
+    var pay = host.querySelector('[data-cs-payline]');
+    if (pay) pay.innerHTML = payLine(a, data);
+    [].forEach.call(host.querySelectorAll('.sh-dtier > div,.sx-tiers > .ds-tr'), function (row) {
+      var n = [].indexOf.call(row.parentNode.children, row) + 1;
+      row.classList.toggle('is-hit', n === st.tier);
+    });
+  }
+
+  function attachUse(inst, el, data) {
+    if (!canRollStats(data)) return;
+    function bars(a) {
+      var all = parseAbilities(data);
+      return [].filter.call(el.querySelectorAll('[data-cs-use]'), function (b) {
+        var x = all[parseInt(b.getAttribute('data-cs-use'), 10)];
+        return x && abilityKey(x.name) === abilityKey(a.name);
+      });
+    }
+    function draw(a, aloud) {
+      bars(a).forEach(function (b) {
+        drawUse(b, a, data);
+        var live = b.querySelector('[data-cs-use-live]');
+        if (live && aloud) live.textContent = aloud;
+      });
+    }
+    function pay(a, st) {
+      if (!inst._vt || !inst._vt.pay) { st.busy = false; st.error = st.result + '. The cost wasn\u2019t taken.'; draw(a); return; }
+      var res = heroResName(data), cost = costLabel(a, data);
+      inst._vt.pay(a, {
+        landed: function (got, before) {
+          st.busy = false;
+          st.paid = 'Paid ' + cost + ', ' + signed(got.left) + ' left';
+          st.undo = { before: before, patch: got.patch };
+          draw(a, [st.result, st.paid].filter(Boolean).join('. ') + '.');
+        },
+        fell: function (o) {
+          st.busy = false;
+          st.error = (st.result ? st.result + '. ' : '') + (o.none ? o.none : o.unsure
+            ? 'The answer was lost, so the cost may have been paid. Check your ' + res + ' before you pay again.'
+            : o.why + ', so nothing was paid. ' + o.fix);
+          draw(a, st.error);
+        }
+      });
+    }
+    // What was paid is kept as numbers, not as a way to put it back, so an
+    // Undo pressed after a redraw goes through the sheet on screen.
+    function unpay(a) {
+      var st = useState(a, data), undo = st.undo, paid = st.paid;
+      if (!undo || st.busy || !inst._vt || !inst._vt.unpay) return;
+      st.undo = null;
+      st.busy = true;
+      st.paid = 'Putting the cost back';
+      draw(a);
+      inst._vt.unpay(undo, {
+        landed: function () {
+          st.busy = false;
+          st.paid = '';
+          if (!st.result) st.result = 'The cost is put back';
+          draw(a, 'The cost is put back.');
+        },
+        fell: function (o) {
+          st.busy = false;
+          if (o.why) { st.undo = undo; st.paid = 'The cost wasn\u2019t put back: ' + o.why + '. ' + paid; }
+          else st.paid = o.none ? '' : 'The answer was lost, so check your ' + heroResName(data);
+          draw(a, st.paid ? st.paid + '.' : 'Nothing left to put back.');
+        }
+      });
+    }
+    function go(a) {
+      var st = useState(a, data), pr = Chronicle.powerRoll, best = heroBest(a, data);
+      if (st.busy) return;
+      var pays = abCost(a) > 0 && !cantPay(a, data) && progCanEdit(data);
+      st.busy = true;
+      st.tier = 0;
+      st.result = st.paid = st.error = '';
+      st.undo = null;
+      if (best == null) { draw(a); if (pays) pay(a, st); else { st.busy = false; draw(a); } return; }
+      draw(a);
+      loadPowerRules(data.campaignId).then(function (rules) {
+        if (!rules) throw { server: 'This campaign\u2019s rolls couldn\u2019t be read here. Roll it from the Table.' };
+        var p = pr.plan(rules, 'Power roll', best, st.step);
+        var body = { formula: p.formula, label: p.label, mode: 'public', characterId: String(data.entityId || '') };
+        // Only a main action can be a critical hit; the server judges the dice.
+        if (actionKind(a) === 'main' || actionKind(a) === 'free') body.critTags = ['main-action'];
+        return Chronicle.apiFetch('/campaigns/' + encodeURIComponent(data.campaignId) + '/rolls', { method: 'POST', body: body }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (d) {
+            if (!res.ok) throw { server: String((d && (d.message || d.error)) || 'The roll didn\u2019t go through. Try again.') };
+            var read = typeof pr.read === 'function' ? pr.read(d, rules) : null;
+            st.tier = read ? read.tier : 0;
+            st.result = read ? pr.headline(read) : d.total != null ? String(d.total) : 'Rolled';
+            st.step = 0;
+          });
+        });
+      }).then(function () {
+        if (pays) { draw(a); pay(a, st); return; }
+        st.busy = false;
+        draw(a, st.result + '. In the Table\u2019s log.');
+      }, function (err) {
+        st.busy = false;
+        st.error = err && err.server ? err.server : 'The roll didn\u2019t go through. Check your connection and try again.';
+        draw(a, st.error);
+      });
+    }
+    inst._onUseClick = function (e) {
+      var t = e.target, bar = t && t.closest ? t.closest('[data-cs-use]') : null;
+      if (!bar || !el.contains(bar)) return;
+      var a = parseAbilities(data)[parseInt(bar.getAttribute('data-cs-use'), 10)];
+      if (!a) return;
+      var st = useState(a, data), step = t.closest('[data-cs-use-step]');
+      if (step) {
+        st.step = parseInt(step.getAttribute('data-cs-use-step'), 10) || 0;
+        st.tier = 0;
+        st.result = st.paid = st.error = '';
+        st.undo = null;
+        draw(a);
+      } else if (t.closest('[data-cs-use-undo]')) unpay(a);
+      else if (t.closest('[data-cs-use-go]')) go(a);
+    };
+    el.addEventListener('click', inst._onUseClick);
+  }
+
   // The full card: the rules as written on the left, and on the right the
   // same ability worked out for this hero (the roll, how often each tier comes
   // up, the results with potency filled in) and whether they can pay for it.
-  function dashAbCard(a, data) {
+  function dashAbCard(a, data, idx) {
     var best = heroBest(a, data);
     var you = '';
     if (best != null) {
       var odds = tierOdds(best);
       var most = odds.indexOf(Math.max.apply(null, odds));
       var pot = potencyOf(data);
+      var landed = useState(a, data).tier;
       var rows = '';
       for (var n = 1; n <= 3; n++) {
         var txt = tierFragments(a, n, best);
@@ -5354,7 +5861,7 @@
             return v == null ? m : '< ' + v;
           });
         }
-        rows += '<div><dt class="num">' + TIER_BANDS[n - 1] + '<small>' + odds[n - 1] + ' in 100</small></dt>' +
+        rows += '<div' + (landed === n ? ' class="is-hit"' : '') + '><dt class="num">' + TIER_BANDS[n - 1] + '<small>' + odds[n - 1] + ' in 100</small></dt>' +
           '<dd>' + (txt ? refSynced(txt) : '<span class="ds-muted">—</span>') + '</dd></div>';
       }
       you += '<p class="sh-droll num">2d10 ' + (best < 0 ? '− ' + (-best) : '+ ' + best) +
@@ -5362,8 +5869,9 @@
         '<div class="sh-dodds" aria-hidden="true">' + odds.map(function (o) { return '<i style="flex:' + o + '"></i>'; }).join('') + '</div>' +
         '<dl class="sh-dtier">' + rows + '</dl>';
     }
-    if (abCost(a)) you += payLine(a, data);
+    if (abCost(a)) you += '<div data-cs-payline>' + payLine(a, data) + '</div>';
     else if (groupOf(a) === 'signature') you += '<p class="sh-dpay">A signature ability. It costs nothing.</p>';
+    you += useBarHtml(a, data, idx);
     var who = esc(firstName(data.name));
     return '<div class="sh-darules">' + (abilityRulesHtml(a) || fallbackBodyHtml(a)) + '</div>' +
       (you ? '<div class="sh-dyou"><h4>For ' + who + '</h4>' + you + '</div>' : '');
@@ -5386,22 +5894,24 @@
     var rows = list.length
       ? list.map(function (a) { return dashAbRow(a, data, kind, all.indexOf(a), uid); }).join('')
       : dashFreeStrikeRow(data, uid);
+    return '<section class="sh-dag" data-dgroup="' + kind + '">' +
+      '<div class="sh-dagh"><h3>' + DASH_AB_LABELS[kind] + (list.length ? '<small class="num">' + list.length + '</small>' : '') + '</h3>' +
+        '<span class="sh-dcols" aria-hidden="true">' + cols + '</span>' +
+        (rolled ? '<span class="sh-dtiers num" aria-hidden="true">Damage at ≤11 · 12–16 · 17+</span>' : '<span></span>') + '</div>' +
+      rows + '<div data-cs-cut>' + dashCut(list, data) + '</div></section>';
+  }
+  // The line that names what a group folds away, and its cost. Redrawn alone
+  // when the resource changes.
+  function dashCut(list, data) {
     var short = list.filter(function (a) { return cantPay(a, data); });
-    var cut = '';
-    if (short.length) {
-      cut = '<p class="sh-dcut"><span class="sh-dcut-lead">' + short.length + (short.length < list.length ? ' more' : '') +
+    if (!short.length) return '';
+    return '<p class="sh-dcut"><span class="sh-dcut-lead">' + short.length + (short.length < list.length ? ' more' : '') +
           ' ' + esc(payWords(data)) + '</span><span class="sh-dcut-names">' +
         short.map(function (a, i) {
           return '<span class="sh-dcut-nm">' + esc(a.name || 'Untitled') + ' <b class="num">' + abCost(a) + '</b>' +
             (i < short.length - 1 ? '<span class="sh-dsep" aria-hidden="true">·</span>' : '') + '</span>';
         }).join(' ') + '</span>' +
         '<button type="button" class="sh-link" data-cs-dshow aria-expanded="false">Show them</button></p>';
-    }
-    return '<section class="sh-dag" data-dgroup="' + kind + '">' +
-      '<div class="sh-dagh"><h3>' + DASH_AB_LABELS[kind] + (list.length ? '<small class="num">' + list.length + '</small>' : '') + '</h3>' +
-        '<span class="sh-dcols" aria-hidden="true">' + cols + '</span>' +
-        (rolled ? '<span class="sh-dtiers num" aria-hidden="true">Damage at ≤11 · 12–16 · 17+</span>' : '<span></span>') + '</div>' +
-      rows + cut + '</section>';
   }
 
   // The moves every hero has, as one paragraph of names. A name unfolds that
@@ -5421,6 +5931,12 @@
   // The filter row picks one group or all of them; the switch at its end
   // folds away what the current heroic resource cannot pay for. It is only
   // there when something costs more than the hero has.
+  function affordWords(own, data) {
+    return esc(payWords(data, 'only')) + '<small class="num">' + own.filter(function (a) { return !cantPay(a, data); }).length + ' of ' + own.length + '</small>';
+  }
+  // With nothing to spend yet, folding would hide most of a hero's abilities
+  // before the fight starts, so the switch begins off.
+  function startsFolded(data) { return heroHave(data) > 0; }
   function dashAbFilter(groups, common, own, data) {
     var can = own.filter(function (a) { return !cantPay(a, data); }).length;
     var btn = function (id, label, n, on) {
@@ -5430,11 +5946,8 @@
     var out = btn('all', 'All', own.length, true);
     groups.forEach(function (g) { out += btn(g.kind, DASH_AB_LABELS[g.kind], g.list.length, false); });
     if (common.length) out += btn('every', 'Every hero', common.length, false);
-    if (can < own.length) {
-      out += '<button type="button" class="sh-dafford" role="switch" aria-checked="true" data-cs-dafford>' +
-        '<span>' + esc(payWords(data, 'only')) + '<small class="num">' + can + ' of ' + own.length + '</small></span>' +
-        '<span class="sh-dsw" aria-hidden="true"></span></button>';
-    }
+    out += '<button type="button" class="sh-dafford" role="switch" aria-checked="' + (startsFolded(data) ? 'true' : 'false') + '" data-cs-dafford' + (can < own.length ? '' : ' hidden') + '>' +
+      '<span data-cs-dafford-w>' + affordWords(own, data) + '</span><span class="sh-dsw" aria-hidden="true"></span></button>';
     return '<div class="sh-dfilt" role="group" aria-label="Show abilities">' + out + '</div>';
   }
 
@@ -5453,7 +5966,7 @@
         groups.map(function (g) { return dashAbGroup(g.kind, g.list, data, all, uid); }).join('') +
         dashEvery(common, all, uid)
       : pEmpty('No abilities yet.');
-    return '<section class="sh-dabs sh-dq" data-cs-dabs data-dfilter="all" data-dafford>' + body + '</section>';
+    return '<section class="sh-dabs sh-dq" data-cs-dabs data-dfilter="all"' + (startsFolded(data) ? ' data-dafford' : '') + '>' + body + '</section>';
   }
 
   // ── What each origin is: words from the pack's own files ───────────────────
@@ -6215,7 +6728,8 @@
     var edit = progCanEdit(data);
     var add = progAddBtn(st);
     return '<div class="lf-grp"><span class="sh-k">Now</span><div class="sh-pg-lv"><span class="sh-pg-lbl"><b>Level</b></span><b class="sh-pg-ro num">' + esc(String(num(data, 'level', 1))) + '</b></div>' +
-      '<p class="sh-pg-note">A level-up starts in Foundry, where it walks you through the new choices.</p></div>' +
+      '<p class="sh-pg-note">' + (foundryLinked(data) ? 'A level-up starts in Foundry, where it walks you through the new choices.'
+        : 'Chronicle doesn\u2019t walk you through a level-up yet.') + '</p></div>' +
       '<div class="lf-grp"><span class="sh-k">Earned in play</span>' + progRow(data, st, 'victories', edit, add) + progRow(data, st, 'xp', edit) +
       (edit ? progBank(data, st) : '') + '</div>' +
       '<div class="lf-grp"><span class="sh-k">Standing</span>' + progRow(data, st, 'renown', edit) + progRow(data, st, 'wealth', edit) +
@@ -7771,7 +8285,7 @@
     recoveries: { v: 'rec', host: '.sh-v, .sh-drec' },
     heroic_resource_current: { v: 'hr', host: '.sh-v, .sh-dres' },
     surges: { v: 'surges', host: '.sh-v, .sh-dsurge' },
-    conditions_json: { row: '.sh-cond' }
+    conditions_json: { row: '.sh-cond,.sh-dcond' }
   };
 
   function markSigned(n) {
@@ -8084,7 +8598,7 @@
       vt.pending = null;
       var p = el.querySelector('[data-cs-vt-pop]');
       if (p) {
-        var host = p.closest('.sh-v,.sh-drec,.sh-dbox');
+        var host = p.closest('.sh-dpin-v,.sh-v,.sh-drec,.sh-dbox');
         if (host) host.classList.remove('is-vt-open', 'is-vt-end');
         p.remove();
       }
@@ -8098,7 +8612,7 @@
     function open(btn) {
       var k = btn.getAttribute('data-cs-vt');
       close(false);
-      var host = btn.closest('.sh-v,.sh-drec,.sh-dbox');
+      var host = btn.closest('.sh-dpin-v,.sh-v,.sh-drec,.sh-dbox');
       if (!host) return;
       host.insertAdjacentHTML('beforeend', vtPopHtml(data, k));
       host.classList.add('is-vt-open');
@@ -8114,7 +8628,10 @@
     }
     // Every copy of a number on the sheet follows a save: the turn panel, the
     // dashboard boxes, the Stamina bar and state, the recovery dots.
+    // A change shows at once; one that doesn't save puts the old number back.
     function paint() {
+      var seen = vt.ops.length ? ahead() : data;
+      var cur = function (k) { return num(seen, VT[k].field, 0); };
       var c = cur('stamina'), max = num(data, 'stamina_max', 0), winded = windedOf(data);
       var rec = cur('rec'), recMax = num(data, 'recoveries_max', 0), st = staminaState(c, winded, max);
       var txt = { stamina: signed(c), hr: signed(cur('hr')), surges: String(cur('surges')), rec: String(rec) };
@@ -8130,7 +8647,7 @@
         var k = b.getAttribute('data-cs-vt');
         b.setAttribute('aria-label', vtLabel(data, k) + ', ' + vtShown(k, cur(k)) + '. Press to change it');
       });
-      var temp = tempOf(data);
+      var temp = tempOf(seen);
       if (max > 0) {
         var b = barParts(c, max, winded, temp);
         [].forEach.call(el.querySelectorAll('.sh-bar'), function (n) {
@@ -8151,15 +8668,43 @@
         [].forEach.call(n.children, function (d, j) { d.className = j < rec ? '' : 'off'; });
       });
       if (vt.run) showRun();
+      paintUse(el, data);
     }
+    vt.pay = function (a, opts) {
+      change('hr', function (h) {
+        var from = num(h, VT.hr.field, 0), cost = abCost(a), patch = {};
+        if (cost > heroReach(a, h)) return { none: 'The ' + heroResName(data) + ' was spent meanwhile, so nothing was paid.' };
+        patch[VT.hr.field] = from - cost;
+        return { patch: patch, left: from - cost };
+      }, opts);
+    };
+    vt.unpay = function (paid, opts) { change('hr', putBack('hr', paid.before, paid.patch), opts); };
+    // For a caller that shows the outcome itself: fell hears { none } when
+    // nothing was to be done, { why, fix } when nothing was saved, and
+    // { unsure } when the answer was lost and the hero can't be read again.
     var VT_READ = ['stamina_current', 'stamina_temporary', 'stamina_max', 'winded', 'heroic_resource_current', 'surges', 'recoveries', 'recoveries_max'];
     // A field a transformation changes keeps the value the sheet shows. So
     // does one that is no longer sent, as when the Director hides it; a change
     // that needs it is refused, since it would count from 0.
     function took(k, fields) {
       function gone(fk) { return isNum(data, fk) && !isNum({ fields: fields }, fk); }
-      if (VT[k].uses.some(gone)) throw new Error('save 409');
+      // A book figure was never on the hero, so it isn't missing from it.
+      function booked(fk) { return !!(data.fromBook && data.fromBook[fk]) && !isNum({ fields: fields }, fk); }
+      if (VT[k].uses.some(function (fk) { return gone(fk) && !booked(fk); })) throw new Error('save 409');
       VT_READ.forEach(function (fk) { if (!gone(fk) && !Layers.changed(data.layerDiff, fk)) data.fields[fk] = fields[fk]; });
+    }
+    function wrote(patch) {
+      Object.keys(patch).forEach(function (fk) {
+        data.fields[fk] = patch[fk];
+        if (data.fromBook) delete data.fromBook[fk];
+      });
+    }
+    function putBack(k, before, patch) {
+      return function (h) {
+        var p = vtBack(h, before, patch);
+        if (!Object.keys(p).length) return { none: 'Nothing left to put back.' };
+        return { patch: p, done: 'Put back. ' + esc(vtLabel(data, k)) + ' ' + vtShown(k, num({ fields: p }, VT[k].field, num(h, VT[k].field, 0))) + '.' };
+      };
     }
     // change saves what make says of the hero: { patch, done, toast }, or
     // { none } with the reason nothing changes. Unless opts.exact, for a typed
@@ -8174,6 +8719,7 @@
       // The open controls show the number on its way, so minus and plus
       // pressed before a slow save lands step from it, not from the old one.
       if (vt.open) sync(vt.open, aim(vt.open));
+      paint();
       var slow = setTimeout(function () { say('Saving\u2026'); }, 300);
       function land() {
         vt.ops.splice(vt.ops.indexOf(op), 1);
@@ -8198,25 +8744,22 @@
         Object.keys(got.patch).forEach(function (fk) { before[fk] = num(data, fk, 0); });
         op.sent = true;
         return saveFields(data, got.patch).then(function () {
-          Object.keys(got.patch).forEach(function (fk) { data.fields[fk] = got.patch[fk]; });
+          wrote(got.patch);
           wroteHere(inst, el);
         });
       });
       el._csVtChain = mine.then(null, function () {});
       mine.then(function () {
         land();
-        if (got.none) { say(got.none, !pop()); return; }
+        if (got.none) { if (opts.fell) opts.fell({ none: got.none }); else say(got.none, !pop()); return; }
+        if (opts.landed) { opts.landed(got, before); return; }
         var done = got.done || 'Saved';
         if (!opts.undo) { say(done); return; }
         var back = function () {
           // Once only: a second press would take the change off twice.
           if (!back) return;
           back = vt.undo = null;
-          change(k, function (h) {
-            var p = vtBack(h, before, got.patch);
-            if (!Object.keys(p).length) return { none: 'Nothing left to put back.' };
-            return { patch: p, done: 'Put back. ' + esc(vtLabel(data, k)) + ' ' + vtShown(k, num({ fields: p }, VT[k].field, num(h, VT[k].field, 0))) + '.' };
-          });
+          change(k, putBack(k, before, got.patch));
         };
         if (pop()) {
           vt.undo = back;
@@ -8227,6 +8770,20 @@
       }, function (err) {
         land();
         var kind = progFailKind(err), w = progWhy(kind);
+        if (opts.fell) {
+          if (!op.sent || kind !== 'lost') { opts.fell(w); return; }
+          // The save may have landed though its answer was lost, so the hero
+          // is read again before anything is said about it.
+          readFields(data).then(function (now) {
+            if (Object.keys(got.patch).every(function (fk) { return num({ fields: now }, fk, 0) === got.patch[fk]; })) {
+              wrote(got.patch);
+              wroteHere(inst, el);
+              paint();
+              opts.landed(got, before);
+            } else opts.fell(w);
+          }, function () { opts.fell({ unsure: true }); });
+          return;
+        }
         say('<b>Not saved.</b> ' + w.why + ', so ' + esc(vtLabel(data, k)) + ' is still ' + esc(vtShown(k, cur(k))) + '. ' + w.fix +
           ' <button type="button" class="sh-link" data-cs-vt-retry>Try again</button>', true);
         vt.retry = function () {
@@ -8476,6 +9033,9 @@
       document.removeEventListener('pointercancel', inst._onPgUp, true);
     }
     detachStatCards(inst, el);
+    if (inst._onUseClick) el.removeEventListener('click', inst._onUseClick);
+    inst._onUseClick = null;
+    detachConditions(inst, el);
     // The portrait menu sits on the body, so a redraw would leave it behind.
     if (inst._closePortraitMenu) inst._closePortraitMenu(false);
     if (inst._dashIo) inst._dashIo.disconnect();
@@ -8666,8 +9226,24 @@
 
   // still: a refresh of a sheet already on screen, drawn without the
   // entrance, since fading the whole sheet in again reads as a reload.
+  // The control focus is on, named by its data attributes, so a redraw can
+  // hand focus to its new self instead of dropping it at the top of the page.
+  function focusToKeep(el) {
+    var a = typeof document !== 'undefined' ? document.activeElement : null;
+    if (!a || !a.attributes || !el.contains || !el.contains(a)) return '';
+    return [].filter.call(a.attributes, function (t) { return /^data-(cs|sheet)-/.test(t.name); }).map(function (t) {
+      return '[' + t.name + '="' + t.value.replace(/["\\]/g, '\\$&') + '"]';
+    }).join('');
+  }
+  function giveFocus(el, sel) {
+    var at = document.activeElement;
+    if (!sel || (at && at !== document.body)) return;
+    var to = [].filter.call(el.querySelectorAll(sel), function (n) { return n.getClientRects().length > 0; })[0];
+    if (to) to.focus({ preventScroll: true });
+  }
+
   function mountPaper(inst, el, data, still) {
-    var sm = Chronicle.sheetMotion;
+    var sm = Chronicle.sheetMotion, focus = still ? focusToKeep(el) : '';
     if (el._csSurfaceCleanup) { try { el._csSurfaceCleanup(); } catch (e) {} el._csSurfaceCleanup = null; }
     inst._paper = true;
     // A fold the reader opened or shut stays that way when the sheet is drawn again.
@@ -8698,12 +9274,14 @@
     attachChanges(inst, el, data);
     attachDashPin(inst, el);
     attachStatCards(inst, el, data);
+    attachUse(inst, el, data);
+    attachConditions(inst, el, data);
     showItemsRow(el);
     // Docked again in the same task as the redraw, so the page never paints
     // its pieces back under the sheet in between.
     syncDock(el, dashWide(el));
+    if (focus) giveFocus(el, focus);
   }
-
 
   function mountSheet(inst, el, data, still) {
     inst._paper = false;
@@ -9327,10 +9905,180 @@
       '[data-sheet] .sh-dq { display:none; }',
       '[data-sheet] :is(.sh-top,.sh-dgrid,.sh-dmain) { display:contents; }',
       'Q .sh-sheet { container:shdash / inline-size; }',
+      '[data-sheet] .sh-sc { position:absolute;z-index:40;box-sizing:border-box;padding:14px 16px;background:var(--paper);color:var(--paper-ink-soft,var(--paper-ink));border:' + edge + ';border-radius:var(--shape-r-panel,12px);box-shadow:var(--elev-hover,0 8px 24px rgb(0 0 0 / .16));font:400 calc(14px * var(--ts))/1.45 var(--paper-ui-font);text-align:left; }',
+      '[data-sheet] .sh-sc[data-move="grow"] { --mv-t:calc(var(--dur-everyday,120ms) * var(--mv-k,1)); }',
+      '[data-sheet] .sh-sc.is-closing { opacity:0;transition:opacity 80ms var(--ease-in,ease-in); }',
+      '[data-sheet] .sh-sc:focus { outline:none; }',
+      '[data-sheet] .sh-sc-notch { position:absolute;top:-7px;left:var(--sc-notch,30px);width:12px;height:12px;background:var(--paper);border-left:' + edge + ';border-top:' + edge + ';transform:rotate(45deg); }',
+      '[data-sheet] .sh-sc-h { margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px; }',
+      '[data-sheet] .sh-sc-h b { font:600 calc(16px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
+      '[data-sheet] .sh-sc-f { font:500 calc(13px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute); }',
+      '[data-sheet] .sh-sc-seg { display:inline-flex;margin-top:12px;border:' + edge + ';border-radius:var(--shape-r-ctl,8px);overflow:hidden; }',
+      '[data-sheet] .sh-sc-seg button { min-height:36px;padding:6px 10px;border:0;border-left:' + edge + ';background:none;color:var(--paper-ink-soft,var(--paper-ink));font:500 calc(13px * var(--ts)) var(--paper-ui-font);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out); }',
+      '[data-sheet] .sh-sc-seg button:first-child { border-left:0; }',
+      '[data-sheet] .sh-sc-seg button:hover { background:var(--paper-under); }',
+      '[data-sheet] .sh-sc-seg button[aria-pressed="true"] { background:color-mix(in srgb,var(--paper-accent) 12%,transparent);color:var(--paper-accent);font-weight:600; }',
+      '[data-sheet] .sh-sc-seg button:focus-visible { outline:2px solid var(--paper-accent);outline-offset:-2px; }',
+      '[data-sheet] .sh-sc-go { display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px; }',
+      '[data-sheet] .sh-sc-roll { min-height:40px;padding:8px 20px;border-radius:var(--shape-r-ctl,8px); }',
+      '[data-sheet] .sh-sc-roll[aria-disabled="true"] { opacity:.6;cursor:default; }',
+      '[data-sheet] .sh-sc-roll:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
+      '[data-sheet] .sh-sc-note { margin:0;font-size:calc(13px * var(--ts));color:var(--paper-mute); }',
+      '[data-sheet] .sh-sc-note.is-res { font-weight:600;color:var(--paper-ink); }',
+      '[data-sheet] .sh-sc-note.is-err { color:var(--paper-warn,var(--paper-neg)); }',
+      '[data-sheet] .sh-sc hr { border:0;border-top:var(--shape-rule,1px) solid ' + hair + ';margin:12px 0 0; }',
+      '[data-sheet] .sh-sc-body > p { margin:8px 0 0; }',
+      '[data-sheet] .sh-sc-body > p:first-child { margin-top:6px; }',
+      '[data-sheet] .sh-sc-body b { font-weight:600;color:var(--paper-ink); }',
+      '[data-sheet] .sh-sc-src { display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0 0;font-size:calc(13.5px * var(--ts)); }',
+      '[data-sheet] .sh-sc-src dt { color:var(--paper-mute); }',
+      '[data-sheet] .sh-sc-src dd { margin:0;color:var(--paper-ink-soft,var(--paper-ink)); }',
+      // The number boxes, the strip and the fight row serve every width of the quiet look.
+      // One box, used everywhere: a fact panel, filled and lifted a little. Pressing one opens its panel.
+      'Q .sh-dbox { display:grid;align-content:center;gap:4px;min-width:0;padding:10px 4px 12px;text-align:center;' + box + 'color:var(--paper-ink);font:inherit;font-family:var(--paper-ui-font); }',
+      'Q button.sh-dbox { cursor:pointer;transition:box-shadow var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out); }',
+      'Q button.sh-dbox:hover,Q button.sh-dbox[aria-expanded="true"] { box-shadow:var(--elev-hover,none);border-color:color-mix(in srgb,var(--paper-accent) 55%,var(--paper-edge)); }',
+      'Q button.sh-dbox:active { box-shadow:inset 0 1px 3px rgb(0 0 0 / .18); }',
+      // A number box opens its small card, which hangs under it over the row
+      // below. The five that roll carry a quiet die.
+      'Q .sh-dboxes { position:relative; }',
+      'Q .sh-dstat { position:relative; }',
+      'Q .sh-dstat[aria-expanded="true"] { border-color:var(--paper-accent);box-shadow:0 0 0 1px var(--paper-accent),var(--elev-hover,none); }',
+      'Q .sh-ddie { position:absolute;right:8px;bottom:7px;font-size:calc(11px * var(--ts));line-height:1;color:var(--paper-mute); }',
+      'Q .sh-dk { display:block;' + cap + 'letter-spacing:.06em; }',
+      'Q .sh-dbig { display:block;font:700 calc(30px * var(--ts))/1.1 var(--paper-num-font);letter-spacing:-.02em;color:var(--paper-ink);overflow-wrap:anywhere; }',
+      'Q .sh-dbig small { font-size:.5em;font-weight:500;letter-spacing:0;color:var(--paper-ink-soft); }',
+      'Q .sh-dbig .sh-neg { color:var(--paper-neg); }',
+      'Q .sh-dsub { display:block;font:400 calc(12.5px * var(--ts))/1.35 var(--paper-ui-font);color:var(--paper-mute); }',
+      'Q .sh-dboxes { display:grid;gap:12px;grid-template-columns:auto minmax(280px,1fr);grid-template-areas:"chars stam" "combat stam";align-items:stretch; }',
+      'Q .sh-dchars { grid-area:chars;display:grid;grid-template-columns:repeat(5,minmax(64px,88px));gap:8px; }',
+      'Q .sh-dcombat { grid-area:combat;display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px; }',
+      'Q .sh-dcombat .sh-dk { font-size:calc(10.5px * var(--ts));letter-spacing:.03em; }',
+      'Q .sh-dcombat .sh-dbig { font-size:calc(24px * var(--ts)); }',
+      'Q .sh-dcombat .sh-dwords .sh-dbig { font-size:calc(14px * var(--ts));letter-spacing:0; }',
+      'Q .sh-dstam { grid-area:stam;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-content:start;align-items:start;padding:10px 12px;text-align:left; }',
+      'Q .sh-dstam-n .sh-dbig { font-size:calc(34px * var(--ts)); }',
+      'Q .sh-drec { text-align:right; }',
+      'Q .sh-drec .sh-dbig { font-size:calc(24px * var(--ts)); }',
+      'Q .sh-ddots { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px; }',
+      'Q .sh-ddots i { width:8px;height:8px;border-radius:50%;background:var(--paper-ink-soft); }',
+      'Q .sh-ddots i.off { background:none;box-shadow:inset 0 0 0 1.5px var(--paper-edge); }',
+      'Q .sh-dstam-b { grid-column:1 / -1;display:block; }',
+      'Q .sh-dstam .sh-bar,Q .sh-dpin .sh-bar { display:block;height:8px;border-radius:999px;margin:6px 0 0;background:var(--paper-under);overflow:visible; }',
+      'Q .sh-dstam .sh-bar span,Q .sh-dpin .sh-bar span { border-radius:999px; }',
+      'Q .sh-dstam .sh-bar .t,Q .sh-dpin .sh-bar .t { border-radius:0 999px 999px 0; }',
+      'Q .sh-dstam .sh-bar .w,Q .sh-dpin .sh-bar .w { top:-3px;bottom:-3px;width:2px;border-radius:1px; }',
+      'Q .sh-tmp { font-weight:600;color:var(--paper-accent); }',
+      'Q .sh-tmp[hidden] { display:none; }',
+      'Q .sh-dsubs { display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-top:6px; }',
+      'Q .sh-dunder { display:flex;flex-wrap:wrap;gap:12px; }',
+      'Q .sh-dunder .sh-dbox { padding:10px 12px;text-align:left;align-content:start; }',
+      'Q .sh-dunder .sh-dbig { font-size:calc(26px * var(--ts)); }',
+      'Q .sh-dres { flex:0 1 124px; }',
+      'Q .sh-dsurge { flex:0 1 136px; }',
+      'Q .sh-dpot { flex:0 1 216px; }',
+      'Q .sh-ddmg { flex:1 1 190px; }',
+      'Q .sh-dcond { flex:.8 1 150px; }',
+      'Q .sh-dpotv { display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 14px;margin-top:2px; }',
+      'Q .sh-dpotv b { font:700 calc(20px * var(--ts))/1.2 var(--paper-num-font);color:var(--paper-ink); }',
+      'Q .sh-dpotv span { grid-row:2;font:400 calc(12.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute); }',
+      'Q .sh-dkv { display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:2px 0 0;font:400 calc(13.5px * var(--ts)) var(--paper-ui-font); }',
+      'Q .sh-dkv dt { color:var(--paper-mute); }',
+      'Q .sh-dkv dd { margin:0;font-weight:600;color:var(--paper-ink);overflow-wrap:anywhere; }',
+      'Q .sh-dval { display:block;margin-top:2px;font:600 calc(16px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
+      // The pinned strip: Stamina and the resource stay in view once the boxes scroll off.
+      'Q .sh-dpin { position:sticky;top:var(--sh-stick,0px);z-index:4;height:0;margin-bottom:-18px; }',
+      'Q .sh-dpin-in { display:flex;align-items:center;gap:20px;height:var(--sh-pin-h,52px);margin:0 -12px;padding:0 12px;background:var(--paper);border:' + edge + ';border-top:0;border-radius:0 0 var(--shape-r-panel,12px) var(--shape-r-panel,12px);box-shadow:var(--elev-hover,none);font-family:var(--paper-ui-font);' +
+        'opacity:0;transform:translateY(-100%);pointer-events:none;transition:transform var(--dur-micro) var(--ease-in),opacity var(--dur-micro) var(--ease-in); }',
+      'Q .sh-sheet.is-pinned .sh-dpin-in { opacity:1;transform:none;transition:transform var(--dur-standard,200ms) var(--ease-out),opacity var(--dur-standard,200ms) var(--ease-out); }',
+      'Q .sh-dpin-port { width:34px;height:34px;flex:none;overflow:hidden;border-radius:var(--shape-r-ctl,8px);border:' + edge + '; }',
+      'Q .sh-dpin-port img { display:block;width:100%;height:100%;object-fit:cover; }',
+      'Q .sh-dpin-who { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 calc(15px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
+      'Q .sh-dpin-st { display:flex;align-items:center;gap:10px; }',
+      'Q .sh-dpin-st .sh-bar { width:140px;margin:0; }',
+      'Q .sh-dpin-v { white-space:nowrap;font:700 calc(15px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
+      'Q .sh-dpin-v small { font-size:calc(12.5px * var(--ts));font-weight:500;color:var(--paper-ink-soft); }',
+      'Q .sh-dpin .sh-dk { display:inline;margin-right:6px; }',
+      'Q .sh-dpin-rec { margin-left:auto; }',
+      // The strip can be pressed, so it is out of reach until it shows.
+      'Q .sh-sheet:not(.is-pinned) .sh-dpin-in { visibility:hidden; }',
+      'Q .sh-sheet.is-pinned .sh-dpin-in { pointer-events:auto; }',
+      'Q .sh-dpin-v { position:relative; }',
+      'Q .sh-dpin .sh-vt-pop { white-space:normal; }',
+      // A condition, tapped on or off.
+      '[data-sheet] .sh-cond { position:relative; }',
+      '[data-sheet] .sh-cndgo { min-height:32px;margin-left:10px;cursor:pointer; }',
+      '[data-sheet] .sh-cdp { display:flex;flex-wrap:wrap;gap:8px;margin-top:12px; }',
+      '[data-sheet] .sh-cdb { min-height:40px;padding:6px 12px;border:' + edge + ';border-radius:var(--shape-r-ctl,8px);background:none;color:var(--paper-ink);font:500 calc(13.5px * var(--ts)) var(--paper-ui-font);cursor:pointer;transition:background-color var(--dur-micro,120ms) var(--ease-out,ease-out); }',
+      '[data-sheet] .sh-cdb:hover { background:var(--paper-under); }',
+      '[data-sheet] .sh-cdb[aria-pressed="true"] { border-color:var(--paper-accent);background:color-mix(in srgb,var(--paper-accent) 14%,transparent);color:var(--paper-accent);font-weight:600; }',
+      '[data-sheet] .sh-cdb:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
+      '[data-sheet] .sh-cdmore { margin:12px 0 0; }',
+      'Q .sh-dunder { position:relative; }',
+      // The whole box is the button; a mark on it stays pressable on top.
+      'Q .sh-dcond { position:relative; }',
+      'Q .sh-cdopen { display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer; }',
+      'Q .sh-cdopen::after { content:"";position:absolute;inset:0;border-radius:inherit; }',
+      'Q .sh-dcond > .cs-mk { justify-content:flex-start; }',
+      'Q .sh-dcond > .cs-mk :is(.cs-mk-d,.sm-detail) { left:auto;right:0; }',
+      'Q .sh-dcond:has(> .sh-cdopen:hover),Q .sh-dcond:has(> .sh-cdopen[aria-expanded="true"]) { box-shadow:var(--elev-hover,none);border-color:color-mix(in srgb,var(--paper-accent) 55%,var(--paper-edge)); }',
+      'Q .sh-cdopen:focus-visible { outline:none; }',
+      'Q .sh-dcond:has(> .sh-cdopen:focus-visible) { outline:2px solid var(--paper-accent);outline-offset:2px; }',
+      '[data-sheet] .sh-bookm { margin-left:5px;font-size:10px;font-weight:400;color:var(--paper-mute);vertical-align:1px; }',
+      'Q .sh-dbox .sh-bookm { position:absolute;right:7px;bottom:7px;margin:0;line-height:1;letter-spacing:0; }',
+      // Using an ability from its card: edge or bane, one button, and the tier it landed on.
+      '[data-sheet] .sh-use { margin-top:12px; }',
+      '[data-sheet] .sh-use .sh-sc-seg { margin-top:0; }',
+      '[data-sheet] .sh-sc-go .sh-sc-roll { min-height:40px;padding:8px 20px;border-radius:var(--shape-r-ctl,8px); }',
+      '[data-sheet] .sh-use-bare { min-height:40px; }',
+      '[data-sheet] .sh-use .sh-link { min-height:32px;margin-left:6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }',
+      '[data-sheet] :is(.sh-dtier > div,.sx-tiers > .ds-tr).is-hit { margin-inline:-8px;padding-inline:8px;border-radius:var(--shape-r-tag,4px);background:color-mix(in srgb,var(--paper-accent) 16%,transparent);animation:sh-hit var(--dur-standard,200ms) var(--ease-out,ease-out); }',
+      '@keyframes sh-hit { from { background-color:transparent; } }',
+      '@media (pointer:coarse) { [data-sheet] :is(.sh-sc-seg button,.sh-cdb,.sh-sc-go .sh-sc-roll,.sh-use-bare) { min-height:44px; } [data-sheet] .sx-line [data-cs-fullcard] { min-height:44px;padding:0 8px 0 0; } }',
+      // The picks' one line, shown only where the picks fold.
+      '[data-sheet] .sh-idfold { display:none; }',
+      '[data-sheet] .sh-idrest { display:contents; }',
       // A phone or narrow column: the portrait stands at the left with the class
       // line beside it, and the rest of the identity runs full width below.
       // The Editor tab on it replaces the quiet word under the traits.
       '@container shdash (max-width:819.98px) {',
+      '  Q :is(.sh-turn,.sh-o1,.sh-o4).sh-fq { display:none; }',
+      '  Q .sh-dpin { display:block; }',
+      '  Q .sh-id { padding-bottom:0;border-bottom:0; }',
+      '  Q .sh-idfold { display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;margin-top:4px;padding:8px 0;border:0;background:none;cursor:pointer;text-align:left;font:400 calc(13.5px * var(--ts))/1.35 var(--paper-ui-font);color:var(--paper-ink-soft); }',
+      '  Q .sh-idfold > span { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }',
+      '  Q .sh-idfold > i { flex:none;color:var(--paper-mute);transition:transform var(--dur-standard,200ms) var(--ease-out); }',
+      '  Q .sh-idfold[aria-expanded="true"] > i { transform:rotate(180deg); }',
+      '  Q .sh-idfold[aria-expanded="true"] > span { white-space:normal; }',
+      '  Q .sh-idfold[aria-expanded="false"] ~ .sh-idrest { display:none; }',
+      '  Q .sh-idfold[aria-expanded="true"] ~ .sh-idrest { display:block;animation:sh-dunfold var(--dur-standard,200ms) var(--ease-out); }',
+      '  Q .sh-top:has(.sh-idfold[aria-expanded="false"]) > .cs-notoken-under { display:none; }',
+      '  Q .sh-dboxes { grid-template-columns:minmax(0,1fr);grid-template-areas:"stam" "chars" "combat"; }',
+      '  Q .sh-dchars { grid-template-columns:repeat(5,minmax(0,1fr)); }',
+      '  Q .sh-dchars .sh-dk { overflow:hidden;text-overflow:ellipsis;font-size:calc(clamp(9px,2.7cqi,11px) * var(--ts));letter-spacing:0; }',
+      '  Q .sh-dchars .sh-dbig { font-size:calc(24px * var(--ts)); }',
+      '  Q .sh-dcombat { grid-template-columns:repeat(auto-fit,minmax(58px,1fr)); }',
+      '  Q .sh-dboxes :is(.sh-ddie,.sh-dbox .sh-bookm) { right:4px;bottom:4px;font-size:8px; }',
+      '  Q .sh-dcombat .sh-dbox { padding-inline:2px; }',
+      '  Q .sh-dcombat .sh-dk { font-size:calc(clamp(8.5px,2.5cqi,10.5px) * var(--ts));letter-spacing:0; }',
+      '  Q .sh-dpotv { gap:2px 8px; }',
+      '  Q .sh-sc-seg button { padding-inline:7px;white-space:nowrap; }',
+      '  Q .sh-dcombat .sh-dbig { font-size:calc(20px * var(--ts)); }',
+      '  Q .sh-dunder { display:grid;grid-template-columns:repeat(6,minmax(0,1fr)); }',
+      '  Q .sh-dunder > .sh-dbox { grid-column:span 3; }',
+      '  Q .sh-dunder > .sh-dcond { grid-column:1 / -1;order:-1; }',
+      // What changed a number opens inside the page, whichever side its box is on.
+      '  Q :is(.sh-dstam-n,.sh-dres) > .cs-mk { left:0;max-width:none;pointer-events:none; }',
+      '  Q :is(.sh-dstam-n,.sh-dres) > .cs-mk > * { pointer-events:auto; }',
+      '  Q :is(.sh-dstam-n,.sh-dres,.sh-dcond) > .cs-mk :is(.cs-mk-d,.sm-detail) { left:0;right:auto; }',
+      '  Q .sh-drec > .cs-mk :is(.cs-mk-d,.sm-detail) { left:auto;right:0; }',
+      '  Q .sh-drec > .cs-mk { left:auto;right:0;max-width:100%; }',
+      '  Q .sh-dpin-in { gap:0;justify-content:space-between; }',
+      '  Q :is(.sh-dpin-port,.sh-dpin-who) { display:none; }',
+      '  Q .sh-dpin-v { display:block; }',
+      '  Q .sh-dpin .sh-dk { display:block;margin:0;font-size:calc(9.5px * var(--ts));letter-spacing:.03em; }',
+      '  Q .sh-dpin-st .sh-bar { width:112px;height:4px;margin-top:2px; }',
+      '  Q .sh-dpin-rec { margin-left:0; }',
       '  Q .sh-top.has-port { position:relative;display:flex;flex-direction:column;gap:8px; }',
       '  Q .sh-top.has-port > .sh-id { order:1; }',
       '  Q .sh-top.has-port > .cs-notoken-under { order:2; }',
@@ -9349,6 +10097,8 @@
       '@container shdash (min-width:820px) {',
       '  Q .sh-fq { display:none; }',
       '  Q .sh-dq { display:block; }',
+      '  Q .sh-dboxes { display:grid; }',
+      '  Q .sh-dunder { display:flex; }',
       // Header: portrait, the name as the heading, who they are as tags, progression at the right.
       // The progression floats at the right of the identity, so the origin
       // tags and traits run on under it instead of leaving the middle empty.
@@ -9398,91 +10148,11 @@
       '  Q .sh-dprog dt { ' + cap + 'font-weight:500;letter-spacing:.06em; }',
       '  Q .sh-dprog dd { margin:2px 0 0;font:700 calc(20px * var(--ts)) var(--paper-num-font);color:var(--paper-ink); }',
       '  Q .sh-dsync { margin:0;max-width:34ch;text-align:right;font:400 calc(12.5px * var(--ts))/1.4 var(--paper-ui-font);color:var(--paper-mute); }',
-      // One box, used everywhere: a fact panel, filled and lifted a little. Pressing one opens its panel.
-      '  Q .sh-dbox { display:grid;align-content:center;gap:4px;min-width:0;padding:10px 4px 12px;text-align:center;' + box + 'color:var(--paper-ink);font:inherit;font-family:var(--paper-ui-font); }',
-      '  Q button.sh-dbox { cursor:pointer;transition:box-shadow var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out); }',
-      '  Q button.sh-dbox:hover,Q button.sh-dbox[aria-expanded="true"] { box-shadow:var(--elev-hover,none);border-color:color-mix(in srgb,var(--paper-accent) 55%,var(--paper-edge)); }',
-      '  Q button.sh-dbox:active { box-shadow:inset 0 1px 3px rgb(0 0 0 / .18); }',
       '  Q :is(button.sh-dbox,.sh-dprog-b,.sh-dtab,[data-sheet-dock-tabs] > [role="tab"]):focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
-      // A number box opens its small card, which hangs under it over the row
-      // below. The five that roll carry a quiet die.
-      '  Q .sh-dboxes { position:relative; }',
-      '  Q .sh-dstat { position:relative; }',
-      '  Q .sh-dstat[aria-expanded="true"] { border-color:var(--paper-accent);box-shadow:0 0 0 1px var(--paper-accent),var(--elev-hover,none); }',
-      '  Q .sh-ddie { position:absolute;right:8px;bottom:7px;font-size:calc(11px * var(--ts));line-height:1;color:var(--paper-mute); }',
-      '  Q .sh-sc { position:absolute;z-index:40;box-sizing:border-box;padding:14px 16px;background:var(--paper);color:var(--paper-ink-soft,var(--paper-ink));border:' + edge + ';border-radius:var(--shape-r-panel,12px);box-shadow:var(--elev-hover,0 8px 24px rgb(0 0 0 / .16));font:400 calc(14px * var(--ts))/1.45 var(--paper-ui-font);text-align:left; }',
-      '  Q .sh-sc[data-move="grow"] { --mv-t:calc(var(--dur-everyday,120ms) * var(--mv-k,1)); }',
-      '  Q .sh-sc.is-closing { opacity:0;transition:opacity 80ms var(--ease-in,ease-in); }',
-      '  Q .sh-sc:focus { outline:none; }',
-      '  Q .sh-sc-notch { position:absolute;top:-7px;left:var(--sc-notch,30px);width:12px;height:12px;background:var(--paper);border-left:' + edge + ';border-top:' + edge + ';transform:rotate(45deg); }',
-      '  Q .sh-sc-h { margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px; }',
-      '  Q .sh-sc-h b { font:600 calc(16px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
-      '  Q .sh-sc-f { font:500 calc(13px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute); }',
-      '  Q .sh-sc-seg { display:inline-flex;margin-top:12px;border:' + edge + ';border-radius:var(--shape-r-ctl,8px);overflow:hidden; }',
-      '  Q .sh-sc-seg button { min-height:36px;padding:6px 10px;border:0;border-left:' + edge + ';background:none;color:var(--paper-ink-soft,var(--paper-ink));font:500 calc(13px * var(--ts)) var(--paper-ui-font);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out); }',
-      '  Q .sh-sc-seg button:first-child { border-left:0; }',
-      '  Q .sh-sc-seg button:hover { background:var(--paper-under); }',
-      '  Q .sh-sc-seg button[aria-pressed="true"] { background:color-mix(in srgb,var(--paper-accent) 12%,transparent);color:var(--paper-accent);font-weight:600; }',
-      '  Q .sh-sc-seg button:focus-visible { outline:2px solid var(--paper-accent);outline-offset:-2px; }',
-      '  Q .sh-sc-go { display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px; }',
-      '  Q .sh-sc-roll { min-height:40px;padding:8px 20px;border-radius:var(--shape-r-ctl,8px); }',
-      '  Q .sh-sc-roll[aria-disabled="true"] { opacity:.6;cursor:default; }',
-      '  Q .sh-sc-roll:focus-visible { outline:2px solid var(--paper-accent);outline-offset:2px; }',
-      '  Q .sh-sc-note { margin:0;font-size:calc(13px * var(--ts));color:var(--paper-mute); }',
-      '  Q .sh-sc-note.is-res { font-weight:600;color:var(--paper-ink); }',
-      '  Q .sh-sc-note.is-err { color:var(--paper-warn,var(--paper-neg)); }',
-      '  Q .sh-sc hr { border:0;border-top:var(--shape-rule,1px) solid ' + hair + ';margin:12px 0 0; }',
-      '  Q .sh-sc-body > p { margin:8px 0 0; }',
-      '  Q .sh-sc-body > p:first-child { margin-top:6px; }',
-      '  Q .sh-sc-body b { font-weight:600;color:var(--paper-ink); }',
-      '  Q .sh-sc-src { display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:10px 0 0;font-size:calc(13.5px * var(--ts)); }',
-      '  Q .sh-sc-src dt { color:var(--paper-mute); }',
-      '  Q .sh-sc-src dd { margin:0;color:var(--paper-ink-soft,var(--paper-ink)); }',
-      '  Q .sh-dk { display:block;' + cap + 'letter-spacing:.06em; }',
-      '  Q .sh-dbig { display:block;font:700 calc(30px * var(--ts))/1.1 var(--paper-num-font);letter-spacing:-.02em;color:var(--paper-ink);overflow-wrap:anywhere; }',
-      '  Q .sh-dbig small { font-size:.5em;font-weight:500;letter-spacing:0;color:var(--paper-ink-soft); }',
-      '  Q .sh-dbig .sh-neg { color:var(--paper-neg); }',
-      '  Q .sh-dsub { display:block;font:400 calc(12.5px * var(--ts))/1.35 var(--paper-ui-font);color:var(--paper-mute); }',
-      '  Q .sh-dboxes { display:grid;gap:12px;grid-template-columns:auto minmax(280px,1fr);grid-template-areas:"chars stam" "combat stam";align-items:stretch; }',
-      '  Q .sh-dchars { grid-area:chars;display:grid;grid-template-columns:repeat(5,minmax(64px,88px));gap:8px; }',
-      '  Q .sh-dcombat { grid-area:combat;display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px; }',
-      '  Q .sh-dcombat .sh-dk { font-size:calc(10.5px * var(--ts));letter-spacing:.03em; }',
-      '  Q .sh-dcombat .sh-dbig { font-size:calc(24px * var(--ts)); }',
-      '  Q .sh-dcombat .sh-dwords .sh-dbig { font-size:calc(14px * var(--ts));letter-spacing:0; }',
-      '  Q .sh-dstam { grid-area:stam;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-content:start;align-items:start;padding:10px 12px;text-align:left; }',
-      '  Q .sh-dstam-n .sh-dbig { font-size:calc(34px * var(--ts)); }',
-      '  Q .sh-drec { text-align:right; }',
-      '  Q .sh-drec .sh-dbig { font-size:calc(24px * var(--ts)); }',
-      '  Q .sh-ddots { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:4px; }',
-      '  Q .sh-ddots i { width:8px;height:8px;border-radius:50%;background:var(--paper-ink-soft); }',
-      '  Q .sh-ddots i.off { background:none;box-shadow:inset 0 0 0 1.5px var(--paper-edge); }',
-      '  Q .sh-dstam-b { grid-column:1 / -1;display:block; }',
-      '  Q .sh-dstam .sh-bar,Q .sh-dpin .sh-bar { display:block;height:8px;border-radius:999px;margin:6px 0 0;background:var(--paper-under);overflow:visible; }',
-      '  Q .sh-dstam .sh-bar span,Q .sh-dpin .sh-bar span { border-radius:999px; }',
-      '  Q .sh-dstam .sh-bar .t,Q .sh-dpin .sh-bar .t { border-radius:0 999px 999px 0; }',
-      '  Q .sh-dstam .sh-bar .w,Q .sh-dpin .sh-bar .w { top:-3px;bottom:-3px;width:2px;border-radius:1px; }',
-      '  Q .sh-tmp { font-weight:600;color:var(--paper-accent); }',
-      '  Q .sh-tmp[hidden] { display:none; }',
-      '  Q .sh-dsubs { display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-top:6px; }',
       // The left column beside one tabbed area.
       '  Q .sh-dgrid { display:block; }',
       '  Q .sh-drail { display:none; }',
       '  Q .sh-dmain { display:block;min-width:0; }',
-      '  Q .sh-dunder { display:flex;flex-wrap:wrap;gap:12px; }',
-      '  Q .sh-dunder .sh-dbox { padding:10px 12px;text-align:left;align-content:start; }',
-      '  Q .sh-dunder .sh-dbig { font-size:calc(26px * var(--ts)); }',
-      '  Q .sh-dres { flex:0 1 124px; }',
-      '  Q .sh-dsurge { flex:0 1 136px; }',
-      '  Q .sh-dpot { flex:0 1 216px; }',
-      '  Q .sh-ddmg { flex:1 1 190px; }',
-      '  Q .sh-dcond { flex:.8 1 150px; }',
-      '  Q .sh-dpotv { display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 14px;margin-top:2px; }',
-      '  Q .sh-dpotv b { font:700 calc(20px * var(--ts))/1.2 var(--paper-num-font);color:var(--paper-ink); }',
-      '  Q .sh-dpotv span { grid-row:2;font:400 calc(12.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute); }',
-      '  Q .sh-dkv { display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:2px 0 0;font:400 calc(13.5px * var(--ts)) var(--paper-ui-font); }',
-      '  Q .sh-dkv dt { color:var(--paper-mute); }',
-      '  Q .sh-dkv dd { margin:0;font-weight:600;color:var(--paper-ink);overflow-wrap:anywhere; }',
-      '  Q .sh-dval { display:block;margin-top:2px;font:600 calc(16px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
       '  Q .sh-dcard { padding:14px 16px;' + box + '}',
       '  Q .sh-dh { display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;padding-bottom:8px;border-bottom:var(--shape-rule,1px) solid ' + hair + ';font:600 calc(16px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
       '  Q .sh-dh small { font:400 calc(12.5px * var(--ts)) var(--paper-ui-font);color:var(--paper-mute);text-align:right; }',
@@ -9542,6 +10212,7 @@
       '  Q .sh-dfilt button:hover { color:var(--paper-ink);text-decoration:underline; }',
       '  Q .sh-dfilt button[aria-pressed="true"] { font-weight:600;color:var(--paper-accent);text-decoration:underline;text-decoration-thickness:2px; }',
       '  Q .sh-dfilt small { display:inline-block;margin-left:4px;font-size:calc(12px * var(--ts));font-weight:400;color:var(--paper-mute); }',
+      '  Q .sh-dfilt .sh-dafford[hidden] { display:none; }',
       '  Q .sh-dfilt .sh-dafford { display:inline-flex;align-items:center;gap:8px;margin-left:auto;color:var(--paper-ink);text-decoration:none !important; }',
       '  Q .sh-dsw { position:relative;flex:none;width:30px;height:18px;border-radius:999px;background:var(--paper-mute);transition:background-color var(--dur-micro) var(--ease-out); }',
       '  Q .sh-dsw::after { content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .3);transition:transform var(--dur-micro) var(--ease-out); }',
@@ -9576,7 +10247,7 @@
       // Costs more than the hero has: still readable, plainly second.
       '  Q .sh-dai.is-short :is(.sh-dan,.sh-dadm) { font-weight:500;color:var(--paper-ink-soft); }',
       '  Q .sh-dai.is-short :is(.sh-dad,.sh-dat,.sh-dac) { color:var(--paper-mute); }',
-      '  Q .sh-dabs[data-dafford] .sh-dag:not(.is-all) .sh-dai.is-short { display:none; }',
+      '  Q .sh-dabs[data-dafford] .sh-dag:not(.is-all) .sh-dai.is-short:not(.is-open) { display:none; }',
       '  Q .sh-dcut { display:none;margin:0;padding:10px 8px;border-bottom:var(--shape-rule,1px) solid ' + hair + ';font:400 calc(13px * var(--ts))/1.7 var(--paper-ui-font);color:var(--paper-ink-soft); }',
       '  Q .sh-dabs[data-dafford] .sh-dcut { display:block; }',
       '  Q .sh-dcut-lead { margin-right:10px;font-weight:600; }',
@@ -9622,20 +10293,6 @@
       '  Q .sh-dkitw { margin:0 0 8px; }',
       '  Q .sh-dkitw .sh-dplain { margin:0 0 8px;font-size:calc(13.5px * var(--ts));line-height:1.5; }',
       '  Q .sh-dkitw .sh-empty { margin:0 0 8px; }',
-      // The pinned strip: Stamina and the resource stay in view once the boxes scroll off.
-      '  Q .sh-dpin { position:sticky;top:var(--sh-stick,0px);z-index:4;height:0;margin-bottom:-18px; }',
-      '  Q .sh-dpin-in { display:flex;align-items:center;gap:20px;height:var(--sh-pin-h,52px);margin:0 -12px;padding:0 12px;background:var(--paper);border:' + edge + ';border-top:0;border-radius:0 0 var(--shape-r-panel,12px) var(--shape-r-panel,12px);box-shadow:var(--elev-hover,none);font-family:var(--paper-ui-font);' +
-        'opacity:0;transform:translateY(-100%);pointer-events:none;transition:transform var(--dur-micro) var(--ease-in),opacity var(--dur-micro) var(--ease-in); }',
-      '  Q .sh-sheet.is-pinned .sh-dpin-in { opacity:1;transform:none;transition:transform var(--dur-standard,200ms) var(--ease-out),opacity var(--dur-standard,200ms) var(--ease-out); }',
-      '  Q .sh-dpin-port { width:34px;height:34px;flex:none;overflow:hidden;border-radius:var(--shape-r-ctl,8px);border:' + edge + '; }',
-      '  Q .sh-dpin-port img { display:block;width:100%;height:100%;object-fit:cover; }',
-      '  Q .sh-dpin-who { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 calc(15px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
-      '  Q .sh-dpin-st { display:flex;align-items:center;gap:10px; }',
-      '  Q .sh-dpin-st .sh-bar { width:140px;margin:0; }',
-      '  Q .sh-dpin-v { white-space:nowrap;font:700 calc(15px * var(--ts)) var(--paper-ui-font);color:var(--paper-ink); }',
-      '  Q .sh-dpin-v small { font-size:calc(12.5px * var(--ts));font-weight:500;color:var(--paper-ink-soft); }',
-      '  Q .sh-dpin .sh-dk { display:inline;margin-right:6px; }',
-      '  Q .sh-dpin-rec { margin-left:auto; }',
       '  Q .sh-dfoot { display:inline; }',
       '}',
       '@container shdash (min-width:1100px) {',
@@ -10506,6 +11163,12 @@
     if (pending) inst.init(el, {}, true);
   }
 
+  // A new ancestry, kit or trait changes what the book gives a hero made only
+  // in Chronicle, so the sheet is read and worked out again.
+  function rebook(inst, el, data) {
+    if (!foundryLinked(data) && el._csLive && !el._csLoading) inst.init(el, {}, true);
+  }
+
   // What the sheet fetched for itself beside its mount: the layers, the
   // choice-rule lines and, for a mount without the hero's fields, the hero.
   // These can change while the mount reads the same.
@@ -10523,6 +11186,8 @@
     if (inst._panelBody && inst._panelBody.isConnected) return true;
     // An open stat card, or a roll on its way, waits too: a redraw would drop it.
     if (inst._sc && inst._sc.card && inst._sc.card.isConnected) return true;
+    if (inst._cd || inst._condLeft) return true;
+    for (var k in useStates) if (useStates[k].busy) return true;
     return [].some.call(el.querySelectorAll('[data-cs-ed-host],[data-cs-pick-fold]'), function (n) { return !!n.firstChild; });
   }
 
@@ -10666,6 +11331,7 @@
           // a refresh keeps the drawer as the Director left it.
           var st = !data.tf ? null : refresh ? self._tf : tfFromAddress(data, typeof location !== 'undefined' ? location.search : '');
           if (st) { self._tf = st; data.tfState = st; }
+          fillFromBook(data);
           var draw = function () { mountSheet(self, el, withLayers(data, got[2].lv.layers, st ? tfPreview(data, st) : null), refresh); };
           if (!refresh) { draw(); return; }
           drawWhenFree(self, el, function () { detachListeners(self, el); draw(); });
@@ -10734,6 +11400,7 @@
   // (no CommonJS `module`), so the widget's runtime behavior is unchanged.
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
+      fillFromBook: fillFromBook, bookFigure: bookFigure, classAbilities: classAbilities, grantedAbilities: grantedAbilities, useBarHtml: useBarHtml, useInner: useInner, condIds: condIds, condPut: condPut, condStuck: condStuck, condCardHtml: condCardHtml, COND_OPTIONS: COND_OPTIONS,
       setRefRenderer: function (r) { refRenderer = r; }, dashAbRow: dashAbRow, abilityRulesHtml: abilityRulesHtml, showPicture: showPicture,
       statCardHtml: statCardHtml, statSources: statSources, saveSources: saveSources, saveText: saveText, saveRollText: saveRollText, formulaText: formulaText, canRollStats: canRollStats,
       loadAbilityDefs: loadAbilityDefs, setAbilityDefs: function (arr) { abilityDefs = arr ? indexAbilities(arr) : null; }, abilitiesShort: abilitiesShort, fillFromPackage: fillFromPackage, abilityKey: abilityKey, parseAbilities: parseAbilities,

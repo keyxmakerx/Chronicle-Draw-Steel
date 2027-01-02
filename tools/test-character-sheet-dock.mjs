@@ -128,7 +128,7 @@ test('a kept view never reopens the host\'s tab: the host does that after dockin
 test('every redraw and destroy closes the dock before replacing the drawing, and a redraw docks again in the same task', () => {
   const mp = SRC.slice(SRC.indexOf('function mountPaper('), SRC.indexOf('function mountSheet('));
   assert.ok(mp.indexOf('syncDock(el, false)') < mp.indexOf('el.innerHTML = paperSheetHtml(data)'));
-  assert.match(mp, /syncDock\(el, dashWide\(el\)\);\s*\}\s*$/);
+  assert.match(mp, /syncDock\(el, dashWide\(el\)\);\s*if \(focus\) giveFocus\(el, focus\);\s*\}\s*$/);
   const ms = SRC.slice(SRC.indexOf('function mountSheet('), SRC.indexOf('// ── API fetch fallback'));
   assert.ok(ms.indexOf('syncDock(el, false)') < ms.indexOf("el.innerHTML = ''"));
   const ds = SRC.slice(SRC.indexOf('    destroy: function (el) {'), SRC.indexOf('if (Chronicle) registerBoxes();'));
