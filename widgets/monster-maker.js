@@ -189,6 +189,45 @@ var DrawSteelMonsterMaker = (function () {
     return true;
   }
 
+  // sourceIs names the book entry this page was copied from. A page that names
+  // none is left without the field, and one that did has it emptied, because a
+  // save keeps what it isn't told about.
+  function sourceIs(st, slug) {
+    var k = SB().SOURCE_KEY;
+    if (slug || k in st.base) st.base[k] = slug;
+  }
+
+  // wholeFrom puts a whole monster, `m`, on the creature as it is written: its
+  // damage, and the figures that differ from the formula. `book` is the book
+  // entry's fields, when it is one or was copied from one. The page then names
+  // that entry, so its marks and Compare with the book speak of the right one.
+  // A new level, organization or role hands the book's figures to the formula.
+  function wholeFrom(st, m, refs, book) {
+    var S = SB(),
+      ED = DrawSteelCreatureEditor,
+      q = p(m),
+      was = S.normalize(q).abilities,
+      from = ED.newState('', q, refs, book);
+    ED.startFrom(st, '', q, null);
+    ['ev', 'stamina', 'winded', 'free_strike'].forEach(function (x) {
+      if (!from.own[x]) return;
+      st.c[x] = from.c[x];
+      st.own[x] = true;
+    });
+    st.fromBook = from.fromBook;
+    sourceIs(st, m.own ? S.bookSource(q) : m.slug);
+    st.c.abilities.forEach(function (a, i) {
+      if (!was[i] || was[i].name !== a.name) return;
+      asPrinted(a, was[i]);
+      // A few are printed with a roll their highest characteristic doesn't give.
+      if (was[i].power_roll && was[i].power_roll !== a.power_roll) {
+        a.power_roll = was[i].power_roll;
+        a.auto_roll = false;
+      }
+    });
+    return ED.derive(st);
+  }
+
   // ownWords gives a campaign's ability back what its page says: its damage as
   // written, its Malice, and any part the book's abilities don't have. Only the
   // kind and order it was given here stay, and the roll follows this creature.
@@ -411,11 +450,18 @@ var DrawSteelMonsterMaker = (function () {
         return n.textContent;
       });
     }
+    // bookOf is the book entry with this slug: its fields, or null. The list
+    // may not be read yet, and then the page's own entry is the one known.
+    function bookOf(slug) {
+      var m = slug && mons && S.findBySlug(mons, slug);
+      return m ? p(m) : slug && slug === S.bookSource((o.entity || {}).fields_data) ? o.book || null : null;
+    }
     function full() {
-      return JSON.stringify({ name: st.name, c: st.c, own: st.own, fb: st.fromBook, sp: st.spread, org: st.origin, ai: st.aiName });
+      return JSON.stringify({ src: S.bookSource(st.base), name: st.name, c: st.c, own: st.own, fb: st.fromBook, sp: st.spread, org: st.origin, ai: st.aiName });
     }
     function put(j) {
       var o = JSON.parse(j);
+      sourceIs(st, o.src);
       st.name = o.name;
       st.c = o.c;
       st.own = o.own;
@@ -603,7 +649,7 @@ var DrawSteelMonsterMaker = (function () {
         (PH.matches ? 'press' : 'click') +
         ' any word or number</span></span></div>' +
         leftHtml() +
-        S.html(o.title || st.name, c, { ref: ref, refs: refs, book: o.book, picture: o.picture ? o.picture() : null, roll: true, key: true });
+        S.html(o.title || st.name, c, { ref: ref, refs: refs, book: bookOf(S.bookSource(st.base)), picture: o.picture ? o.picture() : null, roll: true, key: true });
       if (was)
         $$('.sbx-v,.sbx-ev', panel).forEach(function (n, i) {
           if (n.textContent !== was[i]) n.classList.add('mk-count');
@@ -1663,7 +1709,7 @@ var DrawSteelMonsterMaker = (function () {
       note = '';
     function vis(h) {
       // Half, but never so low that a small phone shows no rows.
-      return h === 'rest' ? 52 : h === 'half' ? Math.max(Math.round(innerHeight * 0.5), Math.min(400, innerHeight - 200)) : innerHeight - 56;
+      return h === 'rest' ? 52 : h === 'half' ? Math.max(Math.round(innerHeight * 0.55), Math.min(400, innerHeight - 200)) : innerHeight - 56;
     }
     function room(px) {
       dock.style.maxHeight = PH.matches ? px + 'px' : '';
@@ -1900,7 +1946,7 @@ var DrawSteelMonsterMaker = (function () {
             var w = cap(),
               pg = e.page || {},
               was = full(),
-              nu = ED.newState(pg.name || st.name, pg.fields_data || {}, refs, o.book);
+              nu = ED.newState(pg.name || st.name, pg.fields_data || {}, refs, bookOf(S.bookSource(pg.fields_data)));
             ['name', 'c', 'own', 'fromBook', 'spread', 'origin', 'aiName', 'base'].forEach(function (k) {
               st[k] = nu[k];
             });
@@ -2268,24 +2314,7 @@ var DrawSteelMonsterMaker = (function () {
         who = m.name;
       commit(
         function () {
-          // At its own level the whole monster is as printed, so there is
-          // nothing to check until the level or organization changes.
-          var was = S.normalize(p(m)).abilities;
-          ED.startFrom(st, '', p(m), null);
-          // A campaign's own figures come too, where its Director set them.
-          if (m.own) {
-            var src0 = ED.newState('', p(m), refs);
-            ['ev', 'stamina', 'winded', 'free_strike'].forEach(function (x) {
-              if (src0.own[x]) {
-                st.c[x] = src0.c[x];
-                st.own[x] = true;
-              }
-            });
-          }
-          st.c.abilities.forEach(function (a, i) {
-            if (was[i] && was[i].name === a.name) asPrinted(a, was[i]);
-          });
-          ED.derive(st);
+          wholeFrom(st, m, refs, bookOf(m.own ? S.bookSource(p(m)) : m.slug));
         },
         'Everything ' + who + ' has is here now, under your own name.'
       );
@@ -3579,6 +3608,7 @@ var DrawSteelMonsterMaker = (function () {
     samePrint: samePrint,
     asPrinted: asPrinted,
     ownWords: ownWords,
+    wholeFrom: wholeFrom,
     keptWords: keptWords,
     MINION_NOTE: MINION_NOTE,
     CSS: CSS

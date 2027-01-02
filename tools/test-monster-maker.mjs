@@ -165,6 +165,30 @@ test('a save carries the time of the page it was compared with, and what Foundry
   assert.equal(sent[0].fields_data.stamina_current, 12);
 });
 
+test('a field the editor never shows is not put back to what it was', async () => {
+  // Another Director wrote a note, and gave the page a token, after this editor opened it.
+  const sent = server(page({ gm_notes: 'The widow lied.' }, 't2'));
+  await save(page({ gm_notes: 'Ask the widow.' }), (c) => { c.stability = 4; });
+  assert.equal(sent[0].fields_data.gm_notes, 'The widow lied.');
+  assert.equal(sent[0].fields_data.stability, 4);
+  // Nor by saving over the change they were asked about.
+  const was = page({ gm_notes: 'Ask the widow.' }), st = ED.newState(was.name, was.fields_data, REFS);
+  const over = server(page({ gm_notes: 'The widow lied.', speed: 7 }, 't2'));
+  await ED.save(st, { campaignId: 'c', entityId: 'e1', read: opened(was), opened: opened(page({ gm_notes: 'The widow lied.', speed: 7 })) });
+  assert.equal(over[0].fields_data.speed, 5);
+  assert.equal(over[0].fields_data.gm_notes, 'The widow lied.');
+});
+
+test('taking someone else’s page keeps the token they gave it', () => {
+  const A = '6f1c2b3a-0000-4000-8000-000000000001', B = '6f1c2b3a-0000-4000-8000-000000000002', C = '6f1c2b3a-0000-4000-8000-000000000003';
+  const mine = ED.newPics(page({ token_image: A }));
+  assert.equal(ED.picFields({ token_image: B }, mine).token_image, B, 'an untouched token is not written');
+  mine.token = C;
+  assert.equal(ED.picFields({ token_image: B }, mine).token_image, C, 'a new one is');
+  mine.token = '';
+  assert.equal(ED.picFields({ token_image: B }, mine).token_image, '', 'and so is taking it off');
+});
+
 test('a save that lands in between is read and compared again', async () => {
   // Refused once because Foundry wrote Stamina: compared again, then saved.
   let sent = server((n) => page(n ? { stamina_current: 30 } : {}, n ? 't3' : 't2'), [409]);
@@ -292,4 +316,73 @@ test('the campaign’s list reads every page of every kind that carries a stat b
     cut = 1;
     assert.equal((await ED.campaignRows('c')).unloaded, 30, 'pages not read are counted');
   } finally { delete globalThis.Chronicle; }
+});
+
+// ── Starting from a whole monster ──────────────────────────────────────────
+
+const whole = (m, book, st) => M.wholeFrom(st || ED.newState('Mine', null, REFS), m, REFS, book === undefined ? m.properties : book);
+const figures = (c) => [c.ev, c.stamina, c.winded, c.free_strike];
+
+test('starting from any of the book’s monsters keeps everything as it is printed', () => {
+  assert.equal(BOOK.length, 394);
+  let apart = 0;
+  for (const m of BOOK) {
+    const st = whole(m), printed = S.normalize(m.properties), out = ED.toSave(st).fields;
+    assert.deepEqual([st.c.ev, st.c.stamina, st.c.free_strike], [printed.ev, printed.stamina, printed.free_strike], m.slug);
+    assert.deepEqual(S.bookDiffs(out, m.properties), [], m.slug);
+    assert.equal(out.book_source, m.slug);
+    // The same again once it is saved and opened.
+    assert.deepEqual(S.bookDiffs(ED.toSave(ED.newState('Mine', out, REFS, m.properties)).fields, m.properties), [], m.slug + ' reopened');
+    for (const k of ['ev', 'stamina', 'free_strike']) {
+      if (!st.own[k]) continue;
+      assert.ok(st.fromBook[k], m.slug + ' ' + k + ' is the book’s, not the Director’s');
+      if (st.pr[k].value !== null) apart++;
+    }
+  }
+  assert.ok(apart > 100, 'the book and the formula differ often enough to matter: ' + apart);
+});
+
+test('the book’s figures say so, and give way to a new level, organization or role', () => {
+  const m = BOOK.find((x) => x.slug === 'dwarf-launcher'), at = () => whole(m);
+  const printed = figures(at().c);
+  assert.deepEqual(printed.slice(0, 2), [8, 39]);
+  assert.match(S.html('Mine', at().c, { refs: REFS, book: m.properties, key: true }), /Stamina is the Monsters book’s \(the published formula gives 20\)/);
+  assert.match(ED.editorHtml(at(), {}), /From the Monsters book \(the formula gives 20\)/);
+  for (const [k, v] of [['level', 5], ['organization', 'elite'], ['role', 'brute']]) {
+    const st = at(), fresh = ED.newState('F', { level: st.c.level, organization: st.c.organization, role: st.c.role, [k]: v }, REFS);
+    st.c[k] = v;
+    ED.derive(st);
+    assert.deepEqual([st.c.ev, st.c.stamina, st.c.winded, S.freeStrikeNumber(st.c.free_strike)], [fresh.c.ev, fresh.c.stamina, fresh.c.winded, S.freeStrikeNumber(fresh.c.free_strike)], k);
+  }
+  const same = at();
+  same.c.speed = 9;
+  ED.derive(same);
+  assert.deepEqual(figures(same.c), printed, 'another change leaves them');
+  const asked = at();
+  ED.useFormula(asked, 'stamina');
+  assert.deepEqual([asked.c.stamina, asked.c.winded, asked.c.ev], [20, 10, 8], 'the formula is used only where it was asked for');
+  const typed = at();
+  ED.setFigure(typed, 'stamina', '50');
+  typed.c.level = 5;
+  ED.derive(typed);
+  assert.equal(typed.c.stamina, 50, 'a number the Director typed stays at any level');
+});
+
+test('a figure no formula covers stays the book’s at a new level', () => {
+  // The book prints no swarm of its own organization, so one is made here.
+  const m = { slug: 'x', properties: { ...BOOK[0].properties, organization: 'swarm', ev: 7, stamina: 41, winded: 20 } }, st = whole(m), was = figures(st.c);
+  st.c.level += 1;
+  ED.derive(st);
+  assert.deepEqual(figures(st.c), was);
+});
+
+test('the page names the entry its stat block came from, and no other', () => {
+  const m = BOOK[0], page = { ...OWN, book_source: BOOK[5].slug };
+  assert.equal(whole(m, undefined, ED.newState('P', page, REFS)).base.book_source, m.slug);
+  const own = { own: true, slug: 'page-1', name: 'Grief Hound', properties: OWN };
+  assert.equal(whole(own, null, ED.newState('P', page, REFS)).base.book_source, '', 'the old entry is cleared, since a save keeps what it isn’t told about');
+  assert.ok(!('book_source' in whole(own, null).base));
+  const kept = whole(own, null);
+  assert.deepEqual(figures(kept.c), [21, 133, 66, '9 damage']);
+  assert.deepEqual(kept.fromBook.ev, undefined, 'a campaign’s own figures are not the book’s');
 });

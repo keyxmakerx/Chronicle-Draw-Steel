@@ -1014,6 +1014,14 @@ var DrawSteelStatblock = (function () {
     return v;
   }
 
+  // sameItem compares a page's item with the book's. What the editor adds to
+  // one is no difference: its marks for what follows the formula, and the power
+  // roll it fills in where the book's entry has none.
+  function sameItem(a, b) {
+    function bare(x) { var y = canon(x); delete y.auto_damage; delete y.auto_roll; if (!b.power_roll) delete y.power_roll; return JSON.stringify(y); }
+    return bare(a) === bare(b);
+  }
+
   function itemText(a) {
     var bits = [];
     if (a.type && KIND[a.type]) bits.push(KIND[a.type]);
@@ -1037,7 +1045,7 @@ var DrawSteelStatblock = (function () {
       var mine = p[l[0]] || [], theirs = b[l[0]] || [], n = Math.max(mine.length, theirs.length);
       for (var i = 0; i < n; i++) {
         var a = mine[i], c = theirs[i];
-        if (a && c && JSON.stringify(canon(a)) === JSON.stringify(canon(c))) continue;
+        if (a && c && sameItem(a, c)) continue;
         out.push({ id: l[0] + ':' + i, label: l[1] + ' ' + (i + 1), mine: a ? itemText(a) : null, book: c ? itemText(c) : null, list: l[0], i: i });
       }
     });
@@ -2538,7 +2546,7 @@ function StatblockPanel(el, config) {
   this.fold = null;
   this.publishOpen = false;
   this.fvtt = { sendBack: null, gm: {}, saving: false, error: '', match: { data: null, saving: false, error: '', search: null } };
-  this.cmp = { open: false, book: null, missing: false, error: false, loading: false, saving: false, msg: '', msgKind: '', undo: null };
+  this.cmp = null;
   // tab is the form on show: '' for the first form, else a form id.
   this.forms = { list: [], shown: [], current: '', loaded: false, error: false, saving: false, tab: '', msg: '', msgKind: '' };
   // vr is what this page is to variants: a recipe, a variant, an original.
@@ -2776,12 +2784,20 @@ StatblockPanel.prototype.arrive = function () {
   } catch (e) { done(); }
 };
 
+// source is the comparison with the book entry this page names. It starts
+// afresh when the page names another, as starting from a book monster makes it.
+StatblockPanel.prototype.source = function () {
+  var slug = DrawSteelStatblock.bookSource(this.fields());
+  if (!this.cmp || this.cmp.slug !== slug) this.cmp = { slug: slug, open: false, book: null, missing: false, error: false, loading: false, saving: false, msg: '', msgKind: '', undo: null };
+  return this.cmp;
+};
+
 // sourceHtml is the director's banner on a page copied from the book, with
 // the comparison folded open under it. Players never see either.
 StatblockPanel.prototype.sourceHtml = function () {
   var S = DrawSteelStatblock, f = this.fields();
   if (!this.isGM || !S.bookSource(f)) return '';
-  var c = this.cmp, group = c.book && c.book.properties && c.book.properties.group;
+  var c = this.source(), group = c.book && c.book.properties && c.book.properties.group;
   return '<div class="sbx-src"><span class="sbx-src-t">Copied from the <b>Draw Steel book</b>' + (group ? ' (' + S.esc(group) + ')' : '') + '. Changes you make stay on this page.</span>' +
     '<button type="button" class="btn-secondary btn-sm" data-sbx-act="compare" aria-expanded="' + c.open + '" aria-controls="sbx-cmp-' + S.esc(this.eid) + '">Compare with the book</button></div>' +
     '<div class="sbx-cmp" id="sbx-cmp-' + S.esc(this.eid) + '"' + (c.open ? '' : ' hidden') + '>' + (c.open ? S.compareHtml(f, c) : '') + '</div>';
@@ -2790,14 +2806,14 @@ StatblockPanel.prototype.sourceHtml = function () {
 // bookProps are the book entry's fields for a page copied from it, once read:
 // the marks and the editor tell the book's figures from the director's.
 StatblockPanel.prototype.bookProps = function () {
-  var c = this.cmp;
+  var c = this.source();
   return (this.isGM && c && c.book && c.book.properties) || null;
 };
 
 // loadBook reads the book entry once, quietly, for a page copied from the
 // book, so its stat block can say which figures are the book's.
 StatblockPanel.prototype.loadBook = function () {
-  var self = this, S = DrawSteelStatblock, c = this.cmp;
+  var self = this, S = DrawSteelStatblock, c = this.source();
   var slug = S.bookSource(this.fields());
   if (!this.isGM || !slug || c.book || c.missing || c.loading || c.tried) return;
   c.tried = true;
@@ -2811,7 +2827,7 @@ StatblockPanel.prototype.loadBook = function () {
 // The book is the package's monsters.json, read once per page when the
 // director first opens the comparison.
 StatblockPanel.prototype.toggleCompare = function () {
-  var self = this, S = DrawSteelStatblock, c = this.cmp;
+  var self = this, S = DrawSteelStatblock, c = this.source();
   c.open = !c.open;
   if (!c.open) { c.msg = ''; c.undo = null; this.render(); this.focus('[data-sbx-act="compare"]'); return; }
   if (c.book || c.missing) { this.render(); this.focus('.sbx-cmp-h h4'); return; }
@@ -2857,7 +2873,7 @@ StatblockPanel.prototype.saveFields = function (patch) {
 // take applies the book's value for one difference (n), all of them ('all'),
 // or puts back what the last take replaced ('undo').
 StatblockPanel.prototype.take = function (what) {
-  var self = this, S = DrawSteelStatblock, c = this.cmp, f = this.fields(), patch, prev, said;
+  var self = this, S = DrawSteelStatblock, c = this.source(), f = this.fields(), patch, prev, said;
   if (c.saving || !c.book) return;
   if (what === 'undo') {
     if (!c.undo) return;
