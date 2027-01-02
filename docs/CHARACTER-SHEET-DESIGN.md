@@ -30,6 +30,10 @@ is linked, so the sheet shows most of them and changes only what is listed below
 - A save sends new totals, never "add 2". Banking Victories here and taking a respite
   in Foundry can then not count the same victories twice.
 - Saves of the vitals run one at a time, in order, so the last change lands last.
+- Damage, Heal, a spent Recovery, plus and minus, and Undo are changes, not totals:
+  just before saving, `change` reads the hero again and works the new total out from
+  that, so what the Director or Foundry did meanwhile stays. A typed number is exact
+  and is sent as typed. A press after a lost answer isn't made twice.
 - A test rolled from the sheet goes to the Table's log and changes nothing on the hero.
 
 ## Two layouts

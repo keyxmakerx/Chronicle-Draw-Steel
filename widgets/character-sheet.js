@@ -299,6 +299,21 @@
     }).then(function (r) { if (!r.ok) throw new Error('save ' + r.status); });
   }
 
+  // readFields asks Chronicle for the hero's fields as they stand now.
+  function readFields(data) {
+    if (!data.campaignId || !data.entityId || !Chronicle || typeof Chronicle.apiFetch !== 'function') {
+      return Promise.reject(new Error('no save'));
+    }
+    return Chronicle.apiFetch('/campaigns/' + encodeURIComponent(data.campaignId) +
+      '/entities/' + encodeURIComponent(data.entityId) + '/fields').then(function (r) {
+      if (!r.ok) throw new Error('save ' + r.status);
+      return r.json();
+    }).then(function (b) {
+      if (!b || !b.fields_data || typeof b.fields_data !== 'object') throw new Error('no fields');
+      return b.fields_data;
+    });
+  }
+
   // ── primitive helpers ──────────────────────────────────────────────
 
   function esc(s) {
@@ -3754,6 +3769,45 @@
     if (lim.min != null && n < lim.min) n = lim.min;
     if (lim.max != null && n > lim.max) n = lim.max;
     return n;
+  }
+  // A plus or minus (by), or a typed number (to), as the number it makes of
+  // the hero in data.
+  function vtMoved(data, mv) {
+    return vtClamp(mv.to != null ? mv.to : num(data, VT[mv.k].field, 0) + mv.by, vtLimits(data, mv.k));
+  }
+  // vtHit is a hit (sign -1) or healing of n on the hero in data: the fields
+  // it changes and what to say. A hit uses up temporary Stamina first. typed
+  // is an amount entered in the temporary box and not saved yet, step a plus
+  // or minus still waiting to save; null for neither.
+  function vtHit(data, sign, n, typed, step) {
+    var was = num(data, 'stamina_current', 0), from = step ? vtMoved(data, step) : was, lim = vtLimits(data, 'stamina');
+    var had = typed == null ? tempOf(data) : typed, used = sign < 0 ? Math.min(had, n) : 0, left = had - used;
+    var to = vtClamp(from + sign * (n - used), lim), patch = {};
+    if (left !== tempOf(data)) patch.stamina_temporary = left;
+    if (to !== was) patch.stamina_current = to;
+    if (!Object.keys(patch).length) {
+      return { none: sign < 0 && to === lim.min ? 'Stamina can\u2019t go lower.' : sign > 0 && to === lim.max ? 'Stamina is already full.' : 'Stamina is still ' + vtShown('stamina', to) + '.' };
+    }
+    return { patch: patch, done: (sign < 0 ? 'Took ' + n + ' damage' + (used ? ', ' + used + ' of it temporary' : '') + '. ' : 'Healed ' + n + '. ') +
+      'Stamina is ' + vtShown('stamina', to) + (left ? ', plus ' + left + ' temporary' : '') + '.' };
+  }
+  function vtSpend(data, step) {
+    var rec = step ? vtMoved(data, step) : num(data, 'recoveries', 0), max = num(data, 'stamina_max', 0);
+    if (rec <= 0 || !(max > 0)) return { none: 'No Recoveries left.' };
+    var to = vtClamp(num(data, 'stamina_current', 0) + Math.floor(max / 3), vtLimits(data, 'stamina'));
+    return { patch: { recoveries: rec - 1, stamina_current: to }, done: 'Spent a Recovery. Stamina is ' + vtShown('stamina', to) + ', ' + (rec - 1) + ' Recoveries left.' };
+  }
+  // vtBack undoes one saved change: what it added or took, off the numbers
+  // as they are now, so anyone else's change since then stays.
+  function vtBack(data, before, after) {
+    var patch = {};
+    Object.keys(after).forEach(function (fk) {
+      var k = Object.keys(VT).filter(function (x) { return VT[x].field === fk; })[0];
+      var now = num(data, fk, 0), n = now + before[fk] - after[fk];
+      n = k ? vtClamp(n, vtLimits(data, k)) : Math.max(0, n);
+      if (n !== now) patch[fk] = n;
+    });
+    return patch;
   }
   // A whole number from what was typed, with a minus sign or an en dash for
   // negatives; null for anything else.
@@ -7977,17 +8031,30 @@
   // The vitals controls (see VT). One set is open at a time, under the number
   // pressed; a press outside, Escape, or the number again puts it away. Each
   // change saves at once, as Progression's do; minus and plus wait for a
-  // short pause so a run of presses is one save.
+  // short pause so a run of presses is one save. Everything but a typed
+  // number is a change to whatever the hero has when it saves, so what the
+  // Director or Foundry did since the page last read is kept.
   function attachVitals(inst, el, data) {
     if (!progCanEdit(data)) return;
-    var vt = inst._vt = { open: null, btn: null, timer: null, busy: false };
+    var vt = inst._vt = { open: null, btn: null, timer: null };
     function pop() { return vt.btn && vt.btn.isConnected ? el.querySelector('[data-cs-vt-pop]') : null; }
     function cur(k) { return num(data, VT[k].field, 0); }
-    // The number last asked for, while its save is on the way, so a quick
-    // second Damage or Spend builds on the first rather than the old number.
-    vt.want = {};
-    function aimTemp() { return vt.want.stamina_temporary != null ? vt.want.stamina_temporary : tempOf(data); }
-    function aim(k) { var fk = VT[k].field; return vt.want[fk] != null ? vt.want[fk] : cur(k); }
+    // Changes still on their way, oldest first. aim is a number with all of
+    // them made, so a quick second press builds on the first.
+    vt.ops = [];
+    function ahead() {
+      var h = { fields: Object.create(data.fields) };
+      vt.ops.forEach(function (op) {
+        var p = op.make(h).patch;
+        if (p) Object.keys(p).forEach(function (fk) { h.fields[fk] = p[fk]; });
+      });
+      return h;
+    }
+    function aimTemp() { return tempOf(ahead()); }
+    function aim(k) { return num(ahead(), VT[k].field, 0); }
+    // A box holding what the sheet put there, not something typed since.
+    function put(box, v) { box.value = v; box.defaultValue = v; }
+    function untouched(box) { return box.value === box.defaultValue; }
     function say(text, err) {
       var m = pop() && pop().querySelector('.sh-vt-msg');
       // A save that fails after the controls closed still says so.
@@ -8000,13 +8067,13 @@
       var p = pop();
       if (!p) return;
       var lim = vtLimits(data, k), inp = p.querySelector('[data-cs-vt-in]');
-      if (inp && document.activeElement !== inp) inp.value = signed(v);
+      if (inp && (document.activeElement !== inp || untouched(inp)) && inp.value !== signed(v)) put(inp, signed(v));
       [].forEach.call(p.querySelectorAll('[data-cs-vt-step]'), function (b) {
         var d = Number(b.getAttribute('data-cs-vt-step'));
         b.disabled = d < 0 ? (lim.min != null && v <= lim.min) : (lim.max != null && v >= lim.max);
       });
       var tb = p.querySelector('[data-cs-vt-tmp]');
-      if (tb && document.activeElement !== tb) tb.value = String(aimTemp());
+      if (tb && (document.activeElement !== tb || untouched(tb))) put(tb, String(aimTemp()));
       var sp = p.querySelector('[data-cs-vt-spend]');
       if (sp) sp.disabled = aim('rec') <= 0;
     }
@@ -8082,136 +8149,173 @@
       [].forEach.call(el.querySelectorAll('[data-vt-dots]'), function (n) {
         [].forEach.call(n.children, function (d, j) { d.className = j < rec ? '' : 'off'; });
       });
+      if (vt.run) showRun();
     }
-    // opts.undo offers to put the numbers back once saved: in the controls'
-    // line when they are open, else in a toast (opts.toast is its text).
-    // done goes into that line as HTML, so callers pass it escaped.
-    function save(patch, k, done, opts) {
-      // Undo goes back to the number this change started from, which is a
-      // change still on its way when presses come quickly, not the saved one.
-      var was = {};
-      Object.keys(patch).forEach(function (fk) { was[fk] = vt.want[fk] != null ? vt.want[fk] : fk === 'stamina_temporary' ? tempOf(data) : f(data, fk, null); });
-      // Saves still on their way, so one that fails can hand its own starting
-      // number to a later change that started from it.
-      vt.flying = vt.flying || [];
-      var me = { patch: patch, was: was };
-      vt.flying.push(me);
-      function land() { var i = vt.flying.indexOf(me); if (i >= 0) vt.flying.splice(i, 1); }
-      vt.busy = true;
-      Object.keys(patch).forEach(function (fk) { vt.want[fk] = patch[fk]; });
+    var VT_READ = ['stamina_current', 'stamina_temporary', 'stamina_max', 'winded', 'heroic_resource_current', 'surges', 'recoveries', 'recoveries_max'];
+    // A field a transformation changes keeps the value the sheet shows.
+    function took(fields) {
+      VT_READ.forEach(function (fk) { if (!Layers.changed(data.layerDiff, fk)) data.fields[fk] = fields[fk]; });
+    }
+    // change saves what make says of the hero: { patch, done, toast }, or
+    // { none } with the reason nothing changes. Unless opts.exact, for a typed
+    // number, the hero is read again first and make works from that. opts.undo
+    // offers to take the change back once saved: in the controls' line when
+    // they are open, else in a toast. done goes into that line as HTML, so
+    // callers pass it escaped.
+    function change(k, make, opts) {
+      opts = opts || {};
+      var op = { make: make }, got, before = {};
+      vt.ops.push(op);
       // The open controls show the number on its way, so minus and plus
       // pressed before a slow save lands step from it, not from the old one.
       if (vt.open) sync(vt.open, aim(vt.open));
-      var slow = setTimeout(function () { if (vt.busy) say('Saving\u2026'); }, 300);
-      // One save at a time, in the order made, so a later change always lands last.
-      vt.chain = (vt.chain || Promise.resolve()).then(function () { return saveFields(data, patch); });
-      var mine = vt.chain;
-      vt.chain = vt.chain.then(null, function () {});
-      mine.then(function () {
-        land();
+      var slow = setTimeout(function () { say('Saving\u2026'); }, 300);
+      function land() {
+        vt.ops.splice(vt.ops.indexOf(op), 1);
         clearTimeout(slow);
-        vt.busy = false;
-        Object.keys(patch).forEach(function (fk) { data.fields[fk] = patch[fk]; if (vt.want[fk] === patch[fk]) delete vt.want[fk]; });
-        wroteHere(inst, el);
         paint();
         if (vt.open) sync(vt.open, aim(vt.open));
-        if (opts && opts.undo) {
-          var back = function () { vt.undo = null; save(was, k, 'Put back.'); };
-          if (pop()) {
-            vt.undo = back;
-            say((done || 'Saved') + ' <button type="button" class="sh-link" data-cs-vt-undo>Undo</button>');
-          } else if (Chronicle.notify) {
-            Chronicle.notify(opts.toast || done || 'Saved', 'success', { undo: back });
-          }
-        } else {
-          say(done || 'Saved');
+      }
+      // One save at a time, in the order made, so a later change always lands
+      // last. The line is the mount's, so a redraw doesn't start a second one.
+      var mine = (el._csVtChain || Promise.resolve()).then(function () {
+        return opts.exact ? null : readFields(data).then(took);
+      }).then(function () {
+        // A save whose answer never came may have landed: then it isn't made twice.
+        var lost = opts.lost;
+        if (lost && Object.keys(lost.patch).every(function (fk) { return num(data, fk, 0) === lost.patch[fk]; })) {
+          got = lost.got;
+          before = lost.before;
+          return null;
+        }
+        got = make(data);
+        if (got.none) return null;
+        Object.keys(got.patch).forEach(function (fk) { before[fk] = num(data, fk, 0); });
+        op.sent = true;
+        return saveFields(data, got.patch).then(function () {
+          Object.keys(got.patch).forEach(function (fk) { data.fields[fk] = got.patch[fk]; });
+          wroteHere(inst, el);
+        });
+      });
+      el._csVtChain = mine.then(null, function () {});
+      mine.then(function () {
+        land();
+        if (got.none) { say(got.none, !pop()); return; }
+        var done = got.done || 'Saved';
+        if (!opts.undo) { say(done); return; }
+        var back = function () {
+          // Once only: a second press would take the change off twice.
+          if (!back) return;
+          back = vt.undo = null;
+          change(k, function (h) {
+            var p = vtBack(h, before, got.patch);
+            if (!Object.keys(p).length) return { none: 'Nothing left to put back.' };
+            return { patch: p, done: 'Put back. ' + esc(vtLabel(data, k)) + ' ' + vtShown(k, num({ fields: p }, VT[k].field, num(h, VT[k].field, 0))) + '.' };
+          });
+        };
+        if (pop()) {
+          vt.undo = back;
+          say(done + ' <button type="button" class="sh-link" data-cs-vt-undo>Undo</button>');
+        } else if (Chronicle.notify) {
+          Chronicle.notify(got.toast || done, 'success', { undo: back });
         }
       }, function (err) {
         land();
-        clearTimeout(slow);
-        vt.busy = false;
-        Object.keys(patch).forEach(function (fk) { if (vt.want[fk] === patch[fk]) delete vt.want[fk]; });
-        vt.flying.forEach(function (o) {
-          Object.keys(patch).forEach(function (fk) { if (fk in o.was && o.was[fk] === patch[fk]) o.was[fk] = was[fk]; });
-        });
-        var w = progWhy(progFailKind(err));
-        if (vt.open) sync(vt.open, aim(vt.open));
+        var kind = progFailKind(err), w = progWhy(kind);
         say('<b>Not saved.</b> ' + w.why + ', so ' + esc(vtLabel(data, k)) + ' is still ' + esc(vtShown(k, cur(k))) + '. ' + w.fix +
           ' <button type="button" class="sh-link" data-cs-vt-retry>Try again</button>', true);
-        vt.retry = function () { save(patch, k, done); };
+        vt.retry = function () {
+          vt.retry = null;
+          change(k, make, { exact: opts.exact, undo: opts.undo, lost: op.sent && kind === 'lost' ? { patch: got.patch, got: got, before: before } : opts.lost });
+        };
       });
     }
-    function setTo(k, n, wait) {
-      n = vtClamp(n, vtLimits(data, k));
-      sync(k, n);
+    // step is vtMoved's: a typed number, or what plus and minus add up to.
+    function saveStep(step) {
+      change(step.k, function (h) {
+        var n = vtMoved(h, step), patch = {};
+        patch[VT[step.k].field] = n;
+        if (n === num(h, VT[step.k].field, 0)) return { none: esc(vtLabel(data, step.k)) + ' is ' + vtShown(step.k, n) + '.' };
+        return { patch: patch, done: step.to != null ? 'Saved' : 'Saved. ' + esc(vtLabel(data, step.k)) + ' is ' + vtShown(step.k, n) + '.' };
+      }, { exact: step.to != null });
+    }
+    function setTo(step, wait) {
+      var h = ahead(), n = vtMoved(h, step);
+      sync(step.k, n);
       var inp = pop() && pop().querySelector('[data-cs-vt-in]');
       // Selected, so typing next replaces the stepped number rather than adding to it.
-      if (inp) { inp.value = signed(n); if (document.activeElement === inp) inp.select(); }
+      if (inp) { put(inp, signed(n)); if (document.activeElement === inp) inp.select(); }
       clearTimeout(vt.timer);
       vt.timer = null;
+      vt.step = wait ? step : null;
       var go = function () {
         vt.timer = null;
         vt.pending = null;
-        if (n === aim(k)) return;
-        var patch = {};
-        patch[VT[k].field] = n;
-        save(patch, k);
+        vt.step = null;
+        if (vtMoved(ahead(), step) !== aim(step.k)) saveStep(step);
       };
       if (wait) { vt.pending = go; vt.timer = setTimeout(go, 450); } else go();
+    }
+    // Minus and plus in the controls change the hero's number, whatever it is
+    // by then; pressed after typing one, they change the typed number.
+    function stepBy(k, d) {
+      var inp = pop().querySelector('[data-cs-vt-in]'), n = untouched(inp) ? null : vtParse(inp.value);
+      var was = n != null ? { k: k, to: n } : vt.step || { k: k, by: 0 }, h = ahead();
+      var to = vtClamp(vtMoved(h, was) + d, vtLimits(h, k));
+      setTo(was.to != null ? { k: k, to: to } : { k: k, by: to - num(h, VT[k].field, 0) }, true);
     }
     function typed(k) {
       var inp = pop() && pop().querySelector('[data-cs-vt-in]');
       if (!inp) return;
       var n = vtParse(inp.value);
       if (n == null) { say('Type a whole number.', true); return; }
-      setTo(k, n, false);
+      setTo({ k: k, to: n }, false);
     }
     // Damage, Heal and Spend start from the number minus and plus are still
     // waiting to save, and take that save over, so neither change is lost.
     function fold(k) {
-      var inp = pop() && pop().querySelector('[data-cs-vt-in]');
-      var n = vt.timer && vt.open === k && inp ? vtParse(inp.value) : null;
-      if (vt.timer) { clearTimeout(vt.timer); vt.timer = null; vt.pending = null; }
-      return n == null ? aim(k) : vtClamp(n, vtLimits(data, k));
+      var step = vt.timer && vt.open === k ? vt.step : null;
+      if (vt.timer) { clearTimeout(vt.timer); vt.timer = null; vt.pending = null; vt.step = null; }
+      return step;
     }
-    // The temporary box's number, or null when it is not a number to save.
+    // The amount typed in the temporary box: null when nothing new is typed,
+    // false when it is not a number to save.
     function tempTyped() {
-      var b = pop() && pop().querySelector('[data-cs-vt-tmp]'), n = b ? vtParse(b.value) : null;
-      return n == null || n < 0 ? null : n;
+      var b = pop() && pop().querySelector('[data-cs-vt-tmp]');
+      if (!b || untouched(b)) return null;
+      var n = vtParse(b.value);
+      return n == null || n < 0 ? false : n === aimTemp() ? null : n;
     }
     function setTemp(quiet) {
       var n = tempTyped();
-      if (n == null) { if (!quiet) say('Type a whole number, 0 or more.', true); return; }
-      if (n === aimTemp()) return;
-      save({ stamina_temporary: n }, 'stamina', 'Temporary Stamina is ' + n + '.', { undo: true });
+      if (n === false) { if (!quiet) say('Type a whole number, 0 or more.', true); return; }
+      if (n == null) return;
+      put(pop().querySelector('[data-cs-vt-tmp]'), String(n));
+      change('stamina', function () {
+        return { patch: { stamina_temporary: n }, done: 'Temporary Stamina is ' + n + '.' };
+      }, { exact: true, undo: true });
     }
     function hit(sign) {
       var p = pop(), amt = p && p.querySelector('[data-cs-vt-amt]');
       var n = amt ? vtParse(amt.value) : null;
       if (n == null || n <= 0) { say('Type how much first.', true); if (amt) amt.focus(); return; }
-      // A hit uses up temporary Stamina first; a new amount typed in its box counts.
-      var typedTemp = tempTyped(), had = typedTemp == null ? aimTemp() : typedTemp, used = sign < 0 ? Math.min(had, n) : 0, left = had - used;
-      var before = fold('stamina'), to = vtClamp(before + sign * (n - used), vtLimits(data, 'stamina'));
+      // A new amount typed in the temporary box counts.
+      var typedTemp = tempTyped(), temp = typedTemp === false ? null : typedTemp, step = fold('stamina');
       if (amt) amt.value = '';
-      var patch = {};
-      if (left !== aimTemp()) patch.stamina_temporary = left;
-      if (to !== aim('stamina') || (to !== before)) patch.stamina_current = to;
-      if (!used && to === before && to === aim('stamina')) { say(sign < 0 ? 'Stamina can\u2019t go lower.' : 'Stamina is already full.'); return; }
-      save(patch, 'stamina', (sign < 0 ? 'Took ' + n + ' damage' + (used ? ', ' + used + ' of it temporary' : '') + '. ' : 'Healed ' + n + '. ') +
-        'Stamina is ' + vtShown('stamina', to) + (left ? ', plus ' + left + ' temporary' : '') + '.', { undo: true });
+      change('stamina', function (h) { return vtHit(h, sign, n, temp, step); }, { undo: true });
     }
     function spend() {
-      var rec = fold('rec'), max = num(data, 'stamina_max', 0);
-      if (rec <= 0 || !(max > 0)) return;
-      var to = vtClamp(aim('stamina') + Math.floor(max / 3), vtLimits(data, 'stamina'));
-      save({ recoveries: rec - 1, stamina_current: to }, 'rec', 'Spent a Recovery. Stamina is ' + to + ', ' + (rec - 1) + ' Recoveries left.', { undo: true });
+      var step = fold('rec');
+      if (vtSpend(ahead(), step).none) return;
+      change('rec', function (h) { return vtSpend(h, step); }, { undo: true });
     }
     // A run of minus or plus presses on the number itself shows at once and
-    // saves as one change after a short pause, with Undo in a toast that puts
-    // back the number from before the run.
-    function showRun(r) {
-      [].forEach.call(el.querySelectorAll('[data-v="' + r.k + '"]'), function (n) {
-        n.textContent = r.k === 'surges' || r.k === 'rec' ? String(r.to) : signed(r.to);
+    // saves as one change after a short pause, with Undo in a toast that
+    // takes the whole run back.
+    function showRun() {
+      var k = vt.run.k, n = vtMoved(ahead(), vt.run);
+      [].forEach.call(el.querySelectorAll('[data-v="' + k + '"]'), function (b) {
+        b.textContent = k === 'surges' || k === 'rec' ? String(n) : signed(n);
       });
     }
     function flushRun() {
@@ -8219,21 +8323,25 @@
       vt.runTimer = null;
       var r = vt.run;
       vt.run = null;
-      if (!r || r.to === r.from) return;
-      var patch = {};
-      patch[VT[r.k].field] = r.to;
-      var line = vtLabel(data, r.k) + ' ' + vtShown(r.k, r.from) + ' \u2192 ' + vtShown(r.k, r.to);
-      // The controls' line is HTML and the toast is text; the label is the
-      // hero's own resource name, so it is escaped for the HTML one.
-      save(patch, r.k, esc(line), { undo: true, toast: line });
+      if (!r || !r.by) return;
+      change(r.k, function (h) {
+        var from = num(h, VT[r.k].field, 0), to = vtMoved(h, r), patch = {};
+        if (to === from) return { none: esc(vtLabel(data, r.k)) + ' is ' + vtShown(r.k, to) + '.' };
+        patch[VT[r.k].field] = to;
+        var line = vtLabel(data, r.k) + ' ' + vtShown(r.k, from) + ' \u2192 ' + vtShown(r.k, to);
+        // The controls' line is HTML and the toast is text; the label is the
+        // hero's own resource name, so it is escaped for the HTML one.
+        return { patch: patch, done: esc(line), toast: line };
+      }, { undo: true });
     }
     vt.flushRun = flushRun;
     function nudge(k, by) {
       if (vt.open) close(false);
       if (vt.run && vt.run.k !== k) flushRun();
-      if (!vt.run) vt.run = { k: k, from: aim(k), to: aim(k) };
-      vt.run.to = vtClamp(vt.run.to + by, vtLimits(data, k));
-      showRun(vt.run);
+      if (!vt.run) vt.run = { k: k, by: 0 };
+      var h = ahead();
+      vt.run.by = vtClamp(vtMoved(h, vt.run) + by, vtLimits(h, k)) - num(h, VT[k].field, 0);
+      showRun();
       clearTimeout(vt.runTimer);
       vt.runTimer = setTimeout(flushRun, 450);
     }
@@ -8250,8 +8358,7 @@
       }
       if (!vt.open || !pop() || !pop().contains(t)) return;
       if (t.hasAttribute('data-cs-vt-step')) {
-        var from = vtParse(pop().querySelector('[data-cs-vt-in]').value);
-        setTo(vt.open, (from == null ? cur(vt.open) : from) + Number(t.getAttribute('data-cs-vt-step')), true);
+        stepBy(vt.open, Number(t.getAttribute('data-cs-vt-step')));
       }
       else if (t.hasAttribute('data-cs-vt-hit')) hit(Number(t.getAttribute('data-cs-vt-hit')));
       else if (t.hasAttribute('data-cs-vt-spend')) spend();
@@ -8296,7 +8403,7 @@
       var other = e.target && e.target.closest ? e.target.closest('[data-cs-vt]') : null;
       if (other && el.contains(other)) return;
       var box = p && p.querySelector('[data-cs-vt-in]');
-      if (box && vtParse(box.value) != null && vtParse(box.value) !== cur(vt.open) && !vt.timer) typed(vt.open);
+      if (box && !untouched(box) && vtParse(box.value) != null && vtParse(box.value) !== aim(vt.open) && !vt.timer) typed(vt.open);
       setTemp(true);
       close(false);
     };
