@@ -212,10 +212,11 @@ test('paper identity: the paper styles keep culture and career one fold away; th
 
 test('paper sheet: the name is printed once, as the computer dashboard\'s heading; the face leaves it to the page header', () => {
   const full = cs.paperSheetHtml(Object.assign({}, PAPER, { name: 'Zorblax' }));
-  // The pinned strip repeats it for sighted readers once the header scrolls
-  // away; it is hidden from screen readers, so it is not a second reading.
-  const pin = full.match(/<div class="sh-dpin sh-dq" aria-hidden="true">[^]*?<\/div><\/div>/);
-  assert.ok(pin && />Zorblax</.test(pin[0]), 'the pinned strip carries the name, hidden from screen readers');
+  // The pinned strip repeats the name for sighted readers once the header
+  // scrolls away; only the name is hidden from screen readers, since the
+  // strip's numbers can be pressed.
+  const pin = full.match(/<div class="sh-dpin sh-dq" role="group"[^]*?<\/div><\/div>/);
+  assert.ok(pin && /<span class="sh-dpin-who" aria-hidden="true">Zorblax</.test(pin[0]), 'the pinned strip carries the name, hidden from screen readers');
   const html = full.replace(pin[0], '');
   assert.deepEqual(html.match(/>Zorblax</g), ['>Zorblax<']);
   assert.ok(/<h2 class="sh-dname sh-dq">Zorblax<\/h2>/.test(html), 'only the dashboard, which no phone or paper style shows, prints it');
@@ -754,9 +755,11 @@ test('dashboard abilities: what the resource cannot pay for folds into one line 
   assert.ok(!/<div class="sh-dai is-short">[^]*?Driving/.test(d.split('Arrest')[0]), 'Driving (3) is paid for');
   assert.ok(/1 more cost over 4 Wrath<\/span>.*Arrest <b class="num">5<\/b>/.test(d));
   assert.ok(/role="switch" aria-checked="true" data-cs-dafford>.*Only what 4 Wrath pays for<small class="num">5 of 6<\/small>/.test(d));
+  const none = cs.dashAbilities(faceData(FACE, { heroic_resource_current: 0 }), 1);
+  assert.ok(/aria-checked="false" data-cs-dafford>/.test(none) && !/data-dafford/.test(none), 'with nothing to spend yet, every ability is listed');
   assert.ok(/<span class="sh-sr">, you have 4<\/span>/.test(d), 'a screen reader hears why a row is grey');
   const rich = cs.dashAbilities(faceData(FACE, { heroic_resource_current: 9 }), 1);
-  assert.ok(!/data-cs-dafford/.test(rich) && !/sh-dcut/.test(rich), 'no switch when everything is paid for');
+  assert.ok(/data-cs-dafford hidden>/.test(rich) && !/sh-dcut/.test(rich), 'no switch when everything is paid for');
 });
 
 test('dashboard abilities: a resource below zero still lists everything that costs nothing', () => {

@@ -386,3 +386,64 @@ test('the page names the entry its stat block came from, and no other', () => {
   assert.deepEqual(figures(kept.c), [21, 133, 66, '9 damage']);
   assert.deepEqual(kept.fromBook.ev, undefined, 'a campaign’s own figures are not the book’s');
 });
+
+// ── Inside another app's window (Foundry) ────────────────────────────────────
+
+const WARDEN = { level: 3, organization: 'elite', role: 'brute', might: 2, agility: 0, reason: -1, intuition: 1, presence: 0, abilities_json: '[]' };
+const libPart = (slug) => JSON.parse(JSON.stringify(LIB.find((a) => a.slug === slug)));
+
+test('a fingerprint ignores the order of keys and nothing else', () => {
+  const a = { name: 'Hex', tier1: '3 damage', keywords: ['Magic', 'Ranged'] };
+  assert.equal(M.printOf(a), M.printOf({ keywords: ['Magic', 'Ranged'], tier1: '3 damage', name: 'Hex' }));
+  assert.match(M.printOf(a), /^[0-9a-f]{16}$/);
+  for (const b of [{ ...a, tier1: '4 damage' }, { ...a, keywords: ['Ranged', 'Magic'] }, { ...a, extra: '' }])
+    assert.notEqual(M.printOf(a), M.printOf(b));
+  // Foundry's module works the same value out for itself.
+  assert.equal(M.printOf({ name: 'Hex', n: 1, list: [true, null, 'é'] }), '3020d9ee98086d5e');
+});
+
+test('a dragged piece says where it is written, never what it says', () => {
+  assert.deepEqual(M.whereFrom(libPart('quick-strike')), { book: 'quick-strike' });
+  const at = { book: 'angulotl-cleaver', field: 'abilities_json', name: 'Hop and Chop', nth: 1 };
+  assert.deepEqual(M.whereFrom({ slug: 'angulotl-cleaver-Hop and Chop', name: 'Hop and Chop', _from: null, _at: at }), at, 'a book monster\'s own part is found in the monster');
+  const raw = { name: 'Hex', tier1: '3 damage' };
+  const own = { slug: 'p1-Hex', name: 'Hex', _raw: raw, _from: { page: 'p1', name: 'Hag', field: 'abilities_json', nth: 2 } };
+  assert.deepEqual(M.whereFrom(own), { page: 'p1', field: 'abilities_json', name: 'Hex', nth: 2, print: M.printOf(raw) });
+});
+
+test('only the kind, the roll and the damage leave the window as figures', () => {
+  const st = ED.newState('Ash Warden', WARDEN, REFS, null);
+  const d = M.place(st, libPart('quick-strike'));
+  const got = M.figuresOf(d);
+  assert.deepEqual(Object.keys(got), ['kind', 'bonus', 'damage']);
+  assert.equal(got.kind, 'signature');
+  assert.equal(got.bonus, 2);
+  const f = st.pr.damage.value;
+  assert.deepEqual(got.damage, [f.tier1 + 2, f.tier2 + 2, f.tier3 + 2]);
+  assert.match(M.place(st, libPart('quick-strike')).message, /already has/);
+  const trait = M.figuresOf(M.place(st, LIB.find((a) => a.properties.type === 'trait')));
+  assert.deepEqual(trait, { kind: 'trait', bonus: null, damage: [null, null, null] });
+});
+
+test('a save from that window sends only what changed, and the page\'s time', async () => {
+  const sent = [];
+  const page = { id: 'e1', name: 'Ash Warden', updated_at: 'T1', fields_data: { ...WARDEN, stamina_current: 7, my_own_field: 'kept' } };
+  globalThis.Chronicle = {
+    embed: { token: 't' },
+    apiFetch: (url, opts) => {
+      if (opts && opts.method === 'PUT') sent.push(JSON.parse(opts.body));
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(page))) });
+    },
+  };
+  try {
+    const st = ED.newState(page.name, page.fields_data, REFS, null);
+    st.c.speed = 9;
+    await ED.save(st, { campaignId: 'c', entityId: 'e1', opened: { name: page.name, fields: page.fields_data } });
+  } finally {
+    delete globalThis.Chronicle;
+  }
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].expected_updated_at, 'T1');
+  assert.equal(sent[0].fields_data.speed, 9);
+  for (const k of ['level', 'might', 'stamina_current', 'my_own_field']) assert.ok(!(k in sent[0].fields_data), k);
+});

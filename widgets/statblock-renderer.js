@@ -1396,6 +1396,19 @@ var DrawSteelStatblock = (function () {
 
   // ── Loading ──────────────────────────────────────────────────────────────
 
+  // inFrame: Chronicle is showing this inside another app's window (Foundry).
+  // Its saves there take only what changed and the page's time, and a script
+  // tag can't show the grant it reads with.
+  function inFrame() { return typeof Chronicle !== 'undefined' && !!Chronicle && !!Chronicle.embed; }
+  // changedOnly keeps the keys of `next` whose value differs from the page's
+  // own; an empty box and a missing field are the same.
+  function changedOnly(now, next) {
+    function flat(v) { return v === undefined || v === null ? '' : typeof v === 'string' ? v : JSON.stringify(v); }
+    var out = {};
+    Object.keys(next).forEach(function (k) { if (flat((now || {})[k]) !== flat(next[k])) out[k] = next[k]; });
+    return out;
+  }
+
   function apiFetch(url, opts) {
     if (typeof Chronicle !== 'undefined' && Chronicle && Chronicle.apiFetch) return Chronicle.apiFetch(url, opts);
     return Promise.reject(new Error('Chronicle is not loaded'));
@@ -1561,7 +1574,7 @@ var DrawSteelStatblock = (function () {
   }
 
   return {
-    apiFetch: apiFetch,
+    apiFetch: apiFetch, inFrame: inFrame, changedOnly: changedOnly,
     getJSON: getJSON,
     loadRefs: loadRefs,
     reviewCheck: reviewCheck,
@@ -4127,6 +4140,13 @@ var makerScript = null;
 function fetchMaker(doc, cid) {
   if (!makerScript) {
     makerScript = new Promise(function (done) {
+      if (DrawSteelStatblock.inFrame() && Chronicle.loadScript) {
+        Chronicle.loadScript('/campaigns/' + encodeURIComponent(cid) + '/systems/drawsteel/widgets/monster-maker.js').then(function () {
+          if (typeof DrawSteelMonsterMaker === 'undefined') makerScript = null;
+          done();
+        });
+        return;
+      }
       var v = '', s = doc.createElement('script');
       [].forEach.call(doc.querySelectorAll('script[src*="/systems/drawsteel/widgets/"]'), function (x) { v = (/\?v=[\w.+%-]+$/.exec(x.getAttribute('src') || '') || [v])[0]; });
       s.src = '/campaigns/' + encodeURIComponent(cid) + '/systems/drawsteel/widgets/monster-maker.js' + v;
@@ -4260,7 +4280,8 @@ StatblockPanel.prototype.putFields = function (eid, entity, statFields) {
     for (k in now) if (Object.prototype.hasOwnProperty.call(now, k)) merged[k] = now[k];
     for (k in statFields) if (Object.prototype.hasOwnProperty.call(statFields, k)) merged[k] = statFields[k];
     var name = (cur && cur.name) || (entity && entity.name) || '';
-    return S.apiFetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, fields_data: merged }) })
+    var body = S.inFrame() ? { fields_data: S.changedOnly(now, merged), expected_updated_at: cur && cur.updated_at } : { name: name, fields_data: merged };
+    return S.apiFetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (res) { if (!res.ok) throw new Error('save ' + res.status); return merged; });
   });
 };
@@ -4659,6 +4680,7 @@ StatblockPanel.prototype.destroy = function () {
 };
 
 DrawSteelStatblock.Panel = StatblockPanel;
+DrawSteelStatblock.fetchMaker = fetchMaker;
 
 // ── Practice fights ─────────────────────────────────────────────────────────
 

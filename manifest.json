@@ -2010,6 +2010,18 @@
       { "label": "Heroic resource", "label_field": "heroic_resource_name", "current": "heroic_resource_current" }
     ],
     "hero_subtitle": "class",
+    "ready": {
+      "hero": [
+        { "field": "stamina_max", "label": "Stamina" },
+        { "field": "class", "label": "class" },
+        { "field": "ancestry", "label": "ancestry" },
+        { "field": "career", "label": "career" },
+        { "field": "skills_json", "label": "skills" }
+      ],
+      "creature": [
+        { "field": "stamina", "label": "Stamina" }
+      ]
+    },
     "hero_conditions": "conditions_json",
     "conditions": { "category": "rules-glossary", "property": "category", "value": "condition", "also": ["winded", "dying"] },
     "fight": {
@@ -2087,6 +2099,7 @@
       "description": "Edit a creature's stat block in place, with your party, the encounter budget and completeness checks beside it. Figures follow Draw Steel's published formulas until you change them. On a Creature page, use Edit stat block instead; placed elsewhere, it builds a new creature.",
       "icon": "fa-dragon",
       "script_file": "widgets/monster-builder.js",
+      "makes": "creature",
       "on_sight": true,
       "needs": ["rules-reference", "monster-engine", "statblock-renderer"],
       "config": [
