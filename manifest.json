@@ -2087,6 +2087,7 @@
       "description": "Edit a creature's stat block in place, with your party, the encounter budget and completeness checks beside it. Figures follow Draw Steel's published formulas until you change them. On a Creature page, use Edit stat block instead; placed elsewhere, it builds a new creature.",
       "icon": "fa-dragon",
       "script_file": "widgets/monster-builder.js",
+      "makes": "creature",
       "on_sight": true,
       "needs": ["rules-reference", "monster-engine", "statblock-renderer"],
       "config": [

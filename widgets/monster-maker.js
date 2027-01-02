@@ -248,6 +248,30 @@ var DrawSteelMonsterMaker = (function () {
     return a;
   }
 
+  // place puts a part at the end of a creature's list, as it lands there: its
+  // damage fitted, printed or as written. Returns { k: which list, got: the part
+  // on the creature, or null with the reason in message, printed, written }.
+  var LK = { trait: 't', 'villain-action': 'v' };
+  function place(st, t) {
+    var ED = DrawSteelCreatureEditor,
+      k = LK[p(t).type] || 'a',
+      r = ED.addFromLibrary(st, t),
+      same = samePrint(t, st.c);
+    if (!r.undo) return { k: k, got: null, message: r.message };
+    var L = k === 't' ? st.c.traits : k === 'v' ? st.c.villain_actions : st.c.abilities,
+      got = L[L.length - 1],
+      out = { k: k, got: got, message: r.message, printed: false, written: false };
+    if (t._raw) ownWords(got, t._raw, same);
+    if (same) {
+      out.printed = asPrinted(got, p(t));
+      ED.derive(st);
+    } else if (asWritten(got)) {
+      out.written = true;
+      got._chk = texts(got);
+    }
+    return out;
+  }
+
   // keptWords says which words of `now` were already there in `was`, by their
   // longest common run, as { index: 1 }.
   function keptWords(was, now) {
@@ -1677,6 +1701,7 @@ var DrawSteelMonsterMaker = (function () {
 
     // ---- the list beside it
     function HINT() {
+      if (o.pieces) return 'Drag a line onto a monster’s token.';
       return tab === 'tw'
         ? 'Press one, then the ability it goes on.'
         : tab === 'mon' && !mon
@@ -1745,6 +1770,7 @@ var DrawSteelMonsterMaker = (function () {
       line(dirty ? n + (n === 1 ? ' change' : ' changes') : rest);
       dock.classList.toggle('is-clean', !dirty);
       form.setDirty(dirty);
+      if (o.onDirty) o.onDirty(dirty);
       $('[data-cancel]', topl).textContent = dirty ? 'Cancel' : 'Close';
     }
     var rest = (o.form && o.form.heading) || (st.c.organization || keys().length ? 'Editing stat block' : 'New stat block'),
@@ -1842,45 +1868,51 @@ var DrawSteelMonsterMaker = (function () {
       sb.disabled = v;
       sb.textContent = v ? 'Saving…' : 'Save';
     }
+    // save resolves with the saved page, or null when it wasn't saved, which the
+    // foot of the list has by then explained.
     function save() {
-      if (saving) return;
-      if (!isDirty() && o.entityId && !o.closeOnSave) {
+      if (saving) return Promise.resolve(null);
+      if (!isDirty() && (o.entityId || lastSaved) && !o.closeOnSave) {
         say('Nothing new to save.');
-        return;
+        return Promise.resolve(lastSaved || o.entity || null);
       }
       unask();
       busy(true);
       var asSent = full();
-      form.save().then(
+      return form.save().then(
         function (s) {
           busy(false);
-          if (gone) return;
+          if (gone) return s;
           lastSaved = s || lastSaved;
           if (o.onSaved) o.onSaved(s);
           if (o.closeOnSave) {
             shut();
-            return;
+            return s;
           }
           // Anything changed while it was being saved is still waiting.
           saved = asSent === full() ? full() : asSent;
           savedAt = hist.length;
           head();
           if (!isDirty()) line('Saved');
-          say('Saved.');
+          say(o.savedText || 'Saved.');
+          return s;
         },
         function (e) {
           busy(false);
-          if (gone) return;
+          if (gone) return null;
           head();
           if (e && e.changed) theirs(e);
           else {
             say(e && e.message ? e.message : 'Could not save this stat block. Try again.');
             $('.mk-foot', dock).hidden = false;
           }
+          return null;
         }
       );
     }
-    sb.onclick = save;
+    sb.onclick = function () {
+      save();
+    };
     // ask drops a question under the top line, in place of a box over the page.
     function ask(label, words, acts) {
       unask();
@@ -2023,6 +2055,8 @@ var DrawSteelMonsterMaker = (function () {
       );
     }
     function has(n) {
+      // Carried to any token, a line is never already taken.
+      if (o.pieces) return false;
       n = n.toLowerCase();
       return st.c.abilities.concat(st.c.traits, st.c.villain_actions).some(function (a) {
         return String(a.name || '').toLowerCase() === n;
@@ -2369,8 +2403,8 @@ var DrawSteelMonsterMaker = (function () {
     }
 
     // ---- lifting, carrying, dropping
-    var LK = { trait: 't', 'villain-action': 'v' };
     function refuse(t) {
+      if (o.pieces) return '';
       var ty = p(t).type,
         c = st.c;
       if (ty === 'villain-action' && c.organization !== 'leader' && c.organization !== 'solo') return 'Only leaders and solos take villain actions';
@@ -2387,11 +2421,11 @@ var DrawSteelMonsterMaker = (function () {
     function add(t, at, pt) {
       var before = full(),
         w = pre || cap(),
-        k = LK[p(t).type] || 'a',
-        r = ED.addFromLibrary(st, t);
+        d = place(st, t),
+        k = d.k;
       pre = null;
-      if (!r.undo) {
-        say(r.message);
+      if (!d.got) {
+        say(d.message);
         return;
       }
       hist.push(before);
@@ -2400,20 +2434,11 @@ var DrawSteelMonsterMaker = (function () {
         from = L.length - 1;
       if (at !== undefined && at < from) ED.moveItem(st, k, from, at);
       else at = from;
-      var got = item(k + at);
-      if (t._raw && got) ownWords(got, t._raw, samePrint(t, st.c));
-      var printed = got && samePrint(t, st.c);
-      if (printed) {
-        printed = asPrinted(got, p(t));
-        ED.derive(st);
-      }
-      var wr = got && !samePrint(t, st.c) && asWritten(got);
-      if (wr) got._chk = texts(got);
-      draw(false, w, got && k + got.name);
+      draw(false, w, k + d.got.name);
       paint();
       head();
       say(
-        r.message + (printed ? ' Its printed damage stays, since the two are the same level and kind.' : wr ? ' Some of its damage is as written, so check it.' : ''),
+        d.message + (d.printed ? ' Its printed damage stays, since the two are the same level and kind.' : d.written ? ' Some of its damage is as written, so check it.' : ''),
         true
       );
       var sec = $('[data-k=' + k + at + ']', panel);
@@ -2847,6 +2872,77 @@ var DrawSteelMonsterMaker = (function () {
       }, 60);
     }
 
+    // The pictures, cut out whole, for the app that carries one over its own page.
+    var cuts = {};
+    function cutOut(t) {
+      var x = pictureFor(art, t, element(t)),
+        im = x && cuts[x.sheet];
+      if (!im || !im.complete || !im.naturalWidth) return '';
+      try {
+        var cv = document.createElement('canvas'),
+          w = im.naturalWidth / 4,
+          h = im.naturalHeight / 4;
+        cv.width = cv.height = 96;
+        cv.getContext('2d').drawImage(im, (x.at % 4) * w, Math.floor(x.at / 4) * h, w, h, 0, 0, 96, 96);
+        return cv.toDataURL('image/webp', 0.8);
+      } catch (err) {
+        return '';
+      }
+    }
+    // carry follows a part lifted out of this window. The line keeps the
+    // pointer, so its moves arrive here wherever it goes, and the app draws it.
+    function carry(e, t, r, held) {
+      var id = e.pointerId,
+        x0 = e.clientX,
+        y0 = e.clientY,
+        live = false;
+      function at(phase, ev) {
+        o.onPiece(t, phase, Math.round(ev.clientX), Math.round(ev.clientY), phase === 'lift' ? cutOut(t) : '');
+      }
+      function start(ev) {
+        live = drag = true;
+        r.classList.add('is-lifted');
+        document.body.classList.add('mk-dragging');
+        at('lift', ev);
+      }
+      function mv(ev) {
+        if (ev.pointerId !== id) return;
+        if (!live) {
+          if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+          start(ev);
+        }
+        at('move', ev);
+      }
+      function up(ev) {
+        if (ev.pointerId !== undefined && ev.pointerId !== id) return;
+        r.removeEventListener('pointermove', mv);
+        r.removeEventListener('pointerup', up);
+        r.removeEventListener('pointercancel', up);
+        removeEventListener('keydown', esc1, true);
+        if (!live) return;
+        drag = null;
+        r.classList.remove('is-lifted');
+        document.body.classList.remove('mk-dragging');
+        swallow();
+        at(ev.type === 'pointerup' ? 'drop' : 'cancel', ev);
+      }
+      function esc1(ev) {
+        if (ev.key !== 'Escape' || !live) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        up({ type: 'cancel', clientX: x0, clientY: y0 });
+      }
+      try {
+        r.setPointerCapture(id);
+      } catch (err) {
+        /* the finger is already up */
+      }
+      r.addEventListener('pointermove', mv);
+      r.addEventListener('pointerup', up);
+      r.addEventListener('pointercancel', up);
+      addEventListener('keydown', esc1, true);
+      if (held) start(e);
+    }
     dock.addEventListener('pointerdown', function (e) {
       var r = e.target.closest('[data-r],[data-mon]');
       if (!r || e.target.closest('button') || e.button) return;
@@ -2857,8 +2953,15 @@ var DrawSteelMonsterMaker = (function () {
           })[0],
         t = m ? { name: m.name, whole: m, _el: 'steel', properties: { type: 'monster' } } : SRC[r.dataset.r];
       if (!t.tw && !m && has(t.name)) return;
+      var up0 = o.pieces
+        ? function (held) {
+            carry(e, t, r, held);
+          }
+        : function (held) {
+            lift(e, t, r, null, held);
+          };
       if (e.pointerType !== 'touch' || e.target.closest('.mk-pic')) {
-        lift(e, t, r);
+        up0();
         return;
       }
       // A finger held still on a line lifts it; one that moves is scrolling.
@@ -2866,7 +2969,7 @@ var DrawSteelMonsterMaker = (function () {
         y = e.clientY,
         tm = setTimeout(function () {
           stop();
-          lift(e, t, r, null, true);
+          up0(true);
         }, 320);
       function stop(ev) {
         if (ev && ev.type === 'pointermove' && Math.hypot(ev.clientX - x, ev.clientY - y) < 8) return;
@@ -2938,7 +3041,8 @@ var DrawSteelMonsterMaker = (function () {
         return;
       }
       if (b && b.dataset.add) {
-        add(SRC[b.dataset.add]);
+        if (o.pieces) o.onPiece(SRC[b.dataset.add], 'plus', 0, 0, '');
+        else add(SRC[b.dataset.add]);
         return;
       }
       if (b && b.dataset.off) {
@@ -3302,7 +3406,12 @@ var DrawSteelMonsterMaker = (function () {
             });
           sheets.forEach(function (s, i) {
             var im = String((s.properties || {}).image || '');
-            if (/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(im)) document.documentElement.style.setProperty('--mk-art-' + i, 'url(' + im + ')');
+            if (!/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(im)) return;
+            document.documentElement.style.setProperty('--mk-art-' + i, 'url(' + im + ')');
+            if (o.pieces) {
+              cuts[i] = new Image();
+              cuts[i].src = im;
+            }
           });
           paint();
         },
@@ -3315,7 +3424,8 @@ var DrawSteelMonsterMaker = (function () {
     FXM.init();
     dk.classList.toggle('is-sheet', PH.matches);
     panel.classList.toggle('is-sheet', PH.matches);
-    if (!st.c.organization && !keys().length) tab = 'mon';
+    if (o.pieces) f.all = !st.c.organization;
+    else if (!st.c.organization && !keys().length) tab = 'mon';
     draw();
     head();
     setH('half');
@@ -3335,6 +3445,26 @@ var DrawSteelMonsterMaker = (function () {
       discard: shut,
       toSheet: toSheet,
       say: say,
+      save: save,
+      // The last thing it told the director, in plain words.
+      said: function () {
+        return $('[role=status]', dock).textContent;
+      },
+      // fitTo makes the list say what fits another creature (the one whose
+      // token is selected), keeping the search and its place.
+      fitTo: function (entity, own) {
+        var e = entity || {},
+          nu = ED.newState(e.name || '', e.fields_data || {}, refs, null);
+        ['name', 'c', 'own', 'fromBook', 'spread', 'origin', 'aiName', 'base'].forEach(function (k) {
+          st[k] = nu[k];
+        });
+        ED.derive(st);
+        saved = full();
+        f.all = !st.c.organization;
+        if (own) ours = null;
+        if (own && src === 'own' && ownState !== 'loading') readOwn();
+        paint();
+      },
       destroy: function () {
         if (!gone) strip();
       }
@@ -3352,6 +3482,14 @@ var DrawSteelMonsterMaker = (function () {
     '.mk-root.is-form>.mk-dock{flex:none;padding-bottom:10px}.mk-form{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;container:sbe-host/inline-size}.mk-form[hidden]{display:none}',
     '.mk-body{display:contents}.mk-body[hidden]{display:none}',
     '#main-content,main{--mk:1}',
+    // The whole window of another app: the stat block, and the list beside it or as a sheet under it.
+    '.mk-frame{position:fixed;inset:0;display:flex;background:var(--color-bg-primary)}',
+    '.mk-frame-page{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;padding:14px 18px 40px}',
+    '.mk-frame>.mk-root:not(.is-sheet){flex:none;width:min(444px,46%);height:auto;border-left:1px solid var(--color-border)}',
+    '.mk-frame:has(>.mk-root.is-sheet)>.mk-frame-page{padding-bottom:58vh}',
+    // The list alone, without what belongs to one creature.
+    '.mk-frame.is-pieces>.mk-frame-page{display:none}.mk-frame.is-pieces>.mk-root:not(.is-sheet){flex:1;width:auto;border:0}',
+    '.is-pieces .mk-top,.is-pieces .mk-dock>.sbe-ways,.is-pieces [data-own]{display:none!important}',
     '.mk-top{display:flex;align-items:center;gap:8px}',
     '.mk-top b{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}',
     '.mk-top span{flex:1}',
@@ -3597,8 +3735,315 @@ var DrawSteelMonsterMaker = (function () {
     doc.head.appendChild(s);
   }
 
+  // ── Inside another app's window ────────────────────────────────────────────
+
+  // printOf is a part's fingerprint: the same words in any order of keys give
+  // the same one. The app works it out again from the page before it uses the
+  // part, so the Foundry module's copy must stay alike.
+  function printOf(raw) {
+    function flat(v) {
+      if (Array.isArray(v)) return '[' + v.map(flat).join() + ']';
+      if (v && typeof v === 'object')
+        return (
+          '{' +
+          Object.keys(v)
+            .sort()
+            .map(function (k) {
+              return JSON.stringify(k) + ':' + flat(v[k]);
+            })
+            .join() +
+          '}'
+        );
+      return v === undefined ? 'null' : JSON.stringify(v);
+    }
+    var s = flat(raw),
+      a = 0x811c9dc5,
+      b = 0x1000193,
+      i;
+    for (i = 0; i < s.length; i++) {
+      a = Math.imul(a ^ s.charCodeAt(i), 0x01000193) >>> 0;
+      b = Math.imul(b + s.charCodeAt(i), 0x85ebca6b) >>> 0;
+      b = (b ^ (b >>> 13)) >>> 0;
+    }
+    return ('0000000' + a.toString(16)).slice(-8) + ('0000000' + b.toString(16)).slice(-8);
+  }
+
+  // whereFrom says where a part is written, never what it says: the book's id,
+  // or a page, its field, and the part's name, place and fingerprint there.
+  function whereFrom(t) {
+    if (!t._from) return { book: t.slug };
+    return { page: t._from.page, field: t._from.field, name: t.name, nth: t._from.nth, print: printOf(t._raw) };
+  }
+
+  // figuresOf is all the app takes from here for a part on one creature: the
+  // kind it lands as, the power roll's bonus and each tier's damage.
+  function figuresOf(d) {
+    function first(v) {
+      var m = /^\s*(\d+)/.exec(v || '');
+      return m ? +m[1] : null;
+    }
+    return {
+      kind: d.k === 't' ? 'trait' : d.k === 'v' ? 'villain-action' : d.got.type,
+      bonus: d.got.power_roll ? SB().rollBonus(d.got.power_roll) || 0 : null,
+      damage: [first(d.got.tier1), first(d.got.tier2), first(d.got.tier3)]
+    };
+  }
+
+  var FIELD = { t: 'traits', v: 'villain_actions_json', a: 'abilities_json' };
+  var WENT = 'That page changed in the meantime. Nothing was changed; try again.';
+
+  // frame runs the maker as the whole of another app's window (Foundry's):
+  // o is { campaignId, entityId, refs, ref, view }. The view 'pieces' is the
+  // list alone, whose lines are carried out onto the app's own page. It hears
+  // and answers Chronicle's build events on the document (static/js/notes_embed.js).
+  function frame(el, o) {
+    var S = SB(),
+      ED = DrawSteelCreatureEditor,
+      doc = el.ownerDocument,
+      win = doc.defaultView,
+      cid = o.campaignId,
+      pieces = o.view === 'pieces',
+      page = doc.createElement('div'),
+      stage = doc.createElement('div'),
+      sent = {},
+      count = 0,
+      undos = {},
+      m = null,
+      panel = null,
+      watch = null,
+      gone = false;
+    injectStyles(doc);
+    el.classList.add('mk-frame');
+    el.classList.toggle('is-pieces', pieces);
+    el.innerHTML = '';
+    page.className = 'mk-frame-page';
+    page.appendChild(stage);
+    el.appendChild(page);
+
+    function tell(type, detail) {
+      doc.dispatchEvent(new win.CustomEvent('chronicle:' + type, { detail: detail, cancelable: true }));
+    }
+    function url(eid) {
+      return '/api/v1/campaigns/' + encodeURIComponent(cid) + '/entities/' + encodeURIComponent(eid);
+    }
+
+    // open reads a creature's page as its own page on the site does: a variant
+    // is brought up to date with its original first. Its stat block panel, never
+    // drawn, then passes a save on to the variants made from it.
+    function open(eid) {
+      return S.getJSON(url(eid)).then(function (e) {
+        var P = new S.Panel(doc.createElement('div'), { campaignId: cid, entityId: eid, isGm: true });
+        P.entity = e;
+        P.refs = o.refs;
+        P.render = function () {};
+        return P.loadVariant().then(function () {
+          return P;
+        });
+      });
+    }
+
+    function narrow() {
+      return el.clientWidth < 820;
+    }
+    function start(P, book) {
+      if (gone) return;
+      panel = P;
+      m = mount({
+        campaignId: cid,
+        entityId: P ? o.entityId : '',
+        entity: P ? P.entity : null,
+        refs: o.refs,
+        ref: o.ref,
+        book: book,
+        stage: stage,
+        sheet: !pieces && narrow(),
+        pieces: pieces,
+        picture: function () {
+          return S.pictures(panel && panel.entity);
+        },
+        onDirty: function (dirty) {
+          if (!pieces) tell('build-dirty', { dirty: dirty });
+        },
+        onSaved: function (e) {
+          if (!e) return;
+          tell('built', { kind: 'monster', entityId: e.id, name: e.name });
+          if (!panel) return;
+          panel.entity = e;
+          panel.refreshKids().then(function () {
+            if (!gone && panel.vr.msg) m.say(panel.vr.msg);
+          });
+        },
+        onClose: function () {
+          tell('build-close', {});
+        },
+        onPiece: lifted
+      });
+      el.appendChild(m.el);
+      if (pieces || !win.ResizeObserver) return;
+      var was = narrow();
+      watch = new win.ResizeObserver(function () {
+        var now = narrow();
+        if (now === was) return;
+        was = now;
+        m.toSheet(now);
+      });
+      watch.observe(el);
+    }
+
+    function lifted(t, phase, x, y, picture) {
+      if (phase === 'lift' || phase === 'plus') {
+        sent[++count] = t;
+        tell('piece', { phase: phase, id: count, name: t.name, kind: kindOf(t), from: whereFrom(t), picture: picture, x: x, y: y });
+      } else tell('piece', { phase: phase, id: count, x: x, y: y });
+    }
+
+    // put writes one list back to a page, on the copy it was read from.
+    function put(P, field, parts) {
+      var f = {};
+      f[field] = JSON.stringify(parts);
+      return S.apiFetch(url(P.eid), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields_data: f, expected_updated_at: P.entity.updated_at })
+      }).then(function (res) {
+        if (res.status === 409) throw new Error(WENT);
+        if (!res.ok) throw new Error('Chronicle did not save this. Try again.');
+        return res.json().then(function (e) {
+          P.entity = e;
+          return P.refreshKids().then(function () {
+            return P.vr.msg || '';
+          });
+        });
+      });
+    }
+    function onPage(P, t) {
+      var st = ED.newState(P.entity.name, P.entity.fields_data || {}, o.refs, null),
+        d = place(st, t);
+      if (!d.got) throw new Error(d.message);
+      d.st = st;
+      return d;
+    }
+
+    var ACTS = {
+      save: function () {
+        if (pieces) return Promise.reject(new Error('There is nothing to save here.'));
+        return m.save().then(function (e) {
+          if (!e || !e.id) throw new Error(m.said());
+          return { entityId: String(e.id), name: String(e.name || '') };
+        });
+      },
+      // Which creature the list is for.
+      'for': function (d) {
+        if (!pieces) return Promise.reject(new Error('Only the list of pieces can change creature.'));
+        return (d.entityId ? S.getJSON(url(d.entityId)) : Promise.resolve(null)).then(function (e) {
+          if (!gone) m.fitTo(e);
+          return {};
+        });
+      },
+      // The figures a piece has on this creature; nothing is written.
+      fit: function (d) {
+        return S.getJSON(url(d.entityId)).then(function (e) {
+          return { figures: figuresOf(onPage({ entity: e }, sent[d.piece])) };
+        });
+      },
+      // The piece goes onto the creature's page, and so to all of its kind.
+      give: function (d, key) {
+        return open(d.entityId).then(function (P) {
+          var t = sent[d.piece],
+            r = onPage(P, t),
+            field = FIELD[r.k],
+            out = S.parseObjects(ED.toSave(r.st).fields[field]),
+            now = S.parseObjects((P.entity.fields_data || {})[field]),
+            mine = out[out.length - 1];
+          if (now.length >= 50) throw new Error(P.entity.name + ' already has as many as a stat block holds.');
+          // The page's own parts stay as they are written there. Prose, the
+          // older way to write traits, is a list only once the editor read it.
+          return put(P, field, out.length > now.length + 1 ? out : now.concat(mine)).then(function (said) {
+            undos[key] = { eid: d.entityId, field: field, print: printOf(mine) };
+            if (pieces && !gone) m.fitTo(P.entity, true);
+            return { name: P.entity.name, text: said, written: r.written };
+          });
+        });
+      },
+      // Takes back what one `give` added, if the page still has it unchanged.
+      undo: function (d) {
+        var u = undos[d.of];
+        if (!u) return Promise.reject(new Error('There is nothing to take back.'));
+        return open(u.eid).then(function (P) {
+          var now = S.parseObjects((P.entity.fields_data || {})[u.field]),
+            at = now.map(printOf).lastIndexOf(u.print);
+          if (at < 0) throw new Error(WENT);
+          now.splice(at, 1);
+          return put(P, u.field, now).then(function (said) {
+            delete undos[d.of];
+            if (pieces && !gone) m.fitTo(P.entity, true);
+            return { name: P.entity.name, text: said };
+          });
+        });
+      }
+    };
+    function onAsk(e) {
+      var d = e.detail || {},
+        act = Object.prototype.hasOwnProperty.call(ACTS, d.act) && ACTS[d.act];
+      function answer(r) {
+        r.key = d.key;
+        tell('build-answer', r);
+      }
+      function no(err) {
+        answer({ ok: false, text: (err && err.message && !/->/.test(err.message) && err.message) || 'Chronicle could not be reached. Try again.' });
+      }
+      if (!act || !m) return no(new Error('The builder isn’t ready yet. Try again in a moment.'));
+      if ((d.act === 'fit' || d.act === 'give') && !(sent[d.piece] && d.entityId)) return no(new Error('That piece is no longer here. Drag it again.'));
+      try {
+        act(d, d.key).then(function (r) {
+          r.ok = true;
+          answer(r);
+        }, no);
+      } catch (err) {
+        no(err);
+      }
+    }
+    doc.addEventListener('chronicle:build-ask', onAsk);
+
+    function failed() {
+      if (!gone) page.innerHTML = '<p class="mk-none">This creature could not be loaded. Close this window and open it again.</p>';
+    }
+    if (!o.entityId) start(null, null);
+    else
+      open(o.entityId).then(function (P) {
+        var slug = S.bookSource(P.entity.fields_data || {});
+        if (pieces || !slug) return start(P, null);
+        return read(cid, 'monsters').then(
+          function (all) {
+            var b = all.filter(function (x) {
+              return x && x.slug === slug;
+            })[0];
+            start(P, (b && b.properties) || null);
+          },
+          function () {
+            start(P, null);
+          }
+        );
+      }).catch(failed);
+
+    return {
+      destroy: function () {
+        gone = true;
+        doc.removeEventListener('chronicle:build-ask', onAsk);
+        if (watch) watch.disconnect();
+        if (m) m.destroy();
+        el.innerHTML = '';
+      }
+    };
+  }
+
   return {
     mount: mount,
+    frame: frame,
+    place: place,
+    printOf: printOf,
+    whereFrom: whereFrom,
+    figuresOf: figuresOf,
     element: element,
     readPictures: readPictures,
     pictureFor: pictureFor,
