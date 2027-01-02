@@ -52,11 +52,16 @@ var DrawSteelCreatureEditor = (function () {
       // A book creature's printed figure is the book's, not the director's.
       if (pr[k] && pr[k].state === 'book') st.fromBook[k] = true;
     });
+    st.fromBook.at = kindAt(c);
     if (c.winded !== null && c.stamina !== null && c.winded !== Math.floor(c.stamina / 2)) st.own.winded = true;
     deriveKeeping(st);
     followSpread(st);
     return st;
   }
+
+  // kindAt is what the published formulas read. A book's figure stands only for
+  // the level, organization and role it was printed at (st.fromBook.at).
+  function kindAt(c) { return [c.level, c.organization || '', c.role || ''].join('|'); }
 
   // deriveKeeping is the first derive of a page just opened. An ability marked
   // to follow the formula keeps the page's own damage and power roll where the
@@ -173,6 +178,13 @@ var DrawSteelCreatureEditor = (function () {
       hc: Fm ? Fm.highestCharacteristic(c.level, org) : none(why),
       formulasLoaded: !!Fm
     };
+    if (st.fromBook.at && st.fromBook.at !== kindAt(c)) {
+      ['ev', 'stamina', 'free_strike'].forEach(function (k) {
+        if (!st.fromBook[k] || pr[k].value === null) return;
+        delete st.own[k]; delete st.fromBook[k];
+        if (k === 'stamina') delete st.own.winded;
+      });
+    }
     // A figure that followed its formula empties when the formulas stop
     // covering the creature (made a swarm, say), rather than keep a number
     // that would then read as the director's.
@@ -1583,6 +1595,15 @@ var DrawSteelCreatureEditor = (function () {
     return { art: p.art, token: p.token, art0: p.art, token0: p.token, busy: '', msg: '', msgKind: '' };
   }
 
+  // picFields writes the picture choices waiting in `p` into the page's fields.
+  // An untouched token is left as the page has it: the one read when the editor
+  // opened may have been replaced by someone else since.
+  function picFields(base, p) {
+    if (p.token !== p.token0) base[SB().TOKEN_KEY] = p.token || '';
+    Object.keys(p.extra || {}).forEach(function (k) { base[k] = p.extra[k]; });
+    return base;
+  }
+
   // What the token maker handed back waits in p.extra until the save. A form
   // keeps its own still token, so nothing but the still ever reaches one.
   function takeMakerSave(p, id, info, isForm) {
@@ -1677,6 +1698,17 @@ var DrawSteelCreatureEditor = (function () {
     return out;
   }
 
+  // changedHere is what this editor has to say about the page: the stat block
+  // and its token, and any other field it changed since it read them (`was`).
+  // The rest is the page's own, so it isn't sent back as it stood then.
+  function changedHere(st, was, fields) {
+    var own = SB().toFields(st.c), out = {};
+    Object.keys(fields).forEach(function (k) {
+      if (k in own || k === SB().TOKEN_KEY || JSON.stringify(fields[k]) !== JSON.stringify((was || {})[k])) out[k] = fields[k];
+    });
+    return out;
+  }
+
   // What the director reads for a field another person changed. Several fields
   // can share one word, which is then said once.
   var FIELD_WORDS = {
@@ -1733,7 +1765,7 @@ var DrawSteelCreatureEditor = (function () {
             var c = new Error('Someone else changed ' + sayList(moved) + ' while you were editing. Save again to replace it with yours.');
             c.changed = moved; c.page = current; throw c;
           }
-          body.fields_data = keepOtherFields(now.fields, out.fields);
+          body.fields_data = keepOtherFields(now.fields, ctx.opened ? changedHere(st, (ctx.read || ctx.opened).fields, out.fields) : out.fields);
           // The time of the copy just compared, so a save that lands in
           // between is refused and compared again instead of written over.
           if (ctx.opened && current && current.updated_at) body.expected_updated_at = current.updated_at;
@@ -1864,6 +1896,9 @@ var DrawSteelCreatureEditor = (function () {
       from: { open: false, ctl: null }, blank: { open: false },
       pics: newPics(entity), heading: o.form ? o.form.heading : '', nameLabel: o.form ? o.form.nameLabel : '', saveAs: o.saveAs || null };
     var ctx = { campaignId: String(o.campaignId || ''), entityId: o.entityId ? String(o.entityId) : '', opened: o.entityId && !o.saveAs ? pageAsRead(entity) : null };
+    // The page these fields were read from. Saving over another person's change
+    // moves ctx.opened to their page; this one stays.
+    ctx.read = ctx.opened;
     var dirtyKey = (o.form && o.form.dirtyKey) || 'monster-builder:' + (ctx.entityId || 'new');
     var root = doc.createElement('div');
     root.className = 'sbe-wrap' + (o.embedded ? ' is-embedded' : '') + (motion(doc) === 'off' ? '' : ' sbe-entering');
@@ -2550,9 +2585,7 @@ var DrawSteelCreatureEditor = (function () {
       var problem = !String(st.name || '').trim() ? (ui.saveAs ? 'Give the form a name first.' : 'Give the creature a name first.') : (!ctx.campaignId ? 'This editor has no campaign, so it cannot save.' : '');
       if (problem) { ui.msg = problem; ui.msgKind = 'error'; if (settled) { draw(); told(null, new Error(problem)); } else draw('sbe-name'); return; }
       ui.saving = true; ui.msg = ''; draw();
-      st.base[SB().TOKEN_KEY] = ui.pics.token || '';
-      var extra = ui.pics.extra || {};
-      Object.keys(extra).forEach(function (k) { st.base[k] = extra[k]; });
+      picFields(st.base, ui.pics);
       if (ui.saveAs) { saveForm(); return; }
       saveArt(ctx.entityId, false).then(function () {
         return save(st, ctx);
@@ -2566,7 +2599,8 @@ var DrawSteelCreatureEditor = (function () {
         ui.saving = false; clean();
         clearAIMarks(st);
         if (saved && saved.id) ctx.entityId = String(saved.id);
-        ctx.opened = pageAsRead(saved);
+        ctx.opened = ctx.read = pageAsRead(saved);
+        if (saved && saved.fields_data) st.base = clone(saved.fields_data);
         ui.pics.art0 = ui.pics.art; ui.pics.extra = null; ui.pics.token0 = ui.pics.token;
         if (settled) { ui.isNew = false; ui.msg = ''; draw(); told(saved); return; }
         if (ui.onClose) { close(saved); return; }
@@ -2678,6 +2712,9 @@ var DrawSteelCreatureEditor = (function () {
       party: function () { return ui.party; },
       // The director has seen `page` and chose what to do about it.
       seen: function (page) { ctx.opened = pageAsRead(page); },
+      // The director took `page` as it is, pictures included: the ones read when
+      // the editor opened would go back over it on the next save.
+      took: function (page) { ctx.opened = ctx.read = pageAsRead(page); ui.pics = newPics(page); draw(); },
       openWay: function (name) { if (openWay(ui) !== name) toggleFold(name, true); },
       save: function () { return new Promise(function (ok, no) { if (ui.saving) { no(new Error('Still saving.')); return; } settled = function (saved, err) { if (err) no(err); else ok(saved); }; doSave(); }); }
     };
@@ -3327,7 +3364,7 @@ var DrawSteelCreatureEditor = (function () {
     BOOK_LIMITS: BOOK_LIMITS, newBookFilter: newBookFilter, bookGroup: bookGroup, inflicts: inflicts, shortlist: shortlist, shortCounts: shortCounts, bookLine: bookLine,
     bookPicks: bookPicks, bookFiltersHtml: bookFiltersHtml, bookListHtml: bookListHtml, bookCountText: bookCountText,
     picProblem: picProblem, newPics: newPics, picsHtml: picsHtml,
-    takeMakerSave: takeMakerSave, tokenReplaced: tokenReplaced, artReplaced: artReplaced, makerStart: makerStart
+    picFields: picFields, takeMakerSave: takeMakerSave, tokenReplaced: tokenReplaced, artReplaced: artReplaced, makerStart: makerStart
   };
   return api;
 })();

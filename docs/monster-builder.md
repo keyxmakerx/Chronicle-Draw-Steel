@@ -94,7 +94,9 @@ The stat block marks EV, Stamina and free strike for the Director:
 | None | The formula data did not load. No mark may imply a check that never ran |
 
 In the editor the same facts sit under each box, and clearing a box hands the figure back
-to the formula.
+to the formula. A book figure stands for the level, organization and role it was printed at
+(`st.fromBook.at`): changing one of those hands it to the formula too, if the formula covers
+the creature. A number the Director typed stays.
 
 ### 3.2 AI Import review
 
@@ -205,6 +207,10 @@ list, and the saved creature does not. A part from a monster of the same level, 
 and role keeps its printed damage, and so does a monster taken whole. An ability changed by
 a twist says **Changed by you**.
 
+**Starting from a whole monster** (`wholeFrom`) keeps every figure and ability as it is
+printed, or as the campaign's page has it. The page's `book_source` then names that entry, so
+its marks and Compare with the book speak of the right one.
+
 **Minions.** The published rule as we hold it adds the highest characteristic to every strike.
 Most of the book's minions are printed without it. The formula stands, and a minion's strike
 carries a note saying so. `tools/test-monster-maker.mjs` counts them, and fails if the note
@@ -214,7 +220,9 @@ stops being true.
 by field and not by time, because Foundry's Stamina moves the page's time in every fight. If
 someone else changed a field the editor owns, it says which and asks: keep editing, take
 theirs, or save over it. The save then carries the time of the page it compared with
-(`expected_updated_at`), so one that lands in between is refused and compared again.
+(`expected_updated_at`), so one that lands in between is refused and compared again. Fields
+the editor doesn't own are sent only if it changed them (`changedHere`), and a token it didn't
+change is left as the page has it (`picFields`).
 
 **Pictures.** `data/ability-pictures.json` holds 96 paintings shared by every ability.
 `pictureFor` picks one by a word in the ability's name, then its damage type, then its rules
